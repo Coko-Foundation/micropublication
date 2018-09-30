@@ -54,7 +54,7 @@ test:chrome:
   script:
     - cd ${HOME}
     # specify host here else it confuses the linked postgres image
-    - PGHOST=postgres yarn seed && npx testcafe 'chrome:headless --no-sandbox' e2e/**/*_test.js
+    - PGHOST=postgres yarn seed && PGHOST=postgres npx testcafe 'chrome:headless --no-sandbox' e2e/**/*_test.js
 
 test:firefox:
   image: $IMAGE_ORG/$IMAGE_NAME:$CI_COMMIT_SHA
@@ -73,7 +73,7 @@ test:firefox:
   script:
     - cd ${HOME}
     # specify host here else it confuses the linked postgres image
-    - PGHOST=postgres yarn seed && npx testcafe firefox:headless e2e/**/*_test.js
+    - PGHOST=postgres yarn seed && PGHOST=postgres npx testcafe firefox:headless e2e/**/*_test.js
 
 lint:
   image: $IMAGE_ORG/$IMAGE_NAME:$CI_COMMIT_SHA
