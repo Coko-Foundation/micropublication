@@ -41,8 +41,7 @@ const PanelInfo = props => {
     <Wrapper>
       <Item>
         <Role>Editor:</Role>
-        <Name>{editorName}</Name>
-        ,
+        <Name>{editorName}</Name>,
       </Item>
       <Item>
         <Role>Science Officer:</Role>
