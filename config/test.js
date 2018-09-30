@@ -7,9 +7,9 @@ module.exports = {
   },
   'pubsweet-server': {
     db: {
-      database: 'wbtest',
+      database: 'test',
     },
-    pool: { min: 0, max: 1, idleTimeoutMillis: 1000 },
+    pool: { min: 0, max: 1, idleTimeoutMillis: 500 },
     host: 'http://localhost',
     port: 3000,
     secret: 'somesecret',
