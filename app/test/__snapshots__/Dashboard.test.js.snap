@@ -1,72 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Dashboard matches the snapshot 1`] = `
-<div>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-  <h1>
-    The Dashboard!
-  </h1>
-</div>
+<withApollo(withRouter(C))
+  render={[Function]}
+/>
 `;
