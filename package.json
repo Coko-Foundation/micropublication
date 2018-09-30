@@ -170,12 +170,12 @@
       {
         "rootDir": "<rootDir>/server",
         "displayName": "server",
-        "testRegex": "server/test/.+test.jsx?$",
         "testEnvironment": "node"
       },
       {
+        "rootDir": "<rootDir>/auth",
         "displayName": "auth",
-        "testRegex": "(?<!(app|server))/test/.+test.jsx?$"
+        "testEnvironment": "node"
       }
     ]
   }
