@@ -6,6 +6,8 @@ import { ClientFunction, Selector } from 'testcafe'
 import { addUser, createTables } from '@pubsweet/db-manager'
 import start from 'pubsweet/src/startup/start'
 
+import seedTeams from '../scripts/seedTeamsHelper'
+
 let server
 
 const startServer = async () => {
@@ -16,6 +18,7 @@ const startServer = async () => {
 
 const setup = async () => {
   await createTables(true)
+  await seedTeams()
 
   const user = {
     email: 'testUser@email.com',
