@@ -10,20 +10,12 @@ RUN cd /opt && wget http://ftp.mozilla.org/pub/firefox/releases/57.0.4/linux-x86
     tar xjf firefox-*.tar.bz2 && \
     ln -s /opt/firefox/firefox /usr/local/bin/
 
-COPY package.json yarn.lock ./
+COPY . .
 
 RUN [ "yarn", "install", "--frozen-lockfile" ]
 # Remove cache and offline mirror
 RUN [ "yarn", "cache", "clean"]
 RUN [ "rm", "-rf", "/npm-packages-offline-cache"]
-
-COPY .eslintignore .eslintrc .prettierrc ./
-COPY static static
-COPY scripts scripts
-COPY server server
-COPY app app
-COPY test test
-COPY webpack webpack
 
 ENV NODE_ENV "production"
 

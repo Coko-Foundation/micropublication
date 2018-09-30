@@ -134,7 +134,7 @@
     "server:production": "./scripts/runProductionServer.sh",
     "setupdb": "pubsweet setupdb && npm run seed",
     "test": "jest --maxWorkers=1",
-    "testcafe": "source ./config/test.env && testcafe chromium e2e/"
+    "testcafe": "testcafe chrome e2e/**/*_test.js"
   },
   "config": {
     "commitizen": {
