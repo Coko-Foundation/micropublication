@@ -124,7 +124,7 @@
   "scripts": {
     "commitmsg": "commitlint -E GIT_PARAMS",
     "cz": "git-cz",
-    "lint": "eslint --ext js,jsx app server auth test webpack",
+    "lint": "eslint --ext js,jsx app server auth test webpack && stylelint 'app/**/*.js'",
     "precommit": "lint-staged",
     "release": "standard-version",
     "resetdb": "node ./scripts/reset.js && pubsweet setupdb --clobber && npm run seed",
