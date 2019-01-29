@@ -140,6 +140,19 @@ const permissions = {
       return isUsersReview || global
     }
 
+    if (object === 'ExternalUser') return true
+
+    if (object && object.type === 'externalUser') {
+      const global = await isGlobal(user, context)
+      return global
+    }
+
+    if (object === 'ExternalTeam') return true
+
+    if (object && object.type === 'externalTeam') {
+      return isGlobal(user, context)
+    }
+
     return false
   },
   update: async (userId, operation, object, context) => {
@@ -235,7 +248,7 @@ const permissions = {
       // Only editors can update the reviewer teams
       const editor = isEditor(user, context)
       const editorAllow = ['reviewers', 'reviewersInvited']
-      if (editorAllow.includes(teamType)) return editor
+      if (editor && editorAllow.includes(teamType)) return true
 
       // Only invited reviewers can alter accepted or rejected teams
       // They can only apply changes that affect themselves and no one else
@@ -247,6 +260,9 @@ const permissions = {
       )
       const reviewerAllow = ['reviewersAccepted', 'reviewersRejected']
       if (reviewerAllow.includes(teamType)) return reviewerInvited
+
+      // Necessary, as any user needs to run the normalize team mutation
+      return true
     }
 
     if (object === 'Review') return true
@@ -262,6 +278,12 @@ const permissions = {
       const changedFields = Object.keys(update)
       const updateAllowedByWhitelist = arrayContains(whiteList, changedFields)
       return updateAllowedByWhitelist
+    }
+
+    if (object === 'ExternalTeam') return true
+
+    if (get(object, 'current.type') === 'externalTeam') {
+      return isEditor(user, context)
     }
 
     return false
