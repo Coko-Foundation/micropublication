@@ -8,7 +8,6 @@ const typeDefs = `
   }
 
   extend type Mutation {
-    createSubmission: Manuscript!
     deleteManuscript(id: ID!): ID!
     handleInvitation(action: String!, articleId: ID!, currentUserId: ID!): ID!
     manuscriptMetadataUpdate(manuscriptId: ID!, data: MetadataInput!): ID!

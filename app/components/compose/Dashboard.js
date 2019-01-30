@@ -9,9 +9,8 @@ import { get } from 'lodash'
 import { withCurrentUser } from '../../userContext'
 
 import {
+  createManuscript,
   createReview,
-  createSubmission as createSubmissionMutation,
-  createTeam as createTeamMutation,
   deleteArticle,
   getDashboardArticles as getDashboardArticlesQuery,
   getGlobalTeams as getGlobalTeamsQuery,
@@ -20,9 +19,8 @@ import {
 
 /* eslint-disable sort-keys */
 const mapper = {
+  createManuscript,
   createReview,
-  createSubmissionMutation,
-  createTeamMutation,
   deleteArticle,
   getDashboardArticlesQuery,
   getGlobalTeamsQuery,
@@ -35,16 +33,13 @@ const getTeamByType = (teams, type) =>
 
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
-  // console.log(args.getDashboardArticlesQuery)
-
   return {
     authorArticles: get(
       args.getDashboardArticlesQuery,
       'data.dashboardArticles.author',
     ),
+    createManuscript: args.createManuscript.createManuscript,
     createReview: args.createReview.createReview,
-    createSubmission: args.createSubmissionMutation.createSubmission,
-    createTeam: args.createTeamMutation.createTeam,
     deleteArticle: args.deleteArticle.deleteArticle,
     editorArticles: get(
       args.getDashboardArticlesQuery,
@@ -53,10 +48,6 @@ const mapProps = args => {
     globalEditorTeam: getTeamByType(
       args.getGlobalTeamsQuery.data.globalTeams,
       'editors',
-    ),
-    globalScienceOfficerTeam: getTeamByType(
-      args.getGlobalTeamsQuery.data.globalTeams,
-      'scienceOfficers',
     ),
     handleInvitation: args.handleInvitation.handleInvitation,
     isGlobal: get(

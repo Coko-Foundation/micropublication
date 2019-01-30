@@ -1,0 +1,150 @@
+const { Team } = require('pubsweet-server')
+
+const Manuscript = require('../../manuscript/src/manuscript')
+const ExternalTeam = require('../../models/externalTeam/externalTeam')
+
+const newStatus = {
+  decision: {
+    accepted: false,
+    rejected: false,
+    revise: false,
+  },
+  scienceOfficer: {
+    approved: null,
+    pending: false,
+  },
+  submission: {
+    datatypeSelected: false,
+    full: false,
+    initial: false,
+  },
+}
+
+const createManuscript = async (_, variables, ctx) => {
+  const { user: userId } = ctx
+
+  const manuscript = await new Manuscript({
+    status: newStatus,
+  }).save()
+
+  const scienceOfficerTeams = await Team.findByField({
+    global: true,
+    teamType: 'scienceOfficers',
+  })
+  const scienceOfficerId = scienceOfficerTeams[0].members[0]
+
+  // TO DO -- change objectType to manuscript
+  // Create teams for manuscript
+  const teams = [
+    // Author team with current user as member
+    {
+      members: [userId],
+      name: `author-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'author',
+    },
+
+    // Editor team with no one assigned yet
+    {
+      members: [],
+      name: `editor-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'editor',
+    },
+
+    // Science officer team with first (and only) SO pre-assigned
+    {
+      members: scienceOfficerId ? [scienceOfficerId] : [],
+      name: `science-officer-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'scienceOfficer',
+    },
+
+    // Reviewer team with no one assigned yet
+    {
+      members: [],
+      name: `reviewers-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'reviewers',
+    },
+
+    // Invited reviewers team with no one assigned yet
+    {
+      members: [],
+      name: `reviewers-invited-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'reviewersInvited',
+    },
+
+    // Reviewers that accepted with no one assigned yet
+    {
+      members: [],
+      name: `reviewers-accepted-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'reviewersAccepted',
+    },
+
+    // Reviewers that rejected with no one assigned yet
+    {
+      members: [],
+      name: `reviewers-rejected-${manuscript.id}`,
+      object: {
+        objectId: manuscript.id,
+        objectType: 'article',
+      },
+      teamType: 'reviewersRejected',
+    },
+  ]
+
+  /* 
+    We unfortunately need to execute these serially, otherwise `user.teams`
+    gets corrupted. Replace with `Promise.all` once you stop using `user.teams`.
+  */
+  /* eslint-disable-next-line no-restricted-syntax */
+  for (const teamData of teams) {
+    /* eslint-disable-next-line no-await-in-loop */
+    await new Team(teamData).save()
+  }
+
+  const externalTeams = [
+    // Reviewers that are not users that have been added to the reviewer list
+    {
+      manuscriptId: manuscript.id,
+      members: [],
+      teamType: 'externalReviewers',
+    },
+
+    // Reviewers that are not users that have been invited to join the system
+    {
+      manuscriptId: manuscript.id,
+      members: [],
+      teamType: 'externalReviewersInvited',
+    },
+  ]
+
+  await Promise.all(externalTeams.map(t => ExternalTeam.query().insert(t)))
+
+  return manuscript.id
+}
+
+module.exports = {
+  createManuscript,
+}
