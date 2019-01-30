@@ -1,7 +1,6 @@
 export { default as addExternalReviewer } from './addExternalReviewer'
 export { default as createReview } from './createReview'
-export { default as createSubmission } from './createSubmission'
-export { default as createTeam } from './createTeam'
+export { default as createManuscript } from './createManuscript'
 export { default as deleteArticle } from './deleteArticle'
 export { default as getArticle } from './getArticle'
 export { default as getArticleForEditor } from './getArticleForEditor'

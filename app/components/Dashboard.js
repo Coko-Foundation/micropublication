@@ -17,124 +17,29 @@ import { GET_DASHBOARD_ARTICLES } from './compose/pieces/getDashboardArticles'
 import { CURRENT_USER } from './Private'
 
 const SubmitButton = props => {
-  const {
-    client,
-    createSubmission,
-    createTeam,
-    currentUser,
-    history,
-    scienceOfficer,
-  } = props
+  const { client, createManuscript, currentUser, history } = props
 
   const onClick = () => {
-    createSubmission().then(res => {
-      const { id } = res.data.createSubmission
+    createManuscript().then(res => {
+      const manuscriptId = res.data.createManuscript
 
-      // Create teams for article
-      const teams = [
-        // Author team with current user as member
-        {
-          members: [currentUser.id],
-          name: `author-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'author',
-        },
-        // Editor team with no one assigned yet
-        {
-          members: [],
-          name: `editor-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'editor',
-        },
-        // Science officer team with first (and only) SO pre-assigned
-        {
-          members: scienceOfficer ? [scienceOfficer.id] : [],
-          name: `science-officer-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'scienceOfficer',
-        },
-        // Reviewer team with no one assigned yet
-        {
-          members: [],
-          name: `reviewers-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'reviewers',
-        },
-        // Invited reviewers team with no one assigned yet
-        {
-          members: [],
-          name: `reviewers-invited-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'reviewersInvited',
-        },
-        // Reviewers that accepted with no one assigned yet
-        {
-          members: [],
-          name: `reviewers-accepted-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'reviewersAccepted',
-        },
-        // Reviewers that rejected with no one assigned yet
-        {
-          members: [],
-          name: `reviewers-rejected-${id}`,
-          object: {
-            objectId: id,
-            objectType: 'article',
-          },
-          teamType: 'reviewersRejected',
-        },
-      ]
-
-      // Create all, then redirect
-      Promise.all(
-        teams.map(team => createTeam({ variables: { data: team } })),
-      ).then(response => {
-        /*
-          Manually refetch articles from server.
-          Cannot use refetch on create, as the teams will not have been
-          created yet, so there is no way see that this article belongs to
-          this author.
-
-          TO DO -- Substitute these queries with subscriptions
-        */
-
-        // Need to get the user to have user.teams updated
-        // All this must go when the authsome mode can stop relying on
-        // the data it gets for user.teams from the cache
-        client
-          .query({
+      /* 
+        TO DO -- This needs to go. See comment in mutation.
+      */
+      client
+        .query({
+          fetchPolicy: 'network-only',
+          query: CURRENT_USER,
+        })
+        .then(() => {
+          client.query({
             fetchPolicy: 'network-only',
-            query: CURRENT_USER,
+            query: GET_DASHBOARD_ARTICLES,
+            variables: { currentUserId: currentUser.id },
           })
-          .then(() => {
-            client.query({
-              fetchPolicy: 'network-only',
-              query: GET_DASHBOARD_ARTICLES,
-              variables: { currentUserId: currentUser.id },
-            })
 
-            history.push(`/article/${id}`)
-          })
-      })
+          history.push(`/article/${manuscriptId}`)
+        })
     })
   }
 
@@ -154,14 +59,12 @@ const Dashboard = props => {
   const {
     authorArticles,
     client,
+    createManuscript,
     createReview,
-    createSubmission,
-    createTeam,
     currentUser,
     deleteArticle,
     editorArticles,
     globalEditorTeam,
-    globalScienceOfficerTeam,
     handleInvitation,
     history,
     isGlobal,
@@ -174,12 +77,10 @@ const Dashboard = props => {
   const headerActions = [
     <SubmitButton
       client={client}
-      createSubmission={createSubmission}
-      createTeam={createTeam}
+      createManuscript={createManuscript}
       currentUser={currentUser}
       history={history}
-      key="createSubmission"
-      scienceOfficer={globalScienceOfficerTeam.members[0]}
+      key="createManuscript"
     />,
   ]
 

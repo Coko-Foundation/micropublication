@@ -9,24 +9,6 @@ const Manuscript = require('./manuscript')
 const Review = require('../../review/src/review')
 const notify = require('../../services/notify')
 
-// TO DO -- get these from team helpers (import vs require)
-const newStatus = {
-  decision: {
-    accepted: false,
-    rejected: false,
-    revise: false,
-  },
-  scienceOfficer: {
-    approved: null,
-    pending: false,
-  },
-  submission: {
-    datatypeSelected: false,
-    full: false,
-    initial: false,
-  },
-}
-
 const cleanReviewStatus = {
   accepted: false,
   invited: false,
@@ -54,13 +36,6 @@ const resolvers = {
     },
   },
   Mutation: {
-    async createSubmission(_, vars, ctx) {
-      const emptyManuscript = {
-        status: newStatus,
-      }
-      const manuscript = await new Manuscript(emptyManuscript).save()
-      return manuscript
-    },
     async deleteManuscript(_, { id }) {
       await Manuscript.query().deleteById(id)
       return id

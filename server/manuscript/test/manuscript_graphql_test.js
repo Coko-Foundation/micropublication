@@ -54,34 +54,6 @@ describe('Manuscript queries', () => {
     expect(body.data.manuscript.title).toEqual('1')
   })
 
-  it('can create a submission', async () => {
-    const { body } = await api.graphql.query(
-      `mutation {
-        createSubmission {
-          status {
-            decision {
-              accepted
-            }
-          }
-        }
-      }`,
-      {},
-      token,
-    )
-
-    expect(body).toEqual({
-      data: {
-        createSubmission: {
-          status: {
-            decision: {
-              accepted: false,
-            },
-          },
-        },
-      },
-    })
-  })
-
   it('can update a manuscript', async () => {
     const manuscript = await new Manuscript({
       status: {

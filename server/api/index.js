@@ -16,6 +16,7 @@ const typeDefinitionPaths = [
   './teamsForArticle/teamsForArticle.graphql',
   './externalTeam/externalTeam.graphql',
   './externalUser/externalUser.graphql',
+  './manuscript/manuscript.graphql',
 ]
 const typeDefs = loadGQLFiles(typeDefinitionPaths)
 
