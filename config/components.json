@@ -2,7 +2,7 @@
   "pubsweet-component-login",
   "pubsweet-component-signup",
   "@pubsweet/component-send-email",
-  "pubsweet-component-password-reset-backend",
+  "./server/passwordReset",
   "pubsweet-component-password-reset-frontend",
   "./app/wbApi",
   "./server/manuscript/src",
