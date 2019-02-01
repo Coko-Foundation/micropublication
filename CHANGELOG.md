@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<a name="0.1.1"></a>
+## [0.1.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.1.0...v0.1.1) (2019-02-01)
+
+
+### Bug Fixes
+
+* **assign reviewers:** resolve external reviewer accept / reject crash ([36bc6e2](https://gitlab.coko.foundation/micropubs/wormbase/commit/36bc6e2))
+
+
+
 <a name="0.1.0"></a>
 # 0.1.0 (2019-01-31)
 
