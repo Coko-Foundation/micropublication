@@ -165,13 +165,35 @@ docker-compose up -d
 
 Then follow the steps described in the **Create application db** section above.
 
-Once you're done with that, simply run:
+Once you're done with that, create a local configuration file:
+
+```sh
+touch config/local-development.js
+```
+
+and export the following values:
+
+```js
+module.exports = {
+  mailgun: {
+    apiKey: 'your-api-key',
+    domain: 'your-domain',
+  },
+  'pubsweet-server': {
+    baseUrl: 'http://localhost:3000',
+  },
+}
+```
+
+Ommiting the `mailgun` section will not crash your application, but it will not send emails either.
+
+Now you can simply run:
 
 ```sh
 yarn server
 ```
 
-If you wish to commit code, make sure you read our `CONTRIBUTING` file.
+If you wish to contribute code, make sure you read our `CONTRIBUTING` file.
 
 ## Support
 
