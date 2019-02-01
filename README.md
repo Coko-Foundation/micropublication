@@ -2,12 +2,14 @@
 
 This is the repo for the submission web application for micropublication.org.
 
-The project was developed by the [Coko Foundation](https://coko.foundation/).  
+The project was developed by the [Coko Foundation](https://coko.foundation/) using [Pubsweet](https://gitlab.coko.foundation/pubsweet/pubsweet).  
 Micropublication is published by [Caltech](http://www.caltech.edu/).
 
-<!---
 ## Roadmap
 
+You can follow what we're working by taking a look at our [milestones](https://gitlab.coko.foundation/micropubs/wormbase/milestones), as well as our [issue tracker](https://gitlab.coko.foundation/micropubs/wormbase/issues).
+
+<!---
 | Task                      | In progress | Done     | Issue Number |
 | ------------------------- | ----------- | -------- | ------------ |
 | Set up login/signup       |             | &#x2714; | #27          |
@@ -27,7 +29,6 @@ Micropublication is published by [Caltech](http://www.caltech.edu/).
 | Wormbase DB API extension |             | &#x2714; | #19          |
 | Roles & permissions       |             | &#x2714; | #19          |
 | Granttome API extension   |             |          | #20          |
-
 -->
 
 ## Installation

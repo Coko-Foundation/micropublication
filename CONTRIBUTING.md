@@ -16,6 +16,18 @@ Commiting by running `yarn cz` will provide an interactive cli tool that will ge
 
 No merge requests will be accepted if they have the `master` or `staging` branch as targets. Always use the `develop` branch as a target, unless you have a specific high-level feature branch in mind.
 
+## Opening issues / bug reports
+
+Issues are tracked in the Gitlab [issue tracker](https://gitlab.coko.foundation/micropubs/wormbase/issues) on this repository.  
+This would also be the appropriate place to submit a feature request.
+
+If you wish to report a bug, please keep the following structure:
+
+- **_Steps_**: Instructions on how to reproduce the bug.
+- **_Expected_**: Given a task, what you expected it to do.
+- **_Actual_**: What happened instead.
+- Add any extra comments you think clarify the issue or its context.
+
 ## Contact
 
 Feel free to talk to us on [our chat channel](https://mattermost.coko.foundation/coko/channels/micropubs).
