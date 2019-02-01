@@ -369,7 +369,7 @@ if (process.env.NODE_ENV === 'development') {
       },
     },
     image: {},
-    imageCaption: '<p></p>',
+    imageCaption: '<p>fdsfsd</p>',
     laboratory: {
       name: 'Jean-Claude Labbe',
       WBId: 'UM',
@@ -377,7 +377,7 @@ if (process.env.NODE_ENV === 'development') {
     methods: '<p></p>',
     patternDescription: '<p>Hello there</p>',
     reagents: '<p></p>',
-    references: '<p></p>',
+    references: '<p>fdsfdsfsd</p>',
     suggestedReviewer: {
       name: 'John C Cooper',
       WBId: 'lklajfldjsf',

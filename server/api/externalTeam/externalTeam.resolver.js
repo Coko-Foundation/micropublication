@@ -64,15 +64,17 @@ const normalizeTeamMembership = async (_, variables, ctx) => {
 
     const teams = await Team.all()
 
-    const normalizeOneTeamMemership = async externalTeam => {
+    const normalizeOneTeamMembership = async externalTeam => {
+      const teamType = externalTeamMapper[externalTeam.teamType]
       const team = teams.find(
         t =>
           !t.global &&
           t.object.objectId === externalTeam.manuscriptId &&
-          t.teamType === externalTeamMapper[externalTeam.teamType],
+          t.teamType === teamType,
       )
 
-      if (!team) throw new Error('Corresponding team not found!')
+      if (!team)
+        throw new Error(`Corresponding team of type ${teamType} not found!`)
 
       return Promise.all([
         ctx.connectors.Team.update(
@@ -90,8 +92,17 @@ const normalizeTeamMembership = async (_, variables, ctx) => {
       ])
     }
 
-    const normalizeManyTeamMemberships = async externalTeams =>
-      Promise.all(externalTeams.map(t => normalizeOneTeamMemership(t)))
+    // Use a for of loop to guarantee that pubsweet doesn't update user.teams
+    // incorrectly.
+    // TO DO -- Replace with Promise.all when aforementioned pubsweet issue is resolved
+    const normalizeManyTeamMemberships = async externalTeams => {
+      // Promise.all(externalTeams.map(t => normalizeOneTeamMembership(t)))
+      /* eslint-disable-next-line no-restricted-syntax */
+      for (const t of externalTeams) {
+        /* eslint-disable-next-line no-await-in-loop */
+        await normalizeOneTeamMembership(t)
+      }
+    }
 
     await normalizeManyTeamMemberships(externalTeamsForUser)
     await ExternalUser.query().deleteById(externalUser.id)
