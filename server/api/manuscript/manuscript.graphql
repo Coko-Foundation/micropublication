@@ -1,3 +1,9 @@
+input SendChatInput {
+  message: String!
+  manuscriptId: ID!
+}
+
 extend type Mutation {
   createManuscript: ID!
+  sendChat(input: SendChatInput!): ID!
 }

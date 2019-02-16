@@ -29,6 +29,32 @@ const getArticleLink = articleId => `
   </p>
 `
 
+const getAssignedEditorIds = async manuscriptId => {
+  const teams = await Team.all()
+
+  const editorTeam = teams.find(
+    t =>
+      !t.global &&
+      t.object.objectId === manuscriptId &&
+      t.teamType === 'editor',
+  )
+
+  return editorTeam.members
+}
+
+const getAssignedScienceOfficerIds = async manuscriptId => {
+  const teams = await Team.all()
+
+  const scienceOfficerTeam = teams.find(
+    t =>
+      !t.global &&
+      t.object.objectId === manuscriptId &&
+      t.teamType === 'scienceOfficer',
+  )
+
+  return scienceOfficerTeam.members
+}
+
 const getAuthorIds = async context => {
   const manuscriptId = context.object.id
 
@@ -92,6 +118,16 @@ const getManuscript = async context => {
   const manuscriptId = context.object.id
   return Manuscript.find(manuscriptId)
 }
+
+const getManuscriptById = async id => Manuscript.query().findById(id)
+
+// const getScienceOfficerIds = async () => {
+//   const globalTeams = await Team.findByField('global', true)
+//   const scienceOfficerTeam = globalTeams.find(
+//     t => t.teamType === 'scienceOfficers',
+//   )
+//   return scienceOfficerTeam.members
+// }
 
 const getUserById = async userId => User.find(userId)
 
@@ -201,6 +237,46 @@ const articleRevision = async context => {
     content,
     subject: 'Article revision requested',
     to: authorEmails,
+  }
+
+  sendEmail(data)
+}
+
+/* 
+  Sends email when the chat in the editor panel is used.
+  Email is sent to all other assigned editors / science officers.
+*/
+const chat = async context => {
+  const { message, manuscriptId, userId } = context
+
+  const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
+  const assignedScienceOfficerIds = await getAssignedScienceOfficerIds(
+    manuscriptId,
+  )
+  const manuscript = await getManuscriptById(manuscriptId)
+  const user = await getUserById(userId)
+
+  // Send to all assigned editor and scienceOfficer ids, apart form sender
+  const assigned = new Set([...assignedEditorIds, ...assignedScienceOfficerIds])
+  assigned.delete(userId)
+  const users = await Promise.all([...assigned].map(id => User.find(id)))
+  const sendTo = users.map(u => u.email)
+
+  const content = `
+    <p>
+      User ${user.username} sent the following chat message for article
+      "${manuscript.title}".
+    </p>
+    <p>
+      ${message.content}
+    </p>
+    ${getArticleLink(manuscriptId)}
+  `
+
+  const data = {
+    content,
+    subject: 'New chat message',
+    to: sendTo,
   }
 
   sendEmail(data)
@@ -451,6 +527,7 @@ const mapper = {
   articleAccepted,
   articleRejected,
   articleRevision,
+  chat,
   currentlyWith,
   dataTypeSelected,
   fullSubmission,

@@ -3,13 +3,12 @@
 import React from 'react'
 import styled from 'styled-components'
 
-import { Button as UIButton, H2 } from '@pubsweet/ui'
+import { H2 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
 
 import ComposedEditorPanel from './compose/EditorPanel'
 import Loading from './Loading'
-import { getGlobalTeamMembersByType } from '../helpers/teams'
 
 import {
   getDecision,
@@ -29,11 +28,6 @@ import {
   ScienceOfficerSection,
 } from './ui'
 
-// const validationSchema = yup.object().shape({
-//   content: yup.string(),
-//   decisionLetter: yup.string().nullable(),
-// })
-
 const Wrapper = styled.div`
   padding-right: calc(${th('gridUnit')} * 2);
 `
@@ -42,71 +36,18 @@ const Header = styled(H2)`
   color: ${th('colorText')};
 `
 
-const Button = styled(UIButton)`
-  margin-bottom: calc(${th('gridUnit')} * 2);
-`
-
-const Message = styled.div`
-  color: ${th('colorTextPlaceholder')};
-  text-transform: uppercase;
-`
-
-const SendTo = props => {
-  const {
-    article,
-    currentUser,
-    editor,
-    globalTeams,
-    scienceOfficer,
-    updateCurrentlyWith,
-  } = props
-
-  const editors = getGlobalTeamMembersByType(globalTeams, 'editors')
-  let sendToId, sendToLabel
-
-  if (editors.find(user => user.id === currentUser.id)) {
-    sendToId = scienceOfficer && scienceOfficer.id
-    sendToLabel = 'Science Officer'
-  } else if (scienceOfficer && scienceOfficer.id === currentUser.id) {
-    sendToId = editor && editor.id
-    sendToLabel = 'Editor'
-  }
-
-  if (!sendToId) return null
-
-  const sendTo = () => {
-    const data = {
-      currentlyWith: sendToId,
-      id: article.id,
-    }
-
-    updateCurrentlyWith({ variables: { data } })
-  }
-
-  if (article.currentlyWith === sendToId) {
-    return <Message>{`With ${sendToLabel}`}</Message>
-  }
-
-  return (
-    <Button onClick={sendTo} primary>
-      Send to {sendToLabel}
-    </Button>
-  )
-}
-
 const EditorPanel = props => {
   const {
     article,
     currentUser,
     editor,
     editorSuggestedReviewers,
-    globalTeams,
     loading,
     reviewerCounts,
     reviews,
     scienceOfficer,
+    sendChat,
     updateArticle,
-    updateCurrentlyWith,
     updateMetadata,
   } = props
 
@@ -139,15 +80,6 @@ const EditorPanel = props => {
           <PanelInfo editor={editor} scienceOfficer={scienceOfficer} />
           <EditorPanelRibbon type={deriveRibbonStatus()} />
 
-          <SendTo
-            article={article}
-            currentUser={currentUser}
-            editor={editor}
-            globalTeams={globalTeams}
-            scienceOfficer={scienceOfficer}
-            updateCurrentlyWith={updateCurrentlyWith}
-          />
-
           {!alreadyRejected &&
             !decision && (
               <Authorize operation="isScienceOfficer" unauthorized={null}>
@@ -159,10 +91,10 @@ const EditorPanel = props => {
               </Authorize>
             )}
 
-          <EditorPanelMetadata
-            articleId={article.id}
-            doi={article.doi}
-            updateMetadata={updateMetadata}
+          <Discuss
+            article={article}
+            currentUser={currentUser}
+            sendChat={sendChat}
           />
 
           <ReviewerInfo
@@ -173,10 +105,10 @@ const EditorPanel = props => {
 
           <DecisionSection article={article} updateArticle={updateArticle} />
 
-          <Discuss
-            article={article}
-            currentUser={currentUser}
-            updateArticle={updateArticle}
+          <EditorPanelMetadata
+            articleId={article.id}
+            doi={article.doi}
+            updateMetadata={updateMetadata}
           />
         </React.Fragment>
       )}

@@ -8,7 +8,10 @@ const {
   inviteExternalReviewer,
   normalizeTeamMembership,
 } = require('./externalTeam/externalTeam.resolver')
-const { createManuscript } = require('./manuscript/manuscript.resolver')
+const {
+  createManuscript,
+  sendChat,
+} = require('./manuscript/manuscript.resolver')
 
 const resolvers = {
   Query: {
@@ -20,6 +23,7 @@ const resolvers = {
     createManuscript,
     inviteExternalReviewer,
     normalizeTeamMembership,
+    sendChat,
   },
   ExternalTeam,
 }
