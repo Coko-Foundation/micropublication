@@ -70,7 +70,7 @@ const Discuss = props => {
   if (hasEntries) entries = transformEntries(entries)
 
   return (
-    <Accordion label="Discuss">
+    <Accordion label="Chat / Suggest Reviewer">
       <DiscussionWrapper>
         {hasEntries && <List component={Editor} items={entries} />}
         <NewEntry {...props} />

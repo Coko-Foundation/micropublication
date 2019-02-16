@@ -1,9 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { clone } from 'lodash'
 
-import { formValuesToData } from '../formElements/helpers'
 import { Form } from './index'
 
 const initialValues = {
@@ -11,33 +9,20 @@ const initialValues = {
 }
 
 const DiscussForm = props => {
-  const { article, currentUser, updateArticle, ...otherProps } = props
+  const { article, sendChat, ...otherProps } = props
 
   const handleSubmit = (values, formikBag) => {
-    const { id, communicationHistory } = article
-    const { content } = values
+    const { content: message } = values
+    const { id: manuscriptId } = article
 
-    let history = clone(communicationHistory)
-    if (!history) history = []
-    history = history.map(item => {
-      const transformed = clone(item)
-      transformed.user = transformed.user.id
-      return transformed
+    sendChat({
+      variables: {
+        input: {
+          manuscriptId,
+          message,
+        },
+      },
     })
-
-    const newEntry = {
-      content,
-      user: currentUser.id,
-    }
-
-    history.push(newEntry)
-
-    const data = {
-      communicationHistory: history,
-      id,
-    }
-
-    updateArticle({ variables: { data: formValuesToData(data) } })
   }
 
   return (

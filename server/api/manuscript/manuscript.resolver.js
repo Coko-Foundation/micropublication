@@ -1,7 +1,10 @@
+const clone = require('lodash/clone')
+
 const { Team } = require('pubsweet-server')
 
 const Manuscript = require('../../manuscript/src/manuscript')
 const ExternalTeam = require('../../models/externalTeam/externalTeam')
+const notify = require('../../services/notify')
 
 const newStatus = {
   decision: {
@@ -145,6 +148,39 @@ const createManuscript = async (_, variables, ctx) => {
   return manuscript.id
 }
 
+/* NOTE: No auth on this resolver */
+const sendChat = async (_, variables, context) => {
+  const { input } = variables
+  const { message, manuscriptId } = input
+  const { user: userId } = context
+
+  const newMessage = {
+    content: message,
+    timestamp: new Date(),
+    user: userId,
+  }
+
+  const manuscript = await Manuscript.query().findById(manuscriptId)
+  const { communicationHistory } = manuscript
+
+  const chat = communicationHistory
+    ? clone(manuscript.communicationHistory)
+    : []
+
+  chat.push(newMessage)
+
+  await Manuscript.query().patch({ communicationHistory: chat })
+
+  notify('chat', {
+    manuscriptId,
+    message: newMessage,
+    userId,
+  })
+
+  return manuscript.id
+}
+
 module.exports = {
   createManuscript,
+  sendChat,
 }
