@@ -2,9 +2,8 @@
 
 import React from 'react'
 import ReactModal from 'react-modal'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
-import { Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 ReactModal.setAppElement('#root')
@@ -24,6 +23,30 @@ function ReactModalAdapter({ className, modalClassName, ...props }) {
   )
 }
 
+const large = css`
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  top: 40px;
+`
+
+const small = css`
+  height: 250px;
+  left: 50%;
+  margin-left: -250px;
+  margin-top: -250px;
+  top: 50%;
+  width: 500px;
+`
+
+const Body = styled.div`
+  flex-grow: 1;
+  font-family: ${th('fontInterface')};
+  overflow: auto;
+  padding: calc(${th('gridUnit')} * 2) 0;
+  padding: 16px;
+`
+
 const StyledModal = styled(ReactModalAdapter).attrs({
   modalClassName: 'Modal',
   overlayClassName: 'Overlay',
@@ -40,17 +63,18 @@ const StyledModal = styled(ReactModalAdapter).attrs({
   .Modal {
     background: ${th('colorBackground')};
     border: ${th('borderWidth')} ${th('borderStyle')} ${th('colorBorder')};
-    bottom: 40px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
-    left: 40px;
     outline: none;
     overflow: hidden;
     padding: 0;
     position: absolute;
-    right: 40px;
-    top: 40px;
+
+    /* stylelint-disable order/properties-alphabetical-order */
+    ${props => props.size === 'large' && large};
+    ${props => props.size === 'small' && small};
+    /* stylelint-enable order/properties-alphabetical-order */
   }
 
   .ReactModal__Overlay {
@@ -67,62 +91,35 @@ const StyledModal = styled(ReactModalAdapter).attrs({
   }
 `
 
-const Header = styled.div`
-  /* background-color: blue; */
-  box-shadow: 0 0 1px ${th('colorPrimary')};
-  font-family: ${th('fontInterface')};
-  margin-bottom: 1px;
-  padding: ${th('gridUnit')} calc(${th('gridUnit')} * 2);
-`
-
-const HeaderText = styled.div`
-  color: ${th('colorPrimary')};
-  display: inline-block;
-  font-size: 18px;
-  padding: 8px;
-`
-
-const IconWrapper = styled.div`
-  float: right;
-  padding: 5px;
-
-  &:hover {
-    background: ${th('colorBackgroundHue')};
-  }
-`
-
-const Body = styled.div`
-  /* background: maroon; */
-  flex-grow: 1;
-  overflow: auto;
-  padding: calc(${th('gridUnit')} * 2) 0;
-`
-
-const Footer = styled.div`
-  /* background-color: indianred; */
-`
-
-const CloseIcon = props => (
-  <IconWrapper>
-    <Icon size={2} {...props}>
-      x
-    </Icon>
-  </IconWrapper>
-)
-
 const Modal = props => {
-  const { children, headerText, onRequestClose, ...rest } = props
+  const {
+    children,
+    className,
+    footerComponent = null,
+    headerComponent = null,
+    onRequestClose,
+    ...rest
+  } = props
 
   return (
-    <StyledModal onRequestClose={onRequestClose} {...rest}>
-      <Header>
-        <HeaderText>{headerText}</HeaderText>
-        <CloseIcon onClick={onRequestClose} />
-      </Header>
+    <StyledModal
+      className={className}
+      onRequestClose={onRequestClose}
+      {...rest}
+    >
+      {headerComponent &&
+        React.cloneElement(headerComponent, {
+          onRequestClose,
+          ...rest,
+        })}
 
       <Body>{children}</Body>
 
-      <Footer />
+      {footerComponent &&
+        React.cloneElement(footerComponent, {
+          onRequestClose,
+          ...rest,
+        })}
     </StyledModal>
   )
 }
