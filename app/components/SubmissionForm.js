@@ -15,6 +15,7 @@ import {
 } from '../helpers/status'
 
 import { ArticlePreviewModal } from './ui'
+import { SubmissionConfirmationModal } from '../ui'
 import Dropdown from './formElements/Dropdown'
 import InitialSubmission from './formElements/InitialSubmission'
 import GeneExpressionForm from './formElements/GeneExpressionForm'
@@ -78,7 +79,7 @@ const DatatypeSelect = props => {
 }
 
 const SubmissionForm = props => {
-  const { article, values } = props
+  const { article, /* dirty, */ handleSubmit, isValid, values } = props
 
   const { status } = values
   const readOnly = isReadOnly(status)
@@ -115,9 +116,42 @@ const SubmissionForm = props => {
               </React.Fragment>
             )}
           </Toggle>
-          <Button primary type="submit">
-            Submit
-          </Button>
+
+          {!datatypeSelected && (
+            <Button /* disabled={dirty && !isValid} */ primary type="submit">
+              Submit
+            </Button>
+          )}
+
+          {datatypeSelected &&
+            !isValid && (
+              <Button primary type="submit">
+                Submit
+              </Button>
+            )}
+
+          {datatypeSelected &&
+            isValid && (
+              <Toggle initial={false}>
+                {({ on, toggle }) => (
+                  <React.Fragment>
+                    <Button
+                      // disabled={dirty && !isValid}
+                      onClick={toggle}
+                      primary
+                    >
+                      Submit
+                    </Button>
+
+                    <SubmissionConfirmationModal
+                      isOpen={on}
+                      onConfirm={handleSubmit}
+                      onRequestClose={toggle}
+                    />
+                  </React.Fragment>
+                )}
+              </Toggle>
+            )}
         </React.Fragment>
       )}
     </React.Fragment>

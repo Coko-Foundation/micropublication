@@ -46,10 +46,13 @@ const SubmissionForm = props => {
     }
   }
 
+  const isInitialValid = validations.isValidSync(initialValues)
+
   return (
     <Form
       enableReinitialize
       initialValues={initialValues}
+      isInitialValid={isInitialValid}
       onSubmit={handleSubmit}
       validationSchema={validations}
       {...otherProps}
