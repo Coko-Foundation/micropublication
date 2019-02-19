@@ -6,6 +6,8 @@ import styled, { css } from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
 
+import Body from './ModalBody'
+
 ReactModal.setAppElement('#root')
 
 /*
@@ -37,14 +39,6 @@ const small = css`
   margin-top: -250px;
   top: 50%;
   width: 500px;
-`
-
-const Body = styled.div`
-  flex-grow: 1;
-  font-family: ${th('fontInterface')};
-  overflow: auto;
-  padding: calc(${th('gridUnit')} * 2) 0;
-  padding: 16px;
 `
 
 const StyledModal = styled(ReactModalAdapter).attrs({

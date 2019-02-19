@@ -10,7 +10,7 @@ import makeSchema from '../formElements/validations'
 import { updateSubmissionStatus } from '../../helpers/status'
 
 const SubmissionForm = props => {
-  const { article, update, upload, ...otherProps } = props
+  const { article, showModal, update, upload, ...otherProps } = props
   const initialValues = dataToFormValues(article)
   const validations = makeSchema(initialValues)
 
@@ -22,6 +22,9 @@ const SubmissionForm = props => {
 
       update({ variables: { data: manuscriptInput } })
       formikBag.resetForm(formValues)
+
+      const { datatypeSelected, full } = data.status.submission
+      if (!(datatypeSelected && !full)) showModal()
     }
 
     if (get(formValues, 'image.url') === get(article, 'image.url')) {
