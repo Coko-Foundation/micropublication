@@ -12,24 +12,27 @@ const Wrapper = styled(ModalFooter)`
   justify-content: flex-end;
 `
 
-const ModalFooterWarning = props => {
+const ModalFooterDialog = props => {
   const {
     className,
-    cancelText = 'Cancel',
     onConfirm,
     onRequestClose,
-    proceedText = 'OK',
+    showCancelButton = true,
+    textCancel = 'Cancel',
+    textSuccess = 'OK',
   } = props
 
   return (
     <Wrapper className={className}>
-      <Button onClick={onRequestClose}>{cancelText}</Button>
+      {showCancelButton && (
+        <Button onClick={onRequestClose}>{textCancel}</Button>
+      )}
 
       <Button onClick={onConfirm} primary>
-        {proceedText}
+        {textSuccess}
       </Button>
     </Wrapper>
   )
 }
 
-export default ModalFooterWarning
+export default ModalFooterDialog

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { Toggle } from 'react-powerplug'
 
 import { th } from '@pubsweet/ui-toolkit'
 import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
@@ -14,7 +15,7 @@ import Loading from './Loading'
 import SubmissionForm from './SubmissionForm'
 import { ArticlePreview } from './ui'
 import { isEditableByAuthor, isFullSubmissionReady } from '../helpers/status'
-// import { formValuesToData } from './formElements/helpers'
+import { SubmissionSuccessModal } from '../ui'
 
 const SplitScreen = styled.div`
   display: flex;
@@ -39,18 +40,16 @@ const SplitScreen = styled.div`
   }
 `
 
-// const FormWrapper = styled.div`
-//   height: 100%;
-
-//   form {
-//     height: 100%;
-//   }
-// `
-
 const Form = props => {
-  const { article, update, upload } = props
+  const { article, showModal, update, upload } = props
+
   return (
-    <SubmitForm article={article} update={update} upload={upload}>
+    <SubmitForm
+      article={article}
+      showModal={showModal}
+      update={update}
+      upload={upload}
+    >
       {formProps => (
         <div>
           <h1>Submit your article</h1>
@@ -61,33 +60,6 @@ const Form = props => {
   )
 }
 
-// const FormWithPreview = props => {
-//   const { article, update, upload } = props
-
-//   return (
-//     <FormWrapper>
-//       <SubmitForm article={article} update={update} upload={upload}>
-//         {formProps => {
-//           const { values } = formProps
-
-//           return (
-//             <SplitScreen>
-//               <div>
-//                 <h1>Submit your article</h1>
-//                 <SubmissionForm article={article} {...formProps} />
-//               </div>
-
-//               <div>
-//                 <ArticlePreview article={formValuesToData(values)} />
-//               </div>
-//             </SplitScreen>
-//           )
-//         }}
-//       </SubmitForm>
-//     </FormWrapper>
-//   )
-// }
-
 const Submit = props => {
   const { article, loading, update, upload } = props
 
@@ -96,75 +68,97 @@ const Submit = props => {
   const full = isFullSubmissionReady(status)
   const editableByAuthor = isEditableByAuthor(status)
 
-  const form = <Form article={article} update={update} upload={upload} />
-  // const formWithPreview = (
-  //   <FormWithPreview article={article} update={update} upload={upload} />
-  // )
-  const preview = <ArticlePreview article={article} />
-
   /*
-    if not full:
-      !iseditable and isglobal, show form
-      editor will select datatype -> show form
-
-      !iseditable and !isglobal
-      author and you cannot edit -> show preview
-
-      iseditable and isglobal
-      initial -> cannot see
-      post-datatype -> show preview
-
-      iseditable and !isglobal
-      author and you can edit -> show form
+  if not full:
+  !iseditable and isglobal, show form
+  editor will select datatype -> show form
+  
+  !iseditable and !isglobal
+  author and you cannot edit -> show preview
+  
+  iseditable and isglobal
+  initial -> cannot see
+  post-datatype -> show preview
+  
+  iseditable and !isglobal
+  author and you can edit -> show form
   */
 
-  if (!full) {
-    if (editableByAuthor)
-      return (
-        <Authorize
-          object={article}
-          operation="isGlobalAndNotAuthor"
-          // unauthorized={formWithPreview}
-          unauthorized={form}
-        >
-          {preview}
-        </Authorize>
-      )
+  return (
+    <Toggle initial={false}>
+      {({ on, toggle }) => {
+        const form = (
+          <Form
+            article={article}
+            showModal={toggle}
+            update={update}
+            upload={upload}
+          />
+        )
 
-    return (
-      <Authorize object={article} operation="isGlobal" unauthorized={preview}>
-        {form}
-      </Authorize>
-    )
-  }
+        const preview = <ArticlePreview article={article} />
 
-  if (full) {
-    return (
-      <Authorize
-        object={article}
-        operation="isGlobalOrAcceptedReviewer"
-        unauthorized={preview}
-      >
-        <SplitScreen>
-          <div>{preview}</div>
-          <div>
-            <Authorize operation="isGlobal" unauthorized={null}>
-              <EditorPanel />
-            </Authorize>
+        let display = null
+
+        if (!full) {
+          if (editableByAuthor) {
+            display = (
+              <Authorize
+                object={article}
+                operation="isGlobalAndNotAuthor"
+                unauthorized={form}
+              >
+                {preview}
+              </Authorize>
+            )
+          } else {
+            display = (
+              <Authorize
+                object={article}
+                operation="isGlobal"
+                unauthorized={preview}
+              >
+                {form}
+              </Authorize>
+            )
+          }
+        }
+
+        if (full) {
+          display = (
             <Authorize
               object={article}
-              operation="isAcceptedReviewer"
-              unauthorized={null}
+              operation="isGlobalOrAcceptedReviewer"
+              unauthorized={preview}
             >
-              <ReviewerPanel />
+              <SplitScreen>
+                <div>{preview}</div>
+                <div>
+                  <Authorize operation="isGlobal" unauthorized={null}>
+                    <EditorPanel />
+                  </Authorize>
+                  <Authorize
+                    object={article}
+                    operation="isAcceptedReviewer"
+                    unauthorized={null}
+                  >
+                    <ReviewerPanel />
+                  </Authorize>
+                </div>
+              </SplitScreen>
             </Authorize>
-          </div>
-        </SplitScreen>
-      </Authorize>
-    )
-  }
+          )
+        }
 
-  return null
+        return (
+          <React.Fragment>
+            {display}
+            <SubmissionSuccessModal isOpen={on} onRequestClose={toggle} />
+          </React.Fragment>
+        )
+      }}
+    </Toggle>
+  )
 }
 
 const Composed = () => <ComposedSubmit render={Submit} />
