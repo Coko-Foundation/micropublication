@@ -92,7 +92,7 @@ const Credit = props => {
       onBlur={handleBlur}
       onChange={handleChange}
       options={options}
-      placeholder="Author contribution"
+      placeholder="Author contribution (choose all that apply)"
       value={currentValues}
     />
   )

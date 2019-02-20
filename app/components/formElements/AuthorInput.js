@@ -55,6 +55,7 @@ const QuestionMark = () => (
     href="https://casrai.org/credit/"
     rel="noopener noreferrer"
     target="_blank"
+    title="What is this?"
   >
     <Icon>help_circle</Icon>
   </a>
