@@ -130,10 +130,24 @@ const Editor = styled(AbstractEditor)`
 `
 
 const CaptionEditor = styled(Editor)`
-  display: flex;
   font-size: ${th('fontSizeBaseSmall')};
-  justify-content: center;
-  margin: calc(${th('gridUnit')} * 2);
+  margin: ${th('gridUnit')} 0 calc(${th('gridUnit')} * 2);
+
+  p {
+    display: inline-block;
+    padding-top: calc(${th('gridUnit')} / 2);
+    text-align: justify;
+
+    &:first-child {
+      padding-top: 0;
+
+      &::before {
+        content: 'Figure 1:';
+        font-weight: bold;
+        margin-right: ${th('gridUnit')};
+      }
+    }
+  }
 `
 
 const MetadataEditor = styled(Editor)`
