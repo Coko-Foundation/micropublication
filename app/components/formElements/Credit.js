@@ -82,6 +82,7 @@ const Credit = props => {
 
   const StyledSelect = styled(Select)`
     max-width: 675px;
+    min-width: 350px !important; /* it was overriden by select */
   `
 
   return (

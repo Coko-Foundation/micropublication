@@ -10,7 +10,7 @@ const StyledSelect = props => {
   const stylesFromTheme = {
     container: base => ({
       ...base,
-      minWidth: '350px',
+      minWidth: '200px',
     }),
     control: (base, state) => {
       const myBase = {
