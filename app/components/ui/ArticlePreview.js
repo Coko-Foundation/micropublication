@@ -317,7 +317,7 @@ const Preview = props => {
       )}
 
       <Metadata>
-        <MetadataHeader>Metadata</MetadataHeader>
+        <MetadataHeader>Additional Data</MetadataHeader>
 
         {isHTMLNotEmpty(comments) && (
           <Section>
