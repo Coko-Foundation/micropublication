@@ -9,6 +9,7 @@ import {
   keys,
   pickBy,
   sortBy,
+  uniq,
   uniqueId,
 } from 'lodash'
 
@@ -28,13 +29,20 @@ const stripHTML = html => {
 
 const isHTMLNotEmpty = html => stripHTML(html).length > 0
 
-const makeAuthorDisplayValues = authors =>
-  authors &&
-  authors.map((author, i) => {
-    if (i === authors.length - 1) return `${author.name}`
-    if (i === authors.length - 2) return `${author.name} and `
-    return `${author.name}, `
+const mapAuthorsToValues = (authors, field) => {
+  if (!authors) return null
+
+  const fields = authors.map(author => author[field].trim() || null)
+  const deduped = uniq(fields)
+
+  const displayValues = deduped.map((f, i) => {
+    if (i === deduped.length - 1) return f
+    if (i === deduped.length - 2) return `${f} and `
+    return `${f}, `
   })
+
+  return displayValues
+}
 
 const makeMetadataDisplayValues = geneExpression => {
   if (!geneExpression) return []
@@ -239,7 +247,7 @@ const Preview = props => {
     geneExpression,
     image,
     imageCaption,
-    laboratory,
+    // laboratory,
     methods,
     patternDescription,
     reagents,
@@ -261,10 +269,10 @@ const Preview = props => {
       species,
     } = geneExpression)
 
-  const authorNames = makeAuthorDisplayValues(
-    sortBy(authors, 'submittingAuthor'),
-  )
-  const lab = laboratory && laboratory.name
+  const sortedAuthors = sortBy(authors, 'submittingAuthor')
+  const authorNames = mapAuthorsToValues(sortedAuthors, 'name')
+  const affiliations = mapAuthorsToValues(sortedAuthors, 'affiliations')
+  // const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
 
   const imageSource =
@@ -277,7 +285,7 @@ const Preview = props => {
       <Section>
         <Title>{title}</Title>
         <div>{authorNames}</div>
-        <Lab>{lab}</Lab>
+        <Lab>{affiliations}</Lab>
       </Section>
 
       {image &&
