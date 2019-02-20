@@ -87,12 +87,9 @@ const headingStyle = css`
 const PageHeader = styled(H2)`
   ${headingStyle};
 `
-
 const Title = styled(H4)`
   font-family: ${th('fontReading')};
   margin: 0;
-  text-transform: capitalize;
-  /* stylelint-disable-next-line order/properties-alphabetical-order */
   ${headingStyle};
 `
 
