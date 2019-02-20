@@ -88,7 +88,7 @@ const InitialSubmission = props => {
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please type in the laboratory"
+        placeholder="Enter your PI’s registered WormBase Laboratory"
         required
         value={get(values, 'laboratory.name')}
         {...props}
