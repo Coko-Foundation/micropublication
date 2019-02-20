@@ -5,49 +5,78 @@ import styled from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
 
-const Role = styled.span`
-  font-style: italic;
-`
-
-const Name = styled.span`
-  margin-left: ${th('gridUnit')};
-`
-
-const Item = styled.div`
-  display: inline-block;
-`
-
 const Wrapper = styled.div`
+  display: flex;
+  font-size: ${th('fontSizeBaseSmall')};
+  line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};
-  width: 100%;
+`
 
-  ${Item}:first-child {
-    margin-right: ${th('gridUnit')};
+const Side = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  span {
+    padding: 2px 0;
   }
 `
 
-const getName = user => {
-  const displayName = user ? user.username : 'Not assigned'
-  return displayName
-}
+const Role = styled.span`
+  align-self: right;
+  flex-basis: 25%;
+  font-variant-ligatures: none;
+  margin-right: ${th('gridUnit')};
+  text-align: right;
+
+  &::after {
+    content: ':';
+  }
+`
+
+const Name = styled.span`
+  color: ${th('colorPrimary')};
+`
+
+const NotAssigned = styled.span`
+  color: ${th('colorError')};
+  text-transform: uppercase;
+`
+
+const getName = user => (user ? user.username : null)
+const NotAssignedMessage = () => <NotAssigned>not assigned</NotAssigned>
 
 const PanelInfo = props => {
-  const { editor, scienceOfficer } = props
+  const { author, editor, scienceOfficer } = props
 
-  const editorName = getName(editor)
-  const scienceOfficerName = getName(scienceOfficer)
+  const items = [
+    {
+      label: 'Editor',
+      value: getName(editor),
+    },
+    {
+      label: 'Science Officer',
+      value: getName(scienceOfficer),
+    },
+    {
+      label: 'Author',
+      value: `${author.name} ( ${author.email} )`,
+    },
+  ]
 
   return (
     <Wrapper>
-      <Item>
-        <Role>Editor:</Role>
-        <Name>{editorName}</Name>
-        ,
-      </Item>
-      <Item>
-        <Role>Science Officer:</Role>
-        <Name>{scienceOfficerName}</Name>
-      </Item>
+      <Side>
+        {items.map(item => (
+          <Role>{item.label}</Role>
+        ))}
+      </Side>
+
+      <Side>
+        {items.map(
+          item =>
+            item.value ? <Name>{item.value}</Name> : <NotAssignedMessage />,
+        )}
+      </Side>
     </Wrapper>
   )
 }

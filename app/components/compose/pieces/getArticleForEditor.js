@@ -7,6 +7,11 @@ import gql from 'graphql-tag'
 const GET_ARTICLE_FOR_EDITOR = gql`
   query GetArticleForEditor($id: ID!) {
     manuscript(id: $id) {
+      authors {
+        email
+        name
+        submittingAuthor
+      }
       communicationHistory {
         content
         # id

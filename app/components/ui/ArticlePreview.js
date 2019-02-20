@@ -87,6 +87,7 @@ const headingStyle = css`
 const PageHeader = styled(H2)`
   ${headingStyle};
 `
+
 const Title = styled(H4)`
   font-family: ${th('fontReading')};
   margin: 0;

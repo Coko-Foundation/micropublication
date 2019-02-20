@@ -53,9 +53,10 @@ const EditorPanel = props => {
 
   if (loading) return <Loading />
 
-  const { status } = article
+  const { authors, status } = article
   const decision = getDecision(status)
 
+  const author = authors.find(a => a.submittingAuthor)
   const alreadyRejected = isRejected(status)
   const approved = isApprovedByScienceOfficer(status)
   const notApproved = isNotApprovedByScienceOfficer(status)
@@ -77,8 +78,13 @@ const EditorPanel = props => {
 
       {!loading && (
         <React.Fragment>
-          <PanelInfo editor={editor} scienceOfficer={scienceOfficer} />
           <EditorPanelRibbon type={deriveRibbonStatus()} />
+
+          <PanelInfo
+            author={author}
+            editor={editor}
+            scienceOfficer={scienceOfficer}
+          />
 
           {!alreadyRejected &&
             !decision && (
