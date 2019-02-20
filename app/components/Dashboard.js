@@ -2,9 +2,11 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { State } from 'react-powerplug'
 
 import { Action as UIAction } from '@pubsweet/ui'
 import {
+  ArticlePreviewModal,
   AuthorSectionItem,
   EditorSectionItem,
   ReviewerSectionItem,
@@ -104,31 +106,65 @@ const Dashboard = props => {
   }
 
   return (
-    <DashboardWrapper>
-      <Section
-        actions={headerActions}
-        deleteArticle={deleteArticle}
-        itemComponent={AuthorSectionItem}
-        items={authorArticles}
-        label="My Articles"
-      />
+    <State initial={{ previewData: null, showModal: false }}>
+      {({ state, setState }) => {
+        const { previewData, showModal } = state
 
-      <Section
-        handleInvitation={respondToInvitation}
-        itemComponent={ReviewerSectionItem}
-        items={reviewerArticles}
-        label="Reviews"
-      />
+        const openModal = article =>
+          setState({
+            previewData: article,
+            showModal: true,
+          })
 
-      {isGlobal && (
-        <Section
-          editors={globalEditorTeam.members}
-          itemComponent={EditorSectionItem}
-          items={editorArticles}
-          label="Editor Section"
-        />
-      )}
-    </DashboardWrapper>
+        const closeModal = () =>
+          setState({
+            previewData: null,
+            showModal: false,
+          })
+
+        const openReviewerPreviewModal = articleId => {
+          const article = reviewerArticles.find(a => a.id === articleId)
+          openModal(article)
+        }
+
+        return (
+          <React.Fragment>
+            <DashboardWrapper>
+              <Section
+                actions={headerActions}
+                deleteArticle={deleteArticle}
+                itemComponent={AuthorSectionItem}
+                items={authorArticles}
+                label="My Articles"
+              />
+
+              <Section
+                handleInvitation={respondToInvitation}
+                itemComponent={ReviewerSectionItem}
+                items={reviewerArticles}
+                label="Reviews"
+                openReviewerPreviewModal={openReviewerPreviewModal}
+              />
+
+              {isGlobal && (
+                <Section
+                  editors={globalEditorTeam.members}
+                  itemComponent={EditorSectionItem}
+                  items={editorArticles}
+                  label="Editor Section"
+                />
+              )}
+            </DashboardWrapper>
+
+            <ArticlePreviewModal
+              article={previewData}
+              isOpen={showModal}
+              onRequestClose={closeModal}
+            />
+          </React.Fragment>
+        )
+      }}
+    </State>
   )
 }
 

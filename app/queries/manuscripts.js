@@ -170,40 +170,6 @@ const GET_MANUSCRIPT = gql`
   }
 `
 
-// const GET_MANUSCRIPT_FOR_EDITOR = gql`
-//   query manuscript($id: ID!) {
-//     manuscript(id: $id) {
-//       communicationHistory {
-//         content
-//         # id
-//         timestamp
-//         user {
-//           id
-//           username
-//         }
-//       }
-//       decisionLetter
-//       id
-//       status {
-//         decision {
-//           accepted
-//           rejected
-//           revise
-//         }
-//         scienceOfficer {
-//           approved
-//           pending
-//         }
-//         submission {
-//           initial
-//           datatypeSelected
-//           full
-//         }
-//       }
-//     }
-//   }
-// `
-
 const GET_MANUSCRIPTS = gql`
   query manuscripts {
     manuscripts {

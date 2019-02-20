@@ -20,6 +20,7 @@ const ReviewerSectionItem = props => {
   const {
     handleInvitation,
     id: articleId,
+    openReviewerPreviewModal,
     reviewerStatus: status,
     title,
   } = props
@@ -30,6 +31,9 @@ const ReviewerSectionItem = props => {
 
   const InvitationActions = (
     <ActionGroup>
+      <Action onClick={() => openReviewerPreviewModal(articleId)}>
+        Preview
+      </Action>
       <Action onClick={() => onInvitationClick('accept')}>
         Accept Invitation
       </Action>

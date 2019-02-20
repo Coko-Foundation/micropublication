@@ -8,11 +8,15 @@ import { formValuesToData } from '../formElements/helpers'
 const Header = <ModalHeader text="article preview" />
 
 const ArticlePreviewModal = props => {
-  const { values, ...rest } = props
+  const { article, values, ...rest } = props
+  if (!props.isOpen) return null
 
   return (
     <Modal headerComponent={Header} size="large" {...rest}>
-      <ArticlePreview article={formValuesToData(values)} livePreview />
+      <ArticlePreview
+        article={article || formValuesToData(values)}
+        livePreview
+      />
     </Modal>
   )
 }

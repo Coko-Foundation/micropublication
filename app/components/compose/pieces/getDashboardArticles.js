@@ -65,7 +65,115 @@ const GET_DASHBOARD_ARTICLES = gql`
       }
       isGlobal
       reviewer {
+        acknowledgements
+        authors {
+          affiliations
+          name
+        }
+        comments
+        datatype
+        funding
+        geneExpression {
+          antibodyUsed
+          backboneVector {
+            name
+          }
+          coinjected
+          constructComments
+          constructionDetails
+          detectionMethod
+          dnaSequence {
+            name
+          }
+          expressionPattern {
+            name
+          }
+          fusionType {
+            name
+          }
+          genotype
+          injectionConcentration
+          inSituDetails
+          integratedBy {
+            name
+          }
+          observeExpression {
+            certainly {
+              certainly {
+                name
+              }
+              during {
+                name
+              }
+              id
+              subcellularLocalization {
+                name
+              }
+            }
+            partially {
+              partially {
+                name
+              }
+              during {
+                name
+              }
+              id
+              subcellularLocalization {
+                name
+              }
+            }
+            possibly {
+              possibly {
+                name
+              }
+              during {
+                name
+              }
+              id
+              subcellularLocalization {
+                name
+              }
+            }
+            not {
+              not {
+                name
+              }
+              during {
+                name
+              }
+              id
+              subcellularLocalization {
+                name
+              }
+            }
+          }
+          reporter {
+            name
+          }
+          species {
+            name
+          }
+          strain
+          transgeneName
+          transgeneUsed {
+            name
+          }
+          utr {
+            name
+          }
+          variation {
+            name
+          }
+        }
         id
+        image {
+          name
+          url
+        }
+        imageCaption
+        methods
+        patternDescription
+        references
         reviewerStatus
         title
       }

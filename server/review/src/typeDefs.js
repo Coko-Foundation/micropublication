@@ -43,7 +43,18 @@ const typeDefs = `
   }
 
   type ReviewerArticle {
+    acknowledgements: String
+    authors: [Author]
+    comments: String
+    datatype: String
+    funding: String
+    geneExpression: GeneExpression
     id: ID
+    image: File
+    imageCaption: String
+    methods: String
+    patternDescription: String
+    references: String
     reviewerStatus: String
     title: String
   }
