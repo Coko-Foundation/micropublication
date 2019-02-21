@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<a name="0.2.0"></a>
+# [0.2.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.1.1...v0.2.0) (2019-02-21)
+
+
+### Bug Fixes
+
+* **dashboard:** correct dropdown widths back to original ([ce46a37](https://gitlab.coko.foundation/micropubs/wormbase/commit/ce46a37))
+* **preview:** correct image caption alignment and paragraph breaks ([f7812ee](https://gitlab.coko.foundation/micropubs/wormbase/commit/f7812ee))
+* **preview:** preserve title capitalization ([42dbade](https://gitlab.coko.foundation/micropubs/wormbase/commit/42dbade))
+* **submission form:** correct positioning of references placeholder ([44246b0](https://gitlab.coko.foundation/micropubs/wormbase/commit/44246b0))
+
+
+### Features
+
+* **dashboard:** reviewers can preview article before accepting or not ([756d310](https://gitlab.coko.foundation/micropubs/wormbase/commit/756d310))
+* **editor panel:** show author email ([97fc745](https://gitlab.coko.foundation/micropubs/wormbase/commit/97fc745))
+* **editor-panel:** send emails for chat messages & remove send to button ([2f60119](https://gitlab.coko.foundation/micropubs/wormbase/commit/2f60119))
+* **preview:** change "metadata" to "additional data" ([6340c12](https://gitlab.coko.foundation/micropubs/wormbase/commit/6340c12))
+* **preview:** show affiliations instead of lab ([1810655](https://gitlab.coko.foundation/micropubs/wormbase/commit/1810655))
+* **submission form:** add explanatory text to contributions dropdown ([d05acb6](https://gitlab.coko.foundation/micropubs/wormbase/commit/d05acb6))
+* **submission form:** combine methods & reagents into one field ([4de4f9f](https://gitlab.coko.foundation/micropubs/wormbase/commit/4de4f9f))
+* **submission form:** make warning modal on full submission ([822c9b8](https://gitlab.coko.foundation/micropubs/wormbase/commit/822c9b8))
+* **submission form:** update laboratory placeholder ([1586b8a](https://gitlab.coko.foundation/micropubs/wormbase/commit/1586b8a))
+* **submission form:** update references placeholder ([85101a8](https://gitlab.coko.foundation/micropubs/wormbase/commit/85101a8))
+* **ui:** improve modal close icon interaction ([c1f715b](https://gitlab.coko.foundation/micropubs/wormbase/commit/c1f715b))
+
+
+
 <a name="0.1.1"></a>
 ## [0.1.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.1.0...v0.1.1) (2019-02-01)
 
