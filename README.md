@@ -5,6 +5,10 @@ This is the repo for the submission web application for micropublication.org.
 The project was developed by the [Coko Foundation](https://coko.foundation/) using [Pubsweet](https://gitlab.coko.foundation/pubsweet/pubsweet).  
 Micropublication is published by [Caltech](http://www.caltech.edu/).
 
+## Changelog
+
+You can see the latest introduced features and fixes in our [changelog](https://gitlab.coko.foundation/micropubs/wormbase/blob/master/CHANGELOG.md).
+
 ## Roadmap
 
 You can follow what we're working by taking a look at our [milestones](https://gitlab.coko.foundation/micropubs/wormbase/milestones), as well as our [issue tracker](https://gitlab.coko.foundation/micropubs/wormbase/issues).
