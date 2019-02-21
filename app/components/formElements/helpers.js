@@ -183,7 +183,6 @@ let defaultFormValues = {
   },
   methods: '<p></p>',
   patternDescription: '<p></p>',
-  reagents: '<p></p>',
   references: '<p></p>',
   suggestedReviewer: {
     name: '',
@@ -376,7 +375,6 @@ if (process.env.NODE_ENV === 'development') {
     },
     methods: '<p></p>',
     patternDescription: '<p>Hello there</p>',
-    reagents: '<p></p>',
     references: '<p>fdsfdsfsd</p>',
     suggestedReviewer: {
       name: 'John C Cooper',

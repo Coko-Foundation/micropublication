@@ -151,7 +151,6 @@ const SUBMIT_MANUSCRIPT = gql`
       }
       methods
       patternDescription
-      reagents
       references
       status {
         decision {

@@ -37,7 +37,6 @@ class Manuscript extends BaseModel {
         laboratory: { type: ['object', 'null'] },
         methods: { type: ['string', 'null'] },
         patternDescription: { type: ['string', 'null'] },
-        reagents: { type: ['string', 'null'] },
         references: { type: ['string', 'null'] },
         status: { type: ['object', 'null'] },
         suggestedReviewer: { type: ['object', 'null'] },

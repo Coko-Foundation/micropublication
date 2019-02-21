@@ -95,7 +95,13 @@ const initial = {
       ),
     WBId: yup.string(),
   }),
-  methods: yup.string(),
+  methods: yup
+    .string()
+    .test(
+      'methods-not-empty',
+      'Methods & Reagents is required',
+      val => stripHTML(val).length > 0,
+    ),
   patternDescription: yup
     .string()
     .test(
@@ -103,7 +109,6 @@ const initial = {
       'Pattern description is required',
       val => stripHTML(val).length > 0,
     ),
-  reagents: yup.string(),
   references: yup
     .string()
     .test(

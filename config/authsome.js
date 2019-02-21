@@ -215,7 +215,6 @@ const permissions = {
           'laboratory',
           'methods',
           'patternDescription',
-          'reagents',
           'references',
           'suggestedReviewer',
           'title',

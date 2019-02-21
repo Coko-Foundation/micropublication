@@ -64,7 +64,6 @@ const typeDefs = `
     laboratory: WBItem
     methods: String
     patternDescription: String
-    reagents: String
     references: String
     status: Status
     suggestedReviewer: WBPerson
@@ -88,7 +87,6 @@ const typeDefs = `
     laboratory: WBItemInput
     methods: String
     patternDescription: String
-    reagents: String
     references: String
     status: StatusInput
     suggestedReviewer: WBPersonInput

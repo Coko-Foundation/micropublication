@@ -143,7 +143,6 @@ const GET_MANUSCRIPT = gql`
       }
       methods
       patternDescription
-      reagents
       references
       status {
         decision {

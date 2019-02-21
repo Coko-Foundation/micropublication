@@ -29,7 +29,6 @@ CREATE TABLE manuscripts (
     laboratory JSONB,
     methods TEXT,
     pattern_description TEXT,
-    reagents TEXT,
     "references" TEXT,
     status JSONB,
     suggested_reviewer JSONB,
