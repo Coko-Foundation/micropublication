@@ -168,14 +168,7 @@ const InitialSubmission = props => {
         key={`references-${props.readOnly}`}
         label="References"
         name="references"
-        placeholder={`
-          PMIDs are required unless they don't exist. Please enter references 
-          in this format: "Frokjaer-Jensen, C., Davis, M.W., Hopkins, C.E., 
-          Newman, B.J., Thummel, J.M., Olesen, S.P., Grunnet, M., and 
-          Jorgensen, E.M. (2008). Single-copy insertion of transgenes in 
-          Caenorhabditis elegans. Nat Genet 40, 1375-1383. 
-          Pubmed PMID: 18953339
-        `}
+        placeholder={`PMIDs are required unless they don't exist. Please enter references in this format: "Frokjaer-Jensen, C., Davis, M.W., Hopkins, C.E., Newman, B.J., Thummel, J.M., Olesen, S.P., Grunnet, M., and Jorgensen, E.M. (2008). Single-copy insertion of transgenes in Caenorhabditis elegans. Nat Genet 40, 1375-1383. Pubmed PMID: 18953339"`}
         required
         subscript
         superscript
