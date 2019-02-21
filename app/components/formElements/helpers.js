@@ -373,7 +373,7 @@ if (process.env.NODE_ENV === 'development') {
       name: 'Jean-Claude Labbe',
       WBId: 'UM',
     },
-    methods: '<p></p>',
+    methods: '<p>Yello</p>',
     patternDescription: '<p>Hello there</p>',
     references: '<p>fdsfdsfsd</p>',
     suggestedReviewer: {

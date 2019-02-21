@@ -9,7 +9,7 @@ const Header = <ModalHeader text="article preview" />
 
 const ArticlePreviewModal = props => {
   const { article, values, ...rest } = props
-  if (!props.isOpen) return null
+  if (!article && !values) return null
 
   return (
     <Modal headerComponent={Header} size="large" {...rest}>

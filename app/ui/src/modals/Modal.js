@@ -95,6 +95,8 @@ const Modal = props => {
     ...rest
   } = props
 
+  if (!props.isOpen) return null
+
   return (
     <StyledModal
       className={className}
