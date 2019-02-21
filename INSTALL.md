@@ -137,7 +137,7 @@ A few things to note here:
 - Make sure the database credentials under the `db` section are the same as the ones you entered in the environment file.
 - We wouldn't recommend using a lower value in `tokenExpires` for the time being, until `pubsweet` supports reset tokens.
 
-You should now be ready to run the application. You can do this with two provided scripts.
+You should now be ready to run the application. You can do this with the following command:
 
 ```sh
 nohup bash -c "yarn server" > /dev/null 2>&1 &
@@ -145,7 +145,7 @@ nohup bash -c "yarn server" > /dev/null 2>&1 &
 
 This will run the app in the background. Logs will be kept in the `logs` folder.
 
-If you do not wish to run the app in the background, instead of running the second script, run:
+If you do not wish to run the app in the background, instead of the command above, simply run:
 
 ```sh
 yarn server
