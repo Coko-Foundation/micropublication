@@ -23,8 +23,11 @@ const HeaderText = styled.div`
 `
 
 const IconWrapper = styled.div`
+  border-radius: 50%;
   float: right;
-  padding: 6px 0;
+  margin-top: 8px;
+  transition: ${th('transitionDuration')} ${th('transitionTimingFunction')}
+    ${th('tranistionDelay')};
 
   &:hover {
     background: ${th('colorBackgroundHue')};
