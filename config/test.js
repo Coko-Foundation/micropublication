@@ -5,6 +5,9 @@ module.exports = {
     password: 'testpassword',
     username: 'testusername',
   },
+  'pubsweet-client': {
+    baseUrl: 'http://localhost:3000',
+  },
   'pubsweet-server': {
     db: {
       database: 'test',

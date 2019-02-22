@@ -24,7 +24,10 @@ const Actions = props => {
   return (
     <ActionsWrapper>
       <ActionGroup>
-        <Action to={`/article/${articleId}`}>
+        <Action
+          data-test-id={`edit-button-${articleId}`}
+          to={`/article/${articleId}`}
+        >
           {isEditable ? 'Edit' : 'View Article'}
         </Action>
 
@@ -48,7 +51,7 @@ const AuthorSectionItem = props => {
   )
 
   return (
-    <Wrapper>
+    <Wrapper data-test-id={`author-section-item-${id}`}>
       <SectionItemWithStatus actionsComponent={ActionsComponent} {...props} />
     </Wrapper>
   )

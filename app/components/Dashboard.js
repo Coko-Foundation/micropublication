@@ -45,7 +45,11 @@ const SubmitButton = props => {
     })
   }
 
-  return <Action onClick={onClick}>New Submission</Action>
+  return (
+    <Action data-test-id="new-submission" onClick={onClick}>
+      New Submission
+    </Action>
+  )
 }
 
 const Action = styled(UIAction)`
