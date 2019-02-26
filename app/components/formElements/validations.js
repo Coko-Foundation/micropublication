@@ -28,7 +28,7 @@ const initial = {
     affiliations: yup.string(),
     credit: yup
       .array()
-      .of(yup.string())
+      .of(yup.string().required('Must choose credit to assign to the author'))
       .required('Must choose credit to assign to the author'),
     email: yup
       .string()
