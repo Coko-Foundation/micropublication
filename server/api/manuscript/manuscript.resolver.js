@@ -169,7 +169,7 @@ const sendChat = async (_, variables, context) => {
 
   chat.push(newMessage)
 
-  await Manuscript.query().patch({ communicationHistory: chat })
+  await manuscript.$query().patch({ communicationHistory: chat })
 
   notify('chat', {
     manuscriptId,
