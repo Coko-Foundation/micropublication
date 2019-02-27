@@ -195,7 +195,7 @@ if (process.env.NODE_ENV === 'development') {
   defaultFormValues = {
     acknowledgements: '',
     author: {
-      affiliations: 'University of Chicago',
+      affiliations: 'University of Chicago.',
       credit: ['software'],
       email: 'john@john.com',
       name: 'John A Bryden',
@@ -210,7 +210,7 @@ if (process.env.NODE_ENV === 'development') {
         WBId: 'WBPerson18694',
       },
       {
-        affiliations: 'University of Virginia',
+        affiliations: 'University of Chicago',
         credit: ['dataCuration'],
         id: uuid(),
         name: 'Alec Barret',
