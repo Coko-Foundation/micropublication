@@ -104,12 +104,17 @@ const InitialSubmission = props => {
         {...props}
       />
 
-      <TextField
+      <TextEditor
+        bold
         error={get(errors, 'title')}
+        italic
+        key={`iamge-caption-${props.readOnly}`}
         label="Title"
         name="title"
-        placeholder="this is the title"
+        placeholder="Please enter the title of your manuscript"
         required
+        subscript
+        superscript
         value={get(values, 'title')}
         {...props}
       />

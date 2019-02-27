@@ -93,12 +93,6 @@ const PageHeader = styled(H2)`
   ${headingStyle};
 `
 
-const Title = styled(H4)`
-  font-family: ${th('fontReading')};
-  margin: 0;
-  ${headingStyle};
-`
-
 const SectionHeader = styled(H6)`
   margin: 0;
   ${headingStyle};
@@ -139,6 +133,13 @@ const Editor = styled(AbstractEditor)`
   line-height: ${th('lineHeightBase')};
   margin: 0;
   padding: 0;
+`
+
+const Title = styled(Editor)`
+  font-size: ${th('fontSizeHeading4')};
+  font-weight: bold;
+  line-height: ${th('lineHeightHeading4')};
+  ${headingStyle};
 `
 
 const CaptionEditor = styled(Editor)`
@@ -286,7 +287,7 @@ const Preview = props => {
   return (
     <React.Fragment>
       <Section>
-        <Title>{title}</Title>
+        <Title key={uniqueId()} readonly value={title} />
         <div>{authorNames}</div>
         <Affiliations>
           {affiliations.map(item => (

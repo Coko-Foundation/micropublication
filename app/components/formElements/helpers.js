@@ -218,7 +218,7 @@ if (process.env.NODE_ENV === 'development') {
       },
     ],
     comments: '<p>some comments here</p>',
-    // dataType: 'geneExpression',
+    dataType: 'geneExpression',
     disclaimer: true,
     funding: 'blah',
     geneExpression: {
@@ -231,7 +231,6 @@ if (process.env.NODE_ENV === 'development') {
       constructComments: '',
       constructionDetails: '',
       detectionMethod: 'antibody',
-      // detectionMethod: 'genomeEditing',
       dnaSequence: [
         {
           id: uuid(),
@@ -380,7 +379,7 @@ if (process.env.NODE_ENV === 'development') {
       name: 'John C Cooper',
       WBId: 'lklajfldjsf',
     },
-    title: 'titlez',
+    title: '<p>titlez <em>mymy</em> <strong>here</strong><sup>there</sup></p>',
   }
 }
 

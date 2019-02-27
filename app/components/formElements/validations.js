@@ -125,7 +125,13 @@ const initial = {
         validateWBExists,
       ),
   }),
-  title: yup.string().required('Title is required'),
+  title: yup
+    .string()
+    .test(
+      'title-not-empty',
+      'Title is required',
+      val => stripHTML(val).length > 0,
+    ),
 }
 
 const selectDataType = {
