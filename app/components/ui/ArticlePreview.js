@@ -245,7 +245,7 @@ const Preview = props => {
     geneExpression,
     image,
     imageCaption,
-    // laboratory,
+    laboratory,
     methods,
     patternDescription,
     references,
@@ -269,7 +269,7 @@ const Preview = props => {
   const sortedAuthors = sortBy(authors, 'submittingAuthor')
   const authorNames = mapAuthorsToValues(sortedAuthors, 'name')
   const affiliations = mapAuthorsToValues(sortedAuthors, 'affiliations')
-  // const lab = laboratory && laboratory.name
+  const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
 
   const imageSource =
@@ -337,6 +337,8 @@ const Preview = props => {
             <MetadataEditor key={uniqueId()} readonly value={comments} />
           </Section>
         )}
+
+        {lab && <InlineData label="Laboratory" value={lab} />}
 
         {suggestedReviewer && (
           <Section>
