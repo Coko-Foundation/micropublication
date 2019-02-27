@@ -80,7 +80,11 @@ const AuthorInput = props => {
   const creditName = `${name}.credit`
   const affiliationsName = `${name}.affiliations`
 
-  const err = get(errors, authorName) || get(errors, creditName)
+  const err =
+    get(errors, authorName) ||
+    get(errors, creditName) ||
+    get(errors, affiliationsName)
+
   const touchedThis = get(touched, name)
 
   const autoCompleteProps = omit(props, ['label', 'name', 'value'])

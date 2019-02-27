@@ -25,7 +25,7 @@ const validateWBExists = function(val) {
 const initial = {
   acknowledgements: yup.string(),
   author: yup.object().shape({
-    affiliations: yup.string(),
+    affiliations: yup.string().required('Must provide author affiliations'),
     credit: yup
       .array()
       .of(yup.string().required('Must choose credit to assign to the author'))
@@ -46,7 +46,7 @@ const initial = {
   }),
   coAuthors: yup.array(
     yup.object().shape({
-      affiliations: yup.string(),
+      affiliations: yup.string().required('Must provide author affiliations'),
       credit: yup
         .array()
         .of(yup.string())
