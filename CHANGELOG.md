@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<a name="0.3.0"></a>
+# [0.3.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.2.0...v0.3.0) (2019-02-28)
+
+
+### Bug Fixes
+
+* **dashboard:** display title correctly with styled (italics etc.) ([3a48f2f](https://gitlab.coko.foundation/micropubs/wormbase/commit/3a48f2f))
+* **editor panel:** fix chat messages being written on all manuscripts ([e9bcdcc](https://gitlab.coko.foundation/micropubs/wormbase/commit/e9bcdcc))
+* **submission form:** fix credit validation passing with no value ([093f9cc](https://gitlab.coko.foundation/micropubs/wormbase/commit/093f9cc))
+
+
+### Features
+
+* **preview:** list affiliations on separate lines ([64e0034](https://gitlab.coko.foundation/micropubs/wormbase/commit/64e0034))
+* **preview:** make title text stylable (italics etc.) ([72192d3](https://gitlab.coko.foundation/micropubs/wormbase/commit/72192d3))
+* **preview:** show laboratory under 'additional data' ([ceed9e6](https://gitlab.coko.foundation/micropubs/wormbase/commit/ceed9e6))
+* **submission form:** make affiliations required for author input ([bdae897](https://gitlab.coko.foundation/micropubs/wormbase/commit/bdae897))
+* **submission form:** show confirmation modal on initial submission ([965dcdd](https://gitlab.coko.foundation/micropubs/wormbase/commit/965dcdd))
+
+
+
 <a name="0.2.0"></a>
 # [0.2.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.1.1...v0.2.0) (2019-02-21)
 
