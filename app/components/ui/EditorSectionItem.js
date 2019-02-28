@@ -17,10 +17,16 @@ const EditorToolRow = styled.div`
   display: flex;
 `
 
+const ActionsWrapper = styled.div`
+  flex-shrink: 0;
+`
+
 const Actions = ({ articleId }) => (
-  <ActionGroup>
-    <Action to={`/article/${articleId}`}>Go to Article</Action>
-  </ActionGroup>
+  <ActionsWrapper>
+    <ActionGroup>
+      <Action to={`/article/${articleId}`}>Go to Article</Action>
+    </ActionGroup>
+  </ActionsWrapper>
 )
 
 const EditorSectionItem = props => {

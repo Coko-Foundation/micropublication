@@ -13,22 +13,30 @@ const Wrapper = styled.div`
   margin-bottom: ${th('gridUnit')};
 `
 
+const ActionsWrapper = styled.div`
+  flex-shrink: 0;
+`
+
 const Actions = props => {
   const { articleId, deleteArticle, status } = props
   const isEditable = isEditableByAuthor(status)
 
   return (
-    <ActionGroup>
-      <Action to={`/article/${articleId}`}>
-        {isEditable ? 'Edit' : 'View Article'}
-      </Action>
-
-      {isEditable && (
-        <Action onClick={() => deleteArticle({ variables: { id: articleId } })}>
-          Delete
+    <ActionsWrapper>
+      <ActionGroup>
+        <Action to={`/article/${articleId}`}>
+          {isEditable ? 'Edit' : 'View Article'}
         </Action>
-      )}
-    </ActionGroup>
+
+        {isEditable && (
+          <Action
+            onClick={() => deleteArticle({ variables: { id: articleId } })}
+          >
+            Delete
+          </Action>
+        )}
+      </ActionGroup>
+    </ActionsWrapper>
   )
 }
 

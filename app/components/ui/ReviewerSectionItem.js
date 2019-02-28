@@ -16,6 +16,10 @@ const RejectNotification = styled.div`
   text-transform: uppercase;
 `
 
+const ActionsWrapper = styled.div`
+  flex-shrink: 0;
+`
+
 const ReviewerSectionItem = props => {
   const {
     handleInvitation,
@@ -30,17 +34,19 @@ const ReviewerSectionItem = props => {
   const onInvitationClick = action => handleInvitation(articleId, action)
 
   const InvitationActions = (
-    <ActionGroup>
-      <Action onClick={() => openReviewerPreviewModal(articleId)}>
-        Preview
-      </Action>
-      <Action onClick={() => onInvitationClick('accept')}>
-        Accept Invitation
-      </Action>
-      <Action onClick={() => onInvitationClick('reject')}>
-        Reject Invitation
-      </Action>
-    </ActionGroup>
+    <ActionsWrapper>
+      <ActionGroup>
+        <Action onClick={() => openReviewerPreviewModal(articleId)}>
+          Preview
+        </Action>
+        <Action onClick={() => onInvitationClick('accept')}>
+          Accept Invitation
+        </Action>
+        <Action onClick={() => onInvitationClick('reject')}>
+          Reject Invitation
+        </Action>
+      </ActionGroup>
+    </ActionsWrapper>
   )
 
   const ReviewLink = (
