@@ -127,9 +127,17 @@ const TextFieldGroup = props => {
 
   let err
   if (Array.isArray(error)) {
-    const firstErr = error.find(e => !isEmpty(e))
-    const firstKey = keys(firstErr) && keys(firstErr)[0]
-    err = firstErr && firstErr[firstKey]
+    const firstItemWithErr = error.find(e => !isEmpty(e))
+
+    if (name === 'coAuthors') {
+      err =
+        get(firstItemWithErr, 'name') ||
+        get(firstItemWithErr, 'credit') ||
+        get(firstItemWithErr, 'affiliations')
+    } else {
+      const firstKey = keys(firstItemWithErr) && keys(firstItemWithErr)[0]
+      err = firstItemWithErr && firstItemWithErr[firstKey]
+    }
   } else {
     err = error
   }

@@ -2,7 +2,7 @@
 
 import React from 'react'
 import styled from 'styled-components'
-import { get, omit } from 'lodash'
+import { get, has, omit } from 'lodash'
 
 import { Icon as UIIcon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -135,6 +135,7 @@ const AuthorInput = props => {
           name={affiliationsName}
           value={get(values, affiliationsName)}
           {...autoCompleteProps}
+          error={has(errors, affiliationsName)}
           placeholder="The author's affiliations" // override placeholder
         />
       </AffiliationsWrapper>

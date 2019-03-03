@@ -12,6 +12,19 @@ const stripHTML = html => {
   return tmp.textContent || tmp.innerText || ''
 }
 
+const isCreditEmpty = arr => {
+  if (!arr) return true
+  if (arr.length === 0) return true
+  if (arr.length === 1 && arr[0] === '') return true
+  return false
+}
+
+const isStringFieldEmpty = str => {
+  if (!str) return true
+  if (str.length === 0) return true
+  return false
+}
+
 // eslint-disable-next-line func-names, prefer-arrow-callback, object-shorthand
 const validateWBExists = function(val) {
   if (!val) return true
@@ -46,24 +59,58 @@ const initial = {
   }),
   coAuthors: yup.array(
     yup.object().shape({
-      affiliations: yup.string().required('Must provide author affiliations'),
+      affiliations: yup.string().test(
+        'co-auhtor affiliations pass if all fields are empty',
+        'Affiliations are required for all authors',
+        // eslint-disable-next-line func-names, prefer-arrow-callback
+        function(val) {
+          const { credit, name } = this.parent
+          if (isCreditEmpty(credit) && isStringFieldEmpty(name)) return true
+          if (isStringFieldEmpty(val)) return false
+          return true
+        },
+      ),
       credit: yup
         .array()
         .of(yup.string())
         .test(
           'coauthor has credit',
-          'Must choose credit for all authors',
+          'Credit is required for all authors',
           // eslint-disable-next-line func-names, prefer-arrow-callback
           function(val) {
-            const { name } = this.parent
-            if (!name) return true
-            if (name && (!val || val.length === 0)) return false
+            const { affiliations, name } = this.parent
+
+            if (isStringFieldEmpty(affiliations) && isStringFieldEmpty(name)) {
+              return true
+            }
+
+            if (isCreditEmpty(val)) return false
+
             return true
           },
         )
         .nullable(),
       name: yup
         .string()
+        .test(
+          'co-author pass if all fields empty',
+          'Name is required for all authors',
+          // eslint-disable-next-line func-names, prefer-arrow-callback
+          function(val) {
+            if (val) return true
+
+            const { affiliations, credit } = this.parent
+
+            if (
+              (!affiliations || affiliations.length === 0) &&
+              isCreditEmpty(credit)
+            ) {
+              return true
+            }
+
+            return false
+          },
+        )
         .test(
           'is co-author valid',
           'Must be a registered WormBase Person',
