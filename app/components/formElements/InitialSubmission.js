@@ -108,7 +108,7 @@ const InitialSubmission = props => {
         bold
         error={get(errors, 'title')}
         italic
-        key={`iamge-caption-${props.readOnly}`}
+        key={`title-${props.readOnly}`}
         label="Title"
         name="title"
         placeholder="Please enter the title of your manuscript"
@@ -125,7 +125,7 @@ const InitialSubmission = props => {
         bold
         error={get(props.errors, 'imageCaption')}
         italic
-        key={`iamge-caption-${props.readOnly}`}
+        key={`image-caption-${props.readOnly}`}
         label="Image caption"
         name="imageCaption"
         placeholder="Image caption"
