@@ -133,6 +133,7 @@ const SubmissionForm = props => {
                 </Button>
 
                 <SubmissionConfirmationModal
+                  initial={initialSubmissionState}
                   isOpen={on}
                   onConfirm={handleSubmit}
                   onRequestClose={toggle}
