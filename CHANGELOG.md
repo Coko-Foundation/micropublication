@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<a name="0.4.0"></a>
+# [0.4.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.3.0...v0.4.0) (2019-03-04)
+
+
+### Bug Fixes
+
+* **email:** make sure title html does not introduce line breaks ([f523981](https://gitlab.coko.foundation/micropubs/wormbase/commit/f523981))
+* **preview:** remove trailing 'and' from preview with only one author ([1e1e80b](https://gitlab.coko.foundation/micropubs/wormbase/commit/1e1e80b))
+* **submission form:** correct text editor keys giving errors ([d7f40cc](https://gitlab.coko.foundation/micropubs/wormbase/commit/d7f40cc))
+* **submission form:** validate co-authors correctly ([e0075d4](https://gitlab.coko.foundation/micropubs/wormbase/commit/e0075d4))
+
+
+### Features
+
+* **submission form:** change initial submission confirmation modal text ([3278303](https://gitlab.coko.foundation/micropubs/wormbase/commit/3278303))
+
+
+
 <a name="0.3.0"></a>
 # [0.3.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.2.0...v0.3.0) (2019-02-28)
 
