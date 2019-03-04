@@ -218,7 +218,6 @@ if (process.env.NODE_ENV === 'development') {
       },
     ],
     comments: '<p>some comments here</p>',
-    dataType: 'geneExpression',
     disclaimer: true,
     funding: 'blah',
     geneExpression: {
