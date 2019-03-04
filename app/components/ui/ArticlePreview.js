@@ -8,6 +8,7 @@ import {
   isUndefined,
   keys,
   pickBy,
+  pull,
   sortBy,
   uniq,
   uniqueId,
@@ -35,9 +36,12 @@ const mapAuthorsToValues = (authors, field) => {
 
   // replace => remove . from end of string
   const fields = authors.map(
-    author => author[field].trim().replace(/[.]$/, '') || null,
+    author =>
+      (author[field] && author[field].trim().replace(/[.]$/, '')) || null,
   )
-  const deduped = uniq(fields)
+
+  const withoutNull = pull(fields, null)
+  const deduped = uniq(withoutNull)
 
   const displayValues = deduped.map((f, i) => {
     if (affiliations) return f
