@@ -1,9 +1,9 @@
-# Micropublication
+# microPublication
 
 This is the repo for the submission web application for micropublication.org.
 
 The project was developed by the [Coko Foundation](https://coko.foundation/) using [Pubsweet](https://gitlab.coko.foundation/pubsweet/pubsweet).  
-Micropublication is published by [Caltech](http://www.caltech.edu/).
+microPublication is published by [Caltech](http://www.caltech.edu/).
 
 ## Changelog
 

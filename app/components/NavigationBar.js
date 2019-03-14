@@ -104,7 +104,7 @@ const NavigationBar = props => {
 
   return (
     <StyledBar
-      brand="MicroPublications"
+      brand="microPublication"
       navLinkComponents={links}
       onLogoutClick={onLogoutClick}
       user={currentUser}

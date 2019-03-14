@@ -86,7 +86,7 @@ const PasswordResetBackend = app => {
 
         const content = `
           <p>
-            Follow the link below to reset your password in the Micropublication
+            Follow the link below to reset your password in the microPublication
             platform.
           </p>
           <p><a href="${passwordResetURL}">Reset your password</a></p>

@@ -51,7 +51,7 @@ module.exports = [
     },
     plugins: [
       new HtmlWebpackPlugin({
-        title: 'MicroPublications',
+        title: 'microPublication',
         template: '../app/index.ejs', // Load a custom template
         inject: 'body', // Inject all scripts into the body
       }),
