@@ -240,7 +240,7 @@ const articleRevision = async context => {
     <p>
       ${manuscript.decisionLetter}
     </p>
-    ${dashboardLink}
+    ${getArticleLink(manuscript.id)}
   `
 
   const data = {
