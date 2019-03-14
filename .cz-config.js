@@ -33,6 +33,7 @@ module.exports = {
     'config',
     '*',
   ],
+  skipQuestions: ['body', 'breaking', 'footer'],
   types: choices,
 }
 
