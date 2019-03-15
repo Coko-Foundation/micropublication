@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.5.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.4.0...v0.5.0) (2019-03-15)
+
+
+### Bug Fixes
+
+* style all references to microPublication in camelcase ([a365f7e](https://gitlab.coko.foundation/micropubs/wormbase/commit/a365f7e))
+
+
+### Features
+
+* **notifications:** change email link for revisions to point to article ([4df91b5](https://gitlab.coko.foundation/micropubs/wormbase/commit/4df91b5))
+* **submission form:** allow free text in initial form text fields ([33babcf](https://gitlab.coko.foundation/micropubs/wormbase/commit/33babcf))
+
+
+
 <a name="0.4.0"></a>
 # [0.4.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.3.0...v0.4.0) (2019-03-04)
 
