@@ -3,7 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 
-import { Select } from '../ui'
+import Select from '../ui/Select'
 
 const options = [
   {
@@ -64,6 +64,11 @@ const options = [
   },
 ]
 
+const StyledSelect = styled(Select)`
+  max-width: 675px;
+  min-width: 350px !important; /* it was overriden by select */
+`
+
 const Credit = props => {
   const { name, readOnly, setTouched, setFieldValue, touched, values } = props
 
@@ -79,11 +84,6 @@ const Credit = props => {
   const handleBlur = e => {
     if (!touched) setTouched()
   }
-
-  const StyledSelect = styled(Select)`
-    max-width: 675px;
-    min-width: 350px !important; /* it was overriden by select */
-  `
 
   return (
     <StyledSelect
