@@ -87,10 +87,15 @@ const AuthorInput = props => {
 
   const touchedThis = get(touched, name)
 
-  const autoCompleteProps = omit(props, ['label', 'name', 'value'])
+  const autoCompleteProps = omit(props, [
+    'data-test-id',
+    'label',
+    'name',
+    'value',
+  ])
 
   return (
-    <div>
+    <div data-test-id={props['data-test-id']}>
       {label && (
         <Label>
           {label} {required && ' *'}{' '}
@@ -100,6 +105,7 @@ const AuthorInput = props => {
 
       <Wrapper>
         <StyledAutoComplete
+          data-test-id="author-input-name"
           error={get(errors, authorName)}
           fetchData={getWBPerson}
           hideErrorMessage
@@ -115,6 +121,7 @@ const AuthorInput = props => {
         />
 
         <Credit
+          // data-test-id="author-input-credit"
           name={creditName}
           readOnly={readOnly}
           setFieldTouched={setFieldTouched}
@@ -128,6 +135,7 @@ const AuthorInput = props => {
 
       <AffiliationsWrapper>
         <TextField
+          data-test-id="author-input-affiliations"
           inline
           label="Affiliations"
           name={affiliationsName}

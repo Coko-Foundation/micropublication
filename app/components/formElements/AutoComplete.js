@@ -157,7 +157,7 @@ class AutoComplete extends React.Component {
     }
 
     return (
-      <Wrapper className={className}>
+      <Wrapper className={className} data-test-id={this.props['data-test-id']}>
         <Autosuggest
           getSuggestionValue={getSuggestionValue}
           inputProps={inputProps}

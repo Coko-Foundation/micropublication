@@ -47,6 +47,7 @@ const InitialSubmission = props => {
       </Info>
 
       <AuthorInput
+        data-test-id="submitting-author"
         label="Name"
         name="author"
         placeholder="Please type in your name"
@@ -55,6 +56,7 @@ const InitialSubmission = props => {
       />
 
       <TextField
+        data-test-id="email"
         error={get(errors, 'author.email')}
         label="Email address"
         name="author.email"
@@ -67,6 +69,7 @@ const InitialSubmission = props => {
       <TextFieldGroup
         authors
         data={getWBPerson}
+        data-test-id="co-authors"
         handleChange={handleChange}
         label="Co-Authors"
         name="coAuthors"

@@ -95,6 +95,7 @@ const Credit = props => {
   return (
     <StyledSelect
       closeMenuOnSelect={false}
+      // data-test-id={props['data-test-id']}
       isDisabled={readOnly}
       isMulti
       onBlur={handleBlur}

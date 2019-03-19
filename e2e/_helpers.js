@@ -9,8 +9,8 @@ const { baseUrl } = config['pubsweet-client']
 
 const getLocation = ClientFunction(() => window.location.href)
 
-const selectById = id => Selector(`[data-test-id="${id}"]`)
+const select = id => Selector(`[data-test-id="${id}"]`)
 
-export { baseUrl, getLocation, selectById }
+export { baseUrl, getLocation, select }
 export { Selector } from 'testcafe'
 export { ReactSelector } from 'testcafe-react-selectors'

@@ -91,7 +91,9 @@ const StyledSelect = props => {
     }),
   }
 
-  return <Select {...rest} styles={stylesFromTheme} />
+  return (
+    <Select classNamePrefix="react-select" {...rest} styles={stylesFromTheme} />
+  )
 }
 
 export default withTheme(StyledSelect)
