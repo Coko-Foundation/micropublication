@@ -89,8 +89,6 @@ const AuthorInput = props => {
 
   const autoCompleteProps = omit(props, ['label', 'name', 'value'])
 
-  const setTouched = () => setFieldTouched(name, true)
-
   return (
     <div>
       {label && (
@@ -119,8 +117,8 @@ const AuthorInput = props => {
         <Credit
           name={creditName}
           readOnly={readOnly}
+          setFieldTouched={setFieldTouched}
           setFieldValue={setFieldValue}
-          setTouched={setTouched}
           touched={touchedThis}
           values={get(values, creditName)}
         />

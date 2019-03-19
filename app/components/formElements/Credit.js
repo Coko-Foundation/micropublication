@@ -70,7 +70,14 @@ const StyledSelect = styled(Select)`
 `
 
 const Credit = props => {
-  const { name, readOnly, setTouched, setFieldValue, touched, values } = props
+  const {
+    name,
+    readOnly,
+    setFieldTouched,
+    setFieldValue,
+    touched,
+    values,
+  } = props
 
   const currentValues =
     values &&
@@ -82,7 +89,7 @@ const Credit = props => {
   }
 
   const handleBlur = e => {
-    if (!touched) setTouched()
+    if (!touched) setFieldTouched(name)
   }
 
   return (
