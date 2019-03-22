@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.6.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.5.0...v0.6.0) (2019-03-22)
+
+
+### Bug Fixes
+
+* **submission form:** fix credit needing double click to open ([c28a98a](https://gitlab.coko.foundation/micropubs/wormbase/commit/c28a98a))
+* **submission form:** stop credit breaking author touched state on blur ([8d19a3d](https://gitlab.coko.foundation/micropubs/wormbase/commit/8d19a3d))
+
+
+### Features
+
+* **submission form:** add no datatype option ([b371001](https://gitlab.coko.foundation/micropubs/wormbase/commit/b371001))
+
+
+
 # [0.5.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.4.0...v0.5.0) (2019-03-15)
 
 
