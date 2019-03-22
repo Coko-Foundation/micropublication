@@ -196,6 +196,12 @@ const setDatatypeSelected = status => {
   return status
 }
 
+const setDatatypeSelectedAndFullSubmissionReady = status => {
+  set(status, 'submission.datatypeSelected', true)
+  set(status, 'submission.full', true)
+  return status
+}
+
 const setFullSubmissionReady = status => {
   set(status, 'submission.full', true)
   return status
@@ -203,7 +209,7 @@ const setFullSubmissionReady = status => {
 
 // Sets submission status to its next logical state
 // initial -> datatype selected -> full
-const updateSubmissionStatus = status => {
+const updateSubmissionStatus = (status, newDatatype) => {
   if (!status)
     throw new Error('Cannot update submission status without a status object')
 
@@ -215,7 +221,12 @@ const updateSubmissionStatus = status => {
   const full = isFullSubmissionReady(newStatus)
 
   if (!initial) return setInitialSubmissionReady(newStatus)
-  if (initial && !datatype) return setDatatypeSelected(newStatus)
+  if (initial && !datatype) {
+    if (newDatatype === 'noDatatype') {
+      return setDatatypeSelectedAndFullSubmissionReady(status)
+    }
+    return setDatatypeSelected(newStatus)
+  }
   if (datatype && !full) return setFullSubmissionReady(newStatus)
 
   throw new Error(

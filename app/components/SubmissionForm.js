@@ -26,6 +26,10 @@ const options = {
       label: 'Gene expression results',
       value: 'geneExpression',
     },
+    {
+      label: 'No Datatype',
+      value: 'noDatatype',
+    },
   ],
 }
 

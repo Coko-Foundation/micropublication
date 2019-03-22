@@ -17,14 +17,20 @@ const SubmissionForm = props => {
   const handleSubmit = (formValues, formikBag) => {
     const submit = () => {
       const data = cloneDeep(formValues)
-      data.status = updateSubmissionStatus(data.status)
+      data.status = updateSubmissionStatus(data.status, data.dataType)
       const manuscriptInput = formValuesToData(data)
 
       update({ variables: { data: manuscriptInput } })
       formikBag.resetForm(formValues)
 
       const { datatypeSelected, full } = data.status.submission
-      if (!(datatypeSelected && !full)) showModal()
+
+      if (
+        !(datatypeSelected && !full) &&
+        !(full && data.dataType === 'noDatatype')
+      ) {
+        showModal()
+      }
     }
 
     if (get(formValues, 'image.url') === get(article, 'image.url')) {

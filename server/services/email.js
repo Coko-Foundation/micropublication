@@ -1,5 +1,6 @@
 const config = require('config')
 const cheerio = require('cheerio')
+const without = require('lodash/without')
 
 const mailer = require('@pubsweet/component-send-email')
 const User = require('pubsweet-server/src/models/User')
@@ -101,12 +102,12 @@ const getEditorIds = async () => {
 
 const getEditorEmails = async () => {
   const editorIds = await getEditorIds()
+  return getEmailsByUserIds(editorIds)
+}
 
-  const editors = await Promise.all(
-    editorIds.map(async memberId => User.find(memberId)),
-  )
-
-  const emails = editors.map(ed => ed.email).join(',')
+const getEmailsByUserIds = async userIds => {
+  const users = await Promise.all(userIds.map(async id => User.find(id)))
+  const emails = users.map(user => user.email).join(',')
   return emails
 }
 
@@ -325,6 +326,20 @@ const currentlyWith = async context => {
 const dataTypeSelected = async context => {
   const authorEmails = await getAuthorEmails(context)
   const manuscript = await getManuscript(context)
+  const noDatatype = manuscript.dataType === 'noDatatype'
+
+  const nextStepText = noDatatype
+    ? `
+        <p>
+          Your article is now with the editorial team for review.
+        </p>
+      `
+    : `
+        <p>
+          You can now complete your full submission! Scroll down to the bottom 
+          of the submission and fill out the relevant fields.
+        </p>
+      `
 
   const content = `
     <p>
@@ -332,10 +347,7 @@ const dataTypeSelected = async context => {
       "${formatManuscriptTitle(manuscript.title)}"
       the "${toRegularText(manuscript.dataType)}" data type.
     </p>
-    <p>
-      You can now complete your full submission! Scroll down to the bottom of 
-      the submission and fill out the relevant fields.
-    </p>
+    ${nextStepText}    
     ${getArticleLink(manuscript.id)}
   `
 
@@ -353,15 +365,35 @@ const dataTypeSelected = async context => {
 */
 
 const fullSubmission = async context => {
-  const editorEmails = await getEditorEmails()
   const manuscript = await getManuscript(context)
   const currentUser = await getCurrentUser(context)
 
+  /*
+    There is one case (when 'no datatype' datatype is chosen) where the editor
+    triggers the full submission, not the author. In this scenario, send the
+    email to all other editors.
+  */
+  let editorIds = await getEditorIds()
+  const isCurrentUserEditor = editorIds.includes(currentUser.id)
+  if (isCurrentUserEditor) editorIds = without(editorIds, currentUser.id)
+  const editorEmails = await getEmailsByUserIds(editorIds)
+
+  const message = isCurrentUserEditor
+    ? `
+        <p>
+          Article "${formatManuscriptTitle(manuscript.title)}" has been fully
+          submitted and is now ready for review.
+        </p>
+      `
+    : `
+        <p>
+          User ${currentUser.username} just finished the full submission for
+          article "${formatManuscriptTitle(manuscript.title)}".
+        </p>
+      `
+
   const content = `
-    <p>
-      User ${currentUser.username} just finished the full submission for
-      article "${formatManuscriptTitle(manuscript.title)}".
-    </p>
+    ${message}
     ${getArticleLink(manuscript.id)}
   `
 
