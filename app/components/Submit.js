@@ -61,7 +61,7 @@ const Form = props => {
 }
 
 const Submit = props => {
-  const { article, loading, update, upload } = props
+  const { article, exportManuscript, loading, update, upload } = props
 
   if (loading) return <Loading />
   const { status } = article
@@ -69,19 +69,19 @@ const Submit = props => {
   const editableByAuthor = isEditableByAuthor(status)
 
   /*
-  if not full:
-  !iseditable and isglobal, show form
-  editor will select datatype -> show form
-  
-  !iseditable and !isglobal
-  author and you cannot edit -> show preview
-  
-  iseditable and isglobal
-  initial -> cannot see
-  post-datatype -> show preview
-  
-  iseditable and !isglobal
-  author and you can edit -> show form
+    if not full:
+    !iseditable and isglobal, show form
+    editor will select datatype -> show form
+    
+    !iseditable and !isglobal
+    author and you cannot edit -> show preview
+    
+    iseditable and isglobal
+    initial -> cannot see
+    post-datatype -> show preview
+    
+    iseditable and !isglobal
+    author and you can edit -> show form
   */
 
   return (
@@ -96,7 +96,12 @@ const Submit = props => {
           />
         )
 
-        const preview = <ArticlePreview article={article} />
+        const preview = (
+          <ArticlePreview
+            article={article}
+            exportManuscript={exportManuscript}
+          />
+        )
 
         let display = null
 

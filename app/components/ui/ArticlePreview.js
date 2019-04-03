@@ -15,12 +15,16 @@ import {
 } from 'lodash'
 
 import config from 'config'
-import { H2, H4, H6 } from '@pubsweet/ui'
+import { Button, H2, H4, H6 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 import { AbstractEditor } from 'xpub-edit'
 
 import { unCamelCase } from '../../helpers/generic'
-import { isDatatypeSelected, isFullSubmissionReady } from '../../helpers/status'
+import {
+  isAccepted,
+  isDatatypeSelected,
+  isFullSubmissionReady,
+} from '../../helpers/status'
 
 const stripHTML = html => {
   const tmp = document.createElement('DIV')
@@ -95,6 +99,19 @@ const headingStyle = css`
 
 const PageHeader = styled(H2)`
   ${headingStyle};
+`
+
+const HeaderWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+`
+
+const ExportWrapper = styled.div`
+  display: flex;
+
+  button {
+    align-self: center;
+  }
 `
 
 const SectionHeader = styled(H6)`
@@ -411,11 +428,25 @@ const Preview = props => {
 }
 
 const ArticlePreview = props => {
-  const { article, livePreview } = props
+  const { article, exportManuscript, livePreview } = props
+  const { id: articleId, status } = article
+  const accepted = isAccepted(status)
 
   return (
     <Wrapper>
-      {!livePreview && <PageHeader>Article Preview</PageHeader>}
+      {!livePreview && (
+        <HeaderWrapper>
+          <PageHeader>Article Preview</PageHeader>
+
+          {accepted && (
+            <ExportWrapper>
+              <Button onClick={() => exportManuscript(articleId)} primary>
+                Export to HTML
+              </Button>
+            </ExportWrapper>
+          )}
+        </HeaderWrapper>
+      )}
 
       {article && <Preview article={article} livePreview={livePreview} />}
       {!article && 'No data'}

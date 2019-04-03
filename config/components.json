@@ -8,6 +8,7 @@
   "./server/manuscript/src",
   "./server/review/src",
   "./server/api",
+  "./server/export",
   "./server/models/externalTeam",
   "./server/models/externalUser"
 ]

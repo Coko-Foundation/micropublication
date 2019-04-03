@@ -1,14 +1,14 @@
 {
-  "name": "wormbase",
+  "name": "micropublication",
   "version": "0.6.0",
-  "description": "Wormbase article submission and review system",
+  "description": "microPublication article submission and review system",
   "repository": {
     "type": "git",
     "url": "https://gitlab.coko.foundation/micropubs/wormbase"
   },
   "keywords": [
     "pubsweet",
-    "micropubs",
+    "micropublication",
     "wormbase"
   ],
   "author": "Yannis Barlas",
@@ -20,6 +20,7 @@
     "@pubsweet/logger": "^0.2.7",
     "@pubsweet/ui": "^8.7.0",
     "@pubsweet/ui-toolkit": "1.2.0",
+    "ajv": "^6.10.0",
     "app-module-path": "^2.2.0",
     "babel-preset-es2015-native-modules": "^6.9.4",
     "babel-preset-minify": "^0.5.0-alpha.3cc09dcf",
@@ -38,7 +39,9 @@
     "html-webpack-plugin": "^3.2.0",
     "joi": "^13.3.0",
     "joi-browser": "^13.0.1",
+    "js-beautify": "^1.9.1",
     "json-loader": "^0.5.7",
+    "jszip": "^3.2.1",
     "lodash": "^4.17.10",
     "longest": "^2.0.1",
     "nodemailer-mailgun-transport": "^1.4.0",
@@ -141,50 +144,12 @@
     "server": "pubsweet server",
     "server:production": "./scripts/runProductionServer.sh",
     "setupdb": "pubsweet setupdb && npm run seed",
-    "test": "jest --maxWorkers=1",
+    "test": "jest --maxWorkers=1 --config=.jest.config.js",
     "testcafe": "source ./config/test.env && testcafe chromium e2e/"
   },
   "config": {
     "commitizen": {
       "path": "cz-customizable"
     }
-  },
-  "jest": {
-    "collectCoverageFrom": [
-      "**/*.{js,jsx}",
-      "!**/*test.{js,jsx}",
-      "!**/test/**",
-      "!**/node_modules/**",
-      "!**/config/**",
-      "!**/coverage/**"
-    ],
-    "coverageDirectory": "<rootDir>/coverage",
-    "collectCoverage": false,
-    "projects": [
-      {
-        "rootDir": "<rootDir>/app",
-        "displayName": "app",
-        "setupTestFrameworkScriptFile": "<rootDir>/test/setup.js",
-        "transformIgnorePatterns": [
-          "node_modules/(?!(@?pubsweet|xpub-edit))"
-        ],
-        "snapshotSerializers": [
-          "enzyme-to-json/serializer"
-        ],
-        "moduleNameMapper": {
-          "\\.s?css$": "identity-obj-proxy"
-        }
-      },
-      {
-        "rootDir": "<rootDir>/server",
-        "displayName": "server",
-        "testRegex": "server/*/.+test.jsx?$",
-        "testEnvironment": "node"
-      },
-      {
-        "displayName": "auth",
-        "testRegex": "(?<!(app|server))/test/.+test.jsx?$"
-      }
-    ]
   }
 }

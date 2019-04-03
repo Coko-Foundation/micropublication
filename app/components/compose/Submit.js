@@ -5,6 +5,7 @@ import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
 
 import { getArticle, updateArticle, uploadFile } from './pieces'
+import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
 
 const mapper = {
   getArticle: props => getArticle(props),
@@ -14,6 +15,7 @@ const mapper = {
 
 const mapProps = args => ({
   article: args.getArticle.data && args.getArticle.data.manuscript,
+  exportManuscript: exportManuscriptToHTML,
   loading: args.getArticle.loading,
   update: args.updateArticle.updateArticle,
   upload: args.uploadFile.uploadFile,
