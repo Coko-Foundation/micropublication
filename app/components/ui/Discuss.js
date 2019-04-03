@@ -34,12 +34,12 @@ let key = 0
 const NewEntry = props => (
   <DiscussForm {...props}>
     {formProps => {
-      const { handleSubmit: submit, setFieldValue, values } = formProps
+      const { handleSubmit, isValid, setStatus, status, values } = formProps
 
-      const handleSubmit = e => {
+      // See note on key above
+      if (status && status.hasReset) {
         key += 1
-        submit(e)
-        setFieldValue('content', '')
+        setStatus({ hasReset: false })
       }
 
       return (
@@ -52,7 +52,12 @@ const NewEntry = props => (
             {...formProps}
           />
 
-          <Button onClick={handleSubmit} primary type="submit">
+          <Button
+            disabled={!isValid}
+            onClick={handleSubmit}
+            primary
+            type="submit"
+          >
             Send
           </Button>
         </React.Fragment>
