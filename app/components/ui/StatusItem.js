@@ -7,6 +7,7 @@ import { th } from '@pubsweet/ui-toolkit'
 import { getCurrentStatus } from '../../helpers/status'
 
 const StatusLabel = styled.span`
+  align-self: center;
   color: ${props => {
     if (props.decision) {
       const { accepted, rejected, revise } = props.decision
@@ -17,10 +18,8 @@ const StatusLabel = styled.span`
 
     return th('colorFurniture')
   }};
-
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
-  margin: 0 calc(${th('gridUnit')}) 0 0;
   text-transform: uppercase;
 `
 

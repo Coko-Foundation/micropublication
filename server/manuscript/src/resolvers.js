@@ -162,7 +162,7 @@ const resolvers = {
     async dashboardArticles(_, { currentUserId }, context) {
       const { connectors } = context
 
-      const articles = await Manuscript.query()
+      const articles = await Manuscript.query().orderBy('updated', 'desc')
       const currentUser = await User.find(currentUserId)
       const reviews = await Review.all()
       const teams = await Team.all()

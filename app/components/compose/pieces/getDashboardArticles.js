@@ -10,6 +10,7 @@ const GET_DASHBOARD_ARTICLES = gql`
   query GetDashboardArticles($currentUserId: ID!) {
     dashboardArticles(currentUserId: $currentUserId) {
       author {
+        created
         id
         status {
           decision {
@@ -33,12 +34,14 @@ const GET_DASHBOARD_ARTICLES = gql`
           }
         }
         title
+        updated
       }
       editor {
         assignedEditor {
           id
           username
         }
+        created
         id
         status {
           decision {
@@ -62,6 +65,7 @@ const GET_DASHBOARD_ARTICLES = gql`
           }
         }
         title
+        updated
       }
       isGlobal
       reviewer {
@@ -71,6 +75,7 @@ const GET_DASHBOARD_ARTICLES = gql`
           name
         }
         comments
+        created
         datatype
         funding
         geneExpression {
@@ -176,6 +181,7 @@ const GET_DASHBOARD_ARTICLES = gql`
         references
         reviewerStatus
         title
+        updated
       }
     }
   }

@@ -21,16 +21,20 @@ const typeDefs = `
   }
 
   type AuthorArticle {
+    created: String
     id: ID
     status: Status
     title: String
+    updated: String
   }
 
   type EditorArticle {
     assignedEditor: User
+    created: String
     id: ID
     status: Status
     title: String
+    updated: String
   }
 
   type HistoryEntry {

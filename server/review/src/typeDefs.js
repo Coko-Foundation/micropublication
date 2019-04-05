@@ -46,6 +46,7 @@ const typeDefs = `
     acknowledgements: String
     authors: [Author]
     comments: String
+    created: String
     datatype: String
     funding: String
     geneExpression: GeneExpression
@@ -57,6 +58,7 @@ const typeDefs = `
     references: String
     reviewerStatus: String
     title: String
+    updated: String
   }
 
   extend type DashboardArticles {
