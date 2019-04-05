@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.7.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.6.0...v0.7.0) (2019-04-05)
+
+
+### Bug Fixes
+
+* **editor panel:** fix chat messages not being registered ([3a89a1c](https://gitlab.coko.foundation/micropubs/wormbase/commit/3a89a1c))
+* **editor panel:** show external reviewer info in editor panel ([1f556f2](https://gitlab.coko.foundation/micropubs/wormbase/commit/1f556f2))
+
+
+### Features
+
+* **dashboard:** order articles by last updated ([9df9583](https://gitlab.coko.foundation/micropubs/wormbase/commit/9df9583))
+* **preview:** export to HTML ([9938046](https://gitlab.coko.foundation/micropubs/wormbase/commit/9938046))
+
+
+
 # [0.6.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.5.0...v0.6.0) (2019-03-22)
 
 
