@@ -4,6 +4,7 @@ import _, {
   cloneDeep,
   // cloneDeepWith,
   find,
+  isEmpty,
   // merge,
   mergeWith,
   keys,
@@ -458,14 +459,26 @@ const formValuesToData = values => {
     author.submittingAuthor = true
     data.authors.push(author)
 
-    data.authors = data.authors.map(item => {
-      const modAuthor = cloneDeep(item)
-      delete modAuthor.id
-      delete modAuthor.__typename
-      if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
-      if (!modAuthor.email) modAuthor.email = null
-      return modAuthor
-    })
+    data.authors = data.authors
+      .map(item => {
+        const modAuthor = cloneDeep(item)
+        delete modAuthor.id
+        delete modAuthor.__typename
+        if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
+        if (!modAuthor.email) modAuthor.email = null
+        return modAuthor
+      })
+      .filter(item => {
+        if (
+          isEmpty(item.name) &&
+          isEmpty(item.credit) &&
+          isEmpty(item.affiliations)
+        ) {
+          return false
+        }
+
+        return true
+      })
   }
 
   if (status) {

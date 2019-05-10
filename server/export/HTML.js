@@ -247,7 +247,7 @@ const validate = (manuscript, imageSrc) => {
 
   const ajv = new Ajv()
   const valid = ajv.validate(schema, manuscript)
-  // if (!valid) logger.error(`${errorText} ${ajv.errorsText()}`)
+  if (!valid) logger.error(`${errorText} ${ajv.errorsText()}`)
 
   return valid
 }

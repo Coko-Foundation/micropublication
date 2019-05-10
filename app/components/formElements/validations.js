@@ -93,17 +93,7 @@ const initial = {
         'Name is required for all authors',
         // eslint-disable-next-line func-names, prefer-arrow-callback
         function(val) {
-          if (val) return true
-
-          const { affiliations, credit } = this.parent
-
-          if (
-            (!affiliations || affiliations.length === 0) &&
-            isCreditEmpty(credit)
-          ) {
-            return true
-          }
-
+          if (val && val.length > 0) return true
           return false
         },
       ),
