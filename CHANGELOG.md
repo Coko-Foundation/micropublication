@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.8.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.7.1...v0.8.0) (2019-05-14)
+
+
+### Features
+
+* **submission form:** re-open form for revisions ([5bfe005](https://gitlab.coko.foundation/micropubs/wormbase/commit/5bfe005))
+
+
+
 ## [0.7.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.7.0...v0.7.1) (2019-05-10)
 
 
