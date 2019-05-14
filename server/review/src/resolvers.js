@@ -158,7 +158,14 @@ const resolvers = {
             status = 'pendingDecision'
           }
 
-          reviewer.push({ ...article, reviewerStatus: status })
+          // If article is under revision, do not show it
+          let showArticle = false
+          const isUnderRevision = article.status.decision.revise
+          if (!isUnderRevision) showArticle = true
+
+          if (showArticle) {
+            reviewer.push({ ...article, reviewerStatus: status })
+          }
         }
       })
       return reviewer

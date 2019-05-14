@@ -14,7 +14,11 @@ import SubmitForm from './form/SubmissionForm'
 import Loading from './Loading'
 import SubmissionForm from './SubmissionForm'
 import { ArticlePreview } from './ui'
-import { isEditableByAuthor, isFullSubmissionReady } from '../helpers/status'
+import {
+  isEditableByAuthor,
+  isFullSubmissionReady,
+  isUnderRevision,
+} from '../helpers/status'
 import { SubmissionSuccessModal } from '../ui'
 
 const SplitScreen = styled.div`
@@ -44,19 +48,21 @@ const Form = props => {
   const { article, showModal, update, upload } = props
 
   return (
-    <SubmitForm
-      article={article}
-      showModal={showModal}
-      update={update}
-      upload={upload}
-    >
-      {formProps => (
-        <div>
-          <h1>Submit your article</h1>
-          <SubmissionForm article={article} {...formProps} />
-        </div>
-      )}
-    </SubmitForm>
+    <Authorize object={article} operation="isAuthor">
+      <SubmitForm
+        article={article}
+        showModal={showModal}
+        update={update}
+        upload={upload}
+      >
+        {formProps => (
+          <div>
+            <h1>Submit your article</h1>
+            <SubmissionForm article={article} {...formProps} />
+          </div>
+        )}
+      </SubmitForm>
+    </Authorize>
   )
 }
 
@@ -67,6 +73,7 @@ const Submit = props => {
   const { status } = article
   const full = isFullSubmissionReady(status)
   const editableByAuthor = isEditableByAuthor(status)
+  const underRevision = isUnderRevision(status)
 
   /*
     if not full:
@@ -105,7 +112,7 @@ const Submit = props => {
 
         let display = null
 
-        if (!full) {
+        if (!full || (full && underRevision)) {
           if (editableByAuthor) {
             display = (
               <Authorize
@@ -129,7 +136,7 @@ const Submit = props => {
           }
         }
 
-        if (full) {
+        if (full && !underRevision) {
           display = (
             <Authorize
               object={article}

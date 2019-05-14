@@ -15,12 +15,22 @@ const cleanReviewStatus = {
   submitted: false,
 }
 
+const cleanScienceOfficerStatus = {
+  approved: null,
+  pending: false,
+}
+
 const isMember = (team, userId) => team && team.members.includes(userId)
 
 const isUserInGlobalTeams = (globalTeams, user) =>
   user.admin || globalTeams.some(team => isMember(team, user.id))
 
-// END TO DO
+const runRevisionActions = async manuscriptId => {
+  const manuscript = await Manuscript.query().findById(manuscriptId)
+  const status = clone(manuscript.status)
+  status.scienceOfficer = cleanScienceOfficerStatus
+  await manuscript.$query().patch({ status })
+}
 
 const manuscriptMetadataUpdate = async (_, { data, manuscriptId }, ctx) => {
   const { doi } = data
@@ -150,11 +160,21 @@ const resolvers = {
         } else if (update.status.decision.rejected) {
           notify('articleRejected', notifyContext)
         } else if (update.status.decision.revise) {
+          runRevisionActions(data.id)
           notify('articleRevision', notifyContext)
+        } else {
+          /*
+            Decision status went from defined to not defined.
+            An under revision manuscript has been resubmitted.
+            Reset the decision text as well.
+          */
+
+          await Manuscript.query()
+            .patch({ decisionLetter: null })
+            .where({ id: data.id })
         }
       }
 
-      // return update
       return updated
     },
   },

@@ -12,6 +12,7 @@ import {
   isDatatypeSelected,
   isFullSubmissionReady,
   isInitialSubmissionReady,
+  isUnderRevision,
 } from '../helpers/status'
 
 import { ArticlePreviewModal } from './ui'
@@ -94,6 +95,7 @@ const SubmissionForm = props => {
   const initialSubmissionState = !initial
   const dataTypeSelectionState = initial && !datatypeSelected
   const fullSubmissionState = initial && datatypeSelected && !full
+  const revisionState = isUnderRevision(status)
 
   return (
     <React.Fragment>
@@ -103,7 +105,7 @@ const SubmissionForm = props => {
         <DatatypeSelect article={article} values={values} {...props} />
       )}
 
-      {fullSubmissionState &&
+      {(fullSubmissionState || revisionState) &&
         values.dataType === 'geneExpression' && (
           <Authorize object={article} operation="isAuthor" unauthorized={null}>
             <GeneExpressionForm readOnly={readOnly} {...props} />
@@ -123,7 +125,7 @@ const SubmissionForm = props => {
         )}
       </Toggle>
 
-      {(initialSubmissionState || fullSubmissionState) &&
+      {(initialSubmissionState || fullSubmissionState || revisionState) &&
         isValid && (
           <Toggle intial={false}>
             {({ on, toggle }) => (

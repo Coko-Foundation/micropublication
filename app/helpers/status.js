@@ -124,7 +124,8 @@ const isDatatypeSelected = status => {
 
 const isEditableByAuthor = status =>
   isInitialSubmissionReady(status) === false ||
-  (isDatatypeSelected(status) && isFullSubmissionReady(status) === false)
+  (isDatatypeSelected(status) && isFullSubmissionReady(status) === false) ||
+  isUnderRevision(status)
 
 /*
   DECISION
@@ -168,6 +169,8 @@ const getDecision = status => {
 
   return truthy[0]
 }
+
+const isUnderRevision = status => getDecision(status) === 'revise'
 
 /*
   SCIENCE OFFICER APPROVAL
@@ -219,6 +222,7 @@ const updateSubmissionStatus = (status, newDatatype) => {
   const initial = isInitialSubmissionReady(newStatus)
   const datatype = isDatatypeSelected(newStatus)
   const full = isFullSubmissionReady(newStatus)
+  const underRevision = isUnderRevision(newStatus)
 
   if (!initial) return setInitialSubmissionReady(newStatus)
   if (initial && !datatype) {
@@ -228,6 +232,11 @@ const updateSubmissionStatus = (status, newDatatype) => {
     return setDatatypeSelected(newStatus)
   }
   if (datatype && !full) return setFullSubmissionReady(newStatus)
+
+  if (full && underRevision) {
+    newStatus.decision = cleanDecision
+    return newStatus
+  }
 
   throw new Error(
     'Cannot update submission status, as it has been fully submitted already',
@@ -256,6 +265,7 @@ export {
   isReviewerInvited,
   isReviewerSubmitted,
   isRevise,
+  isUnderRevision,
   setApproved,
   setAccepted,
   setDatatypeSelected,
