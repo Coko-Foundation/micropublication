@@ -46,22 +46,29 @@ const SplitScreen = styled.div`
 
 const Form = props => {
   const { article, showModal, update, upload } = props
+  const editableByAuthor = isEditableByAuthor(article.status)
+
+  const FormElement = (
+    <SubmitForm
+      article={article}
+      showModal={showModal}
+      update={update}
+      upload={upload}
+    >
+      {formProps => (
+        <div>
+          <h1>Submit your article</h1>
+          <SubmissionForm article={article} {...formProps} />
+        </div>
+      )}
+    </SubmitForm>
+  )
+
+  if (!editableByAuthor) return FormElement
 
   return (
     <Authorize object={article} operation="isAuthor">
-      <SubmitForm
-        article={article}
-        showModal={showModal}
-        update={update}
-        upload={upload}
-      >
-        {formProps => (
-          <div>
-            <h1>Submit your article</h1>
-            <SubmissionForm article={article} {...formProps} />
-          </div>
-        )}
-      </SubmitForm>
+      {FormElement}
     </Authorize>
   )
 }
