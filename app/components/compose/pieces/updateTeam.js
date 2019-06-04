@@ -6,12 +6,16 @@ import { Mutation } from 'react-apollo'
 import { GET_TEAMS } from './getTeams'
 import UPDATE_TEAM from '../../../mutations/updateTeam'
 import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
+import { GET_GLOBAL_TEAMS } from './getGlobalTeams'
 import { withCurrentUser } from '../../../userContext'
 
 const updateTeamMutation = ({ currentUser, render }) => {
   const refetch = [
     {
       query: GET_TEAMS,
+    },
+    {
+      query: GET_GLOBAL_TEAMS,
     },
     {
       query: GET_DASHBOARD_ARTICLES,

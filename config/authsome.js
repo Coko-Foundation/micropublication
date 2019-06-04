@@ -240,9 +240,9 @@ const permissions = {
       if (!isEqual(changed, ['members'])) return false
       const affectedIds = xor(current.members, update.members)
 
-      // Only global users can update the editor team members for an object
+      // Only global users can update the editor & SO team members for an object
       const global = isGlobal(user, context)
-      if (teamType === 'editor') return global
+      if (teamType === 'editor' || teamType === 'scienceOfficer') return global
 
       // Only editors can update the reviewer teams
       const editor = isEditor(user, context)

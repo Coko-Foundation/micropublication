@@ -30,12 +30,6 @@ const createManuscript = async (_, variables, ctx) => {
     status: newStatus,
   }).save()
 
-  const scienceOfficerTeams = await Team.findByField({
-    global: true,
-    teamType: 'scienceOfficers',
-  })
-  const scienceOfficerId = scienceOfficerTeams[0].members[0]
-
   // TO DO -- change objectType to manuscript
   // Create teams for manuscript
   const teams = [
@@ -50,7 +44,7 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'author',
     },
 
-    // Editor team with no one assigned yet
+    // Editor team
     {
       members: [],
       name: `editor-${manuscript.id}`,
@@ -61,9 +55,9 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'editor',
     },
 
-    // Science officer team with first (and only) SO pre-assigned
+    // Science officer team
     {
-      members: scienceOfficerId ? [scienceOfficerId] : [],
+      members: [],
       name: `science-officer-${manuscript.id}`,
       object: {
         objectId: manuscript.id,
@@ -72,7 +66,7 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'scienceOfficer',
     },
 
-    // Reviewer team with no one assigned yet
+    // Reviewer team
     {
       members: [],
       name: `reviewers-${manuscript.id}`,
@@ -83,7 +77,7 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'reviewers',
     },
 
-    // Invited reviewers team with no one assigned yet
+    // Invited reviewers team
     {
       members: [],
       name: `reviewers-invited-${manuscript.id}`,
@@ -94,7 +88,7 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'reviewersInvited',
     },
 
-    // Reviewers that accepted with no one assigned yet
+    // Reviewers that accepted
     {
       members: [],
       name: `reviewers-accepted-${manuscript.id}`,
@@ -105,7 +99,7 @@ const createManuscript = async (_, variables, ctx) => {
       teamType: 'reviewersAccepted',
     },
 
-    // Reviewers that rejected with no one assigned yet
+    // Reviewers that rejected
     {
       members: [],
       name: `reviewers-rejected-${manuscript.id}`,

@@ -7,6 +7,7 @@ import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import AssignEditor from '../dashboard/AssignEditor'
+import AssignScienceOfficer from '../dashboard/AssignScienceOfficer'
 import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
@@ -19,6 +20,10 @@ const EditorToolRow = styled.div`
 
 const ActionsWrapper = styled.div`
   flex-shrink: 0;
+`
+
+const Separator = styled.span`
+  width: calc(${th('gridUnit')} * 2);
 `
 
 const Actions = ({ articleId }) => (
@@ -39,6 +44,8 @@ const EditorSectionItem = props => {
 
       <EditorToolRow>
         <AssignEditor articleId={articleId} />
+        <Separator />
+        <AssignScienceOfficer articleId={articleId} />
       </EditorToolRow>
     </Wrapper>
   )

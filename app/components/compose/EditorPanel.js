@@ -7,6 +7,7 @@ import { get, union } from 'lodash'
 
 import {
   getArticleForEditor,
+  getGlobalTeams,
   getExternalTeamsForManuscript,
   getReviewsForArticle,
   getTeamsForArticle,
@@ -26,12 +27,19 @@ import {
 const mapper = {
   getArticleForEditor: props => getArticleForEditor(props),
   getExternalTeamsForManuscript: props => getExternalTeamsForManuscript(props),
+  getGlobalTeams,
   getReviewsForArticle: props => getReviewsForArticle(props),
   getTeamsForArticle: props => getTeamsForArticle(props),
   manuscriptMetadataUpdate,
   sendChatMutation,
   updateArticleForEditor,
 }
+
+const getAllScienceOfficers = globalTeams =>
+  globalTeams && globalTeams.find(t => t.teamType === 'scienceOfficers').members
+
+const getAllEditors = globalTeams =>
+  globalTeams && globalTeams.find(t => t.teamType === 'editors').members
 
 const mapProps = args => {
   const teams = get(args.getTeamsForArticle, 'data.teamsForArticle')
@@ -50,6 +58,20 @@ const mapProps = args => {
   const invitedReviewers = getTeamMembers('reviewersInvited')
   const acceptedReviewers = getTeamMembers('reviewersAccepted')
   const rejectedReviewers = getTeamMembers('reviewersRejected')
+
+  const allScienceOfficerIds =
+    args.getGlobalTeams.data.globalTeams &&
+    getAllScienceOfficers(args.getGlobalTeams.data.globalTeams).map(so => so.id)
+
+  const scienceOfficer = getScienceOfficer(
+    args.getTeamsForArticle.data.teamsForArticle,
+  )
+
+  const allEditorIds =
+    args.getGlobalTeams.data.globalTeams &&
+    getAllEditors(args.getGlobalTeams.data.globalTeams).map(e => e.id)
+
+  const editor = getEditor(args.getTeamsForArticle.data.teamsForArticle)
 
   const externalReviewersTeam = getExternalTeamMembers('externalReviewers')
   const externalReviewersInvited = getExternalTeamMembers(
@@ -70,7 +92,7 @@ const mapProps = args => {
 
   return {
     article: args.getArticleForEditor.data.manuscript,
-    editor: getEditor(args.getTeamsForArticle.data.teamsForArticle),
+    editor: editor && allEditorIds.includes(editor.id) ? editor : null,
     editorSuggestedReviewers: union(reviewersTeam, externalReviewersTeam),
     loading:
       args.getTeamsForArticle.loading ||
@@ -82,9 +104,10 @@ const mapProps = args => {
       rejected: rejectedCount,
     },
     reviews: get(args.getReviewsForArticle, 'data.reviewsForArticle'),
-    scienceOfficer: getScienceOfficer(
-      args.getTeamsForArticle.data.teamsForArticle,
-    ),
+    scienceOfficer:
+      scienceOfficer && allScienceOfficerIds.includes(scienceOfficer.id)
+        ? scienceOfficer
+        : null,
     sendChat: args.sendChatMutation.sendChat,
     updateArticle: args.updateArticleForEditor.updateArticle,
     updateMetadata:

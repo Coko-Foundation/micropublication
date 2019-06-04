@@ -12,6 +12,7 @@ const {
   createManuscript,
   sendChat,
 } = require('./manuscript/manuscript.resolver')
+const { cleanUpGlobalTeamMembership } = require('./team/team.resolver')
 
 const resolvers = {
   Query: {
@@ -20,6 +21,7 @@ const resolvers = {
   },
   Mutation: {
     addExternalReviewer,
+    cleanUpGlobalTeamMembership,
     createManuscript,
     inviteExternalReviewer,
     normalizeTeamMembership,

@@ -1,9 +1,17 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { Fragment } from 'react'
+import styled from 'styled-components'
+
+import { th } from '@pubsweet/ui-toolkit'
 
 import ComposedAssignEditor from '../compose/AssignEditor'
 import Select from '../ui/Select'
+
+const Label = styled.div`
+  align-self: center;
+  margin-right: ${th('gridUnit')};
+`
 
 const mapUserToSelect = user =>
   user && {
@@ -44,12 +52,15 @@ const AssignEditor = props => {
   }
 
   return (
-    <Select
-      isSearchable={false}
-      onChange={handleChange}
-      options={options}
-      value={value}
-    />
+    <Fragment>
+      <Label>Editor</Label>
+      <Select
+        isSearchable={false}
+        onChange={handleChange}
+        options={options}
+        value={value}
+      />
+    </Fragment>
   )
 }
 

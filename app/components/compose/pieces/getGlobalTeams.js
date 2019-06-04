@@ -9,4 +9,5 @@ const getGlobalTeamsQuery = ({ render }) => (
   <Query query={GET_GLOBAL_TEAMS}>{render}</Query>
 )
 
+export { GET_GLOBAL_TEAMS }
 export default getGlobalTeamsQuery

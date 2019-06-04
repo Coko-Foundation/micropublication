@@ -5,6 +5,7 @@ import { Query, Mutation } from 'react-apollo'
 import styled from 'styled-components'
 import { Form, Formik } from 'formik'
 import { keys, sortBy } from 'lodash'
+import gql from 'graphql-tag'
 
 import { Button, H2, H4 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -15,6 +16,12 @@ import { GET_TEAMS } from './compose/pieces/getTeams'
 import GET_USERS from '../queries/getUsers'
 
 import Loading from './Loading'
+
+const CLEAN_UP_GLOBAL_TEAM_MEMBERSHIP = gql`
+  mutation CleanUpGlobalTeamMembership {
+    cleanUpGlobalTeamMembership
+  }
+`
 
 const TeamHeadingWrapper = styled(H4)`
   font-size: ${th('fontSizeHeading4')};
@@ -136,7 +143,7 @@ class TeamManager extends React.Component {
   }
 
   handleSubmit = (formValues, formikBag) => {
-    const { updateTeam, teams } = this.props
+    const { cleanUp, updateTeam, teams } = this.props
 
     const data = keys(formValues).map(teamType => ({
       id: teams.find(t => t.teamType === teamType).id,
@@ -158,6 +165,7 @@ class TeamManager extends React.Component {
     Promise.all(promises).then(res => {
       this.showRibbon()
       formikBag.resetForm(formValues)
+      cleanUp()
     })
   }
 
@@ -216,20 +224,25 @@ class TeamManager extends React.Component {
 export default () => (
   <Mutation mutation={UPDATE_TEAM} refetchQueries={[{ query: GET_TEAMS }]}>
     {updateTeam => (
-      <Query query={GET_TEAMS}>
-        {({ data: { teams }, loading }) => (
-          <Query query={GET_USERS}>
-            {({ data: { users } }) => (
-              <TeamManager
-                loading={loading}
-                teams={teams}
-                updateTeam={updateTeam}
-                users={users}
-              />
+      <Mutation mutation={CLEAN_UP_GLOBAL_TEAM_MEMBERSHIP}>
+        {cleanUp => (
+          <Query query={GET_TEAMS}>
+            {({ data: { teams }, loading }) => (
+              <Query query={GET_USERS}>
+                {({ data: { users } }) => (
+                  <TeamManager
+                    cleanUp={cleanUp}
+                    loading={loading}
+                    teams={teams}
+                    updateTeam={updateTeam}
+                    users={users}
+                  />
+                )}
+              </Query>
             )}
           </Query>
         )}
-      </Query>
+      </Mutation>
     )}
   </Mutation>
 )

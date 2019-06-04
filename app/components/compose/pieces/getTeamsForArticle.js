@@ -28,4 +28,5 @@ const getTeamsForArticleQuery = props => {
   )
 }
 
+export { GET_TEAMS_FOR_ARTICLE }
 export default getTeamsForArticleQuery
