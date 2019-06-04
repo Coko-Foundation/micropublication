@@ -94,6 +94,12 @@ const initial = {
         // eslint-disable-next-line func-names, prefer-arrow-callback
         function(val) {
           if (val && val.length > 0) return true
+
+          const { affiliations, credit } = this.parent
+          if (isStringFieldEmpty(affiliations) && isCreditEmpty(credit)) {
+            return true
+          }
+
           return false
         },
       ),
