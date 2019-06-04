@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.9.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.8.1...v0.9.0) (2019-06-04)
+
+
+### Bug Fixes
+
+* **submission form:** fix coauthor error when all fields are empty ([a306154](https://gitlab.coko.foundation/micropubs/wormbase/commit/a306154))
+
+
+### Features
+
+* **dashboard:** add ability to assign science officer to manuscript ([9a7aab6](https://gitlab.coko.foundation/micropubs/wormbase/commit/9a7aab6))
+
+
+
 ## [0.8.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.8.0...v0.8.1) (2019-05-14)
 
 
