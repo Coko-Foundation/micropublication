@@ -43,7 +43,10 @@ const mapProps = args => {
 
   return {
     allEditors: getAllEditors(args.getGlobalTeams.data.globalTeams),
-    editor: editor && allEditorIds.includes(editor.id) ? editor : null,
+    editor:
+      editor && allEditorIds && allEditorIds.includes(editor.id)
+        ? editor
+        : null,
     editorTeamId: editorTeamForArticle && editorTeamForArticle.id,
     loading: args.getGlobalTeams.loading || args.getTeams.loading,
     updateCurrentlyWith: args.updateCurrentlyWith.updateCurrentlyWith,

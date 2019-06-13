@@ -92,7 +92,10 @@ const mapProps = args => {
 
   return {
     article: args.getArticleForEditor.data.manuscript,
-    editor: editor && allEditorIds.includes(editor.id) ? editor : null,
+    editor:
+      editor && allEditorIds && allEditorIds.includes(editor.id)
+        ? editor
+        : null,
     editorSuggestedReviewers: union(reviewersTeam, externalReviewersTeam),
     loading:
       args.getTeamsForArticle.loading ||
@@ -105,7 +108,9 @@ const mapProps = args => {
     },
     reviews: get(args.getReviewsForArticle, 'data.reviewsForArticle'),
     scienceOfficer:
-      scienceOfficer && allScienceOfficerIds.includes(scienceOfficer.id)
+      scienceOfficer &&
+      allScienceOfficerIds &&
+      allScienceOfficerIds.includes(scienceOfficer.id)
         ? scienceOfficer
         : null,
     sendChat: args.sendChatMutation.sendChat,
