@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.9.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.9.0...v0.9.1) (2019-06-19)
+
+
+### Bug Fixes
+
+* **editor panel:** fix blank screen when loading editor panel ([0ccd74e](https://gitlab.coko.foundation/micropubs/wormbase/commit/0ccd74e))
+
+
+
 # [0.9.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.8.1...v0.9.0) (2019-06-04)
 
 
