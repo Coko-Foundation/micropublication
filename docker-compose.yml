@@ -1,11 +1,24 @@
-version: "3"
+version: '3'
 
 services:
+  app:
+    build:
+      context: .
+    ports:
+      - ${PORT:-3000}:3000
+    depends_on:
+      - db
+    volumes:
+      - .:/usr/src/app
+      - node_modules:/usr/src/app/node_modules
   db:
     image: postgres:10-alpine
     ports:
-      - ${DB_PORT:-5480}:5432
+      - ${DB_PORT:-5432}:5432
     environment:
       - POSTGRES_DB=${DB_NAME:-wb}
       - POSTGRES_USER=${DB_USER:-dev}
       - POSTGRES_PASSWORD=${DB_PASSWORD:-pass}
+
+volumes:
+  node_modules:

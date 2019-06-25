@@ -30,8 +30,9 @@ module.exports = {
   'pubsweet-server': {
     db: {
       database: 'wb',
+      host: 'db',
       password: 'pass',
-      port: 5480,
+      port: 5432,
       user: 'dev',
     },
     host: 'http://localhost',

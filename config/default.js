@@ -3,6 +3,8 @@ const path = require('path')
 const winston = require('winston')
 const mailgun = require('nodemailer-mailgun-transport')
 
+const dbManager = require('@pubsweet/db-manager')
+
 const components = require('./components.json')
 
 const mailTransport = mailgun({
@@ -36,6 +38,7 @@ module.exports = {
       },
     },
   },
+  dbManager,
   detectionMethodCorrelations: {
     antibody: ['antibodyUsed'],
     existingTransgene: ['transgeneUsed'],
