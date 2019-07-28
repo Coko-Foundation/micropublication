@@ -10,6 +10,7 @@ const {
 } = require('./externalTeam/externalTeam.resolver')
 const {
   createManuscript,
+  saveSubmissionForm,
   sendChat,
 } = require('./manuscript/manuscript.resolver')
 const { cleanUpGlobalTeamMembership } = require('./team/team.resolver')
@@ -25,6 +26,7 @@ const resolvers = {
     createManuscript,
     inviteExternalReviewer,
     normalizeTeamMembership,
+    saveSubmissionForm,
     sendChat,
   },
   ExternalTeam,

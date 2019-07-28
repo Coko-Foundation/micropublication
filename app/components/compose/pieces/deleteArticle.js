@@ -14,12 +14,12 @@ const DELETE_ARTICLE = gql`
 `
 
 const DeleteArticleMutation = props => {
-  const { currentUser, render } = props
+  const { render } = props
 
   const refetch = [
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables: { currentUserId: currentUser.id },
+      // variables: { currentUserId: currentUser.id },
     },
   ]
 
@@ -32,4 +32,5 @@ const DeleteArticleMutation = props => {
   )
 }
 
+// TODO -- withCurrentUser not needed
 export default withCurrentUser(DeleteArticleMutation)

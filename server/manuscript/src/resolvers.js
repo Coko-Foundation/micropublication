@@ -179,11 +179,11 @@ const resolvers = {
     },
   },
   Query: {
-    async dashboardArticles(_, { currentUserId }, context) {
-      const { connectors } = context
+    async dashboardArticles(_, __, context) {
+      const { connectors, user: userId } = context
 
       const articles = await Manuscript.query().orderBy('updated', 'desc')
-      const currentUser = await User.find(currentUserId)
+      const currentUser = await User.find(userId)
       const reviews = await Review.all()
       const teams = await Team.all()
 
@@ -235,7 +235,7 @@ const resolvers = {
         // User is author of article
         const authorTeam = articleTeams.find(t => t.teamType === 'author')
 
-        if (isMember(authorTeam, currentUserId)) {
+        if (isMember(authorTeam, userId)) {
           data.author.push({ ...articleCopy })
         }
 

@@ -15,7 +15,7 @@ const ADD_EXTERNAL_REVIEWER = gql`
 `
 
 const AddExternalReviewerMutation = props => {
-  const { articleId, currentUser, render } = props
+  const { articleId, render } = props
 
   const refetchQueries = [
     {
@@ -24,7 +24,7 @@ const AddExternalReviewerMutation = props => {
     },
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables: { currentUserId: currentUser.id },
+      // variables: { currentUserId: currentUser.id },
     },
   ]
 
@@ -37,4 +37,5 @@ const AddExternalReviewerMutation = props => {
   )
 }
 
+// TO DO -- withCurrentUser not needed
 export default withCurrentUser(AddExternalReviewerMutation)

@@ -3,6 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { Toggle } from 'react-powerplug'
+import { debounce, isEqual, omit } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
 import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
@@ -20,6 +21,7 @@ import {
   isUnderRevision,
 } from '../helpers/status'
 import { SubmissionSuccessModal } from '../ui'
+import { formValuesToData } from './formElements/helpers'
 
 const SplitScreen = styled.div`
   display: flex;
@@ -44,11 +46,54 @@ const SplitScreen = styled.div`
   }
 `
 
-const Form = props => {
-  const { article, showModal, update, upload } = props
-  const editableByAuthor = isEditableByAuthor(article.status)
+class AutoSave extends React.Component {
+  // state = {
+  //   isSaving: false,
+  //   lastSaved: null,
+  //   saveError: null,
+  // }
 
-  const FormElement = (
+  componentWillReceiveProps(nextProps, nextContext) {
+    if (!isEqual(nextProps.values, this.props.values)) {
+      // Make sure updates are not sent when the datatype is changed by the editor
+      if (isEqual(nextProps.values.dataType, this.props.values.dataType)) {
+        this.save()
+      }
+    }
+  }
+
+  save = debounce(() => {
+    const { values } = this.props
+
+    const toOmit = ['dataType', 'decisionLetter', 'status']
+    if (!(values.image.name && values.image.url)) toOmit.push('image')
+    const vals = omit(formValuesToData(values), toOmit)
+
+    Promise.resolve(this.props.onSave(vals))
+      .then(a => {
+        // this.setState({
+        //   isSaving: false,
+        //   lastSaved: new Date(),
+        // })
+      })
+      .catch(e => {
+        // this.setState({
+        //   isSaving: false,
+        //   saveError: e,
+        // })
+      })
+  }, 500)
+
+  render() {
+    // return this.props.render(this.state)
+    return null
+  }
+}
+
+const FormElement = props => {
+  const { article, showModal, update, upload, saveForm } = props
+
+  return (
     <SubmitForm
       article={article}
       showModal={showModal}
@@ -58,23 +103,44 @@ const Form = props => {
       {formProps => (
         <div>
           <h1>Submit your article</h1>
-          <SubmissionForm article={article} {...formProps} />
+          <SubmissionForm article={article} upload={upload} {...formProps} />
+          <AutoSave onSave={saveForm} values={formProps.values} />
         </div>
       )}
     </SubmitForm>
   )
+}
 
-  if (!editableByAuthor) return FormElement
+const Form = props => {
+  const { article, saveForm, showModal, update, upload } = props
+  const editableByAuthor = isEditableByAuthor(article.status)
+
+  if (!editableByAuthor)
+    return (
+      <FormElement
+        article={article}
+        saveForm={saveForm}
+        showModal={showModal}
+        update={update}
+        upload={upload}
+      />
+    )
 
   return (
     <Authorize object={article} operation="isAuthor">
-      {FormElement}
+      <FormElement
+        article={article}
+        saveForm={saveForm}
+        showModal={showModal}
+        update={update}
+        upload={upload}
+      />
     </Authorize>
   )
 }
 
 const Submit = props => {
-  const { article, exportManuscript, loading, update, upload } = props
+  const { article, exportManuscript, loading, saveForm, update, upload } = props
 
   if (loading) return <Loading />
   const { status } = article
@@ -104,6 +170,7 @@ const Submit = props => {
         const form = (
           <Form
             article={article}
+            saveForm={saveForm}
             showModal={toggle}
             update={update}
             upload={upload}

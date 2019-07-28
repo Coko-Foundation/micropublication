@@ -77,7 +77,7 @@ const Error = styled.span`
 
 const TextFieldGroup = props => {
   const handleAdd = () => {
-    const { authors, maxItems, name, setValues, values } = props
+    const { authors, handleChange, maxItems, name, setValues, values } = props
     let data = get(values, name)
     // console.log('data', data)
 
@@ -89,20 +89,24 @@ const TextFieldGroup = props => {
       id: uuid(),
       name: '',
     }
-    if (authors) newItem.credit = ''
+    if (authors) {
+      newItem.credit = ['']
+      newItem.affiliations = ''
+    }
 
     const newValues = data.push(newItem)
     // console.log(newValues, data)
     setValues(values, name, newValues)
+    handleChange(name)
   }
 
-  const handleRemove = id => {
-    const { name, setValues, values } = props
+  const handleRemove = async id => {
+    const { name, setFieldValue, values } = props
     const data = get(values, name)
-
     const changed = data.filter(val => val.id !== id)
-    const newValues = set(values, name, changed)
-    setValues(newValues)
+
+    setFieldValue(name, changed)
+    handleChange(name)
   }
 
   const {
@@ -113,13 +117,21 @@ const TextFieldGroup = props => {
     placeholder,
     readOnly,
     required,
+    setFieldValue,
     values,
   } = props
 
   let data = get(values, name)
   if (!data || data.length === 0) {
     data = [{ name: '' }]
-    if (authors) data[0].credit = ''
+    if (authors) {
+      data[0].credit = ['']
+      data[0].affiliations = ''
+    }
+
+    setFieldValue(name, data)
+    handleChange(name)
+    set(values, name, data)
   }
 
   const error = get(props.errors, name)
@@ -155,6 +167,7 @@ const TextFieldGroup = props => {
         data.map((item, i) => {
           const itemName = authors ? `${name}[${i}]` : `${name}[${i}].name`
           const itemValue = authors ? data[i] : data[i].name
+          if (!data[i].id) data[i].id = uuid()
           const itemId = data[i].id
 
           return (

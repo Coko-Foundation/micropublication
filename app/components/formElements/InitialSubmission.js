@@ -37,7 +37,7 @@ const disclaimerDescription = (
 )
 
 const InitialSubmission = props => {
-  const { errors, handleChange, setFieldValue, values } = props
+  const { errors, handleChange, setFieldValue, values, upload } = props
 
   return (
     <React.Fragment>
@@ -119,7 +119,7 @@ const InitialSubmission = props => {
         {...props}
       />
 
-      <Image label="Image" name="image" required {...props} />
+      <Image label="Image" name="image" required upload={upload} {...props} />
 
       <TextEditor
         bold

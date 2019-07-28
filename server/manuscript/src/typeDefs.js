@@ -1,6 +1,6 @@
 const typeDefs = `
   extend type Query {
-    dashboardArticles(currentUserId: ID!): DashboardArticles
+    dashboardArticles: DashboardArticles
     globalTeams: [Team]
     manuscript(id: ID!): Manuscript!
     manuscripts: [Manuscript]!

@@ -54,6 +54,7 @@ class DropArea extends React.Component {
 
     this.state = {
       file,
+      uploading: false,
     }
   }
 
@@ -64,36 +65,40 @@ class DropArea extends React.Component {
 
   handleDrop = fileList => {
     const file = fileList[0]
-    const { name, setFieldValue } = this.props
+    const { name, setFieldValue, upload } = this.props
 
-    // console.log(file)
-    // console.log('event', e)
     this.setState({
       file,
+      uploading: true,
     })
 
-    // console.log(this.props)
-    // this.props.handleChange()
+    upload(file)
+      .then(res => {
+        this.setState({
+          uploading: false,
+        })
 
-    setFieldValue(name, {
-      file,
-      url: file.preview,
-    })
+        setFieldValue(name, {
+          name: file.name,
+          url: res.data.upload.url,
+        })
+      })
+      .catch(e => {
+        this.setState({
+          uploading: false,
+        })
+      })
   }
 
   render() {
     const { readOnly } = this.props
-    const { file } = this.state
+    const { file, uploading } = this.state
 
     return (
       <div>
+        {uploading && <div>Uploading...</div>}
         {!readOnly && (
-          <StyledDropzone
-            accept="image/*"
-            // onClick={this.handleClick}
-            onDrop={this.handleDrop}
-            style={{}}
-          >
+          <StyledDropzone accept="image/*" onDrop={this.handleDrop} style={{}}>
             <p>
               Drop an image here {file && 'to replace current'} <br /> or click
               to select

@@ -33,14 +33,20 @@ const SubmissionForm = props => {
       }
     }
 
+    /* 
+      TO DO:
+      Remove this if / else.
+      Files are now uploaded immediately, so this should never be needed.
+    */
     if (get(formValues, 'image.url') === get(article, 'image.url')) {
       // eslint-disable-next-line no-param-reassign
       delete formValues.image
       submit()
     } else {
-      upload({
-        variables: { file: formValues.image.file },
-      }).then(res => {
+      // upload({
+      //   variables: { file: formValues.image.file },
+      // })
+      upload(formValues.image.file).then(res => {
         // const imageName = formValues.image.file.name
         const imageName = formValues.image.name
 
@@ -59,7 +65,7 @@ const SubmissionForm = props => {
 
   return (
     <Form
-      enableReinitialize
+      // enableReinitialize // breaks autosave
       initialValues={initialValues}
       isInitialValid={isInitialValid}
       onSubmit={handleSubmit}

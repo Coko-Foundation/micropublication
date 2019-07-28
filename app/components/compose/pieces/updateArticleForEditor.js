@@ -8,7 +8,7 @@ import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
 import UPDATE_MANUSCRIPT_FOR_EDITOR from '../../../mutations/updateManuscriptForEditor'
 import { withCurrentUser } from '../../../userContext'
 
-const updateArticleForEditorMutation = ({ articleId, currentUser, render }) => (
+const updateArticleForEditorMutation = ({ articleId, render }) => (
   <Mutation
     mutation={UPDATE_MANUSCRIPT_FOR_EDITOR}
     refetchQueries={[
@@ -18,7 +18,7 @@ const updateArticleForEditorMutation = ({ articleId, currentUser, render }) => (
       },
       {
         query: GET_DASHBOARD_ARTICLES,
-        variables: { currentUserId: currentUser.id },
+        // variables: { currentUserId: currentUser.id },
       },
     ]}
   >
@@ -31,4 +31,5 @@ const updateArticleForEditorMutation = ({ articleId, currentUser, render }) => (
   </Mutation>
 )
 
+// TO DO -- withCurrentUser not needed
 export default withCurrentUser(updateArticleForEditorMutation)

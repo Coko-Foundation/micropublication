@@ -27,9 +27,9 @@ const UpdateReviewMutation = props => {
     },
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables: {
-        currentUserId: currentUser.id,
-      },
+      // variables: {
+      //   currentUserId: currentUser.id,
+      // },
     },
   ]
 

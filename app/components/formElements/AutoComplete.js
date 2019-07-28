@@ -77,6 +77,12 @@ class AutoComplete extends React.Component {
   //   if (setTouched) setTouched()
   // }
 
+  componentWillReceiveProps(nextProps) {
+    this.setState({
+      value: nextProps.value,
+    })
+  }
+
   onChange = (event, { newValue, method }) => {
     if (this.props.onChange) this.props.onChange(event)
     this.setState({ value: newValue })

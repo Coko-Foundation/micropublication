@@ -31,7 +31,7 @@ const HandleInvitationMutation = props => {
   const refetch = [
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables,
+      // variables,
     },
   ]
 

@@ -3,7 +3,27 @@ input SendChatInput {
   manuscriptId: ID!
 }
 
+input SaveSubmissionFormInput {
+  acknowledgements: String
+  authors: [AuthorInput]
+  comments: String
+  decisionLetter: String
+  disclaimer: Boolean
+  funding: String
+  geneExpression: GeneExpressionInput
+  id: ID!
+  image: FileInput
+  imageCaption: String
+  laboratory: WBItemInput
+  methods: String
+  patternDescription: String
+  references: String
+  suggestedReviewer: WBPersonInput
+  title: String
+}
+
 extend type Mutation {
   createManuscript: ID!
+  saveSubmissionForm(input: SaveSubmissionFormInput!): ID!
   sendChat(input: SendChatInput!): ID!
 }

@@ -1,4 +1,5 @@
 const clone = require('lodash/clone')
+const merge = require('lodash/merge')
 
 const { Team } = require('pubsweet-server')
 
@@ -142,6 +143,22 @@ const createManuscript = async (_, variables, ctx) => {
   return manuscript.id
 }
 
+const saveSubmissionForm = async (_, { input }, ctx) => {
+  // console.log('input', input)
+
+  const manuscript = await ctx.connectors.Manuscript.fetchOne(input.id, ctx)
+  const update = merge({}, manuscript, input)
+  update.authors = input.authors
+  update.geneExpression.transgeneUsed = input.geneExpression.transgeneUsed
+  update.geneExpression.dnaSequence = input.geneExpression.dnaSequence
+
+  // console.log('update', update)
+
+  const updated = await ctx.connectors.Manuscript.update(input.id, update, ctx)
+
+  return updated.id
+}
+
 /* NOTE: No auth on this resolver */
 const sendChat = async (_, variables, context) => {
   const { input } = variables
@@ -176,5 +193,6 @@ const sendChat = async (_, variables, context) => {
 
 module.exports = {
   createManuscript,
+  saveSubmissionForm,
   sendChat,
 }

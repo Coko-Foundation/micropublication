@@ -9,7 +9,7 @@ import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
 import { GET_GLOBAL_TEAMS } from './getGlobalTeams'
 import { withCurrentUser } from '../../../userContext'
 
-const updateTeamMutation = ({ currentUser, render }) => {
+const updateTeamMutation = ({ render }) => {
   const refetch = [
     {
       query: GET_TEAMS,
@@ -19,7 +19,7 @@ const updateTeamMutation = ({ currentUser, render }) => {
     },
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables: { currentUserId: currentUser.id },
+      // variables: { currentUserId: currentUser.id },
     },
   ]
 
@@ -32,4 +32,5 @@ const updateTeamMutation = ({ currentUser, render }) => {
   )
 }
 
+// TO DO -- withCurrentUser not needed
 export default withCurrentUser(updateTeamMutation)

@@ -9,7 +9,7 @@ import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
 import { withCurrentUser } from '../../../userContext'
 
 const UpdateArticle = props => {
-  const { articleId, currentUser, render } = props
+  const { articleId, render } = props
 
   const refetch = [
     {
@@ -18,7 +18,7 @@ const UpdateArticle = props => {
     },
     {
       query: GET_DASHBOARD_ARTICLES,
-      variables: { currentUserId: currentUser.id },
+      // variables: { currentUserId: currentUser.id },
     },
   ]
 
@@ -31,4 +31,5 @@ const UpdateArticle = props => {
   )
 }
 
+// TO DO -- withCurrentUser not needed
 export default withCurrentUser(UpdateArticle)

@@ -19,7 +19,7 @@ import { GET_DASHBOARD_ARTICLES } from './compose/pieces/getDashboardArticles'
 import { CURRENT_USER } from './Private'
 
 const SubmitButton = props => {
-  const { client, createManuscript, currentUser, history } = props
+  const { client, createManuscript, history } = props
 
   const onClick = () => {
     createManuscript().then(res => {
@@ -37,7 +37,7 @@ const SubmitButton = props => {
           client.query({
             fetchPolicy: 'network-only',
             query: GET_DASHBOARD_ARTICLES,
-            variables: { currentUserId: currentUser.id },
+            // variables: { currentUserId: currentUser.id },
           })
 
           history.push(`/article/${manuscriptId}`)

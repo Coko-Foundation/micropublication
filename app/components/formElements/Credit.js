@@ -79,9 +79,9 @@ const Credit = props => {
     values,
   } = props
 
-  const currentValues =
-    values &&
-    values.map(value => options.find(option => option.value === value))
+  const currentValues = values
+    ? values.map(value => options.find(option => option.value === value))
+    : []
 
   const handleChange = newValues => {
     const data = newValues.map(item => item.value)

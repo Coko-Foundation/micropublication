@@ -7,8 +7,8 @@ import gql from 'graphql-tag'
 import { withCurrentUser } from '../../../userContext'
 
 const GET_DASHBOARD_ARTICLES = gql`
-  query GetDashboardArticles($currentUserId: ID!) {
-    dashboardArticles(currentUserId: $currentUserId) {
+  query GetDashboardArticles {
+    dashboardArticles {
       author {
         created
         id

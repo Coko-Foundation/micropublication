@@ -5,6 +5,7 @@ import _, {
   // cloneDeepWith,
   find,
   isEmpty,
+  isEqual,
   // merge,
   mergeWith,
   keys,
@@ -15,7 +16,7 @@ import _, {
   union,
 } from 'lodash'
 
-let defaultFormValues = {
+const defaultFormValues = {
   acknowledgements: '',
   author: {
     affiliations: '',
@@ -192,196 +193,196 @@ let defaultFormValues = {
   title: '',
 }
 
-if (process.env.NODE_ENV === 'development') {
-  defaultFormValues = {
-    acknowledgements: '',
-    author: {
-      affiliations: 'University of Chicago.',
-      credit: ['software'],
-      email: 'john@john.com',
-      name: 'John A Bryden',
-      WBId: 'WBPerson6903',
-    },
-    coAuthors: [
-      {
-        affiliations: 'University of Minnesota',
-        credit: ['formalAnalysis'],
-        id: uuid(),
-        name: 'Yanna Cen',
-        WBId: 'WBPerson18694',
-      },
-      {
-        affiliations: 'University of Chicago',
-        credit: ['dataCuration'],
-        id: uuid(),
-        name: 'Alec Barret',
-        WBId: 'WBPerson15466',
-      },
-    ],
-    comments: '<p>some comments here</p>',
-    disclaimer: true,
-    funding: 'blah',
-    geneExpression: {
-      antibodyUsed: 'an antibody',
-      backboneVector: {
-        name: '',
-        WBId: '',
-      },
-      coinjected: '',
-      constructComments: '',
-      constructionDetails: '',
-      detectionMethod: 'antibody',
-      dnaSequence: [
-        {
-          id: uuid(),
-          name: '',
-          WBId: '',
-        },
-      ],
-      expressionPattern: {
-        name: 'some expression',
-        WBId: '1',
-      },
-      fusionType: {
-        name: '',
-        WBId: '',
-      },
-      genotype: '',
-      injectionConcentration: '',
-      inSituDetails: '',
-      integratedBy: {
-        name: '',
-        WBId: '',
-      },
-      observeExpression: {
-        certainly: [
-          {
-            certainly: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            during: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            id: uuid(),
-            subcellularLocalization: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-          },
-        ],
-        not: [
-          {
-            during: {
-              id: uuid(),
-              name: 'soma',
-              WBId: '67',
-            },
-            id: uuid(),
-            not: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            subcellularLocalization: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-          },
-        ],
-        partially: [
-          {
-            during: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            id: uuid(),
-            partially: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            subcellularLocalization: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-          },
-        ],
-        possibly: [
-          {
-            during: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            id: uuid(),
-            possibly: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-            subcellularLocalization: {
-              id: uuid(),
-              name: '',
-              WBId: '',
-            },
-          },
-        ],
-      },
-      reporter: {
-        name: '',
-        WBId: '',
-      },
-      species: {
-        name: 'Caenorhabditis brenneri',
-        WBId: 'Caenorhabditis brenneri',
-      },
-      strain: '',
-      transgeneName: '',
-      transgeneUsed: [
-        {
-          id: uuid(),
-          name: 'Some',
-          WBId: '',
-        },
-        {
-          id: uuid(),
-          name: 'Some',
-          WBId: '',
-        },
-      ],
-      utr: {
-        name: '',
-        WBId: '',
-      },
-      variation: {
-        name: '',
-        WBId: '',
-      },
-    },
-    image: {},
-    imageCaption: '<p>fdsfsd</p>',
-    laboratory: {
-      name: 'Jean-Claude Labbe',
-      WBId: 'UM',
-    },
-    methods: '<p>Yello</p>',
-    patternDescription: '<p>Hello there</p>',
-    references: '<p>fdsfdsfsd</p>',
-    suggestedReviewer: {
-      name: 'John C Cooper',
-      WBId: 'lklajfldjsf',
-    },
-    title: '<p>titlez <em>mymy</em> <strong>here</strong><sup>there</sup></p>',
-  }
-}
+// if (process.env.NODE_ENV === 'development') {
+//   defaultFormValues = {
+//     acknowledgements: '',
+//     author: {
+//       affiliations: 'University of Chicago.',
+//       credit: ['software'],
+//       email: 'john@john.com',
+//       name: 'John A Bryden',
+//       WBId: 'WBPerson6903',
+//     },
+//     coAuthors: [
+//       {
+//         affiliations: 'University of Minnesota',
+//         credit: ['formalAnalysis'],
+//         id: uuid(),
+//         name: 'Yanna Cen',
+//         WBId: 'WBPerson18694',
+//       },
+//       {
+//         affiliations: 'University of Chicago',
+//         credit: ['dataCuration'],
+//         id: uuid(),
+//         name: 'Alec Barret',
+//         WBId: 'WBPerson15466',
+//       },
+//     ],
+//     comments: '<p>some comments here</p>',
+//     disclaimer: true,
+//     funding: 'blah',
+//     geneExpression: {
+//       antibodyUsed: 'an antibody',
+//       backboneVector: {
+//         name: '',
+//         WBId: '',
+//       },
+//       coinjected: '',
+//       constructComments: '',
+//       constructionDetails: '',
+//       detectionMethod: 'antibody',
+//       dnaSequence: [
+//         {
+//           id: uuid(),
+//           name: '',
+//           WBId: '',
+//         },
+//       ],
+//       expressionPattern: {
+//         name: 'some expression',
+//         WBId: '1',
+//       },
+//       fusionType: {
+//         name: '',
+//         WBId: '',
+//       },
+//       genotype: '',
+//       injectionConcentration: '',
+//       inSituDetails: '',
+//       integratedBy: {
+//         name: '',
+//         WBId: '',
+//       },
+//       observeExpression: {
+//         certainly: [
+//           {
+//             certainly: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             during: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             id: uuid(),
+//             subcellularLocalization: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//           },
+//         ],
+//         not: [
+//           {
+//             during: {
+//               id: uuid(),
+//               name: 'soma',
+//               WBId: '67',
+//             },
+//             id: uuid(),
+//             not: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             subcellularLocalization: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//           },
+//         ],
+//         partially: [
+//           {
+//             during: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             id: uuid(),
+//             partially: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             subcellularLocalization: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//           },
+//         ],
+//         possibly: [
+//           {
+//             during: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             id: uuid(),
+//             possibly: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//             subcellularLocalization: {
+//               id: uuid(),
+//               name: '',
+//               WBId: '',
+//             },
+//           },
+//         ],
+//       },
+//       reporter: {
+//         name: '',
+//         WBId: '',
+//       },
+//       species: {
+//         name: 'Caenorhabditis brenneri',
+//         WBId: 'Caenorhabditis brenneri',
+//       },
+//       strain: '',
+//       transgeneName: '',
+//       transgeneUsed: [
+//         {
+//           id: uuid(),
+//           name: 'Some',
+//           WBId: '',
+//         },
+//         {
+//           id: uuid(),
+//           name: 'Some',
+//           WBId: '',
+//         },
+//       ],
+//       utr: {
+//         name: '',
+//         WBId: '',
+//       },
+//       variation: {
+//         name: '',
+//         WBId: '',
+//       },
+//     },
+//     image: {},
+//     imageCaption: '<p>fdsfsd</p>',
+//     laboratory: {
+//       name: 'Jean-Claude Labbe',
+//       WBId: 'UM',
+//     },
+//     methods: '<p>Yello</p>',
+//     patternDescription: '<p>Hello there</p>',
+//     references: '<p>fdsfdsfsd</p>',
+//     suggestedReviewer: {
+//       name: 'John C Cooper',
+//       WBId: 'lklajfldjsf',
+//     },
+//     title: '<p>titlez <em>mymy</em> <strong>here</strong><sup>there</sup></p>',
+//   }
+// }
 
 const dataToFormValues = data => {
   const defaultValues = cloneDeep(defaultFormValues)
@@ -471,8 +472,9 @@ const formValuesToData = values => {
       .filter(item => {
         if (
           isEmpty(item.name) &&
-          isEmpty(item.credit) &&
-          isEmpty(item.affiliations)
+          (isEmpty(item.credit) || isEqual(item.credit, [''])) &&
+          isEmpty(item.affiliations) &&
+          !item.submittingAuthor
         ) {
           return false
         }

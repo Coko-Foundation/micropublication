@@ -67,7 +67,7 @@ const Private = ({ children, location }) => (
             { query: GET_TEAMS },
             {
               query: GET_DASHBOARD_ARTICLES,
-              variables: { currentUserId: data.currentUser.id },
+              // variables: { currentUserId: data.currentUser.id },
             },
           ]}
           variables={{ userId: data.currentUser.id }}
