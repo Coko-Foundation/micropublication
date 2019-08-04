@@ -239,17 +239,22 @@ const resolvers = {
           data.author.push({ ...articleCopy })
         }
 
-        // User is an editor or science officer
-        if (isGlobal && article.status && article.status.submission.initial) {
-          const editorTeam = articleTeams.find(t => t.teamType === 'editor')
-          const assignedEditorId = editorTeam.members[0]
+        // User is an editor or science officer and not the author
+        if (!isMember(authorTeam, userId)) {
+          if (isGlobal && article.status && article.status.submission.initial) {
+            const editorTeam = articleTeams.find(t => t.teamType === 'editor')
+            const assignedEditorId = editorTeam.members[0]
 
-          let assignedEditor
-          if (assignedEditorId) {
-            assignedEditor = connectors.User.fetchOne(assignedEditorId, context)
+            let assignedEditor
+            if (assignedEditorId) {
+              assignedEditor = connectors.User.fetchOne(
+                assignedEditorId,
+                context,
+              )
+            }
+
+            data.editor.push({ ...articleCopy, assignedEditor })
           }
-
-          data.editor.push({ ...articleCopy, assignedEditor })
         }
       })
 

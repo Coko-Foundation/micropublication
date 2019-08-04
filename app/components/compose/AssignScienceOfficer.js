@@ -29,9 +29,14 @@ const getScienceOfficer = team => {
   return undefined
 }
 
+const getAuthorTeam = teamsForArticle =>
+  teamsForArticle && teamsForArticle.find(t => t.teamType === 'author')
+
 const mapProps = args => {
+  const { teamsForArticle } = args.getTeams.data
+
   const scienceOfficerTeamForArticle = getScienceOfficerTeamForArticle(
-    args.getTeams.data.teamsForArticle,
+    teamsForArticle,
   )
 
   const allScienceOfficerIds = getAllScienceOfficers(
@@ -41,10 +46,14 @@ const mapProps = args => {
   const scienceOfficer = getScienceOfficer(scienceOfficerTeamForArticle)
   // console.log('science officer', scienceOfficerTeamForArticle)
 
+  const authorTeam = getAuthorTeam(teamsForArticle)
+  const authorIds = authorTeam && authorTeam.members.map(u => u.id)
+
   return {
     allScienceOfficers: getAllScienceOfficers(
       args.getGlobalTeams.data.globalTeams,
     ),
+    authorIds,
     loading: args.getGlobalTeams.loading || args.getTeams.loading,
     scienceOfficer:
       scienceOfficer && allScienceOfficerIds.includes(scienceOfficer.id)

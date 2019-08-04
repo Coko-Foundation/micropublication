@@ -201,7 +201,7 @@ const Submit = props => {
             display = (
               <Authorize
                 object={article}
-                operation="isGlobal"
+                operation="isGlobalAndNotAuthor"
                 unauthorized={preview}
               >
                 {form}
@@ -214,7 +214,7 @@ const Submit = props => {
           display = (
             <Authorize
               object={article}
-              operation="isGlobalOrAcceptedReviewer"
+              operation="isGlobalOrAcceptedReviewerAndNotAuthor"
               unauthorized={preview}
             >
               <SplitScreen>

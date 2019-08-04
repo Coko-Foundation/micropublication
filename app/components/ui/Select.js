@@ -6,6 +6,20 @@ import { withTheme } from 'styled-components'
 
 const StyledSelect = props => {
   const { theme, ...rest } = props
+  const {
+    borderStyle,
+    borderWidth,
+    colorBackground,
+    colorBackgroundHue,
+    colorBorder,
+    colorPrimary,
+    colorText,
+    colorTextReverse,
+    fontInterface,
+    fontSizeBase,
+    gridUnit,
+    lineHeightBase,
+  } = theme
 
   const stylesFromTheme = {
     container: base => ({
@@ -14,25 +28,21 @@ const StyledSelect = props => {
     }),
     control: (base, state) => {
       const myBase = {
-        backgroundColor: theme.colorBackground,
+        backgroundColor: colorBackground,
         border: 0,
-        borderBottom: `${theme.borderWidth} ${theme.borderStyle} ${
-          theme.colorBorder
-        }`,
+        borderBottom: `${borderWidth} ${borderStyle} ${colorBorder}`,
         borderRadius: 0,
-        color: theme.colorText,
+        color: colorText,
         display: 'flex',
         flex: '0 1 auto',
-        fontFamily: theme.fontInterface,
-        fontSize: theme.fontSizeBase,
-        lineHeight: theme.lineHeightBase,
+        fontFamily: fontInterface,
+        fontSize: fontSizeBase,
+        lineHeight: lineHeightBase,
       }
       if (state.isFocused) {
         return {
           ...myBase,
-          borderBottom: `${theme.borderWidth} ${theme.borderStyle} ${
-            theme.colorPrimary
-          }`,
+          borderBottom: `${borderWidth} ${borderStyle} ${colorPrimary}`,
         }
       }
       return myBase
@@ -51,11 +61,11 @@ const StyledSelect = props => {
     }),
     menu: base => ({
       ...base,
-      border: `${theme.borderWidth} ${theme.borderStyle} ${theme.colorBorder}`,
+      border: `${borderWidth} ${borderStyle} ${colorBorder}`,
       borderRadius: 0,
       boxShadow: 'none',
       flex: '0 1 100%',
-      marginTop: theme.gridUnit / 4,
+      marginTop: gridUnit / 4,
     }),
     menuList: base => ({
       ...base,
@@ -63,27 +73,41 @@ const StyledSelect = props => {
     option: (base, state) => {
       const myBase = {
         ...base,
-        backgroundColor: theme.colorBackground,
-        color: theme.colorText,
-        fontFamily: theme.fontInterface,
-        fontSize: theme.fontSizeBase,
-        lineHeight: theme.lineHeightBase,
+        backgroundColor: colorBackground,
+        color: colorText,
+        fontFamily: fontInterface,
+        fontSize: fontSizeBase,
+        lineHeight: lineHeightBase,
       }
       if (state.isSelected) {
         return {
           ...myBase,
-          backgroundColor: theme.colorPrimary,
-          color: theme.colorTextReverse,
+          backgroundColor: colorPrimary,
+          color: colorTextReverse,
         }
       }
       if (state.isFocused) {
         return {
           ...myBase,
-          backgroundColor: theme.colorBackgroundHue,
-          color: theme.colorText,
+          backgroundColor: colorBackgroundHue,
+          color: colorText,
         }
       }
-      return myBase
+      if (state.isDisabled) {
+        return {
+          ...myBase,
+          ':active': {
+            ...base[':active'],
+            backgroundColor: colorBackground,
+          },
+          backgroundColor: colorBackground,
+          color: colorBorder,
+          cursor: 'not-allowed',
+        }
+      }
+      return {
+        ...myBase,
+      }
     },
     valueContainer: base => ({
       ...base,
@@ -91,7 +115,7 @@ const StyledSelect = props => {
     }),
   }
 
-  return <Select {...rest} styles={stylesFromTheme} />
+  return <Select {...rest} /* menuIsOpen */ styles={stylesFromTheme} />
 }
 
 export default withTheme(StyledSelect)

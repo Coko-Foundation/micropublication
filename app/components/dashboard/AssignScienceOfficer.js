@@ -13,19 +13,21 @@ const Label = styled.div`
   margin: 0 ${th('gridUnit')};
 `
 
-const mapUserToSelect = user =>
+const mapUserToSelect = (user, authorIds) =>
   user && {
+    isDisabled: authorIds && authorIds.includes(user.id),
     label: user.username,
     value: user.id,
   }
 
-const mapUsersToOptions = users =>
-  users && users.map(user => mapUserToSelect(user))
+const mapUsersToOptions = (users, authorIds) =>
+  users && authorIds && users.map(user => mapUserToSelect(user, authorIds))
 
 const AssignEditor = props => {
   const {
     allScienceOfficers,
     articleId,
+    authorIds,
     scienceOfficer,
     scienceOfficerTeamId,
     loading,
@@ -34,7 +36,7 @@ const AssignEditor = props => {
   } = props
   if (loading) return null
 
-  const options = mapUsersToOptions(allScienceOfficers)
+  const options = mapUsersToOptions(allScienceOfficers, authorIds)
   const value = mapUserToSelect(scienceOfficer)
 
   const handleChange = newValue => {

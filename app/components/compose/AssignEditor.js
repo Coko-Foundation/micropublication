@@ -29,10 +29,13 @@ const getEditor = team => {
   return undefined
 }
 
+const getAuthorTeam = teamsForArticle =>
+  teamsForArticle && teamsForArticle.find(t => t.teamType === 'author')
+
 const mapProps = args => {
-  const editorTeamForArticle = getEditorTeamForArticle(
-    args.getTeams.data.teamsForArticle,
-  )
+  const { teamsForArticle } = args.getTeams.data
+
+  const editorTeamForArticle = getEditorTeamForArticle(teamsForArticle)
 
   const allEditorIds = getAllEditors(args.getGlobalTeams.data.globalTeams).map(
     e => e.id,
@@ -41,8 +44,12 @@ const mapProps = args => {
   const editor = getEditor(editorTeamForArticle)
   // console.log('editor', editorTeamForArticle)
 
+  const authorTeam = getAuthorTeam(teamsForArticle)
+  const authorIds = authorTeam && authorTeam.members.map(u => u.id)
+
   return {
     allEditors: getAllEditors(args.getGlobalTeams.data.globalTeams),
+    authorIds,
     editor:
       editor && allEditorIds && allEditorIds.includes(editor.id)
         ? editor
