@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.11.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.10.0...v0.11.0) (2019-08-05)
+
+
+### Features
+
+* **editor panel:** hide decision section from science officer ([5b654a7](https://gitlab.coko.foundation/micropubs/wormbase/commit/5b654a7))
+* **submission form:** disallow global users to manage own articles ([45de4c9](https://gitlab.coko.foundation/micropubs/wormbase/commit/45de4c9))
+
+
+
 # [0.10.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.9.1...v0.10.0) (2019-07-28)
 
 
