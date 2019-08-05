@@ -72,6 +72,10 @@ const EditorPanel = props => {
     return null
   }
 
+  const Decision = (
+    <DecisionSection article={article} updateArticle={updateArticle} />
+  )
+
   return (
     <Wrapper>
       <Header>Editor Panel</Header>
@@ -109,7 +113,13 @@ const EditorPanel = props => {
             reviews={reviews}
           />
 
-          <DecisionSection article={article} updateArticle={updateArticle} />
+          {!decision && (
+            <Authorize operation="isScienceOfficer" unauthorized={Decision}>
+              {null}
+            </Authorize>
+          )}
+
+          {decision && Decision}
 
           <EditorPanelMetadata
             articleId={article.id}

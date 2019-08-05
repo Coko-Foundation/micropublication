@@ -10,6 +10,7 @@ import Select from '../ui/Select'
 
 const Label = styled.div`
   align-self: center;
+  font-variant-ligatures: none;
   margin: 0 ${th('gridUnit')};
 `
 
