@@ -58,7 +58,7 @@ module.exports = {
     ],
   },
   mailer: {
-    from: 'noreply@micropulication.org',
+    from: 'noreply@micropublication.org',
     path: `${__dirname}/mailer`,
     transport: {
       mailTransport,
