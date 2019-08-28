@@ -16,13 +16,14 @@ const mapper = {
   reviewerInvitationResponse: ['email'],
   reviewerInvited: ['email'],
   reviewSubmitted: ['email'],
+  revisionSubmitted: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
   sendExternalReviewerInvitation: ['email'],
 }
 
 const runType = (type, context) => {
   if (!mapper[type] || !Array.isArray(mapper[type]))
-    throw new Error('Notification type not recognized')
+    throw new Error(`Notification type ${type} not recognized`)
 
   mapper[type].forEach(notification => {
     if (!validNotifications.includes(notification))

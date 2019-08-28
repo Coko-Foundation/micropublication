@@ -519,6 +519,30 @@ const reviewSubmitted = async context => {
 }
 
 /* 
+  Sends email to assigned editors, when the author submits a revision
+*/
+const revisionSubmitted = async context => {
+  const editorEmails = await getEditorEmails()
+  const manuscript = await getManuscript(context)
+
+  const content = `
+    <p>
+      A revision for manuscript ${formatManuscriptTitle(manuscript.title)}
+      has been submitted.
+    </p>
+    ${getArticleLink(manuscript.id)}
+  `
+
+  const data = {
+    content,
+    subject: 'Revision submitted',
+    to: editorEmails,
+  }
+
+  sendEmail(data)
+}
+
+/* 
   Sends email to editors when the science officer changes the approval status
   of an article
 */
@@ -585,6 +609,7 @@ const mapper = {
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,
+  revisionSubmitted,
   scienceOfficerApprovalStatusChange,
   sendExternalReviewerInvitation,
 }

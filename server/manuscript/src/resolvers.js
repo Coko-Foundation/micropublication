@@ -149,6 +149,13 @@ const resolvers = {
       }
 
       if (
+        get(manuscript, 'status.decision.revise') === true &&
+        get(update, 'status.decision.revise') === false
+      ) {
+        notify('revisionSubmitted', { object: update, userId: ctx.user })
+      }
+
+      if (
         !isEqual(
           get(manuscript, 'status.decision'),
           get(update, 'status.decision'),
