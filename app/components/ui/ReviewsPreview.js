@@ -3,7 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 
-import { List } from '@pubsweet/ui'
+import { Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { PanelSectionHeader, PanelTextEditor, RecommendationDot } from './index'
@@ -25,7 +25,7 @@ const ReviewHeadWrapper = styled.div`
 `
 
 const ReviewWrapper = styled.div`
-  margin-bottom: ${th('gridUnit')};
+  margin: ${th('gridUnit')} 0 calc(${th('gridUnit')} * 2) 0;
 `
 
 const Pending = styled.div`
@@ -38,7 +38,27 @@ const Pending = styled.div`
 `
 
 const Review = props => {
-  const { content, recommendation, reviewer, status } = props
+  const {
+    articleVersionId,
+    content,
+    requestReviewerAttention,
+    recommendation,
+    reviewer,
+    status,
+  } = props
+
+  const pingReviewer = () => {
+    const data = {
+      variables: {
+        input: {
+          manuscriptId: articleVersionId,
+          reviewerId: reviewer.id,
+        },
+      },
+    }
+
+    requestReviewerAttention(data)
+  }
 
   return (
     <ReviewWrapper>
@@ -53,12 +73,16 @@ const Review = props => {
       </ReviewHeadWrapper>
 
       {!status.pending && <Editor readOnly value={content} />}
+
+      <Button onClick={pingReviewer} primary>
+        Ping {reviewer.username}
+      </Button>
     </ReviewWrapper>
   )
 }
 
 const Reviews = props => {
-  const { reviews } = props
+  const { requestReviewerAttention, reviews } = props
 
   return (
     <div>
@@ -69,7 +93,13 @@ const Reviews = props => {
       )}
 
       {reviews &&
-        reviews.length > 0 && <List component={Review} items={reviews} />}
+        reviews.length > 0 && (
+          <List
+            component={Review}
+            items={reviews}
+            requestReviewerAttention={requestReviewerAttention}
+          />
+        )}
     </div>
   )
 }

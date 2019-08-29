@@ -13,6 +13,7 @@ const {
   saveSubmissionForm,
   sendChat,
 } = require('./manuscript/manuscript.resolver')
+const { requestReviewerAttention } = require('./review/review.resolver')
 const { cleanUpGlobalTeamMembership } = require('./team/team.resolver')
 
 const resolvers = {
@@ -26,6 +27,7 @@ const resolvers = {
     createManuscript,
     inviteExternalReviewer,
     normalizeTeamMembership,
+    requestReviewerAttention,
     saveSubmissionForm,
     sendChat,
   },

@@ -43,6 +43,7 @@ const EditorPanel = props => {
     editor,
     editorSuggestedReviewers,
     loading,
+    requestReviewerAttention,
     reviewerCounts,
     reviews,
     scienceOfficer,
@@ -109,6 +110,7 @@ const EditorPanel = props => {
 
           <ReviewerInfo
             articleId={article.id}
+            requestReviewerAttention={requestReviewerAttention}
             reviewerCounts={reviewerCounts}
             reviews={reviews}
           />

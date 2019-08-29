@@ -11,6 +11,7 @@ import {
   getExternalTeamsForManuscript,
   getReviewsForArticle,
   getTeamsForArticle,
+  requestReviewerAttention,
   manuscriptMetadataUpdate,
   updateArticleForEditor,
 } from './pieces'
@@ -31,6 +32,7 @@ const mapper = {
   getReviewsForArticle: props => getReviewsForArticle(props),
   getTeamsForArticle: props => getTeamsForArticle(props),
   manuscriptMetadataUpdate,
+  requestReviewerAttention,
   sendChatMutation,
   updateArticleForEditor,
 }
@@ -101,6 +103,8 @@ const mapProps = args => {
       args.getTeamsForArticle.loading ||
       args.getArticleForEditor.loading ||
       args.getReviewsForArticle.loading,
+    requestReviewerAttention:
+      args.requestReviewerAttention.requestReviewerAttention,
     reviewerCounts: {
       accepted: acceptedCount,
       invited: invitedCount,

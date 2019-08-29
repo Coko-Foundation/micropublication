@@ -26,10 +26,10 @@ const ContentWrapper = styled.div`
 `
 
 const ReviewerInfo = props => {
-  const { articleId, reviewerCounts, reviews } = props
+  const { articleId, requestReviewerAttention, reviewerCounts, reviews } = props
 
   return (
-    <Accordion label="Reviews">
+    <Accordion data-id="yaw" label="Reviews" startExpanded>
       <ContentWrapper>
         <Authorize operation="isEditor" unauthorize={null}>
           <div>
@@ -40,7 +40,10 @@ const ReviewerInfo = props => {
         </Authorize>
 
         <ReviewersNumbers data={reviewerCounts} />
-        <ReviewsPreview reviews={reviews} />
+        <ReviewsPreview
+          requestReviewerAttention={requestReviewerAttention}
+          reviews={reviews}
+        />
       </ContentWrapper>
     </Accordion>
   )

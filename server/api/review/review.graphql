@@ -1,0 +1,8 @@
+input RequestReviewerAttentionInput {
+  manuscriptId: ID!
+  reviewerId: ID!
+}
+
+extend type Mutation {
+  requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
+}

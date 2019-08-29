@@ -434,6 +434,34 @@ const initialSubmission = async context => {
 }
 
 /* 
+  Sends an email to the reviewer. The editor triggers this manually to
+  draw the reviewer's attention to a specific manuscript (most likely because
+  of a new version).
+*/
+const requestReviewerAttention = async context => {
+  const { manuscriptId, reviewerId } = context
+  const manuscript = await getManuscriptById(manuscriptId)
+  const userToNotify = await getUserById(reviewerId)
+  const currentUser = await getCurrentUser(context)
+
+  const content = `
+    <p>
+      Your attention was requested by user ${currentUser.username} on article
+      "${formatManuscriptTitle(manuscript.title)}".
+    </p>
+    ${getArticleLink(manuscript.id)}
+  `
+
+  const data = {
+    content,
+    subject: 'Attention requested',
+    to: userToNotify.email,
+  }
+
+  sendEmail(data)
+}
+
+/* 
   Sends email to editors when a reviewer has responded to an invitation
 */
 const reviewerInvitationResponse = async context => {
@@ -606,6 +634,7 @@ const mapper = {
   dataTypeSelected,
   fullSubmission,
   initialSubmission,
+  requestReviewerAttention,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,

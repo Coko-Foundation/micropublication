@@ -13,6 +13,7 @@ const mapper = {
   dataTypeSelected: ['email'],
   fullSubmission: ['email'],
   initialSubmission: ['email'],
+  requestReviewerAttention: ['email'],
   reviewerInvitationResponse: ['email'],
   reviewerInvited: ['email'],
   reviewSubmitted: ['email'],
