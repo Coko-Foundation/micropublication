@@ -22,10 +22,12 @@ const Editor = styled(PanelTextEditor)`
 const ReviewHeadWrapper = styled.div`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')} ${th('colorBorder')};
   display: flex;
+  margin-bottom: ${th('gridUnit')};
 `
 
 const ReviewWrapper = styled.div`
-  margin: ${th('gridUnit')} 0 calc(${th('gridUnit')} * 2) 0;
+  /* margin: ${th('gridUnit')} 0 calc(${th('gridUnit')} * 2) 0; */
+  margin-bottom: calc(${th('gridUnit')} * 2);
 `
 
 const Pending = styled.div`
@@ -75,7 +77,8 @@ const Review = props => {
       {!status.pending && <Editor readOnly value={content} />}
 
       <Button onClick={pingReviewer} primary>
-        Ping {reviewer.username}
+        Request {reviewer.username}
+        &#39;s attention
       </Button>
     </ReviewWrapper>
   )
