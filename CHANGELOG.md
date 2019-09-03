@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.12.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.11.0...v0.12.0) (2019-09-03)
+
+
+### Bug Fixes
+
+* **config:** correct typo in email sender address ([887d891](https://gitlab.coko.foundation/micropubs/wormbase/commit/887d891))
+
+
+### Features
+
+* **editor panel:** change wording for 'ping reviewer button' ([2142742](https://gitlab.coko.foundation/micropubs/wormbase/commit/2142742))
+* **editor panel:** give editors the ability to ping reviewers ([210827c](https://gitlab.coko.foundation/micropubs/wormbase/commit/210827c))
+* **notifications:** send editors email when revision is submitted ([8d079ad](https://gitlab.coko.foundation/micropubs/wormbase/commit/8d079ad))
+* **reviewer panel:** reopen reviews after revision ([da6db80](https://gitlab.coko.foundation/micropubs/wormbase/commit/da6db80))
+
+
+
 # [0.11.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.10.0...v0.11.0) (2019-08-05)
 
 
