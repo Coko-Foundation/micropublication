@@ -102,6 +102,7 @@ const typeDefs = `
     reviewers: ReviewerStatus
     scienceOfficer: ScienceOfficerStatus
     submission: SubmissionStatus
+    version: Int
   }
 
   type ReviewerStatus {

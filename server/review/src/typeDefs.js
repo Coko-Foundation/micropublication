@@ -29,6 +29,7 @@ const typeDefs = `
   type ReviewStatus {
     pending: Boolean
     submitted: Boolean
+    version: Int
   }
 
   input CreateReviewInput {

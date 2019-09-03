@@ -7,10 +7,15 @@ import { get } from 'lodash'
 
 import { withCurrentUser } from '../../userContext'
 
-import { getUserReviewsForArticle, updateReview } from './pieces'
+import {
+  getManuscriptForReview,
+  getUserReviewsForArticle,
+  updateReview,
+} from './pieces'
 import { ReviewerPanel } from '../ui'
 
 const mapper = {
+  getManuscriptForReview,
   getUserReviewsForArticle,
   updateReview,
 }
@@ -18,7 +23,10 @@ const mapper = {
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
   return {
-    loading: args.getUserReviewsForArticle.loading,
+    loading:
+      args.getManuscriptForReview.loading ||
+      args.getUserReviewsForArticle.loading,
+    manuscript: args.getManuscriptForReview.data.manuscript,
     reviews: get(args.getUserReviewsForArticle, 'data.userReviewsForArticle'),
     updateReview: args.updateReview.updateReview,
   }

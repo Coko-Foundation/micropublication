@@ -3,6 +3,7 @@ const clone = require('lodash/clone')
 const get = require('lodash/get')
 const isEqual = require('lodash/isEqual')
 const merge = require('lodash/merge')
+const set = require('lodash/set')
 const union = require('lodash/union')
 
 const Manuscript = require('./manuscript')
@@ -106,6 +107,19 @@ const resolvers = {
     async updateManuscript(_, { data }, ctx) {
       const manuscript = await ctx.connectors.Manuscript.fetchOne(data.id, ctx)
       const update = merge({}, manuscript, data)
+
+      if (
+        // first submission
+        (get(manuscript, 'status.submission.full') === false &&
+          get(update, 'status.submission.full') === true) ||
+        // subsequent revisions
+        (get(manuscript, 'status.decision.revise') === true &&
+          get(update, 'status.decision.revise') === false &&
+          get(update, 'status.decision.accepted') === false &&
+          get(update, 'status.decision.rejected') === false)
+      ) {
+        set(update, 'status.version', get(manuscript, 'status.version') + 1)
+      }
 
       const updated = await ctx.connectors.Manuscript.update(
         data.id,

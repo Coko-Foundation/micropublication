@@ -3,6 +3,7 @@ const union = require('lodash/union')
 
 const { Team } = require('pubsweet-server')
 
+const Manuscript = require('../../manuscript/src/manuscript')
 const Review = require('./review')
 const notify = require('../../services/notify')
 
@@ -71,6 +72,20 @@ const updateReview = async (_, vars, context) => {
     update.status = reviewSubmittedStatus
   }
 
+  const review = await Review.query().findById(reviewId)
+  let manuscript = await Manuscript.query().findById(review.articleVersionId)
+
+  // If manuscript doesn't have a version, give it one
+  if (!manuscript.status.version) {
+    manuscript.status.version = 1
+    manuscript = await manuscript.save()
+  }
+
+  // Make sure the newly submitted review has the manuscript's latest version
+  if (submit) {
+    update.status.version = manuscript.status.version
+  }
+
   await context.connectors.Review.update(reviewId, update, context)
 
   notify('reviewSubmitted', {
@@ -113,7 +128,7 @@ const reviewsForArticle = async (_, vars, context) => {
 const resolvers = {
   DashboardArticles: {
     reviewer: async (manuscript, args, ctx) => {
-      const { model: Manuscript } = require('../../manuscript/src') // eslint-disable-line global-require
+      const { model: Manuscript } = require('../../manuscript/src') // eslint-disable-line global-require, no-shadow
 
       const teams = await Team.all()
       const userReviews = await Review.findByField('reviewerId', ctx.user)
@@ -180,12 +195,21 @@ const resolvers = {
   Mutation: {
     async createReview(_, vars, ctx) {
       const { input } = vars
+
+      // let manuscript = await Manuscript.query().findById(input.articleVersionId)
+      // if (!manuscript.status.version) {
+      //   manuscript.status.version = 1
+      //   manuscript = await manuscript.save()
+      // }
+      // const manuscriptVersion = manuscript.status.version
+
       const review = new Review(input)
 
       review.events = {
         createdAt: new Date(),
       }
       review.status = newReviewStatus
+      // review.status.version = manuscriptVersion
 
       return (await review.save()).id
     },

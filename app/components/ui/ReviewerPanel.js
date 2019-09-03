@@ -52,12 +52,18 @@ const Message = styled.div`
 `
 
 const ReviewerPanel = props => {
-  const { loading, reviews, theme, updateReview } = props
+  const { loading, manuscript, reviews, theme, updateReview } = props
   if (loading) return <Loading />
 
   const options = makeOptions(theme)
   const latestReview = reviews[0] // TO DO -- adjust when there are versions
-  const submitted = latestReview && latestReview.status.submitted
+
+  let submitted
+  if (manuscript && latestReview.status.version < manuscript.status.version) {
+    submitted = false
+  } else {
+    submitted = latestReview && latestReview.status.submitted
+  }
 
   return (
     <div>

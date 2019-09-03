@@ -29,7 +29,7 @@ const ReviewerInfo = props => {
   const { articleId, requestReviewerAttention, reviewerCounts, reviews } = props
 
   return (
-    <Accordion data-id="yaw" label="Reviews" startExpanded>
+    <Accordion data-id="yaw" label="Reviews">
       <ContentWrapper>
         <Authorize operation="isEditor" unauthorize={null}>
           <div>

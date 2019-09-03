@@ -22,6 +22,7 @@ module.exports = {
     'dashboard',
     'submission form',
     'editor panel',
+    'reviewer panel',
     'assign reviewers',
     'preview',
     'team manager',

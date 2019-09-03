@@ -21,6 +21,7 @@ const GET_USER_REVIEWS_FOR_ARTICLE = gql`
       recommendation
       status {
         submitted
+        version
       }
     }
   }

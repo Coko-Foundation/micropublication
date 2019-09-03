@@ -22,6 +22,7 @@ const newStatus = {
     full: false,
     initial: false,
   },
+  version: 0,
 }
 
 const createManuscript = async (_, variables, ctx) => {
