@@ -2,11 +2,17 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { State } from 'react-powerplug'
 
 import { Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import { PanelSectionHeader, PanelTextEditor, RecommendationDot } from './index'
+import {
+  PanelSectionHeader,
+  PanelTextEditor,
+  RecommendationDot,
+  Ribbon,
+} from './index'
 
 const Message = styled.div`
   color: ${th('colorTextPlaceholder')};
@@ -43,6 +49,7 @@ const Review = props => {
   const {
     articleVersionId,
     content,
+    onNotificationSent,
     requestReviewerAttention,
     recommendation,
     reviewer,
@@ -60,6 +67,12 @@ const Review = props => {
     }
 
     requestReviewerAttention(data)
+      .then(() => {
+        onNotificationSent('success')
+      })
+      .catch(e => {
+        onNotificationSent('error')
+      })
   }
 
   return (
@@ -86,24 +99,48 @@ const Review = props => {
 
 const Reviews = props => {
   const { requestReviewerAttention, reviews } = props
+  const getRibbonMessage = status => {
+    if (status === 'success') return 'Notification successfully sent'
+    if (status === 'error') return 'Something went wrong'
+    return null
+  }
 
   return (
-    <div>
-      <PanelSectionHeader>Reviewer feedback</PanelSectionHeader>
+    <State initial={{ notify: null }}>
+      {({ state, setState }) => {
+        const onNotificationSent = successStatus => {
+          setState({ notify: successStatus })
+          setTimeout(() => setState({ notify: null }), 4000)
+        }
 
-      {(!reviews || reviews.length === 0) && (
-        <Message>No invited reviewers yet for this article</Message>
-      )}
+        return (
+          <div>
+            <PanelSectionHeader>Reviewer feedback</PanelSectionHeader>
 
-      {reviews &&
-        reviews.length > 0 && (
-          <List
-            component={Review}
-            items={reviews}
-            requestReviewerAttention={requestReviewerAttention}
-          />
-        )}
-    </div>
+            {(!reviews || reviews.length === 0) && (
+              <Message>No invited reviewers yet for this article</Message>
+            )}
+
+            {state.notify && (
+              <Ribbon
+                message={getRibbonMessage(state.notify)}
+                status={state.notify}
+              />
+            )}
+
+            {reviews &&
+              reviews.length > 0 && (
+                <List
+                  component={Review}
+                  items={reviews}
+                  onNotificationSent={onNotificationSent}
+                  requestReviewerAttention={requestReviewerAttention}
+                />
+              )}
+          </div>
+        )
+      }}
+    </State>
   )
 }
 
