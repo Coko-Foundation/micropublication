@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.13.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.12.0...v0.13.0) (2019-09-16)
+
+
+### Bug Fixes
+
+* fix non-available dependency ([850ed5a](https://gitlab.coko.foundation/micropubs/wormbase/commit/850ed5a))
+
+
+### Features
+
+* **editor panel:** add visual feedback when notifying reviewers ([e85f271](https://gitlab.coko.foundation/micropubs/wormbase/commit/e85f271))
+* **reviewer panel:** add open acknowledgement option to reviews ([73c2c06](https://gitlab.coko.foundation/micropubs/wormbase/commit/73c2c06))
+
+
+
 # [0.12.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.11.0...v0.12.0) (2019-09-03)
 
 
