@@ -273,7 +273,13 @@ const permissions = {
       if (current.reviewerId !== userId) return false
 
       // Can only update these fields
-      const whiteList = ['content', 'events', 'recommendation', 'status']
+      const whiteList = [
+        'content',
+        'events',
+        'openAcknowledgement',
+        'recommendation',
+        'status',
+      ]
       const changedFields = Object.keys(update)
       const updateAllowedByWhitelist = arrayContains(whiteList, changedFields)
       return updateAllowedByWhitelist

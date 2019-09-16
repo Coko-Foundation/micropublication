@@ -13,6 +13,7 @@ const GET_REVIEWS_FOR_ARTICLE = gql`
         createdAt
       }
       id
+      openAcknowledgement
       recommendation
       reviewer {
         id

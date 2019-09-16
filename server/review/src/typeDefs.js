@@ -15,6 +15,7 @@ const typeDefs = `
     content: String
     events: ReviewEvents
     id: ID!
+    openAcknowledgement: Boolean
     recommendation: String
     reviewerId: ID
     status: ReviewStatus
@@ -39,6 +40,7 @@ const typeDefs = `
 
   input UpdateReviewInput {
     content: String
+    openAcknowledgement: Boolean
     recommendation: String
     submit: Boolean
   }
@@ -71,6 +73,7 @@ const typeDefs = `
     content: String
     events: ReviewEvents
     id: ID!
+    openAcknowledgement: Boolean
     recommendation: String
     reviewer: User
     status: ReviewStatus

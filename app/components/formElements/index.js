@@ -1,5 +1,6 @@
 export { default as AuthorInput } from './AuthorInput'
 export { default as AutoComplete } from './AutoComplete'
+export { default as Checkbox } from './Checkbox'
 export { default as Credit } from './Credit'
 export { default as Radio } from './Radio'
 export { default as TextField } from './TextField'

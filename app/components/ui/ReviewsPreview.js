@@ -45,11 +45,28 @@ const Pending = styled.div`
   margin-left: auto; /* pull right */
 `
 
+const StyledAcknowledgement = styled.div`
+  align-self: flex-end;
+  color: ${props =>
+    props.open ? props.theme.colorSuccess : props.theme.colorError};
+  font-size: ${th('fontSizeBaseSmall')};
+  font-style: italic;
+  font-weight: bold;
+  line-height: ${th('lineHeightBaseSmall')};
+  margin-left: auto; /* pull right */
+`
+
+const Acknowledgement = ({ open }) => {
+  const text = open ? 'open acknowledgement' : 'anonymous'
+  return <StyledAcknowledgement open={open}>{text}</StyledAcknowledgement>
+}
+
 const Review = props => {
   const {
     articleVersionId,
     content,
     onNotificationSent,
+    openAcknowledgement,
     requestReviewerAttention,
     recommendation,
     reviewer,
@@ -85,6 +102,8 @@ const Review = props => {
         {reviewer.username}
 
         {status.pending && <Pending>pending</Pending>}
+
+        {!status.pending && <Acknowledgement open={openAcknowledgement} />}
       </ReviewHeadWrapper>
 
       {!status.pending && <Editor readOnly value={content} />}

@@ -7,7 +7,7 @@ import { Button, H2 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { ReviewForm } from '../form'
-import { Radio as UIRadio, TextEditor } from '../formElements'
+import { Checkbox, Radio as UIRadio, TextEditor } from '../formElements'
 import Loading from '../Loading'
 
 const makeOptions = theme => [
@@ -72,7 +72,7 @@ const ReviewerPanel = props => {
 
       <ReviewForm review={latestReview} updateReview={updateReview}>
         {formProps => {
-          const { errors, values } = formProps
+          const { errors, handleChange, values } = formProps
 
           return (
             <React.Fragment>
@@ -103,6 +103,14 @@ const ReviewerPanel = props => {
                 theme={theme}
                 value={values.recommendation}
                 {...formProps}
+              />
+
+              <Checkbox
+                checkBoxText="I would like to be openly acknowledged as the reviewer"
+                checked={values.openAcknowledgement}
+                name="openAcknowledgement"
+                onChange={handleChange}
+                readOnly={submitted}
               />
 
               {!submitted && (

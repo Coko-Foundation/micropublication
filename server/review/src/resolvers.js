@@ -57,13 +57,14 @@ const inviteReviewer = async (_, args, context) => {
 
 const updateReview = async (_, vars, context) => {
   const { id: reviewId, input } = vars
-  const { content, recommendation, submit } = input
+  const { content, openAcknowledgement, recommendation, submit } = input
 
   const update = {
     content,
     events: {
       updatedAt: new Date(),
     },
+    openAcknowledgement,
     recommendation,
   }
 

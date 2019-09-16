@@ -136,6 +136,7 @@
     "commitmsg": "commitlint -E GIT_PARAMS",
     "cz": "git-cz",
     "lint": "eslint '**/*.js' && stylelint '**/*.js'",
+    "migrate": "pubsweet migrate",
     "precommit": "lint-staged",
     "release": "standard-version",
     "resetdb": "node ./scripts/reset.js && pubsweet setupdb --clobber && npm run seed",

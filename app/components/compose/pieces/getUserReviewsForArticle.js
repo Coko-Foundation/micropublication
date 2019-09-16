@@ -18,6 +18,7 @@ const GET_USER_REVIEWS_FOR_ARTICLE = gql`
         createdAt
       }
       id
+      openAcknowledgement
       recommendation
       status {
         submitted

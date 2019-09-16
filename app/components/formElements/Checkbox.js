@@ -102,11 +102,12 @@ const Checkbox = props => {
     required,
     value,
   } = props
+
   const error = typeof value !== 'undefined' && errors && errors[name]
 
   return (
     <Wrapper>
-      {label && <Label>{`${label}${required && ' *'}`}</Label>}
+      {label && <Label>{`${label}${required ? ' *' : ''}`}</Label>}
 
       {description && <Description>{description}</Description>}
 
