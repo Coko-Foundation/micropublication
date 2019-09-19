@@ -59,7 +59,11 @@ const ReviewerPanel = props => {
   const latestReview = reviews[0] // TO DO -- adjust when there are versions
 
   let submitted
-  if (manuscript && latestReview.status.version < manuscript.status.version) {
+  if (
+    manuscript &&
+    latestReview &&
+    latestReview.status.version < manuscript.status.version
+  ) {
     submitted = false
   } else {
     submitted = latestReview && latestReview.status.submitted
