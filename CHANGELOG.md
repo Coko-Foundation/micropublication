@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.14.2](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.1...v0.14.2) (2019-09-24)
+
+
+### Bug Fixes
+
+* **models:** add some error handling to external user migrations ([a271c2e](https://gitlab.coko.foundation/micropubs/wormbase/commit/a271c2e))
+
+
+
 ## [0.14.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.0...v0.14.1) (2019-09-24)
 
 
