@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.14.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.13.0...v0.14.0) (2019-09-24)
+
+
+### Bug Fixes
+
+* **reviewer panel:** fix crash when there is no review ([626b4d0](https://gitlab.coko.foundation/micropubs/wormbase/commit/626b4d0))
+
+
+### Features
+
+* **models:** brand new user & team models ([acb8069](https://gitlab.coko.foundation/micropubs/wormbase/commit/acb8069))
+
+
+
 # [0.13.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.12.0...v0.13.0) (2019-09-16)
 
 
