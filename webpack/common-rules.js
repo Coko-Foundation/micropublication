@@ -1,4 +1,5 @@
 /* eslint-disable sort-keys */
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
 // const path = require('path')
 // const config = require('config')
@@ -50,7 +51,7 @@ module.exports = [
       env: {
         production: {
           /* bug requires mangle:false https://github.com/babel/minify/issues/556#issuecomment-339751209 */
-          presets: [['minify', { mangle: false }]],
+          presets: [['minify', { builtIns: false, mangle: false }]],
         },
       },
     },
@@ -89,6 +90,12 @@ module.exports = [
     loader: [
       {
         loader: 'style-loader',
+      },
+      {
+        loader: MiniCssExtractPlugin.loader,
+        options: {
+          hmr: process.env.NODE_ENV === 'development',
+        },
       },
       {
         loader: 'css-loader',

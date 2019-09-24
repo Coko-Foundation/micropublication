@@ -56,7 +56,7 @@ exports.up = async knex => {
         await Promise.all(
           data.map(async memberData => {
             const exists = await TeamMember.query().findOne(memberData)
-            const userExists = await User.query().findById(memberData.id)
+            const userExists = await User.query().findById(memberData.userId)
 
             if (!exists && userExists && targetTeam)
               await TeamMember.query().insert(memberData)
