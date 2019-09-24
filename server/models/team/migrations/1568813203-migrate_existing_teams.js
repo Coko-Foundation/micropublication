@@ -40,16 +40,31 @@ exports.up = async knex => {
 
       try {
         await transaction(Team.knex(), async trx => {
-          const t = await Team.query(trx).insert(teamData)
+          const teamExists = await Team.query(trx).findOne({
+            objectId: teamData.objectId,
+            role: teamData.role,
+          })
+
+          let dbTeam
+          if (!teamExists) {
+            dbTeam = await Team.query(trx).insert(teamData)
+          } else {
+            dbTeam = teamExists
+          }
 
           const teamMemberData =
             data.members &&
             data.members.map(memberId => ({
-              teamId: t.id,
+              teamId: dbTeam.id,
               userId: memberId,
             }))
 
-          await TeamMember.query(trx).insert(teamMemberData)
+          await Promise.all(
+            teamMemberData.map(async memberData => {
+              const memberExists = TeamMember.query(trx).findOne(memberData)
+              if (!memberExists) await TeamMember.query(trx).insert(memberData)
+            }),
+          )
         })
       } catch (e) {
         logger.error('Migrate existing teams: Failed! Rolling back...')
