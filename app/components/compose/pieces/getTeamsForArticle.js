@@ -10,10 +10,15 @@ const GET_TEAMS_FOR_ARTICLE = gql`
       id
       members {
         id
-        username
+        user {
+          agreedTc
+          id
+          displayName
+          username
+        }
       }
       name
-      teamType
+      role
     }
   }
 `

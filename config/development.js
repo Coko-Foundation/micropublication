@@ -7,6 +7,8 @@ const logger = new winston.Logger({
   transports: [
     new winston.transports.Console({
       colorize: true,
+      humanReadableUnhandledException: true,
+      prettyPrint: true,
     }),
     new winston.transports.DailyRotateFile({
       datePattern: 'DD-MM-YYYY',

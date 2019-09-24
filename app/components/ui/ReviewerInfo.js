@@ -3,7 +3,8 @@
 import React from 'react'
 import styled from 'styled-components'
 
-import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+import Authorize from 'pubsweet-client/src/helpers/Authorize'
 import { Action } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 

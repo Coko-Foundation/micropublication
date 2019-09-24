@@ -3,35 +3,57 @@
 const addExternalReviewer = require('./addExternalReviewer/addExternalReviewer.resolver')
 const teamsForArticle = require('./teamsForArticle/teamsForArticle.resolver')
 const {
-  ExternalTeam,
-  getExternalTeamsForManuscript,
-  inviteExternalReviewer,
-  normalizeTeamMembership,
-} = require('./externalTeam/externalTeam.resolver')
-const {
   createManuscript,
   saveSubmissionForm,
   sendChat,
 } = require('./manuscript/manuscript.resolver')
 const { requestReviewerAttention } = require('./review/review.resolver')
-const { cleanUpGlobalTeamMembership } = require('./team/team.resolver')
+const {
+  cleanUpGlobalTeamMembership,
+  members,
+  teams,
+  teamMemberUser,
+  updateAssignedEditor,
+  updateAssignedScienceOfficer,
+  updateReviewerPool,
+} = require('./team/team.resolver')
+const {
+  currentUser,
+  login,
+  resetPassword,
+  sendPasswordResetEmail,
+  signUp,
+  users,
+} = require('./user/user.resolver')
 
 const resolvers = {
   Query: {
-    getExternalTeamsForManuscript,
+    currentUser,
+    teams,
     teamsForArticle,
+    users,
   },
   Mutation: {
     addExternalReviewer,
     cleanUpGlobalTeamMembership,
     createManuscript,
-    inviteExternalReviewer,
-    normalizeTeamMembership,
+    login,
     requestReviewerAttention,
+    resetPassword,
     saveSubmissionForm,
     sendChat,
+    sendPasswordResetEmail,
+    signUp,
+    updateAssignedEditor,
+    updateAssignedScienceOfficer,
+    updateReviewerPool,
   },
-  ExternalTeam,
+  Team: {
+    members,
+  },
+  TeamMember: {
+    user: teamMemberUser,
+  },
 }
 
 module.exports = resolvers

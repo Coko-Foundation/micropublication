@@ -134,6 +134,7 @@ class AutoComplete extends React.Component {
   render() {
     const {
       className,
+      'data-test-id': dataTestId,
       getSuggestionValue,
       onChange,
       onSuggestionSelected,
@@ -148,6 +149,7 @@ class AutoComplete extends React.Component {
     const otherProps = omit(this.props, [
       'className',
       'data',
+      'data-test-id',
       'onChange',
       'onBlur',
       'value',
@@ -163,7 +165,7 @@ class AutoComplete extends React.Component {
     }
 
     return (
-      <Wrapper className={className}>
+      <Wrapper className={className} data-test-id={dataTestId}>
         <Autosuggest
           getSuggestionValue={getSuggestionValue}
           inputProps={inputProps}

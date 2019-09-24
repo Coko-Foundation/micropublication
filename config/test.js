@@ -9,7 +9,7 @@ module.exports = {
     db: {
       database: 'test',
       password: 'pass',
-      port: 5480,
+      port: 5433,
       user: 'test',
     },
     host: 'http://localhost',

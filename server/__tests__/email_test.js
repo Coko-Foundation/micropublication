@@ -11,7 +11,7 @@ const email = require('../services/email')
 
 // const { model: Manuscript } = require('../src')
 const { dbCleaner /* api */ } = require('pubsweet-server/test')
-const { User, Team } = require('pubsweet-server')
+const { Team, User } = require('@pubsweet/models')
 
 const fixtures = require('pubsweet-server/test/fixtures/fixtures')
 // const authentication = require('pubsweet-server/src/authentication')
@@ -35,7 +35,7 @@ describe('Email', () => {
       global: true,
       members: [editor.id],
       name: 'Editors Global',
-      teamType: 'editors',
+      role: 'editors',
     }).save()
   })
 

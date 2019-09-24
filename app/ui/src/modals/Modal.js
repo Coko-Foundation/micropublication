@@ -41,10 +41,10 @@ const small = css`
   width: 500px;
 `
 
-const StyledModal = styled(ReactModalAdapter).attrs({
+const StyledModal = styled(ReactModalAdapter).attrs(props => ({
   modalClassName: 'Modal',
   overlayClassName: 'Overlay',
-})`
+}))`
   .Overlay {
     background-color: rgba(240, 240, 240, 0.85);
     bottom: 0;

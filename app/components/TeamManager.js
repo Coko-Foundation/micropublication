@@ -75,7 +75,7 @@ const TeamSection = props => {
 
   const options = users
     ? users.map(user => ({
-        label: user.username,
+        label: user.displayName,
         value: user.id,
       }))
     : []
@@ -83,8 +83,8 @@ const TeamSection = props => {
   const selectValue = value.map(user => {
     if (!user.label && !user.value)
       return {
-        label: user.username,
-        value: user.id,
+        label: user.user.displayName, // FIX ME -- streamline how team members are structured on the server
+        value: user.user.id,
       }
     return user
   })
@@ -118,9 +118,9 @@ const TeamManagerForm = props => {
           key={team.id}
           name={team.name}
           setFieldValue={setFieldValue}
-          type={team.teamType}
+          type={team.role}
           users={users}
-          value={values[team.teamType]}
+          value={values[team.role]}
         />
       ))}
 
@@ -145,11 +145,13 @@ class TeamManager extends React.Component {
   handleSubmit = (formValues, formikBag) => {
     const { cleanUp, updateTeam, teams } = this.props
 
-    const data = keys(formValues).map(teamType => ({
-      id: teams.find(t => t.teamType === teamType).id,
-      members: formValues[teamType].map(item => {
-        if (item.id) return item.id
-        return item.value
+    const data = keys(formValues).map(role => ({
+      id: teams.find(t => t.role === role).id,
+      members: formValues[role].map(item => {
+        // FIX ME -- standardize this mess outside of the ui
+        if (item.user && item.user.id) return { user: { id: item.user.id } }
+        if (item.id) return { user: { id: item.id } }
+        return { user: { id: item.value } }
       }),
     }))
 
@@ -195,7 +197,7 @@ class TeamManager extends React.Component {
 
     const initialValues = {}
     globalTeams.forEach(team => {
-      initialValues[team.teamType] = team.members
+      initialValues[team.role] = team.members
     })
 
     globalTeams = sortBy(globalTeams, 'name')

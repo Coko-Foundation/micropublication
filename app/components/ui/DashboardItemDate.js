@@ -27,17 +27,23 @@ const Label = styled.span`
   }
 `
 
-const Date = props => {
+const DateStatus = props => {
   const { label, value } = props
+
+  let dateValue
+  if (value && typeof value === 'string') {
+    // dateValue = new Date(Number(value))
+    dateValue = Number(value)
+  }
 
   return (
     <Wrapper>
       <Label>{label}</Label>
-      <DateParser humanizeThreshold={3} timestamp={value}>
+      <DateParser humanizeThreshold={3} timestamp={dateValue}>
         {timestamp => <span>{timestamp}</span>}
       </DateParser>
     </Wrapper>
   )
 }
 
-export default Date
+export default DateStatus

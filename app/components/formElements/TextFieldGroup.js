@@ -17,12 +17,13 @@ const Field = props => {
     authors,
     data,
     handleChange,
+    index,
     name,
     placeholder,
     setFieldValue,
     value,
   } = props
-  const passProps = omit(props, ['label'])
+  const passProps = omit(props, ['data-test-id', 'label'])
 
   if (authors) {
     return (
@@ -37,6 +38,7 @@ const Field = props => {
 
   return (
     <AutoComplete
+      data-test-id={`${props['data-test-id']}-item-${index}`}
       fetchData={data}
       name={name}
       onChange={e => onAutocompleteChange(e, name, setFieldValue, handleChange)}
@@ -154,8 +156,10 @@ const TextFieldGroup = props => {
     err = error
   }
 
+  const passProps = omit(props, ['data-test-id'])
+
   return (
-    <GroupWrapper>
+    <GroupWrapper data-test-id={props['data-test-id']}>
       {label && (
         <Label>
           {label} {required ? ' *' : ''}{' '}
@@ -173,10 +177,12 @@ const TextFieldGroup = props => {
           return (
             <LineWrapper key={itemName}>
               <Field
-                {...props}
+                {...passProps}
                 authors={authors}
+                data-test-id={`${props['data-test-id']}`}
                 error={Array.isArray(error) && error[i] && error[i].name}
                 handleChange={handleChange}
+                index={i}
                 name={itemName}
                 placeholder={placeholder}
                 value={itemValue}
@@ -191,15 +197,20 @@ const TextFieldGroup = props => {
       {(!data || data.length === 0) && (
         <Field
           authors={authors}
+          data-test-id={`${props['data-test-id']}`}
           error={Array.isArray(error) && error[0] && error[0].name}
           handleChange={handleChange}
           name={authors ? `${name}[0]` : `${name}[0].name`}
           value={authors ? data[0] : data[0].name}
-          {...props}
+          {...passProps}
         />
       )}
       {!readOnly && (
-        <StyledButton onClick={handleAdd} primary>
+        <StyledButton
+          data-test-id={`${props['data-test-id']}-add-button`}
+          onClick={handleAdd}
+          primary
+        >
           Add another
         </StyledButton>
       )}

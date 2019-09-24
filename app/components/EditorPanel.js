@@ -5,7 +5,8 @@ import styled from 'styled-components'
 
 import { H2 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
-import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import ComposedEditorPanel from './compose/EditorPanel'
 import Loading from './Loading'
@@ -91,16 +92,15 @@ const EditorPanel = props => {
             scienceOfficer={scienceOfficer}
           />
 
-          {!alreadyRejected &&
-            !decision && (
-              <Authorize operation="isScienceOfficer" unauthorized={null}>
-                <ScienceOfficerSection
-                  article={article}
-                  editorSuggestedReviewers={editorSuggestedReviewers}
-                  updateArticle={updateArticle}
-                />
-              </Authorize>
-            )}
+          {!alreadyRejected && !decision && (
+            <Authorize operation="isScienceOfficer" unauthorized={null}>
+              <ScienceOfficerSection
+                article={article}
+                editorSuggestedReviewers={editorSuggestedReviewers}
+                updateArticle={updateArticle}
+              />
+            </Authorize>
+          )}
 
           <Discuss
             article={article}

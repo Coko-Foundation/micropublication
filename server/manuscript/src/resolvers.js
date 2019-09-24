@@ -1,10 +1,11 @@
-const { Team, User } = require('pubsweet-server')
 const clone = require('lodash/clone')
 const get = require('lodash/get')
 const isEqual = require('lodash/isEqual')
 const merge = require('lodash/merge')
 const set = require('lodash/set')
-const union = require('lodash/union')
+
+const { Team, TeamMember, User } = require('@pubsweet/models')
+const logger = require('@pubsweet/logger')
 
 const Manuscript = require('./manuscript')
 const Review = require('../../review/src/review')
@@ -21,7 +22,8 @@ const cleanScienceOfficerStatus = {
   pending: false,
 }
 
-const isMember = (team, userId) => team && team.members.includes(userId)
+const isMember = (team, userId) =>
+  team && team.members.some(tm => tm.userId === userId)
 
 const isUserInGlobalTeams = (globalTeams, user) =>
   user.admin || globalTeams.some(team => isMember(team, user.id))
@@ -49,6 +51,20 @@ const resolvers = {
   Mutation: {
     async deleteManuscript(_, { id }) {
       await Manuscript.query().deleteById(id)
+
+      const relatedTeams = await Team.query()
+        .select('id')
+        .where({ objectId: id })
+      const relatedTeamIds = relatedTeams.map(t => t.id)
+
+      await TeamMember.query()
+        .delete()
+        .whereIn('teamId', relatedTeamIds)
+
+      await Team.query()
+        .delete()
+        .whereIn('id', relatedTeamIds)
+
       return id
     },
     async handleInvitation(_, { action, articleId, currentUserId }, context) {
@@ -61,39 +77,35 @@ const resolvers = {
       let team
 
       if (action === 'accept') {
-        let acceptTeams
         try {
-          acceptTeams = await Team.findByField('teamType', 'reviewersAccepted')
+          team = await Team.query().findOne({
+            objectId: articleId,
+            role: 'reviewersAccepted',
+          })
         } catch (e) {
-          acceptTeams = []
+          throw new Error(
+            'Handle Invitation: Could not find reviewersAccepted team',
+          )
         }
-
-        team = acceptTeams.find(
-          t => t.object && t.object.objectId === articleId,
-        )
       } else if (action === 'reject') {
-        let rejectTeams
         try {
-          rejectTeams = await Team.findByField('teamType', 'reviewersRejected')
+          team = await Team.query().findOne({
+            objectId: articleId,
+            role: 'reviewersRejected',
+          })
         } catch (e) {
-          rejectTeams = []
+          throw new Error(
+            'Handle Invitation: Could not find reviewersRejected team',
+          )
         }
-
-        team = rejectTeams.find(
-          t => t.object && t.object.objectId === articleId,
-        )
       }
 
       if (!team) throw new Error('No team was found')
 
-      const newMembers = union(team.members, [currentUserId])
-      team.members = newMembers
-
-      await context.connectors.Team.update(
-        team.id,
-        { members: newMembers },
-        context,
-      )
+      await TeamMember.query().insert({
+        teamId: team.id,
+        userId: context.user,
+      })
 
       notify('reviewerInvitationResponse', {
         action,
@@ -148,9 +160,9 @@ const resolvers = {
         notify('fullSubmission', { object: update, userId: ctx.user })
       }
 
-      if (get(manuscript, 'currentlyWith') !== get(update, 'currentlyWith')) {
-        notify('currentlyWith', { object: update, userId: ctx.user })
-      }
+      // if (get(manuscript, 'currentlyWith') !== get(update, 'currentlyWith')) {
+      //   notify('currentlyWith', { object: update, userId: ctx.user })
+      // }
 
       if (
         get(manuscript, 'status.scienceOfficer.approved') !==
@@ -201,12 +213,12 @@ const resolvers = {
   },
   Query: {
     async dashboardArticles(_, __, context) {
-      const { connectors, user: userId } = context
+      const { user: userId } = context
 
       const articles = await Manuscript.query().orderBy('updated', 'desc')
       const currentUser = await User.find(userId)
       const reviews = await Review.all()
-      const teams = await Team.all()
+      const teams = await Team.query().eager('[members.[user]]')
 
       const globalTeams = teams.filter(t => t.global)
       const isGlobal = isUserInGlobalTeams(globalTeams, currentUser)
@@ -221,16 +233,16 @@ const resolvers = {
         const articleCopy = clone(article)
 
         const articleTeams = teams.filter(
-          t => t.object && t.object.objectId === article.id,
+          t => t.objectId && t.objectId === article.id,
         )
 
         /* Create reviewer status */
         const invitedTeam = articleTeams.find(
-          t => t.teamType === 'reviewersInvited',
+          t => t.role === 'reviewersInvited',
         )
 
         const acceptedTeam = articleTeams.find(
-          t => t.teamType === 'reviewersAccepted',
+          t => t.role === 'reviewersAccepted',
         )
 
         const submittedReview = reviews.find(
@@ -254,7 +266,7 @@ const resolvers = {
         }
 
         // User is author of article
-        const authorTeam = articleTeams.find(t => t.teamType === 'author')
+        const authorTeam = articleTeams.find(t => t.role === 'author')
 
         if (isMember(authorTeam, userId)) {
           data.author.push({ ...articleCopy })
@@ -263,18 +275,7 @@ const resolvers = {
         // User is an editor or science officer and not the author
         if (!isMember(authorTeam, userId)) {
           if (isGlobal && article.status && article.status.submission.initial) {
-            const editorTeam = articleTeams.find(t => t.teamType === 'editor')
-            const assignedEditorId = editorTeam.members[0]
-
-            let assignedEditor
-            if (assignedEditorId) {
-              assignedEditor = connectors.User.fetchOne(
-                assignedEditorId,
-                context,
-              )
-            }
-
-            data.editor.push({ ...articleCopy, assignedEditor })
+            data.editor.push({ ...articleCopy })
           }
         }
       })
@@ -284,8 +285,11 @@ const resolvers = {
     async globalTeams() {
       let teams
       try {
-        teams = await Team.findByField('global', true)
+        teams = await Team.query()
+          .where('global', true)
+          .eager('[members.[user]]')
       } catch (e) {
+        logger.error(e)
         teams = []
       }
       return teams

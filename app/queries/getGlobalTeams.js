@@ -6,9 +6,13 @@ const GET_GLOBAL_TEAMS = gql`
       id
       members {
         id
-        username
+        user {
+          id
+          displayName
+          username
+        }
       }
-      teamType
+      role
     }
   }
 `

@@ -46,7 +46,8 @@ const initial = {
     email: yup
       .string()
       .required('Email is required')
-      .email('Invalid email adress'),
+      .email('Invalid email adress')
+      .nullable(),
     name: yup.string().required('Name is required'),
     // .test(
     //   'is author valid',

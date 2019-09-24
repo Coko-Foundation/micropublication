@@ -1,7 +1,8 @@
 input AddExternalReviewerInput {
   articleId: ID!
   email: String!
-  name: String!
+  givenNames: String!
+  surname: String!
 }
 
 extend type Mutation {

@@ -1,3 +1,16 @@
 extend type Mutation {
   cleanUpGlobalTeamMembership: Boolean!
+  updateAssignedEditor(input: UpdateAssignedInput): ID!
+  updateAssignedScienceOfficer(input: UpdateAssignedInput): ID!
+  updateReviewerPool(input: UpdateReviewerPoolInput): Boolean!
+}
+
+input UpdateAssignedInput {
+  manuscriptId: ID!
+  userId: ID!
+}
+
+input UpdateReviewerPoolInput {
+  manuscriptId: ID!
+  reviewerIds: [ID]!
 }

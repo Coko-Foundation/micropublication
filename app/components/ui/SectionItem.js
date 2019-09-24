@@ -40,7 +40,12 @@ const SectionItem = props => {
 
   return (
     <Wrapper>
-      <Title readonly value={titleValue || 'Untitled'} />
+      <Title
+        onBlur={() => {}}
+        onChange={() => {}}
+        readonly
+        value={titleValue || 'Untitled'}
+      />
       {rightComponent}
     </Wrapper>
   )

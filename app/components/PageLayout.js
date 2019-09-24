@@ -1,14 +1,23 @@
-import styled, { injectGlobal } from 'styled-components'
+/* eslint-disable react/prop-types */
+
+import styled, { createGlobalStyle } from 'styled-components'
+import React, { Fragment } from 'react'
 
 // HACK -- figure out why this is needed
-injectGlobal`
+const GlobalStyle = createGlobalStyle`
   html {
     height: 100%;
   }
 
   body {
-    height: 100%;
+    height: 100vh;
     overflow: hidden;
+  }
+
+  #root,
+  #root > div,
+  #root > div > div {
+    height: 100%;
   }
 `
 
@@ -18,4 +27,11 @@ const PageLayout = styled.div`
   height: 100%;
 `
 
-export default PageLayout
+const Layout = ({ children }) => (
+  <Fragment>
+    <GlobalStyle />
+    <PageLayout>{children}</PageLayout>
+  </Fragment>
+)
+
+export default Layout

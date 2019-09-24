@@ -5,29 +5,31 @@ import React from 'react'
 import Form from './Form'
 
 const AssignReviewersForm = props => {
-  const { reviewers, reviewersTeamId, updateTeam, ...otherProps } = props
+  const { articleId, reviewers, updateReviewerPool, ...otherProps } = props
 
   const initialValues = {
-    reviewers: reviewers.map(member => ({
-      label: member.username,
-      value: member.id,
-    })),
+    reviewers: reviewers.map(member => {
+      const { displayName, id } = member.user
+
+      return {
+        label: displayName,
+        value: id,
+      }
+    }),
   }
 
   const handleSubmit = (values, formikBag) => {
-    const members = values.reviewers.map(val => val.value)
-    const data = { members }
+    const reviewerIds = values.reviewers.map(item => item.value)
 
-    updateTeam({
-      variables: {
-        id: reviewersTeamId,
-        input: data,
-      },
+    updateReviewerPool({
+      manuscriptId: articleId,
+      reviewerIds,
     }).then(() => formikBag.resetForm(values))
   }
 
   return (
     <Form
+      enableReinitialize
       initialValues={initialValues}
       onSubmit={handleSubmit}
       {...otherProps}

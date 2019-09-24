@@ -5,21 +5,26 @@ import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
 import { GET_TEAMS } from './getTeams'
+import { GET_TEAMS_FOR_ARTICLE } from './getTeamsForArticle'
 
 const INVITE_REVIEWER = gql`
-  mutation InviteReviewer($articleId: ID!, $reviewerId: ID!) {
-    inviteReviewer(articleId: $articleId, reviewerId: $reviewerId)
+  mutation InviteReviewer($input: InviteReviewerInput!) {
+    inviteReviewer(input: $input)
   }
 `
 
-const refetchQueries = [
-  {
-    query: GET_TEAMS,
-  },
-]
-
 const InviteReviewerMutation = props => {
-  const { render } = props
+  const { articleId, render } = props
+
+  const refetchQueries = [
+    {
+      query: GET_TEAMS,
+    },
+    {
+      query: GET_TEAMS_FOR_ARTICLE,
+      variables: { id: articleId },
+    },
+  ]
 
   return (
     <Mutation mutation={INVITE_REVIEWER} refetchQueries={refetchQueries}>

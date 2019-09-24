@@ -3,10 +3,8 @@ const cheerio = require('cheerio')
 const without = require('lodash/without')
 
 const mailer = require('@pubsweet/component-send-email')
-const User = require('pubsweet-server/src/models/User')
-const Team = require('pubsweet-server/src/models/Team')
+const { Identity, Team, User } = require('@pubsweet/models')
 
-const { model: ExternalUser } = require('../models/externalUser')
 const Manuscript = require('../manuscript/src/manuscript')
 const Review = require('../review/src/review')
 
@@ -39,65 +37,74 @@ const getArticleLink = articleId => `
 `
 
 const getAssignedEditorIds = async manuscriptId => {
-  const teams = await Team.all()
+  const editorTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptId,
+      role: 'editor',
+    })
+    .eager('users')
 
-  const editorTeam = teams.find(
-    t =>
-      !t.global &&
-      t.object.objectId === manuscriptId &&
-      t.teamType === 'editor',
-  )
-
-  return editorTeam.members
+  return editorTeam.users.map(u => u.id)
 }
 
 const getAssignedScienceOfficerIds = async manuscriptId => {
-  const teams = await Team.all()
+  const scienceOfficerTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptId,
+      role: 'scienceOfficer',
+    })
+    .eager('users')
 
-  const scienceOfficerTeam = teams.find(
-    t =>
-      !t.global &&
-      t.object.objectId === manuscriptId &&
-      t.teamType === 'scienceOfficer',
-  )
-
-  return scienceOfficerTeam.members
+  return scienceOfficerTeam.users.map(u => u.id)
 }
 
 const getAuthorIds = async context => {
   const manuscriptId = context.object.id
 
-  const teams = await Team.all()
-  const authorTeam = teams.find(
-    t =>
-      !t.global &&
-      t.object.objectId === manuscriptId &&
-      t.teamType === 'author',
-  )
+  const authorTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptId,
+      role: 'author',
+    })
+    .eager('users')
 
-  return authorTeam.members
+  return authorTeam.users.map(u => u.id)
 }
 
 const getAuthorEmails = async context => {
   const authorIds = await getAuthorIds(context)
 
   const authors = await Promise.all(
-    authorIds.map(async authorId => User.find(authorId)),
+    authorIds.map(async authorId => User.findById(authorId)),
   )
 
-  const emails = authors.map(a => a.email).join(',')
+  const identities = await Promise.all(
+    authors.map(user =>
+      Identity.query().findOne({
+        isDefault: true,
+        userId: user.id,
+      }),
+    ),
+  )
+
+  const emails = identities.map(identity => identity.email).join(',')
   return emails
 }
 
 const getCurrentUser = async context => {
   const { userId } = context
-  return User.find(userId)
+  return User.findById(userId)
 }
 
 const getEditorIds = async () => {
-  const globalTeams = await Team.findByField('global', true)
-  const editorTeam = globalTeams.find(t => t.teamType === 'editors')
-  return editorTeam.members
+  const editorTeam = await Team.query()
+    .findOne({
+      global: true,
+      role: 'editors',
+    })
+    .eager('users')
+
+  return editorTeam.users.map(u => u.id)
 }
 
 const getEditorEmails = async () => {
@@ -106,16 +113,19 @@ const getEditorEmails = async () => {
 }
 
 const getEmailsByUserIds = async userIds => {
-  const users = await Promise.all(userIds.map(async id => User.find(id)))
-  const emails = users.map(user => user.email).join(',')
-  return emails
-}
+  const users = await Promise.all(userIds.map(async id => User.findById(id)))
 
-const getExternalUserEmailById = async id => {
-  const externalUser = await ExternalUser.query().findById(id)
-  if (!externalUser)
-    throw new Error(`Email: External User with id ${id} not found`)
-  return externalUser.email
+  const identities = await Promise.all(
+    users.map(async user =>
+      Identity.query().findOne({
+        isDefault: true,
+        userId: user.id,
+      }),
+    ),
+  )
+
+  const emails = identities.map(identity => identity.email).join(',')
+  return emails
 }
 
 const getReview = async context => {
@@ -133,12 +143,12 @@ const getManuscriptById = async id => Manuscript.query().findById(id)
 // const getScienceOfficerIds = async () => {
 //   const globalTeams = await Team.findByField('global', true)
 //   const scienceOfficerTeam = globalTeams.find(
-//     t => t.teamType === 'scienceOfficers',
+//     t => t.role === 'scienceOfficers',
 //   )
 //   return scienceOfficerTeam.members
 // }
 
-const getUserById = async userId => User.find(userId)
+const getUserById = async userId => User.findById(userId)
 
 const sendEmail = data => {
   const { content, subject, to } = data
@@ -271,7 +281,15 @@ const chat = async context => {
   const assigned = new Set([...assignedEditorIds, ...assignedScienceOfficerIds])
   assigned.delete(userId)
   const users = await Promise.all([...assigned].map(id => User.find(id)))
-  const sendTo = users.map(u => u.email)
+  const identities = await Promise.all(
+    users.map(u =>
+      Identity.query().findOne({
+        isDefault: true,
+        userId: u.id,
+      }),
+    ),
+  )
+  const sendTo = identities.map(u => u.email).join(',')
 
   const content = `
     <p>
@@ -293,14 +311,17 @@ const chat = async context => {
   sendEmail(data)
 }
 
-/* 
+/*
   Sends email to user when the "Send to science officer / editor" is clicked
 */
-
 const currentlyWith = async context => {
   const manuscript = await getManuscript(context)
-  const currentlyWithId = manuscript.currentlyWith
-  const userToNotify = await getUserById(currentlyWithId)
+  const { currentlyWithId } = context
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: currentlyWithId,
+  })
+  const sendTo = identity.email
   const currentUser = await getCurrentUser(context)
 
   const content = `
@@ -314,7 +335,7 @@ const currentlyWith = async context => {
   const data = {
     content,
     subject: 'Attention requested',
-    to: userToNotify.email,
+    to: sendTo,
   }
 
   sendEmail(data)
@@ -363,7 +384,6 @@ const dataTypeSelected = async context => {
 /* 
   Sends email to editors that an article is now fully submitted
 */
-
 const fullSubmission = async context => {
   const manuscript = await getManuscript(context)
   const currentUser = await getCurrentUser(context)
@@ -501,6 +521,18 @@ const reviewerInvitationResponse = async context => {
 const reviewerInvited = async context => {
   const manuscript = await getManuscript(context)
   const reviewer = await getUserById(context.reviewerId)
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: context.reviewerId,
+  })
+  const sendTo = identity.email
+
+  const secondPart = reviewer.agreedTc
+    ? dashboardLink
+    : `<p>
+        Please <a href="${baseUrl}/signup">sign up</a> 
+        <strong>with this email</strong> to continue.
+      </p>`
 
   const content = `
     <p>
@@ -508,13 +540,13 @@ const reviewerInvited = async context => {
         manuscript.title,
       )}"!
     </p>
-    ${dashboardLink}
+    ${secondPart}
   `
 
   const data = {
     content,
-    subject: 'Review Invitation',
-    to: reviewer.email,
+    subject: 'Invitation to review',
+    to: sendTo,
   }
 
   sendEmail(data)
@@ -595,36 +627,6 @@ const scienceOfficerApprovalStatusChange = async context => {
   sendEmail(data)
 }
 
-/* 
-  Sends email inviting reviewer that is not currently a user in the system
-  to sign up in order to review a manuscript.
-*/
-const sendExternalReviewerInvitation = async context => {
-  const { externalUserId } = context
-  const externalUserEmail = await getExternalUserEmailById(externalUserId)
-  const manuscript = await getManuscript(context)
-
-  const content = `
-    <p>
-      You have been invited to review article "${formatManuscriptTitle(
-        manuscript.title,
-      )}" on the microPublication submission platform.
-    </p>
-    <p>
-      Please <a href="${baseUrl}/signup">sign up</a> 
-      <strong>with this email</strong> to continue.
-    </p>
-  `
-
-  const data = {
-    content,
-    subject: 'Invitation to review',
-    to: externalUserEmail,
-  }
-
-  sendEmail(data)
-}
-
 const mapper = {
   articleAccepted,
   articleRejected,
@@ -640,7 +642,6 @@ const mapper = {
   reviewSubmitted,
   revisionSubmitted,
   scienceOfficerApprovalStatusChange,
-  sendExternalReviewerInvitation,
 }
 
 const email = async (type, context) => {

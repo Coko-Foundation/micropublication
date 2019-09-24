@@ -37,10 +37,6 @@ const GET_DASHBOARD_ARTICLES = gql`
         updated
       }
       editor {
-        assignedEditor {
-          id
-          username
-        }
         created
         id
         status {

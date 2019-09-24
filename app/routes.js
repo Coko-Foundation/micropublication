@@ -1,15 +1,13 @@
 import React from 'react'
 import { Redirect, Route, Switch } from 'react-router-dom'
 
-// import { AuthenticatedComponent as Private } from 'pubsweet-client'
-
-import Login from 'pubsweet-component-login/LoginContainer'
-import Signup from 'pubsweet-component-signup/SignupContainer'
-import PasswordReset from 'pubsweet-component-password-reset-frontend/PasswordReset'
+import PasswordReset from '@pubsweet/component-password-reset-client/src/PasswordReset'
 
 import Dashboard from './components/Dashboard'
 import AssignReviewers from './components/AssignReviewers'
 import NavigationBar from './components/NavigationBar'
+import Login from './components/login/LoginContainer'
+import Signup from './components/signup/SignupContainer'
 import Submit from './components/Submit'
 import TeamManager from './components/TeamManager'
 

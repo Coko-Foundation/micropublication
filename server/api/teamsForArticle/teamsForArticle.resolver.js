@@ -1,14 +1,17 @@
-const { Team } = require('pubsweet-server')
+const logger = require('@pubsweet/logger')
+const { Team } = require('@pubsweet/models')
 
+// NO AUTH
 const resolver = async (_, vars, ctx) => {
   const { id } = vars
   let teams
 
-  // TO DO -- currently have the version that doesn't use objection.js
-  // Switch to Team.query().where(...) when you upgrade
   try {
-    teams = await Team.findByField('object.objectId', id)
+    teams = await Team.query()
+      .eager('[members.user]')
+      .where({ objectId: id })
   } catch (e) {
+    logger.error(e)
     teams = []
   }
 

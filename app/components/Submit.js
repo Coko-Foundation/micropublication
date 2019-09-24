@@ -6,7 +6,8 @@ import { Toggle } from 'react-powerplug'
 import { debounce, isEqual, omit } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import ComposedSubmit from './compose/Submit'
 import ReviewerPanel from './compose/ReviewerPanel'
@@ -66,7 +67,9 @@ class AutoSave extends React.Component {
     const { values } = this.props
 
     const toOmit = ['dataType', 'decisionLetter', 'status']
-    if (!(values.image.name && values.image.url)) toOmit.push('image')
+    if (!(values.image && values.image.name && values.image.url)) {
+      toOmit.push('image')
+    }
     const vals = omit(formValuesToData(values), toOmit)
 
     Promise.resolve(this.props.onSave(vals))

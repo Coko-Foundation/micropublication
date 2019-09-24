@@ -5,7 +5,7 @@ import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
 import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
-import { GET_EXTERNAL_TEAMS_FOR_MANUSCRIPT } from './getExternalTeamsForManuscript'
+import { GET_TEAMS_FOR_ARTICLE } from './getTeamsForArticle'
 import { withCurrentUser } from '../../../userContext'
 
 const ADD_EXTERNAL_REVIEWER = gql`
@@ -19,12 +19,11 @@ const AddExternalReviewerMutation = props => {
 
   const refetchQueries = [
     {
-      query: GET_EXTERNAL_TEAMS_FOR_MANUSCRIPT,
-      variables: { manuscriptId: articleId },
+      query: GET_TEAMS_FOR_ARTICLE,
+      variables: { id: articleId },
     },
     {
       query: GET_DASHBOARD_ARTICLES,
-      // variables: { currentUserId: currentUser.id },
     },
   ]
 

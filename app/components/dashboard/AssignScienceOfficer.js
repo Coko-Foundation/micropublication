@@ -17,7 +17,7 @@ const Label = styled.div`
 const mapUserToSelect = (user, authorIds) =>
   user && {
     isDisabled: authorIds && authorIds.includes(user.id),
-    label: user.username,
+    label: user.displayName,
     value: user.id,
   }
 
@@ -30,10 +30,8 @@ const AssignEditor = props => {
     articleId,
     authorIds,
     scienceOfficer,
-    scienceOfficerTeamId,
     loading,
-    updateCurrentlyWith,
-    updateTeam,
+    updateAssignedScienceOfficer,
   } = props
   if (loading) return null
 
@@ -41,17 +39,12 @@ const AssignEditor = props => {
   const value = mapUserToSelect(scienceOfficer)
 
   const handleChange = newValue => {
-    const input = { members: [newValue.value] }
-    updateTeam({ variables: { id: scienceOfficerTeamId, input } }).then(() => {
-      const editorId = newValue.value
+    const input = {
+      manuscriptId: articleId,
+      userId: newValue.value,
+    }
 
-      const data = {
-        currentlyWith: editorId,
-        id: articleId,
-      }
-
-      updateCurrentlyWith({ variables: { data } })
-    })
+    updateAssignedScienceOfficer({ variables: { input } })
   }
 
   return (

@@ -3,6 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { isArray, clone } from 'lodash'
+import { v4 as uuid } from 'uuid'
 
 import { Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -17,7 +18,7 @@ const DiscussionWrapper = styled.div`
 
 const transformEntries = entries =>
   entries.map(entry => ({
-    id: entry.id,
+    id: entry.id || uuid(),
     label: entry.user.username,
     readOnly: true,
     value: entry.content,

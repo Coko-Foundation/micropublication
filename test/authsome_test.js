@@ -1,7 +1,7 @@
 // const Review = require('../server/review/src/review')
 const Manuscript = require('../server/manuscript/src/manuscript')
 const { dbCleaner, api } = require('pubsweet-server/test')
-const { User, Team } = require('pubsweet-server')
+const { Team, User } = require('@pubsweet/models')
 
 const fixtures = require('pubsweet-server/test/fixtures/fixtures')
 const authentication = require('pubsweet-server/src/authentication')
@@ -42,7 +42,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Authors',
-      teamType: 'author',
+      role: 'author',
       members: [user.id],
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
@@ -61,7 +61,7 @@ describe('authsome mode', () => {
     const soToken = authentication.token.create(scienceOfficer)
     await new Team({
       name: 'Science Officers',
-      teamType: 'scienceOfficers',
+      role: 'scienceOfficers',
       members: [scienceOfficer.id],
       global: true,
     }).save()
@@ -83,7 +83,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Authors',
-      teamType: 'author',
+      role: 'author',
       members: [user.id],
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
@@ -102,7 +102,7 @@ describe('authsome mode', () => {
     const soToken = authentication.token.create(scienceOfficer)
     await new Team({
       name: 'Science Officers',
-      teamType: 'scienceOfficers',
+      role: 'scienceOfficers',
       members: [scienceOfficer.id],
       global: true,
     }).save()
@@ -124,7 +124,7 @@ describe('authsome mode', () => {
     const editorToken = authentication.token.create(editor)
     await new Team({
       name: 'Editors',
-      teamType: 'editors',
+      role: 'editors',
       members: [editor.id],
       global: true,
     }).save()
@@ -144,7 +144,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Science Officers',
-      teamType: 'scienceOfficers',
+      role: 'scienceOfficers',
       members: [scienceOfficer.id],
       global: true,
     }).save()
@@ -158,7 +158,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Authors',
-      teamType: 'author',
+      role: 'author',
       members: [user.id],
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
@@ -209,7 +209,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Editors',
-      teamType: 'editors',
+      role: 'editors',
       members: [editor.id],
       global: true,
     }).save()
@@ -255,7 +255,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Science Officers',
-      teamType: 'scienceOfficers',
+      role: 'scienceOfficers',
       members: [scienceOfficer.id],
       global: true,
     }).save()
@@ -269,7 +269,7 @@ describe('authsome mode', () => {
 
     await new Team({
       name: 'Editors',
-      teamType: 'editors',
+      role: 'editors',
       members: [editor.id],
       global: true,
     }).save()

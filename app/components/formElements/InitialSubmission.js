@@ -55,6 +55,7 @@ const InitialSubmission = props => {
       />
 
       <TextField
+        data-test-id="author-email"
         error={get(errors, 'author.email')}
         label="Email address"
         name="author.email"
@@ -67,6 +68,7 @@ const InitialSubmission = props => {
       <TextFieldGroup
         authors
         data={getWBPerson}
+        data-test-id="coauthors"
         handleChange={handleChange}
         label="Co-Authors"
         name="coAuthors"
@@ -75,6 +77,7 @@ const InitialSubmission = props => {
       />
 
       <AutoComplete
+        data-test-id="laboratory"
         error={get(errors, 'laboratory.name')}
         fetchData={getWBLaboratory}
         label="Laboratory"
@@ -95,6 +98,7 @@ const InitialSubmission = props => {
       />
 
       <TextField
+        data-test-id="funding"
         error={get(errors, 'funding')}
         label="Funding"
         name="funding"
@@ -106,6 +110,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        data-test-id="title"
         error={get(errors, 'title')}
         italic
         key={`title-${props.readOnly}`}
@@ -119,10 +124,18 @@ const InitialSubmission = props => {
         {...props}
       />
 
-      <Image label="Image" name="image" required upload={upload} {...props} />
+      <Image
+        data-test-id="image"
+        label="Image"
+        name="image"
+        required
+        upload={upload}
+        {...props}
+      />
 
       <TextEditor
         bold
+        data-test-id="image-caption"
         error={get(props.errors, 'imageCaption')}
         italic
         key={`image-caption-${props.readOnly}`}
@@ -138,6 +151,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        data-test-id="pattern-description"
         error={get(props.errors, 'patternDescription')}
         italic
         key={`pattern-description-${props.readOnly}`}
@@ -153,6 +167,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        data-test-id="methods"
         error={get(props.errors, 'methods')}
         italic
         key={`methods-${props.readOnly}`}
@@ -168,6 +183,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        data-test-id="references"
         error={get(props.errors, 'references')}
         italic
         key={`references-${props.readOnly}`}
@@ -182,6 +198,7 @@ const InitialSubmission = props => {
       />
 
       <TextField
+        data-test-id="acknowledgements"
         error={get(errors, 'acknowledgements')}
         label="Acknowledgements"
         name="acknowledgements"
@@ -190,6 +207,7 @@ const InitialSubmission = props => {
       />
 
       <AutoComplete
+        data-test-id="suggested-reviewer"
         error={get(errors, 'suggestedReviewer.name')}
         fetchData={getWBPerson}
         label="Suggested Reviewer"
@@ -211,6 +229,7 @@ const InitialSubmission = props => {
       <Checkbox
         checkBoxText="I agree"
         checked={get(values, 'disclaimer')}
+        data-test-id="disclaimer"
         description={disclaimerDescription}
         label="Disclaimer"
         name="disclaimer"
@@ -221,6 +240,7 @@ const InitialSubmission = props => {
       />
 
       <TextEditor
+        data-test-id="comments"
         error={get(props.errors, 'comments')}
         key={`comments-${props.readOnly}`}
         label="Comments to the editor"

@@ -10,7 +10,7 @@ jest.mock('../../../config/authsome.js', () => () => true)
 
 const { model: Manuscript } = require('../src')
 const { dbCleaner, api } = require('pubsweet-server/test')
-const { User, Team } = require('pubsweet-server')
+const { User, Team } = require('@pubsweet/models')
 
 const fixtures = require('pubsweet-server/test/fixtures/fixtures')
 const authentication = require('pubsweet-server/src/authentication')
@@ -235,7 +235,7 @@ describe('Manuscript queries', () => {
     // First try the accept path
     const teamAccepted = await new Team({
       name: 'Reviewers who accepted',
-      teamType: 'reviewersAccepted',
+      role: 'reviewersAccepted',
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
     const { body } = await api.graphql.query(
@@ -261,7 +261,7 @@ describe('Manuscript queries', () => {
     // Then the reject path
     const teamRejected = await new Team({
       name: 'Reviewers who rejected',
-      teamType: 'reviewersRejected',
+      role: 'reviewersRejected',
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
 
@@ -295,7 +295,7 @@ describe('Manuscript queries', () => {
   it('can find global teams', async () => {
     const globalTeam = await new Team({
       name: 'Science Officers',
-      teamType: 'scienceOfficers',
+      role: 'scienceOfficers',
       global: true,
     }).save()
 
@@ -303,6 +303,9 @@ describe('Manuscript queries', () => {
       `query {
         globalTeams {
           id
+          members {
+            id
+          }
         }
       }`,
       {},
@@ -316,7 +319,7 @@ describe('Manuscript queries', () => {
     const manuscript = await new Manuscript({ title: '1' }).save()
     const team = await new Team({
       name: 'Team for manuscript',
-      teamType: 'someType',
+      role: 'someType',
       object: { objectId: manuscript.id, objectType: 'manuscript' },
     }).save()
 
@@ -341,7 +344,7 @@ describe('Manuscript queries', () => {
 
       await new Team({
         name: 'Author team for manuscript',
-        teamType: 'author',
+        role: 'author',
         members: [user.id],
         object: { objectId: authorManuscript.id, objectType: 'manuscript' },
       }).save()
@@ -376,7 +379,7 @@ describe('Manuscript queries', () => {
       // Global editors team
       await new Team({
         name: 'Editors',
-        teamType: 'editors',
+        role: 'editors',
         members: [user.id],
         global: true,
       }).save()
@@ -384,7 +387,7 @@ describe('Manuscript queries', () => {
       // An editor team with assigned editors
       await new Team({
         name: 'Editors',
-        teamType: 'editor',
+        role: 'editor',
         members: [user.id],
         object: { objectId: manuscript.id, objectType: 'manuscript' },
       }).save()
@@ -392,7 +395,7 @@ describe('Manuscript queries', () => {
       // An empty editor team
       await new Team({
         name: 'Editors',
-        teamType: 'editor',
+        role: 'editor',
         members: [],
         object: { objectId: manuscript2.id, objectType: 'manuscript' },
       }).save()

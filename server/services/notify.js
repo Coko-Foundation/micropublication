@@ -19,7 +19,6 @@ const mapper = {
   reviewSubmitted: ['email'],
   revisionSubmitted: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
-  sendExternalReviewerInvitation: ['email'],
 }
 
 const runType = (type, context) => {

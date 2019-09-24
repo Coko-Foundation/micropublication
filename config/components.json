@@ -1,14 +1,16 @@
 [
-  "pubsweet-component-login",
-  "pubsweet-component-signup",
+  "@pubsweet/model-team",
+  "@pubsweet/model-user",
+  "@pubsweet/component-password-reset-client",
+  "@pubsweet/component-password-reset-server",
   "@pubsweet/component-send-email",
-  "./server/passwordReset",
-  "pubsweet-component-password-reset-frontend",
   "./app/wbApi",
-  "./server/manuscript/src",
-  "./server/review/src",
   "./server/api",
   "./server/export",
-  "./server/models/externalTeam",
-  "./server/models/externalUser"
+  "./server/models/identity",
+  "./server/models/team",
+  "./server/models/teamMember",
+  "./server/models/user",
+  "./server/manuscript/src",
+  "./server/review/src"
 ]

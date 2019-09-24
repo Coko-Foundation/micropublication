@@ -1,4 +1,4 @@
-import { find, isArray, isUndefined, uniq } from 'lodash'
+import { isArray, isUndefined, uniq } from 'lodash'
 
 /*
   GLOBAL TEAMS
@@ -54,7 +54,7 @@ const getReviewerTeams = teams => {
 
 const getReviewersTeamByType = (teams, type) => {
   if (!teams) return null
-  return teams.find(t => t.teamType === type) || null
+  return teams.find(t => t.role === type) || null
 }
 
 // Get science officer assigned to article
@@ -85,11 +85,11 @@ const getTeamMembers = team => {
 }
 
 const getOneTeamByType = (teams, type) =>
-  teams && teams.find(t => t.teamType === type)
+  teams && teams.find(t => t.role === type)
 
 const isMember = (team, userId) => {
   if (!team || !userId) return false
-  const userInTeam = find(team.members, { id: userId })
+  const userInTeam = team.members.find(m => m.user.id === userId)
   return !isUndefined(userInTeam)
 }
 

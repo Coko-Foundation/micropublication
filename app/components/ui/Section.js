@@ -41,7 +41,7 @@ const Section = props => {
   const emptyMessage = 'There are no articles to display'
 
   return (
-    <div>
+    <div data-test-id="dashboard-section">
       <Header>
         <Title>{label}</Title>
         <HeaderActions>{actions}</HeaderActions>

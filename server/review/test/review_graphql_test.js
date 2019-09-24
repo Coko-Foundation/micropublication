@@ -17,7 +17,7 @@ jest.mock('../../../config/authsome.js', () => () => true)
 const Review = require('../src/review')
 const Manuscript = require('../../manuscript/src/manuscript')
 const { dbCleaner, api } = require('pubsweet-server/test')
-const { User, Team } = require('pubsweet-server')
+const { Team, User } = require('@pubsweet/models')
 
 const fixtures = require('pubsweet-server/test/fixtures/fixtures')
 const authentication = require('pubsweet-server/src/authentication')
@@ -186,7 +186,7 @@ describe('Review queries', () => {
       // Global editors team
       await new Team({
         name: 'Editors',
-        teamType: 'editors',
+        role: 'editors',
         members: [user.id],
         global: true,
       }).save()
@@ -197,7 +197,7 @@ describe('Review queries', () => {
         // An invited reviewer team
         await new Team({
           name: 'Invited reviewers',
-          teamType: 'reviewersInvited',
+          role: 'reviewersInvited',
           members: [
             (invited && invited.id) ||
               (rejected && rejected.id) ||
@@ -209,7 +209,7 @@ describe('Review queries', () => {
         // A rejected reviewer team
         await new Team({
           name: 'Reviewers who rejected the invitation',
-          teamType: 'reviewersRejected',
+          role: 'reviewersRejected',
           members: rejected ? [rejected.id] : [],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()
@@ -217,35 +217,35 @@ describe('Review queries', () => {
         // An accepted reviewer team
         await new Team({
           name: 'Reviewers who accepted the invitation',
-          teamType: 'reviewersAccepted',
+          role: 'reviewersAccepted',
           members: accepted ? [accepted.id] : [],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()
 
         await new Team({
           name: 'Author',
-          teamType: 'author',
+          role: 'author',
           members: [user.id],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()
 
         await new Team({
           name: 'Editor',
-          teamType: 'editor',
+          role: 'editor',
           members: [],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()
 
         await new Team({
           name: 'Editor',
-          teamType: 'editor',
+          role: 'editor',
           members: [scienceOfficer.id],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()
 
         await new Team({
           name: 'Reviewers',
-          teamType: 'reviewers',
+          role: 'reviewers',
           members: [],
           object: { objectId: manuscript.id, objectType: 'manuscript' },
         }).save()

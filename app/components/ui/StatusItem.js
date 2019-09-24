@@ -24,11 +24,18 @@ const StatusLabel = styled.span`
 `
 
 const StatusItem = props => {
-  const { status, label } = props
+  const { articleId, label, status } = props
 
   if (status) {
     const statusLabel = getCurrentStatus(status)
-    return <StatusLabel decision={status.decision}>{statusLabel}</StatusLabel>
+    return (
+      <StatusLabel
+        data-test-id={`status-item-${articleId}`}
+        decision={status.decision}
+      >
+        {statusLabel}
+      </StatusLabel>
+    )
   }
   return <StatusLabel>{label}</StatusLabel>
 }

@@ -1,10 +1,9 @@
 const clone = require('lodash/clone')
 const merge = require('lodash/merge')
 
-const { Team } = require('pubsweet-server')
+const { Team, TeamMember } = require('@pubsweet/models')
 
 const Manuscript = require('../../manuscript/src/manuscript')
-const ExternalTeam = require('../../models/externalTeam/externalTeam')
 const notify = require('../../services/notify')
 
 const newStatus = {
@@ -37,81 +36,69 @@ const createManuscript = async (_, variables, ctx) => {
   const teams = [
     // Author team with current user as member
     {
-      members: [userId],
+      // members: [userId],
       name: `author-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'author',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'author',
     },
 
     // Editor team
     {
-      members: [],
+      // members: [],
       name: `editor-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'editor',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'editor',
     },
 
     // Science officer team
     {
-      members: [],
+      // members: [],
       name: `science-officer-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'scienceOfficer',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'scienceOfficer',
     },
 
     // Reviewer team
     {
-      members: [],
+      // members: [],
       name: `reviewers-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'reviewers',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'reviewers',
     },
 
     // Invited reviewers team
     {
-      members: [],
+      // members: [],
       name: `reviewers-invited-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'reviewersInvited',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'reviewersInvited',
     },
 
     // Reviewers that accepted
     {
-      members: [],
+      // members: [],
       name: `reviewers-accepted-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'reviewersAccepted',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'reviewersAccepted',
     },
 
     // Reviewers that rejected
     {
-      members: [],
+      // members: [],
       name: `reviewers-rejected-${manuscript.id}`,
-      object: {
-        objectId: manuscript.id,
-        objectType: 'article',
-      },
-      teamType: 'reviewersRejected',
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'reviewersRejected',
     },
   ]
+
+  const createdTeamIds = {}
 
   /* 
     We unfortunately need to execute these serially, otherwise `user.teams`
@@ -120,26 +107,15 @@ const createManuscript = async (_, variables, ctx) => {
   /* eslint-disable-next-line no-restricted-syntax */
   for (const teamData of teams) {
     /* eslint-disable-next-line no-await-in-loop */
-    await new Team(teamData).save()
+    await new Team(teamData).save().then(t => {
+      createdTeamIds[t.name] = t.id
+    })
   }
 
-  const externalTeams = [
-    // Reviewers that are not users that have been added to the reviewer list
-    {
-      manuscriptId: manuscript.id,
-      members: [],
-      teamType: 'externalReviewers',
-    },
-
-    // Reviewers that are not users that have been invited to join the system
-    {
-      manuscriptId: manuscript.id,
-      members: [],
-      teamType: 'externalReviewersInvited',
-    },
-  ]
-
-  await Promise.all(externalTeams.map(t => ExternalTeam.query().insert(t)))
+  await TeamMember.query().insert({
+    teamId: createdTeamIds[`author-${manuscript.id}`],
+    userId,
+  })
 
   return manuscript.id
 }

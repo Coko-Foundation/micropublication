@@ -23,9 +23,9 @@ const StyledTextField = styled(UiTextField)`
   }
 `
 
-const Error = styled.div.attrs({
+const Error = styled.div.attrs(props => ({
   role: 'alert',
-})`
+}))`
   align-self: flex-end;
   animation: ${fadeIn} 0.2s;
   color: ${th('colorError')};

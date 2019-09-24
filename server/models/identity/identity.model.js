@@ -1,0 +1,46 @@
+const BaseModel = require('@pubsweet/base-model')
+
+const { boolean, email, id, string } = require('../_helpers/types')
+
+class Identity extends BaseModel {
+  constructor(properties) {
+    super(properties)
+    this.type = 'identity'
+  }
+
+  static get tableName() {
+    return 'identities'
+  }
+
+  static get schema() {
+    return {
+      type: 'object',
+      required: ['email', 'userId'],
+      properties: {
+        userId: id,
+        email,
+        isDefault: boolean,
+        isConfirmed: boolean,
+        confirmationToken: string,
+      },
+    }
+  }
+
+  static get relationMappings() {
+    /* eslint-disable-next-line global-require */
+    const { User } = require('@pubsweet/models')
+
+    return {
+      user: {
+        relation: BaseModel.BelongsToOneRelation,
+        modelClass: User,
+        join: {
+          from: 'identities.userId',
+          to: 'users.id',
+        },
+      },
+    }
+  }
+}
+
+module.exports = Identity

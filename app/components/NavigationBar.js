@@ -6,13 +6,25 @@ import { Query, withApollo } from 'react-apollo'
 import { matchPath } from 'react-router-dom'
 import styled from 'styled-components'
 
-import { Action, AppBar } from '@pubsweet/ui'
+import { Action, AppBar, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
-import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import { withCurrentUser } from '../userContext'
 import { GET_ARTICLE } from './compose/pieces/getArticle'
 import { isFullSubmissionReady } from '../helpers/status'
+
+const Section = styled.div`
+  align-items: center;
+  display: flex;
+`
+
+const Item = styled.span`
+  align-items: center;
+  display: inline-flex;
+  margin: calc(${th('gridUnit')} * 3) 1rem calc(${th('gridUnit')} * 3) 0;
+`
 
 const StyledBar = styled(AppBar)`
   flex: initial;
@@ -92,6 +104,31 @@ const navLinks = (location, currentUser) => {
   return links
 }
 
+const RightComponent = ({ user, onLogoutClick, loginLink }) => (
+  <Section>
+    {user && (
+      <Item>
+        <Icon size={2}>user</Icon>
+        {user.displayName}
+        {user.admin ? ' (admin)' : ''}
+      </Item>
+    )}
+
+    {user && (
+      <Item>
+        <Icon size={2}>power</Icon>
+        <Action onClick={onLogoutClick}>Logout</Action>
+      </Item>
+    )}
+
+    {!user && (
+      <Item>
+        <Action to={loginLink}>Login</Action>
+      </Item>
+    )}
+  </Section>
+)
+
 const NavigationBar = props => {
   const { currentUser, history, location } = props
   const links = navLinks(location, currentUser)
@@ -107,6 +144,7 @@ const NavigationBar = props => {
       brand="microPublication"
       navLinkComponents={links}
       onLogoutClick={onLogoutClick}
+      rightComponent={RightComponent}
       user={currentUser}
     />
   )

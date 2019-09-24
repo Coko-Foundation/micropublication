@@ -5,33 +5,55 @@ const isEqual = require('lodash/isEqual')
 const difference = require('lodash/difference')
 const xor = require('lodash/xor')
 
+// const logger = require('@pubsweet/logger')
+
+const isFromServer = operation =>
+  ['create', 'read', 'update', 'delete'].includes(operation)
+
 // Helper functions
-const isTeamMember = async (user, teamTypes, object, context) => {
+const getUser = async (userId, operation, context) => {
+  const id = getId(userId)
+  const fromServer = isFromServer(operation)
+  let user
+
+  if (fromServer) {
+    user = await context.models.User.find(id, {
+      eager: 'teams.members.[user]',
+    })
+  } else {
+    user = await context.models.User.find(id)
+  }
+
+  return user
+}
+
+const isTeamMember = async (user, roles, object, context, operation) => {
   const teams = await Promise.all(
     user.teams.map(teamId => context.models.Team.find(getId(teamId))),
   )
 
-  const teamTypesArray = Array.isArray(teamTypes) ? teamTypes : [teamTypes]
+  const rolesArray = Array.isArray(roles) ? roles : [roles]
+  const objectId = isFromServer(operation) ? 'objectId' : 'object.objectId'
 
   const team = teams.find(
     aTeam =>
       !aTeam.global &&
-      object.id === aTeam.object.objectId &&
-      teamTypesArray.includes(aTeam.teamType),
+      object.id === get(aTeam, objectId) &&
+      rolesArray.includes(aTeam.role),
   )
 
   return !!team
 }
 
-const isGlobalTeamMember = async (user, teamTypes, context) => {
+const isGlobalTeamMember = async (user, roles, context) => {
   const teams = await Promise.all(
     user.teams.map(teamId => context.models.Team.find(getId(teamId))),
   )
 
-  const teamTypesArray = Array.isArray(teamTypes) ? teamTypes : [teamTypes]
+  const rolesArray = Array.isArray(roles) ? roles : [roles]
 
   const team = teams.find(
-    aTeam => aTeam.global && teamTypesArray.includes(aTeam.teamType),
+    aTeam => aTeam.global && rolesArray.includes(aTeam.role),
   )
 
   return !!team
@@ -46,14 +68,14 @@ const isScienceOfficer = (user, context) =>
 const isGlobal = (user, context) =>
   isGlobalTeamMember(user, ['editors', 'scienceOfficers'], context)
 
-const isAuthor = async (user, object, context) =>
-  isTeamMember(user, 'author', object, context)
+const isAuthor = async (user, object, context, operation) =>
+  isTeamMember(user, 'author', object, context, operation)
 
-const isAcceptedReviewer = (user, object, context) =>
-  isTeamMember(user, 'reviewersAccepted', object, context)
+const isAcceptedReviewer = (user, object, context, operation) =>
+  isTeamMember(user, 'reviewersAccepted', object, context, operation)
 
-const isInvitedReviewer = (user, object, context) =>
-  isTeamMember(user, 'reviewersInvited', object, context)
+const isInvitedReviewer = (user, object, context, operation) =>
+  isTeamMember(user, 'reviewersInvited', object, context, operation)
 
 const updatedProperties = (current, update) => {
   const diff = Object.keys(current).filter(k => {
@@ -85,12 +107,20 @@ const permissions = {
   before: async (userId, operation, object, context) => {
     if (operation === 'isGlobalAndNotAuthor') return false
 
-    const user = await context.models.User.find(userId)
+    if (
+      userId === undefined &&
+      (operation === 'create' || operation === 'read') &&
+      (object === 'User' || object.type === 'user')
+    ) {
+      return true // it's a signup operation
+    }
+
+    const user = await getUser(userId, operation, context)
     if (user.admin) return true
   },
   create: (userId, operation, object, context) => true,
   read: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(userId)
+    const user = await getUser(userId, operation, context)
 
     // Everyone can list the manuscripts
     if (object === 'Manuscript') {
@@ -104,9 +134,14 @@ const permissions = {
           !object.status.submission.full &&
           !object.status.submission.initial
         ) {
-          return isTeamMember(user, 'author', object, context)
+          return isTeamMember(user, 'author', object, context, operation)
         } else if (object.status.submission.initial) {
-          const isAuthorMember = await isAuthor(user, object, context)
+          const isAuthorMember = await isAuthor(
+            user,
+            object,
+            context,
+            operation,
+          )
           const isGlobalMember = await isGlobal(user, context)
           return isAuthorMember || isGlobalMember
         }
@@ -131,6 +166,16 @@ const permissions = {
       return true
     }
 
+    if (object === 'TeamMember') {
+      return true
+    }
+
+    // Capture team member (has no type property)
+    // if (object && object.type === 'teamMember') {
+    if (object && object.teamId && object.userId) {
+      return true
+    }
+
     if (object === 'Review') return true
 
     if (object && object.type === 'review') {
@@ -140,23 +185,10 @@ const permissions = {
       return isUsersReview || global
     }
 
-    if (object === 'ExternalUser') return true
-
-    if (object && object.type === 'externalUser') {
-      const global = await isGlobal(user, context)
-      return global
-    }
-
-    if (object === 'ExternalTeam') return true
-
-    if (object && object.type === 'externalTeam') {
-      return isGlobal(user, context)
-    }
-
     return false
   },
   update: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     if (!user) return false
 
     // Everyone can update the manuscripts, in principle
@@ -200,7 +232,7 @@ const permissions = {
         }
       }
 
-      if (isAuthor(user, object, context)) {
+      if (isAuthor(user, object, context, operation)) {
         // WARNING: remove status
         const authorWhitelist = [
           'acknowledgements',
@@ -224,7 +256,7 @@ const permissions = {
         if (
           arrayContains(authorWhitelist, updatedProperties(current, update))
         ) {
-          return isTeamMember(user, 'author', current, context)
+          return isTeamMember(user, 'author', current, context, operation)
         }
       }
     }
@@ -233,7 +265,7 @@ const permissions = {
 
     if (get(object, 'current.type') === 'team') {
       const { current, update } = object
-      const teamType = get(object, 'current.teamType')
+      const role = get(object, 'current.role')
       const changed = Object.keys(update)
 
       // No one can update something other than members on existing teams
@@ -242,12 +274,12 @@ const permissions = {
 
       // Only global users can update the editor & SO team members for an object
       const global = isGlobal(user, context)
-      if (teamType === 'editor' || teamType === 'scienceOfficer') return global
+      if (role === 'editor' || role === 'scienceOfficer') return global
 
       // Only editors can update the reviewer teams
       const editor = isEditor(user, context)
       const editorAllow = ['reviewers', 'reviewersInvited']
-      if (editor && editorAllow.includes(teamType)) return true
+      if (editor && editorAllow.includes(role)) return true
 
       // Only invited reviewers can alter accepted or rejected teams
       // They can only apply changes that affect themselves and no one else
@@ -255,11 +287,14 @@ const permissions = {
       const reviewerInvited = await isInvitedReviewer(
         user,
         { id: current.object.objectId }, // pass article as object, not team
+        // { id: current.objectId }, // pass article as object, not team
         context,
+        operation,
       )
       const reviewerAllow = ['reviewersAccepted', 'reviewersRejected']
-      if (reviewerAllow.includes(teamType)) return reviewerInvited
+      if (reviewerAllow.includes(role)) return reviewerInvited
 
+      // DEPRECATED -- safe to remove?
       // Necessary, as any user needs to run the normalize team mutation
       return true
     }
@@ -285,34 +320,28 @@ const permissions = {
       return updateAllowedByWhitelist
     }
 
-    if (object === 'ExternalTeam') return true
-
-    if (get(object, 'current.type') === 'externalTeam') {
-      return isEditor(user, context)
-    }
-
     return false
   },
   isAcceptedReviewer: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
-    return isAcceptedReviewer(user, object, context)
+    const user = await getUser(userId, operation, context)
+    return isAcceptedReviewer(user, object, context, operation)
   },
   isAuthor: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
-    return isAuthor(user, object, context)
+    const user = await getUser(userId, operation, context)
+    return isAuthor(user, object, context, operation)
   },
   isEditor: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     return isEditor(user, context)
   },
   isGlobal: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     return isGlobal(user, context)
   },
   isGlobalAndNotAuthor: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     const global = await isGlobal(user, context)
-    const author = await isAuthor(user, object, context)
+    const author = await isAuthor(user, object, context, operation)
     return (user.admin || global) && !author
   },
   isGlobalOrAcceptedReviewerAndNotAuthor: async (
@@ -321,14 +350,14 @@ const permissions = {
     object,
     context,
   ) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     const global = await isGlobal(user, context)
-    const accepted = await isAcceptedReviewer(user, object, context)
+    const accepted = await isAcceptedReviewer(user, object, context, operation)
     const author = await isAuthor(user, object, context)
     return (global || accepted) && !author
   },
   isScienceOfficer: async (userId, operation, object, context) => {
-    const user = await context.models.User.find(getId(userId))
+    const user = await getUser(userId, operation, context)
     return isScienceOfficer(user, context)
   },
 }

@@ -103,11 +103,20 @@ const InviteSection = props => {
           return (
             <React.Fragment>
               <TextField
-                error={errors.name}
-                label="Name"
-                name="name"
+                error={errors.givenNames}
+                label="Given names"
+                name="givenNames"
                 required
-                value={values.name}
+                value={values.givenNames}
+                {...rest}
+              />
+
+              <TextField
+                error={errors.surname}
+                label="Surame"
+                name="surname"
+                required
+                value={values.surname}
                 {...rest}
               />
 
@@ -168,35 +177,23 @@ const ReviewerTable = props => {
     acceptedTeam,
     articleId,
     data,
-    externalReviewers,
-    externalReviewersInvited,
-    inviteExternalReviewer,
     inviteReviewer,
     invitedTeam,
     rejectedTeam,
   } = props
 
-  const nameToUsername = externalReviewers
-    ? externalReviewers.members.map(m => {
-        const modified = clone(m)
-        modified.username = modified.name
-        modified.external = true
-        delete modified.name
-        return modified
-      })
-    : []
-
-  const modifiedData = data.concat(nameToUsername)
+  const modifiedData = data.map(i => {
+    const reviewer = clone(i.user)
+    reviewer.name = reviewer.displayName
+    return reviewer
+  })
 
   const rows = modifiedData.map(reviewer => {
     const item = clone(reviewer)
     item.status = 'Not invited'
     item.action = 'Invite'
 
-    if (
-      isMember(invitedTeam, item.id) ||
-      isMember(externalReviewersInvited, item.id)
-    ) {
+    if (isMember(invitedTeam, item.id)) {
       item.status = 'Invited'
       item.action = 'Re-send invitation'
     }
@@ -215,34 +212,38 @@ const ReviewerTable = props => {
   const sendInvitation = (aritcleId, reviewer) => {
     const { id: reviewerId } = reviewer
 
-    if (reviewer.external) {
-      inviteExternalReviewer({
-        variables: {
+    inviteReviewer({
+      variables: {
+        input: {
           manuscriptId: articleId,
           reviewerId,
         },
-      })
-    } else {
-      inviteReviewer({
-        variables: {
-          articleId,
-          reviewerId,
-        },
-      })
-    }
+      },
+    })
   }
 
   const columns = [
     {
-      accessor: 'username',
-      Header: 'Username',
+      accessor: 'name',
+      Header: 'Name',
     },
     {
       accessor: 'status',
       Header: 'Status',
     },
     {
+      accessor: 'agreedTc',
+      Header: 'Signed up',
+      /* eslint-disable-next-line sort-keys */
+      Cell: context => {
+        const text = context.original.agreedTc ? 'Yes' : 'No'
+        return <span>{text}</span>
+      },
+    },
+    {
       accessor: 'action',
+      Header: 'Action',
+      /* eslint-disable-next-line sort-keys */
       Cell: context => {
         const { original, value } = context
 
@@ -253,7 +254,6 @@ const ReviewerTable = props => {
           </Invite>
         )
       },
-      Header: 'Action',
     },
   ]
 
@@ -263,17 +263,16 @@ const ReviewerTable = props => {
         <EmptyMessage>There are currently no reviewers</EmptyMessage>
       )}
 
-      {modifiedData &&
-        modifiedData.length > 0 && (
-          <Table
-            className="-striped -highlight"
-            columns={columns}
-            data={rows}
-            minRows={0}
-            resizable={false}
-            showPagination={false}
-          />
-        )}
+      {modifiedData && modifiedData.length > 0 && (
+        <Table
+          className="-striped -highlight"
+          columns={columns}
+          data={rows}
+          minRows={0}
+          resizable={false}
+          showPagination={false}
+        />
+      )}
     </React.Fragment>
   )
 }
@@ -282,9 +281,6 @@ const AssignReviewers = props => {
   const {
     addExternalReviewer,
     articleId,
-    externalReviewers,
-    externalReviewersInvited,
-    inviteExternalReviewer,
     inviteReviewer,
     loading,
     suggested,
@@ -293,7 +289,7 @@ const AssignReviewers = props => {
     reviewersRejectedTeam,
     reviewersInvitedTeam,
     users,
-    updateTeam,
+    updateReviewerPool,
     ...otherProps
   } = props
 
@@ -305,7 +301,7 @@ const AssignReviewers = props => {
 
   const userOptions = users
     ? users.map(user => ({
-        label: user.username,
+        label: user.displayName,
         value: user.id,
       }))
     : []
@@ -326,9 +322,9 @@ const AssignReviewers = props => {
 
       <Section label="Assign Reviewers to Article">
         <AssignReviewersForm
+          articleId={articleId}
           reviewers={reviewers}
-          reviewersTeamId={reviewersTeam.id}
-          updateTeam={updateTeam}
+          updateReviewerPool={updateReviewerPool}
           {...otherProps}
         >
           {formProps => {
@@ -366,10 +362,7 @@ const AssignReviewers = props => {
           acceptedTeam={reviewersAcceptedTeam}
           articleId={articleId}
           data={reviewers}
-          externalReviewers={externalReviewers}
-          externalReviewersInvited={externalReviewersInvited}
           invitedTeam={reviewersInvitedTeam}
-          inviteExternalReviewer={inviteExternalReviewer}
           inviteReviewer={inviteReviewer}
           rejectedTeam={reviewersRejectedTeam}
         />

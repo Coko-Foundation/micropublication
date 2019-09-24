@@ -42,7 +42,7 @@ const NotAssigned = styled.span`
   text-transform: uppercase;
 `
 
-const getName = user => (user ? user.username : null)
+const getName = user => (user ? user.displayName : null)
 const NotAssignedMessage = () => <NotAssigned>not assigned</NotAssigned>
 
 const PanelInfo = props => {
@@ -72,9 +72,8 @@ const PanelInfo = props => {
       </Side>
 
       <Side>
-        {items.map(
-          item =>
-            item.value ? <Name>{item.value}</Name> : <NotAssignedMessage />,
+        {items.map(item =>
+          item.value ? <Name>{item.value}</Name> : <NotAssignedMessage />,
         )}
       </Side>
     </Wrapper>

@@ -29,7 +29,6 @@ const typeDefs = `
   }
 
   type EditorArticle {
-    assignedEditor: User
     created: String
     id: ID
     status: Status

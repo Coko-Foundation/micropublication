@@ -5,7 +5,7 @@ import { get } from 'lodash'
 import { Toggle } from 'react-powerplug'
 
 import { Button } from '@pubsweet/ui'
-import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
+import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import {
   getCurrentStatus,
@@ -51,6 +51,7 @@ const DatatypeSelect = props => {
 
   const disabledSelect = (
     <Dropdown
+      data-test-id="datatype-select"
       error={get(props.errors, 'dataType')}
       isDisabled
       label="Choose a datatype"
@@ -70,6 +71,7 @@ const DatatypeSelect = props => {
       unauthorized={disabledSelect}
     >
       <Dropdown
+        data-test-id="datatype-select"
         error={get(props.errors, 'dataType')}
         label="Choose a datatype"
         name="dataType"
@@ -150,7 +152,7 @@ const SubmissionForm = props => {
         )}
 
       {(dataTypeSelectionState || !isValid) && (
-        <Button primary type="submit">
+        <Button data-test-id="submit-button" primary type="submit">
           Submit
         </Button>
       )}

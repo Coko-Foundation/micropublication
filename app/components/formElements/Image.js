@@ -11,22 +11,15 @@ import { th } from '@pubsweet/ui-toolkit'
 const Label = styled.label`
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
-  /* display: block; */
 `
 
 const StyledDropzone = styled(Dropzone)`
-  /* align-items: center; */
   border: 1px dashed ${th('colorFurniture')};
   border-radius: 5px;
   display: flex;
   height: calc(${th('gridUnit')} * 12);
-  /* justify-content: center; */
   margin-top: ${th('gridUnit')};
   width: 400px;
-
-  /* div {
-    position: unset;
-  } */
 
   p {
     align-self: center;
@@ -44,8 +37,6 @@ class DropArea extends React.Component {
   constructor(props) {
     super(props)
 
-    // console.log(props)
-
     const file = {
       name: props.values.image.name,
       preview: `/uploads/${props.values.image.url}`,
@@ -57,11 +48,6 @@ class DropArea extends React.Component {
       uploading: false,
     }
   }
-
-  // handleClick = () => {
-  //   const { name, setFieldTouched } = this.props
-  //   setFieldTouched(name, true)
-  // }
 
   handleDrop = fileList => {
     const file = fileList[0]
@@ -95,10 +81,15 @@ class DropArea extends React.Component {
     const { file, uploading } = this.state
 
     return (
-      <div>
+      <div data-test-id={this.props['data-test-id']}>
         {uploading && <div>Uploading...</div>}
         {!readOnly && (
-          <StyledDropzone accept="image/*" onDrop={this.handleDrop} style={{}}>
+          <StyledDropzone
+            accept="image/*"
+            data-test-id={`${this.props['data-test-id']}-dropzone`}
+            onDrop={this.handleDrop}
+            style={{}}
+          >
             <p>
               Drop an image here {file && 'to replace current'} <br /> or click
               to select
@@ -137,10 +128,8 @@ const Wrapper = styled.div`
 `
 
 const Image = props => {
-  // console.log(props)
   const error = get(props.errors, 'image.url')
   const touched = get(props.touched, 'image')
-  // console.log('img error', error)
 
   return (
     <Wrapper>

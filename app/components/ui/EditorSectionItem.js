@@ -29,7 +29,12 @@ const Separator = styled.span`
 const Actions = ({ articleId }) => (
   <ActionsWrapper>
     <ActionGroup>
-      <Action to={`/article/${articleId}`}>Go to Article</Action>
+      <Action
+        data-test-id={`go-to-article-link-${articleId}`}
+        to={`/article/${articleId}`}
+      >
+        Go to Article
+      </Action>
     </ActionGroup>
   </ActionsWrapper>
 )

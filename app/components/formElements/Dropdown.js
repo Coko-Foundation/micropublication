@@ -38,6 +38,7 @@ const Error = styled.span`
 
 const Dropdown = props => {
   const {
+    'data-test-id': dataTestId,
     error,
     label,
     name,
@@ -55,7 +56,7 @@ const Dropdown = props => {
   const onChange = newValue => setFieldValue(name, newValue.value)
 
   return (
-    <Wrapper>
+    <Wrapper data-test-id={dataTestId}>
       {label && (
         <Label>
           {label}

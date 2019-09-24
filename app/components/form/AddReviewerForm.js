@@ -1,3 +1,5 @@
+/* eslint-disable react/prop-types */
+
 import React from 'react'
 import * as yup from 'yup'
 
@@ -5,7 +7,8 @@ import Form from './Form'
 
 const initialValues = {
   email: '',
-  name: '',
+  givenNames: '',
+  surname: '',
 }
 
 const validations = yup.object().shape({
@@ -13,21 +16,23 @@ const validations = yup.object().shape({
     .string()
     .required('Email is required')
     .email('Invalid email address'),
-  name: yup.string().required('Name is required'),
+  givenNames: yup.string().required('Given names are required'),
+  surname: yup.string().required('Surname is required'),
 })
 
 const AddReviewerForm = props => {
   const { addExternalReviewer, articleId } = props
 
   const handleSubmit = (formValues, formikBag) => {
-    const { email, name } = formValues
+    const { email, givenNames, surname } = formValues
 
     addExternalReviewer({
       variables: {
         input: {
           articleId,
           email,
-          name,
+          givenNames,
+          surname,
         },
       },
     }).then(() => formikBag.resetForm())

@@ -28,11 +28,11 @@ const mapper = {
 }
 /* eslint-enable sort-keys */
 
-const getTeamByType = (teams, type) =>
-  teams && teams.find(t => t.teamType === type)
+const getTeamByType = (teams, type) => teams && teams.find(t => t.role === type)
 
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
+  // console.log(args)
   return {
     authorArticles: get(
       args.getDashboardArticlesQuery,

@@ -44,7 +44,7 @@ const ScienceOfficerSection = props => {
         <div>
           {editorSuggestedReviewers.map(
             (reviewer, i) =>
-              `${reviewer.name || reviewer.username}${
+              `${reviewer.displayName}${
                 i === editorSuggestedReviewers.length - 1 ? '' : ', '
               }`,
           )}

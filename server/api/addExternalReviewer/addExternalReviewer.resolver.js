@@ -1,42 +1,69 @@
-const union = require('lodash/union')
+const { transaction } = require('objection')
 
-const ExternalTeam = require('../../models/externalTeam/externalTeam')
-const ExternalUser = require('../../models/externalUser/externalUser')
+const { Identity, Team, TeamMember, User } = require('@pubsweet/models')
+const logger = require('@pubsweet/logger')
 
-const addExternalReviewer = async (_, variables, ctx) => {
-  const { articleId, email, name } = variables.input
+// NO AUTH
+const addExternalReviewer = async (_, { input }, ctx) => {
+  const { articleId, email, givenNames, surname } = input
 
-  const externalUsers = await ctx.connectors.ExternalUser.fetchAll(ctx)
-  const currentExternalUser = externalUsers.find(u => u.email === email)
-  let externalUser
+  const userExists = await Identity.query().findOne({ email })
 
+  let user
   // TO DO -- Give feedback that user already exists
-  if (currentExternalUser) {
-    externalUser = currentExternalUser
+  if (userExists) {
+    user = userExists
   } else {
-    externalUser = await ExternalUser.query().insert({ email, name })
+    try {
+      const knex = User.knex()
+      await transaction(knex, async trx => {
+        user = await User.query(trx).insert({
+          agreedTc: false,
+          givenNames,
+          surname,
+        })
+
+        await Identity.query(trx).insert({
+          email,
+          isConfirmed: false,
+          isDefault: true,
+          userId: user.id,
+        })
+      })
+    } catch (e) {
+      logger.error(e)
+      throw new Error('Add external reviewer: User creation failed!')
+    }
   }
 
-  const team = await ExternalTeam.query().findOne({
-    manuscriptId: articleId,
-    teamType: 'externalReviewers',
+  const reviewersTeam = await Team.query().findOne({
+    objectId: articleId,
+    role: 'reviewers',
   })
 
-  let updated
+  if (!reviewersTeam)
+    throw new Error('Add external reviewer: Reviewers team does not exist')
 
-  if (team) {
-    updated = await ExternalTeam.query().patchAndFetchById(team.id, {
-      members: union(team.members, [externalUser.id]),
-    })
+  let teamMember
+
+  const where = {
+    teamId: reviewersTeam.id,
+    userId: user.id,
+  }
+
+  teamMember = await TeamMember.query().findOne(where)
+  if (teamMember) {
+    throw new Error(
+      'Add external reviewer: User has already been added to reviewer team',
+    )
   } else {
-    updated = await ExternalTeam.query().insert({
-      manuscriptId: articleId,
-      members: [externalUser.id],
-      teamType: 'externalReviewers',
+    teamMember = await TeamMember.query().insert({
+      teamId: reviewersTeam.id,
+      userId: user.id,
     })
   }
 
-  return updated.id
+  return teamMember.id
 }
 
 module.exports = addExternalReviewer

@@ -6,58 +6,53 @@ import { adopt } from 'react-adopt'
 import {
   getGlobalTeams,
   getTeamsForArticle,
-  updateCurrentlyWith,
-  updateTeam,
+  updateAssignedEditor,
 } from './pieces'
 
 const mapper = {
   getGlobalTeams,
   getTeams: props => getTeamsForArticle(props),
-  updateCurrentlyWith,
-  updateTeam,
+  updateAssignedEditor,
 }
 
 const getAllEditors = globalTeams =>
-  globalTeams && globalTeams.find(t => t.teamType === 'editors').members
+  globalTeams &&
+  globalTeams.find(t => t.role === 'editors').members.map(m => m.user)
 
 const getEditorTeamForArticle = teamsForArticle =>
-  teamsForArticle && teamsForArticle.find(t => t.teamType === 'editor')
+  teamsForArticle && teamsForArticle.find(t => t.role === 'editor')
 
 const getEditor = team => {
   if (!team) return null
-  if (team.members.length > 0) return team.members[0]
+  if (team.members.length > 0) return team.members[0].user
   return undefined
 }
 
 const getAuthorTeam = teamsForArticle =>
-  teamsForArticle && teamsForArticle.find(t => t.teamType === 'author')
+  teamsForArticle && teamsForArticle.find(t => t.role === 'author')
 
 const mapProps = args => {
   const { teamsForArticle } = args.getTeams.data
+  const { globalTeams } = args.getGlobalTeams.data
 
   const editorTeamForArticle = getEditorTeamForArticle(teamsForArticle)
 
-  const allEditorIds = getAllEditors(args.getGlobalTeams.data.globalTeams).map(
-    e => e.id,
-  )
+  const allEditorIds = globalTeams && getAllEditors(globalTeams).map(e => e.id)
 
   const editor = getEditor(editorTeamForArticle)
-  // console.log('editor', editorTeamForArticle)
 
   const authorTeam = getAuthorTeam(teamsForArticle)
-  const authorIds = authorTeam && authorTeam.members.map(u => u.id)
+  const authorIds = authorTeam && authorTeam.members.map(m => m.user.id)
 
   return {
-    allEditors: getAllEditors(args.getGlobalTeams.data.globalTeams),
+    allEditors: getAllEditors(globalTeams),
     authorIds,
     editor:
       editor && allEditorIds && allEditorIds.includes(editor.id)
         ? editor
         : null,
-    editorTeamId: editorTeamForArticle && editorTeamForArticle.id,
     loading: args.getGlobalTeams.loading || args.getTeams.loading,
-    updateCurrentlyWith: args.updateCurrentlyWith.updateCurrentlyWith,
-    updateTeam: args.updateTeam.updateTeam,
+    updateAssignedEditor: args.updateAssignedEditor.updateAssignedEditor,
   }
 }
 

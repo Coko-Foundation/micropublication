@@ -6,7 +6,7 @@ const typeDefs = `
 
   extend type Mutation {
     createReview(input: CreateReviewInput!): ID!
-    inviteReviewer(articleId: ID!, reviewerId: ID!): ID!
+    inviteReviewer(input: InviteReviewerInput!): ID!
     updateReview(id: ID!, input: UpdateReviewInput!): ID!
   }
 
@@ -35,6 +35,11 @@ const typeDefs = `
 
   input CreateReviewInput {
     articleVersionId: ID!
+    reviewerId: ID!
+  }
+
+  input InviteReviewerInput {
+    manuscriptId: ID!
     reviewerId: ID!
   }
 

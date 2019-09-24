@@ -17,6 +17,7 @@ const GET_REVIEWS_FOR_ARTICLE = gql`
       recommendation
       reviewer {
         id
+        displayName
         username
       }
       status {

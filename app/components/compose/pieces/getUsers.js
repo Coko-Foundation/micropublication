@@ -9,6 +9,7 @@ const GET_USERS = gql`
     users {
       admin
       id
+      displayName
       username
     }
   }

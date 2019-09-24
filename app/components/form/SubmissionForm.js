@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { get, cloneDeep } from 'lodash'
+import { cloneDeep } from 'lodash'
 
 import Form from './Form'
 
@@ -38,27 +38,28 @@ const SubmissionForm = props => {
       Remove this if / else.
       Files are now uploaded immediately, so this should never be needed.
     */
-    if (get(formValues, 'image.url') === get(article, 'image.url')) {
-      // eslint-disable-next-line no-param-reassign
-      delete formValues.image
-      submit()
-    } else {
-      // upload({
-      //   variables: { file: formValues.image.file },
-      // })
-      upload(formValues.image.file).then(res => {
-        // const imageName = formValues.image.file.name
-        const imageName = formValues.image.name
+    // if (get(formValues, 'image.url') === get(article, 'image.url')) {
+    // eslint-disable-next-line no-param-reassign
+    // delete formValues.image
+    submit()
+    // } else {
+    // console.log('problem', formValues.image, article.image)
+    // upload({
+    //   variables: { file: formValues.image.file },
+    // })
+    // upload(formValues.image.file).then(res => {
+    //   // const imageName = formValues.image.file.name
+    //   const imageName = formValues.image.name
 
-        // eslint-disable-next-line no-param-reassign
-        formValues.image = {
-          name: imageName,
-          url: res.data.upload.url,
-        }
+    //   // eslint-disable-next-line no-param-reassign
+    //   formValues.image = {
+    //     name: imageName,
+    //     url: res.data.upload.url,
+    //   }
 
-        submit()
-      })
-    }
+    //   submit()
+    // })
+    // }
   }
 
   const isInitialValid = validations.isValidSync(initialValues)

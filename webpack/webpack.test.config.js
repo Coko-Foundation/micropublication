@@ -2,7 +2,6 @@
 
 const path = require('path')
 const webpack = require('webpack')
-// const ThemePlugin = require('pubsweet-theme-plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const CompressionPlugin = require('compression-webpack-plugin')
 const fs = require('fs-extra')
@@ -23,6 +22,7 @@ module.exports = [
     // The configuration for the client
     name: 'app',
     target: 'web',
+    mode: 'development',
     context: path.join(__dirname, '..', 'app'),
     entry: {
       app: ['react-hot-loader/patch', 'webpack-hot-middleware/client', './app'],
@@ -32,6 +32,7 @@ module.exports = [
       filename: '[name].js',
       publicPath: '/assets/',
     },
+    devtool: 'cheap-module-source-map',
     module: {
       rules,
     },
@@ -45,7 +46,6 @@ module.exports = [
         joi: 'joi-browser',
         config: clientConfigPath,
       },
-      // plugins: [new ThemePlugin(config['pubsweet-client'].theme)],
       extensions: ['.js', '.jsx', '.json', '.scss'],
       enforceExtension: false,
     },

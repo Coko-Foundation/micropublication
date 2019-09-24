@@ -1,7 +1,5 @@
-// const config = require('config')
-const union = require('lodash/union')
-
-const { Team } = require('pubsweet-server')
+const { Team, TeamMember, User } = require('@pubsweet/models')
+const logger = require('@pubsweet/logger')
 
 const Manuscript = require('../../manuscript/src/manuscript')
 const Review = require('./review')
@@ -21,38 +19,39 @@ const reviewSubmittedStatus = {
   submitted: true,
 }
 
-const isMember = (team, userId) => team.members.includes(userId)
+const isMember = (team, userId) =>
+  team.members.map(m => m.user.id).includes(userId)
 // END TO DO
 
-const inviteReviewer = async (_, args, context) => {
-  const { articleId, reviewerId } = args
+// NO AUTH
+const inviteReviewer = async (_, { input }, context) => {
+  const { manuscriptId, reviewerId } = input
 
-  const articleTeams = await Team.findByField('object.objectId', articleId)
-  const invitedTeam = articleTeams.find(t => t.teamType === 'reviewersInvited')
+  const reviewersInvitedTeam = await Team.query().findOne({
+    name: `reviewers-invited-${manuscriptId}`,
+  })
 
-  const newMembers = union(invitedTeam.members, [reviewerId])
-  invitedTeam.members = union(invitedTeam.members, [reviewerId])
+  let teamMember
+  const where = {
+    teamId: reviewersInvitedTeam.id,
+    userId: reviewerId,
+  }
 
-  // if (invitedTeam.members.includes(reviewerId)) {
-  //   logger.info(`\
-  //     Invite Reviewer:\
-  //     Reviewer ${reviewerId} has already been invited on article ${articleId}\
-  //   `)
-  // } else {
-  await context.connectors.Team.update(
-    invitedTeam.id,
-    { members: newMembers },
-    context,
-  )
+  teamMember = await TeamMember.query().findOne(where)
+
+  if (teamMember) {
+    logger.info('Invite reviewer: Reviewer has already beeen invited')
+  } else {
+    teamMember = await TeamMember.query().insert(where)
+  }
 
   notify('reviewerInvited', {
-    object: { id: articleId },
+    object: { id: manuscriptId },
     reviewerId,
     userId: context.user,
   })
-  // }
 
-  return invitedTeam.id
+  return teamMember.id
 }
 
 const updateReview = async (_, vars, context) => {
@@ -112,10 +111,7 @@ const reviewsForArticle = async (_, vars, context) => {
   const reviews = await Review.findByField('articleVersionId', articleVersionId)
 
   const data = await reviews.map(async review => {
-    const reviewer = await context.connectors.User.fetchOne(
-      review.reviewerId,
-      context,
-    )
+    const reviewer = await User.findById(review.reviewerId)
 
     return {
       reviewer,
@@ -131,7 +127,7 @@ const resolvers = {
     reviewer: async (manuscript, args, ctx) => {
       const { model: Manuscript } = require('../../manuscript/src') // eslint-disable-line global-require, no-shadow
 
-      const teams = await Team.all()
+      const teams = await Team.query().eager('[members.[user]]')
       const userReviews = await Review.findByField('reviewerId', ctx.user)
       const articles = await Manuscript.query()
 
@@ -139,20 +135,20 @@ const resolvers = {
 
       articles.forEach(article => {
         const articleTeams = teams.filter(
-          a => a.object && a.object.objectId === article.id,
+          a => a.objectId && a.objectId === article.id,
         )
 
         // Is user a reviewer of article
         const invitedReviewersTeam = articleTeams.find(
-          t => t.teamType === 'reviewersInvited',
+          t => t.role === 'reviewersInvited',
         )
 
         const acceptedReviewersTeam = articleTeams.find(
-          t => t.teamType === 'reviewersAccepted',
+          t => t.role === 'reviewersAccepted',
         )
 
         const rejectedReviewersTeam = articleTeams.find(
-          t => t.teamType === 'reviewersRejected',
+          t => t.role === 'reviewersRejected',
         )
 
         if (isMember(invitedReviewersTeam, ctx.user)) {

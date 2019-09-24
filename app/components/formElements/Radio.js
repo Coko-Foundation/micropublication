@@ -63,6 +63,7 @@ const Error = styled.span`
 const Radio = props => {
   const {
     className,
+    'data-test-id': dataTestId,
     error,
     label,
     name,
@@ -79,7 +80,7 @@ const Radio = props => {
   const radioProps = omit(props, 'required')
 
   return (
-    <Wrapper className={className}>
+    <Wrapper className={className} data-test-id={dataTestId}>
       {label && (
         <Label>
           {`${label}${required ? ' *' : ''}`} {error && <Error>{error}</Error>}

@@ -1,7 +1,21 @@
 // This resets Manuscript and Review tables
 
-const { model: Manuscript } = require('../server/manuscript/src')
-const { model: Review } = require('../server/review/src')
+const {
+  Identity,
+  Manuscript,
+  Review,
+  Team,
+  TeamMember,
+  User,
+} = require('@pubsweet/models')
 
-Manuscript.query().delete()
-Review.query().delete()
+const deleteAll = async () => {
+  await Identity.query().delete()
+  await Manuscript.query().delete()
+  await Review.query().delete()
+  await Team.query().delete()
+  await TeamMember.query().delete()
+  await User.query().delete()
+}
+
+deleteAll()

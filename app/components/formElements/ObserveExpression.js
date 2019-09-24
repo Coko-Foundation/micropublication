@@ -148,6 +148,7 @@ const RowWithControls = props => {
   const {
     addItem,
     dataId,
+    'data-test-id': dataTestId,
     deleteItem,
     error,
     first,
@@ -177,8 +178,9 @@ const RowWithControls = props => {
   )
 
   return (
-    <Row>
+    <Row data-test-id={`${dataTestId}-row`}>
       <Field
+        data-test-id={`${dataTestId}-${name}`}
         error={error && error[name] && error[name].name}
         fetchData={getWBbt}
         handleBlur={handleBlur}
@@ -198,6 +200,7 @@ const RowWithControls = props => {
       />
 
       <Field
+        data-test-id={`${dataTestId}-${name}-during`}
         error={error && error.during && error.during.name}
         fetchData={getWBls}
         handleBlur={handleBlur}
@@ -217,6 +220,7 @@ const RowWithControls = props => {
       />
 
       <Field
+        data-test-id={`${dataTestId}-${name}-subcellular`}
         error={
           error &&
           error.subcellularLocalization &&
@@ -239,20 +243,17 @@ const RowWithControls = props => {
         value={values.subcellularLocalization.name}
       />
 
-      {!readOnly &&
-        first &&
-        !isEmpty && (
-          <IconButton onClick={addItem} primary>
-            <Icon>plus</Icon>
-          </IconButton>
-        )}
+      {!readOnly && first && !isEmpty && (
+        <IconButton onClick={addItem} primary>
+          <Icon>plus</Icon>
+        </IconButton>
+      )}
 
-      {!readOnly &&
-        !first && (
-          <IconButton onClick={() => deleteItem(dataId)}>
-            <Icon>minus</Icon>
-          </IconButton>
-        )}
+      {!readOnly && !first && (
+        <IconButton onClick={() => deleteItem(dataId)}>
+          <Icon>minus</Icon>
+        </IconButton>
+      )}
     </Row>
   )
 }
@@ -260,6 +261,7 @@ const RowWithControls = props => {
 const RowArray = props => {
   const {
     data,
+    'data-test-id': dataTestId,
     error,
     label,
     handleBlur,
@@ -301,6 +303,7 @@ const RowArray = props => {
         data[name].map((row, i) => (
           <RowWithControls
             addItem={addItem}
+            data-test-id={dataTestId}
             dataId={row.id}
             deleteItem={deleteItem}
             error={error && error[name] && error[name][i]}
@@ -337,6 +340,7 @@ const Error = styled.span`
 
 const Inputs = props => {
   const {
+    'data-test-id': dataTestId,
     error,
     handleBlur,
     handleChange,
@@ -348,10 +352,11 @@ const Inputs = props => {
   } = props
 
   return (
-    <Wrapper>
+    <Wrapper data-test-id={`${dataTestId}-wrapper`}>
       {rows.map(row => (
         <RowArray
           data={value}
+          data-test-id={dataTestId}
           error={error}
           handleBlur={handleBlur}
           handleChange={handleChange}
@@ -369,7 +374,7 @@ const Inputs = props => {
 }
 
 const ObserveExpression = props => {
-  const { error, name, touched } = props
+  const { 'data-test-id': dataTestId, error, name, touched } = props
   const touchedThis = get(touched, name)
 
   const handleError = err => {
@@ -398,7 +403,7 @@ const ObserveExpression = props => {
   }
 
   return (
-    <div>
+    <div data-test-id={dataTestId}>
       <h4>
         When and where did you observe expression? *
         {touchedThis && error && <Error>{handleError(error)}</Error>}

@@ -1,0 +1,14 @@
+extend type Mutation {
+  login(input: LoginUserInput): LoginResult
+  signUp(input: UserInput): User!
+}
+
+extend type User {
+  agreedTc: Boolean
+  displayName: String
+}
+
+extend input UserInput {
+  givenNames: String!
+  surname: String!
+}

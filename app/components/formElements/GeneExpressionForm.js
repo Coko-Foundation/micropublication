@@ -59,6 +59,7 @@ const GeneExpressionForm = props => {
   return (
     <React.Fragment>
       <AutoComplete
+        data-test-id="textfield-species"
         error={get(errors, 'geneExpression.species.name')}
         fetchData={getWBSpecies}
         label="Species"
@@ -79,6 +80,7 @@ const GeneExpressionForm = props => {
       />
 
       <AutoComplete
+        data-test-id="textfield-expression-pattern"
         error={get(errors, 'geneExpression.expressionPattern.name')}
         fetchData={getWBGene}
         label="Expression pattern for gene"
@@ -99,6 +101,7 @@ const GeneExpressionForm = props => {
       />
 
       <Radio
+        data-test-id="radio-button-detection-method"
         error={get(props.errors, 'geneExpression.detectionMethod')}
         label="Choose a detection method"
         name="geneExpression.detectionMethod"
@@ -109,6 +112,7 @@ const GeneExpressionForm = props => {
 
       {values.geneExpression.detectionMethod === 'antibody' && (
         <TextField
+          data-test-id="textfield-antibody"
           error={get(errors, 'geneExpression.antibodyUsed')}
           label="Antibody used"
           name="geneExpression.antibodyUsed"
@@ -121,6 +125,7 @@ const GeneExpressionForm = props => {
 
       {values.geneExpression.detectionMethod === 'inSituHybridization' && (
         <TextField
+          data-test-id="textfield-in-situ-details"
           error={get(errors, 'geneExpression.inSituDetails')}
           label="In-Situ details"
           name="geneExpression.inSituDetails"
@@ -133,6 +138,7 @@ const GeneExpressionForm = props => {
 
       {values.geneExpression.detectionMethod === 'genomeEditing' && (
         <AutoComplete
+          data-test-id="textfield-variation"
           error={get(errors, 'geneExpression.variation.name')}
           fetchData={getVariation}
           label="Variation"
@@ -156,6 +162,7 @@ const GeneExpressionForm = props => {
       {values.geneExpression.detectionMethod === 'existingTransgene' && (
         <TextFieldGroup
           data={getTransgene}
+          data-test-id="existing-transgene"
           handleChange={props.handleChange}
           label="Transgene Used"
           maxItems={10}
@@ -169,6 +176,7 @@ const GeneExpressionForm = props => {
       {values.geneExpression.detectionMethod === 'newTransgene' && (
         <React.Fragment>
           <TextField
+            data-test-id="genotype"
             error={get(errors, 'geneExpression.genotype')}
             label="Genotype"
             name="geneExpression.genotype"
@@ -179,6 +187,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="construction-details"
             error={get(errors, 'geneExpression.constructionDetails')}
             label="Construction Details"
             name="geneExpression.constructionDetails"
@@ -189,6 +198,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextFieldGroup
+            data-test-id="dna-sequence"
             handleChange={props.handleChange}
             label="DNA Sequence"
             maxItems={10}
@@ -199,6 +209,7 @@ const GeneExpressionForm = props => {
           />
 
           <AutoComplete
+            data-test-id="utr"
             error={get(errors, 'geneExpression.utr.name')}
             fetchData={getWBGene}
             label="3' UTR"
@@ -218,6 +229,7 @@ const GeneExpressionForm = props => {
           />
 
           <AutoComplete
+            data-test-id="reporter"
             error={get(errors, 'geneExpression.reporter.name')}
             fetchData={getReporter}
             label="Reporter"
@@ -238,6 +250,7 @@ const GeneExpressionForm = props => {
           />
 
           <AutoComplete
+            data-test-id="backbone-vector"
             error={get(errors, 'geneExpression.backboneVector.name')}
             fetchData={getBackboneVector}
             label="Backbone Vector"
@@ -257,6 +270,7 @@ const GeneExpressionForm = props => {
           />
 
           <AutoComplete
+            data-test-id="fusion-type"
             error={get(errors, 'geneExpression.fusionType.name')}
             fetchData={getFusionType}
             label="Fusion Type"
@@ -277,6 +291,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="transgene-name"
             error={get(errors, 'geneExpression.transgeneName')}
             label="Transgene Name"
             name="geneExpression.transgeneName"
@@ -287,6 +302,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="construct-comments"
             error={get(errors, 'geneExpression.constructComments')}
             label="Construct Comments"
             name="geneExpression.constructComments"
@@ -296,6 +312,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="strain"
             error={get(errors, 'geneExpression.strain')}
             label="Strain"
             name="geneExpression.strain"
@@ -305,6 +322,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="coinjected"
             error={get(errors, 'geneExpression.coinjected')}
             label="Coinjected"
             name="geneExpression.coinjected"
@@ -314,6 +332,7 @@ const GeneExpressionForm = props => {
           />
 
           <TextField
+            data-test-id="injection-concentration"
             error={get(errors, 'geneExpression.injectionConcentration')}
             label="Injection Concentration"
             name="geneExpression.injectionConcentration"
@@ -323,6 +342,7 @@ const GeneExpressionForm = props => {
           />
 
           <AutoComplete
+            data-test-id="integrated-by"
             error={get(errors, 'geneExpression.integratedBy.name')}
             fetchData={getIntegrationMethod}
             label="Integrated by"
@@ -344,6 +364,7 @@ const GeneExpressionForm = props => {
       )}
 
       <ObserveExpression
+        data-test-id="observe-expression"
         error={get(props.errors, 'geneExpression.observeExpression')}
         name="geneExpression.observeExpression"
         readOnly={props.readOnly}

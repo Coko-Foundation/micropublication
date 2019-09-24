@@ -99,7 +99,7 @@ const Review = props => {
           recommendation={status.pending ? null : recommendation}
         />
 
-        {reviewer.username}
+        {reviewer.displayName}
 
         {status.pending && <Pending>pending</Pending>}
 

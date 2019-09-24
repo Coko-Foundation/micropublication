@@ -1,7 +1,11 @@
 import React from 'react'
+import PropTypes from 'prop-types'
 
 import WarningModal from './WarningModal'
 
+/**
+ * General component description in JSDoc format. Markdown is *supported*.
+ */
 const SubmissionConfirmationModal = ({ initial, ...rest }) => (
   <WarningModal
     headerText="confirm your submission"
@@ -17,5 +21,13 @@ const SubmissionConfirmationModal = ({ initial, ...rest }) => (
       editorial review. Are you ready to submit?`}
   </WarningModal>
 )
+
+SubmissionConfirmationModal.defaultProps = {
+  initial: true,
+}
+
+SubmissionConfirmationModal.propTypes = {
+  initial: PropTypes.bool,
+}
 
 export default SubmissionConfirmationModal

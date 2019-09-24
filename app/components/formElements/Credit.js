@@ -97,6 +97,7 @@ const Credit = props => {
       closeMenuOnSelect={false}
       isDisabled={readOnly}
       isMulti
+      // menuIsOpen
       onBlur={handleBlur}
       onChange={handleChange}
       options={options}

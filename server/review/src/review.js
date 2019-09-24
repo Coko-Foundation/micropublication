@@ -1,5 +1,5 @@
 const BaseModel = require('@pubsweet/base-model')
-const { Team } = require('pubsweet-server')
+const { Team } = require('@pubsweet/models')
 
 class Review extends BaseModel {
   static get tableName() {

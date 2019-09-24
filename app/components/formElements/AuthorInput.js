@@ -90,7 +90,7 @@ const AuthorInput = props => {
   const autoCompleteProps = omit(props, ['label', 'name', 'value'])
 
   return (
-    <div>
+    <div data-test-id={`authorinput-${name}`}>
       {label && (
         <Label>
           {label} {required && ' *'}{' '}
@@ -100,6 +100,7 @@ const AuthorInput = props => {
 
       <Wrapper>
         <StyledAutoComplete
+          data-test-id={`authorinput-${authorName}`}
           error={get(errors, authorName)}
           fetchData={getWBPerson}
           hideErrorMessage
@@ -128,6 +129,7 @@ const AuthorInput = props => {
 
       <AffiliationsWrapper>
         <TextField
+          data-test-id={`authorinput-${affiliationsName}`}
           inline
           label="Affiliations"
           name={affiliationsName}

@@ -92,6 +92,7 @@ const Checkbox = props => {
     checkBoxText,
     checked,
     className,
+    'data-test-id': dataTestId,
     description,
     errors,
     label,
@@ -106,7 +107,7 @@ const Checkbox = props => {
   const error = typeof value !== 'undefined' && errors && errors[name]
 
   return (
-    <Wrapper>
+    <Wrapper data-test-id={dataTestId}>
       {label && <Label>{`${label}${required ? ' *' : ''}`}</Label>}
 
       {description && <Description>{description}</Description>}
@@ -115,6 +116,7 @@ const Checkbox = props => {
         <Check
           checked={checked}
           className={className}
+          data-test-id={`${dataTestId}-checkbox`}
           disabled={readOnly}
           label={checkBoxText}
           name={name}

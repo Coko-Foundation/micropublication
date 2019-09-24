@@ -8,61 +8,52 @@ import { get } from 'lodash'
 import {
   addExternalReviewer,
   getArticleReviewers,
-  getExternalTeamsForManuscript,
   getGlobalTeams,
   getTeamsForArticle,
   getUsers,
-  inviteExternalReviewer,
   inviteReviewer,
-  updateTeam,
+  updateReviewerPool,
 } from './pieces'
 
 import { getRegularUsers, getReviewerTeams } from '../../helpers/teams'
 
+/* eslint-disable sort-keys */
 const mapper = {
-  addExternalReviewer,
+  // queries
   getArticleReviewers: props => getArticleReviewers(props),
-  getExternalTeamsForManuscript,
   getGlobalTeams,
   getTeamsForArticle: props => getTeamsForArticle(props),
   getUsers,
-  inviteExternalReviewer,
+
+  // mutations
+  addExternalReviewer,
   inviteReviewer,
-  updateTeam,
+  updateReviewerPool,
 }
+/* eslint-enable sort-keys */
 
 // eslint-disable-next-line arrow-body-style
 const mapProps = args => {
   // console.log(args)
+
   const allReviewerTeams = getReviewerTeams(
     get(args.getTeamsForArticle, 'data.teamsForArticle'),
   )
 
   const getTeam = type =>
-    allReviewerTeams && allReviewerTeams.find(t => t.teamType === type)
+    allReviewerTeams && allReviewerTeams.find(t => t.role === type)
 
-  const externalTeams = get(
-    args.getExternalTeamsForManuscript,
-    'data.getExternalTeamsForManuscript',
-  )
-
-  const externalReviewers =
-    externalTeams && externalTeams.find(t => t.teamType === 'externalReviewers')
-
-  const externalReviewersInvited =
-    externalTeams &&
-    externalTeams.find(t => t.teamType === 'externalReviewersInvited')
+  const updateReviewerPoolFn = input =>
+    args.updateReviewerPool.updateReviewerPool({
+      variables: { input },
+    })
 
   return {
     addExternalReviewer: args.addExternalReviewer.addExternalReviewer,
-    externalReviewers,
-    externalReviewersInvited,
-    inviteExternalReviewer: args.inviteExternalReviewer.inviteExternalReviewer,
     inviteReviewer: args.inviteReviewer.inviteReviewer,
     loading:
       args.getArticleReviewers.loading ||
       args.getUsers.loading ||
-      args.getExternalTeamsForManuscript.loading ||
       args.getGlobalTeams.loading ||
       args.getTeamsForArticle.loading,
     reviewersAcceptedTeam: getTeam('reviewersAccepted'),
@@ -73,7 +64,7 @@ const mapProps = args => {
       args.getArticleReviewers.data,
       'manuscript.suggestedReviewer',
     ),
-    updateTeam: args.updateTeam.updateTeam,
+    updateReviewerPool: updateReviewerPoolFn,
     users: getRegularUsers(
       get(args.getUsers, 'data.users'),
       get(args.getGlobalTeams, 'data.globalTeams'),
