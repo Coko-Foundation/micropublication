@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.14.5](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.4...v0.14.5) (2019-09-24)
+
+
+### Bug Fixes
+
+* fix production build ([ae7fd23](https://gitlab.coko.foundation/micropubs/wormbase/commit/ae7fd23))
+
+
+
 ## [0.14.4](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.3...v0.14.4) (2019-09-24)
 
 
