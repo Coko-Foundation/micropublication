@@ -13,6 +13,7 @@ exports.up = async knex => {
   } catch (err) {
     logger.error(
       'Migrate existing users: Failed to get user entities. Most likely "entities" table does not exist',
+      err,
     )
   }
 
@@ -27,6 +28,9 @@ exports.up = async knex => {
       ])
 
       userData.id = user.id
+      userData.passwordResetTimestamp = new Date(
+        userData.passwordResetTimestamp,
+      )
 
       try {
         await transaction(User.knex(), async trx => {
@@ -51,7 +55,8 @@ exports.up = async knex => {
             })
         })
       } catch (e) {
-        logger.error('Migrate existing users: Failed! Rolling back...', e)
+        logger.error('Migrate existing users: Failed! Rolling back...')
+        throw new Error(e)
       }
     }),
   )

@@ -50,7 +50,11 @@ exports.up = async knex => {
           userId: member,
         }))
 
-        await TeamMember.query().insert(data)
+        const exists = TeamMember.query().where(data)
+
+        if (exists)
+          logger.error(`${baseMessage} Team members already exist!`, data)
+        if (!exists) await TeamMember.query().insert(data)
 
         await knex('external_team')
           .where({
@@ -58,7 +62,8 @@ exports.up = async knex => {
           })
           .del()
       } catch (error) {
-        logger.error(`${baseMessage} Team member insertion failed!`, error)
+        logger.error(`${baseMessage} Team member insertion failed!`)
+        throw new Error(error)
       }
     }),
   )

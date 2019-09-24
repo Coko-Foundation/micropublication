@@ -13,6 +13,7 @@ exports.up = async knex => {
   } catch (err) {
     logger.error(
       'Migrate existing teams: Failed to get team entities. Most likely "entities" table does not exist',
+      err,
     )
   }
 
@@ -51,7 +52,8 @@ exports.up = async knex => {
           await TeamMember.query(trx).insert(teamMemberData)
         })
       } catch (e) {
-        logger.error('Migrate existing teams: Failed! Rolling back...', e)
+        logger.error('Migrate existing teams: Failed! Rolling back...')
+        throw new Error(e)
       }
     }),
   )

@@ -11,6 +11,7 @@ exports.up = async knex => {
   } catch (err) {
     logger.error(
       'Migrate external users: Failed to get external users. Most likely table "external_user" does not exist',
+      err,
     )
   }
 
@@ -48,8 +49,8 @@ exports.up = async knex => {
       } catch (e) {
         logger.error(
           'Migrate external users: Transaction failed! Rolling back...',
-          e,
         )
+        throw new Error(e)
       }
     }),
   )
