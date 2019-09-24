@@ -3,6 +3,8 @@ const { transaction } = require('objection')
 const { Identity, User } = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 
+const baseMessage = 'Migrate external users:'
+
 exports.up = async knex => {
   let externalUsers = []
 
@@ -10,7 +12,7 @@ exports.up = async knex => {
     externalUsers = await knex('external_user')
   } catch (err) {
     logger.error(
-      'Migrate external users: Failed to get external users. Most likely table "external_user" does not exist',
+      `${baseMessage} Failed to get external users. Most likely table "external_user" does not exist`,
       err,
     )
   }
@@ -28,17 +30,25 @@ exports.up = async knex => {
 
       try {
         await transaction(User.knex(), async trx => {
-          const newUser = await User.query(trx).insert({
-            ...userData,
-            agreedTc: false,
+          const exists = await Identity.query(trx).findOne({
+            email: user.email,
           })
 
-          await Identity.query(trx).insert({
-            email: user.email,
-            isConfirmed: true,
-            isDefault: true,
-            userId: newUser.id,
-          })
+          if (exists) {
+            logger.error(`${baseMessage} Identity already exists`)
+          } else {
+            const newUser = await User.query(trx).insert({
+              ...userData,
+              agreedTc: false,
+            })
+
+            await Identity.query(trx).insert({
+              email: user.email,
+              isConfirmed: true,
+              isDefault: true,
+              userId: newUser.id,
+            })
+          }
         })
 
         await knex('external_user')
@@ -47,9 +57,7 @@ exports.up = async knex => {
           })
           .del()
       } catch (e) {
-        logger.error(
-          'Migrate external users: Transaction failed! Rolling back...',
-        )
+        logger.error(`${baseMessage} Transaction failed! Rolling back...`)
         throw new Error(e)
       }
     }),
