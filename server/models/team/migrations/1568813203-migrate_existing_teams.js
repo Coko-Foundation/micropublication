@@ -40,10 +40,14 @@ exports.up = async knex => {
 
       try {
         await transaction(Team.knex(), async trx => {
-          const teamExists = await Team.query(trx).findOne({
-            objectId: teamData.objectId,
-            role: teamData.role,
-          })
+          const query = { role: teamData.role }
+          if (teamData.global) {
+            query.global = true
+          } else {
+            query.objectId = teamData.objectId
+          }
+
+          const teamExists = await Team.query(trx).findOne(query)
 
           let dbTeam
           if (!teamExists) {
@@ -61,7 +65,9 @@ exports.up = async knex => {
 
           await Promise.all(
             teamMemberData.map(async memberData => {
-              const memberExists = TeamMember.query(trx).findOne(memberData)
+              const memberExists = await TeamMember.query(trx).findOne(
+                memberData,
+              )
               if (!memberExists) await TeamMember.query(trx).insert(memberData)
             }),
           )

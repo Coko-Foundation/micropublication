@@ -1,4 +1,4 @@
-const { Team, TeamMember } = require('@pubsweet/models')
+const { Team, TeamMember, User } = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 
 // Removes the word "external" and fixes camelCase
@@ -45,16 +45,23 @@ exports.up = async knex => {
           role: type,
         })
 
+        if (!targetTeam)
+          throw new Error(`${baseMessage} Target team does not exist!`)
+
         const data = members.map(member => ({
           teamId: targetTeam.id,
           userId: member,
         }))
 
-        const exists = TeamMember.query().where(data)
+        await Promise.all(
+          data.map(async memberData => {
+            const exists = await TeamMember.query().findOne(memberData)
+            const userExists = await User.query().findById(memberData.id)
 
-        if (exists)
-          logger.error(`${baseMessage} Team members already exist!`, data)
-        if (!exists) await TeamMember.query().insert(data)
+            if (!exists && userExists && targetTeam)
+              await TeamMember.query().insert(memberData)
+          }),
+        )
 
         await knex('external_team')
           .where({
