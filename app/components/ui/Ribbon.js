@@ -34,15 +34,26 @@ const StyledRibbon = styled.div`
   visibility: visible;
 
   /* stylelint-disable-next-line order/properties-alphabetical-order */
-  ${props => props.hide && hidden};
+  ${props => {
+    if (props.hide) {
+      if (!props.keepSpaceOccupied) return 'display: none;'
+      return hidden
+    }
+    return null
+  }};
 `
 
 const Ribbon = props => {
-  const { className, message, status } = props
+  const { className, keepSpaceOccupied = true, message, status } = props
   const hide = !message || !message.length > 0
 
   return (
-    <StyledRibbon className={className} hide={hide} status={status}>
+    <StyledRibbon
+      className={className}
+      hide={hide}
+      keepSpaceOccupied={keepSpaceOccupied}
+      status={status}
+    >
       {message}
     </StyledRibbon>
   )

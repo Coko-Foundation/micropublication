@@ -147,15 +147,14 @@ const Reviews = props => {
               />
             )}
 
-            {reviews &&
-              reviews.length > 0 && (
-                <List
-                  component={Review}
-                  items={reviews}
-                  onNotificationSent={onNotificationSent}
-                  requestReviewerAttention={requestReviewerAttention}
-                />
-              )}
+            {reviews && reviews.length > 0 && (
+              <List
+                component={Review}
+                items={reviews}
+                onNotificationSent={onNotificationSent}
+                requestReviewerAttention={requestReviewerAttention}
+              />
+            )}
           </div>
         )
       }}

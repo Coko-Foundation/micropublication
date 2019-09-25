@@ -21,7 +21,7 @@ const makeAdminUser = async () => {
   })
 
   if (adminUser) {
-    logger.info(`>>> Admin user "${username}" already exists.\n`)
+    logger.info(`>>> Admin user "${username}" already exists.`)
     return
   }
 

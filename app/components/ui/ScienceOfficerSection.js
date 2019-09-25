@@ -1,12 +1,13 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { Fragment } from 'react'
 import styled, { withTheme } from 'styled-components'
 
 import { Button } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import Accordion from './Accordion'
+import RibbonFeedback from './RibbonFeedback'
 import { ScienceOfficerApprovalForm } from '../form'
 import { Radio } from '../formElements'
 
@@ -23,7 +24,7 @@ const makeOptions = theme => [
   },
 ]
 
-const FormWrapper = styled.div`
+const Wrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
   margin-left: calc(${th('gridUnit')} * 3);
 `
@@ -36,33 +37,53 @@ const Header = styled.div`
 const ScienceOfficerSection = props => {
   const { editorSuggestedReviewers, theme, ...otherProps } = props
   const options = makeOptions(theme)
+  const { approved, pending } = props.article.status.scienceOfficer
 
   return (
     <Accordion label="Science Officer">
-      <FormWrapper>
-        <Header>Reviewers suggested by Editor</Header>
-        <div>
-          {editorSuggestedReviewers.map(
-            (reviewer, i) =>
-              `${reviewer.displayName}${
-                i === editorSuggestedReviewers.length - 1 ? '' : ', '
-              }`,
-          )}
-        </div>
+      <Wrapper>
+        <RibbonFeedback
+          keepSpaceOccupied={false}
+          successMessage="Approval status successfully changed"
+        >
+          {notifyRibbon => (
+            <Fragment>
+              <Header>Reviewers suggested by Editor</Header>
+              <div>
+                {editorSuggestedReviewers.map(
+                  (reviewer, i) =>
+                    `${reviewer.displayName}${
+                      i === editorSuggestedReviewers.length - 1 ? '' : ', '
+                    }`,
+                )}
+              </div>
 
-        <ScienceOfficerApprovalForm {...otherProps}>
-          {formProps => (
-            <React.Fragment>
-              <Header>Approval</Header>
-              <Radio inline name="approve" options={options} {...formProps} />
+              <ScienceOfficerApprovalForm {...otherProps}>
+                {formProps => (
+                  <React.Fragment>
+                    <Header>Approval</Header>
+                    <Radio
+                      inline
+                      name="approve"
+                      options={options}
+                      {...formProps}
+                    />
 
-              <Button primary type="submit">
-                Submit
-              </Button>
-            </React.Fragment>
+                    <Button
+                      disabled={String(approved) === formProps.values.approve}
+                      onClick={() => notifyRibbon(true)}
+                      primary
+                      type="submit"
+                    >
+                      {pending ? 'Submit' : 'Change'}
+                    </Button>
+                  </React.Fragment>
+                )}
+              </ScienceOfficerApprovalForm>
+            </Fragment>
           )}
-        </ScienceOfficerApprovalForm>
-      </FormWrapper>
+        </RibbonFeedback>
+      </Wrapper>
     </Accordion>
   )
 }
