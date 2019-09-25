@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.14.6](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.5...v0.14.6) (2019-09-25)
+
+
+### Bug Fixes
+
+* clear false errors about password reset component ([d0036aa](https://gitlab.coko.foundation/micropubs/wormbase/commit/d0036aa))
+* **editor panel:** improve ux for science officer approval ([fa6983d](https://gitlab.coko.foundation/micropubs/wormbase/commit/fa6983d))
+
+
+
 ## [0.14.5](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.4...v0.14.5) (2019-09-24)
 
 
