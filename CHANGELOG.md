@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.15.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.6...v0.15.0) (2019-09-27)
+
+
+### Bug Fixes
+
+* **notifications:** change request reviewer attention email text ([2bce1d0](https://gitlab.coko.foundation/micropubs/wormbase/commit/2bce1d0))
+
+
+### Features
+
+* **dashboard:** sort manuscripts in review section by last updated ([03430c0](https://gitlab.coko.foundation/micropubs/wormbase/commit/03430c0))
+* **user profile:** add user profile page ([7a7dac8](https://gitlab.coko.foundation/micropubs/wormbase/commit/7a7dac8))
+
+
+
 ## [0.14.6](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.14.5...v0.14.6) (2019-09-25)
 
 
