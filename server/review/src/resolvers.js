@@ -1,3 +1,5 @@
+const sortBy = require('lodash/sortBy')
+
 const { Team, TeamMember, User } = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 
@@ -180,7 +182,8 @@ const resolvers = {
           }
         }
       })
-      return reviewer
+
+      return sortBy(reviewer, 'updated').reverse()
     },
   },
   // TO DO -- deprecated
