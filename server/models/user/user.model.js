@@ -3,6 +3,7 @@ const { Model } = require('objection')
 
 const { model: PubsweetUser } = require('@pubsweet/model-user/src')
 const logger = require('@pubsweet/logger')
+const { ValidationError } = require('@pubsweet/errors')
 
 const {
   arrayOfStrings,
@@ -97,6 +98,27 @@ class User extends PubsweetUser {
     if (username) return username
 
     throw new Error('User model: Cannot get displayName')
+  }
+
+  static async updatePassword(userId, currentPassword, newPassword) {
+    const user = await User.query().findById(userId)
+    const isCurrentPasswordValid = await user.validPassword(currentPassword)
+
+    if (!isCurrentPasswordValid) {
+      throw new ValidationError(
+        'Update password: Current password is not valid',
+      )
+    }
+
+    if (await user.validPassword(newPassword)) {
+      throw new ValidationError(
+        'Update password: New password must be different from current password',
+      )
+    }
+
+    return user.$query().patchAndFetch({
+      password: newPassword,
+    })
   }
 
   async hashPassword(pwd) {

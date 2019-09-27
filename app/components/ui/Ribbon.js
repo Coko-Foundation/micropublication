@@ -26,9 +26,11 @@ const hidden = css`
 
 const StyledRibbon = styled.div`
   background: ${background};
+  border-radius: 2px;
   color: ${color};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
+  margin-bottom: ${th('gridUnit')};
   padding: calc(${th('gridUnit')} / 2);
   text-align: center;
   visibility: visible;

@@ -11,6 +11,8 @@ import Signup from './components/signup/SignupContainer'
 import Submit from './components/Submit'
 import TeamManager from './components/TeamManager'
 
+import UserProfile from './components/compose/UserProfile'
+
 import AdminRoute from './components/AdminRoute'
 import Page from './components/Page'
 import PageLayout from './components/PageLayout'
@@ -34,6 +36,7 @@ const routes = (
               path="/assign-reviewers/:id"
             />
             <Route component={Submit} exact path="/article/:id" />
+            <Route component={UserProfile} exact path="/profile" />
             <AdminRoute component={TeamManager} exact path="/teams" />
             <Redirect from="/" to="/dashboard" />
           </Switch>

@@ -191,6 +191,38 @@ const signUp = async (_, { input }, ctx) => {
   }
 }
 
+// NO AUTH
+const updatePassword = async (_, { input }, ctx) => {
+  const userId = ctx.user
+  const { currentPassword, newPassword } = input
+
+  try {
+    const u = await User.updatePassword(userId, currentPassword, newPassword)
+    return u.id
+  } catch (e) {
+    throw new Error(e)
+  }
+}
+
+// NO AUTH
+const updatePersonalInformation = async (_, { input }, ctx) => {
+  const userId = ctx.user
+  const { givenNames, surname } = input
+
+  return User.query().patchAndFetchById(userId, {
+    givenNames,
+    surname,
+  })
+}
+
+// NO AUTH
+const updateUsername = async (_, { input }, ctx) => {
+  const userId = ctx.user
+  const { username } = input
+
+  return User.query().patchAndFetchById(userId, { username })
+}
+
 const users = async (_, __, ctx) => {
   const all = await User.query()
   const withIdentity = all.map(u => User.findById(u.id))
@@ -203,5 +235,8 @@ module.exports = {
   resetPassword,
   sendPasswordResetEmail,
   signUp,
+  updatePassword,
+  updatePersonalInformation,
+  updateUsername,
   users,
 }

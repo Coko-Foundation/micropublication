@@ -4,30 +4,39 @@ import React, { Fragment, useState } from 'react'
 
 import Ribbon from './Ribbon'
 
-let timer // keep global timer to reset timeout without issues
-
 const RibbonFeedback = props => {
-  const { successMessage, errorMessage, children, timeout, ...rest } = props
+  const { successMessage, children, timeout, ...rest } = props
 
+  /*
+    Keep a timer id for each instance of RibbonFeedback, so that they can be
+    cleared / reset correctly, as well as independently of other instances.
+  */
+
+  const [timer, setTimer] = useState(undefined)
   const [showRibbon, setShowRibbon] = useState(false)
   const [successStatus, setSuccessStatus] = useState(null)
+  const [errorMessage, setErrorMessage] = useState(null)
 
-  const notifyRibbon = success => {
+  const notifyRibbon = (success, message) => {
     clearTimeout(timer)
 
     setShowRibbon(true)
     setSuccessStatus(success)
+    if (!success) setErrorMessage(message)
 
-    timer = setTimeout(() => {
-      setShowRibbon(false)
-      setSuccessStatus(null)
-    }, timeout || 4000)
+    setTimer(
+      setTimeout(() => {
+        setShowRibbon(false)
+        setSuccessStatus(null)
+        setErrorMessage(null)
+      }, timeout || 4000),
+    )
   }
 
   const getMessage = () => {
     if (!showRibbon) return null
     if (successStatus === true) return successMessage
-    if (successMessage === false) return errorMessage
+    if (successStatus === false) return errorMessage
     return null
   }
 

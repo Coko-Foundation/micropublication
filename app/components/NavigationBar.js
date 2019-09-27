@@ -108,9 +108,11 @@ const RightComponent = ({ user, onLogoutClick, loginLink }) => (
   <Section>
     {user && (
       <Item>
-        <Icon size={2}>user</Icon>
-        {user.displayName}
-        {user.admin ? ' (admin)' : ''}
+        <Action to="/profile">
+          <Icon size={2}>user</Icon>
+          {user.displayName}
+          {user.admin ? ' (admin)' : ''}
+        </Action>
       </Item>
     )}
 

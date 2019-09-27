@@ -21,21 +21,6 @@ const logger = new winston.Logger({
   ],
 })
 
-// const customEmailOptions = passwordResetURL => {
-//   const content = `
-//     <p>
-//       Follow the link below to reset your password in the microPublication
-//       platform.
-//     </p>
-//     <p><a href="${passwordResetURL}">Reset your password</a></p>
-//   `
-
-//   return {
-//     html: content,
-//     subject: 'Micropublication | Password reset',
-//   }
-// }
-
 module.exports = {
   authsome: {
     mode: path.join(__dirname, 'authsome.js'),
@@ -79,9 +64,6 @@ module.exports = {
       mailTransport,
     },
   },
-  // 'password-reset-server': {
-  //   customEmailOptions,
-  // },
   publicKeys: [
     'pubsweet-client',
     'authsome',

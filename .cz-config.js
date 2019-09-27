@@ -26,6 +26,7 @@ module.exports = {
     'assign reviewers',
     'preview',
     'team manager',
+    'user profile',
     'api',
     'models',
     'notifications',

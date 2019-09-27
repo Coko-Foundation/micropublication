@@ -23,6 +23,9 @@ const {
   resetPassword,
   sendPasswordResetEmail,
   signUp,
+  updatePassword,
+  updatePersonalInformation,
+  updateUsername,
   users,
 } = require('./user/user.resolver')
 
@@ -47,6 +50,9 @@ const resolvers = {
     updateAssignedEditor,
     updateAssignedScienceOfficer,
     updateReviewerPool,
+    updatePassword,
+    updatePersonalInformation,
+    updateUsername,
   },
   Team: {
     members,

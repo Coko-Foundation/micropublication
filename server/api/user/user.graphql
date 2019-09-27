@@ -1,14 +1,33 @@
 extend type Mutation {
   login(input: LoginUserInput): LoginResult
   signUp(input: UserInput): User!
+  updatePassword(input: UpdatePasswordInput): ID!
+  updatePersonalInformation(input: UpdatePersonalInformationInput!): User!
+  updateUsername(input: UpdateUsernameInput!): User!
 }
 
 extend type User {
   agreedTc: Boolean
   displayName: String
+  givenNames: String
+  surname: String
 }
 
 extend input UserInput {
   givenNames: String!
   surname: String!
+}
+
+input UpdatePersonalInformationInput {
+  givenNames: String!
+  surname: String!
+}
+
+input UpdateUsernameInput {
+  username: String!
+}
+
+input UpdatePasswordInput {
+  currentPassword: String!
+  newPassword: String!
 }
