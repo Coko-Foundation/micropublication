@@ -462,12 +462,17 @@ const requestReviewerAttention = async context => {
   const { manuscriptId, reviewerId } = context
   const manuscript = await getManuscriptById(manuscriptId)
   const userToNotify = await getUserById(reviewerId)
-  const currentUser = await getCurrentUser(context)
+  const userToNotifyIdentity = await Identity.query().findOne({
+    isDefault: true,
+    userId: userToNotify.id,
+  })
+  // const currentUser = await getCurrentUser(context)
 
   const content = `
     <p>
-      Your attention was requested by user ${currentUser.username} on article
-      "${formatManuscriptTitle(manuscript.title)}".
+      Please see the revised version for the article "${formatManuscriptTitle(
+        manuscript.title,
+      )}" and let us know if you are satisfied with the author's revisions.
     </p>
     ${getArticleLink(manuscript.id)}
   `
@@ -475,7 +480,7 @@ const requestReviewerAttention = async context => {
   const data = {
     content,
     subject: 'Attention requested',
-    to: userToNotify.email,
+    to: userToNotifyIdentity.email,
   }
 
   sendEmail(data)
