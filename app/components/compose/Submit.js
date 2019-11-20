@@ -3,20 +3,52 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
+import { get } from 'lodash'
 
-import { getArticle, saveForm, updateArticle, uploadFile } from './pieces'
+import {
+  // queries
+  getArticle,
+
+  // mutations
+  saveForm,
+  setDataType,
+  submitManuscript,
+  uploadFile,
+} from './pieces'
 import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
+import { withCurrentUser } from '../../userContext'
 
 const mapper = {
   getArticle: props => getArticle(props),
   saveForm,
-  updateArticle,
+  setDataType,
+  submitManuscript,
   uploadFile,
 }
 
 const mapProps = args => {
+  const manuscriptId = get(args.getArticle, 'data.manuscript.id')
+
   const saveFormFunction = data =>
-    args.saveForm.saveForm({ variables: { input: data } })
+    args.saveForm.saveForm({
+      variables: { input: data },
+    })
+
+  const setDataTypeFn = dataType => {
+    args.setDataType.setDataType({
+      variables: {
+        input: {
+          dataType,
+        },
+        manuscriptId,
+      },
+    })
+  }
+
+  const submit = data =>
+    args.submitManuscript.submitManuscript({
+      variables: { input: data },
+    })
 
   const uploadFunction = file =>
     args.uploadFile.uploadFile({ variables: { file } })
@@ -26,7 +58,8 @@ const mapProps = args => {
     exportManuscript: exportManuscriptToHTML,
     loading: args.getArticle.loading,
     saveForm: saveFormFunction,
-    update: args.updateArticle.updateArticle,
+    setDataType: setDataTypeFn,
+    submit,
     upload: uploadFunction,
   }
 }
@@ -34,14 +67,28 @@ const mapProps = args => {
 const Composed = adopt(mapper, mapProps)
 
 const ComposedSubmit = props => {
-  const { match, render, ...otherProps } = props
+  const { currentUser, match, render, ...otherProps } = props
   const { id: articleId } = match.params
+  const isAcceptedReviewerForManuscript = currentUser.auth.isAcceptedReviewerForManuscript.includes(
+    articleId,
+  )
+  const { isAcceptedReviewerForVersion, isGlobal } = currentUser.auth
+  const isAuthor = currentUser.auth.isAuthor.includes(articleId)
 
   return (
     <Composed articleId={articleId} {...otherProps}>
-      {mappedProps => render({ articleId, ...mappedProps })}
+      {mappedProps =>
+        render({
+          articleId,
+          isAcceptedReviewerForManuscript,
+          isAcceptedReviewerForVersion,
+          isAuthor,
+          isGlobal,
+          ...mappedProps,
+        })
+      }
     </Composed>
   )
 }
 
-export default withRouter(ComposedSubmit)
+export default withCurrentUser(withRouter(ComposedSubmit))

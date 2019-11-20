@@ -21,21 +21,18 @@ const validations = yup.object().shape({
 })
 
 const AddReviewerForm = props => {
-  const { addExternalReviewer, articleId } = props
+  const { addExternalReviewer } = props
 
   const handleSubmit = (formValues, formikBag) => {
     const { email, givenNames, surname } = formValues
 
-    addExternalReviewer({
-      variables: {
-        input: {
-          articleId,
-          email,
-          givenNames,
-          surname,
-        },
-      },
-    }).then(() => formikBag.resetForm())
+    const input = {
+      email,
+      givenNames,
+      surname,
+    }
+
+    addExternalReviewer(input).then(() => formikBag.resetForm())
   }
 
   return (

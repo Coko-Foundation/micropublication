@@ -4,16 +4,17 @@ import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
 import { GET_ARTICLE } from './getArticle'
-import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
+import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
+import { withCurrentUser } from '../../../userContext'
 
 const SAVE_FORM = gql`
-  mutation saveSubmissionForm($input: SaveSubmissionFormInput!) {
+  mutation saveSubmissionForm($input: SubmissionFormInput!) {
     saveSubmissionForm(input: $input)
   }
 `
 
-const saveFormMutation = props => {
-  const { articleId, render } = props
+const SaveFormMutation = props => {
+  const { articleId, currentUser, render } = props
 
   const refetchQueries = [
     {
@@ -21,7 +22,8 @@ const saveFormMutation = props => {
       variables: { id: articleId },
     },
     {
-      query: GET_DASHBOARD_ARTICLES,
+      query: DASHBOARD_MANUSCRIPTS,
+      variables: { reviewerId: currentUser.id },
     },
   ]
 
@@ -32,4 +34,4 @@ const saveFormMutation = props => {
   )
 }
 
-export default saveFormMutation
+export default withCurrentUser(SaveFormMutation)

@@ -54,8 +54,6 @@ const options = {
 const GeneExpressionForm = props => {
   const { errors, handleChange, setFieldValue, values } = props
 
-  // console.log(props.errors)
-
   return (
     <React.Fragment>
       <AutoComplete

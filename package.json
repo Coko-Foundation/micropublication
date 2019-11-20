@@ -160,6 +160,7 @@
     "server:test": "NODE_ENV=test sh ./scripts/runTestServer.sh",
     "setupdb": "sh ./scripts/setupDb.sh",
     "styleguide": "styleguidist server --config ./styleguide/config.js",
+    "storybook": "start-storybook",
     "test": "jest --maxWorkers=1 --config=.jest.config.js"
   },
   "config": {

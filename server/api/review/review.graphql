@@ -1,8 +1,55 @@
-input RequestReviewerAttentionInput {
-  manuscriptId: ID!
-  reviewerId: ID!
+extend type Query {
+  reviews(articleId: ID!, reviewerId: ID!): [Review!]!
 }
 
 extend type Mutation {
-  requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
+  # requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
+  submitReview(reviewId: ID!, input: SubmitReviewInput!): ID!
+}
+
+type Review {
+  articleVersionId: ID
+  content: String
+  created: String
+  events: ReviewEvents
+  id: ID!
+  openAcknowledgement: Boolean
+  recommendation: String
+  reviewerId: ID
+  reviewer: User
+  status: ReviewStatus
+}
+
+type ReviewEvents {
+  createdAt: String
+  submittedAt: String
+  updatedAt: String
+}
+
+type ReviewStatus {
+  pending: Boolean
+  submitted: Boolean
+  version: Int
+}
+
+# input RequestReviewerAttentionInput {
+#   manuscriptId: ID!
+#   reviewerId: ID!
+# }
+
+input SubmitReviewInput {
+  content: String
+  openAcknowledgement: Boolean
+  recommendation: String
+}
+
+type ReviewForArticle {
+  articleVersionId: ID
+  content: String
+  events: ReviewEvents
+  id: ID!
+  openAcknowledgement: Boolean
+  recommendation: String
+  reviewer: User
+  status: ReviewStatus
 }

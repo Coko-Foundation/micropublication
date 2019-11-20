@@ -9,7 +9,6 @@ import { th } from '@pubsweet/ui-toolkit'
 import { Radio } from '../formElements'
 import { DecisionForm } from '../form'
 import { Accordion, PanelTextEditor as Editor } from './index'
-import { hasDecision, isApprovedByScienceOfficer } from '../../helpers/status'
 
 const makeOptions = (theme, approved) => [
   {
@@ -46,17 +45,20 @@ const RadioWrapper = styled.div`
 `
 
 const DecisionSection = props => {
-  const { article, theme, ...otherProps } = props
-  const { status } = article
+  const { approvedByScienceOfficer, data, theme, ...otherProps } = props
 
-  const decisionExists = hasDecision(status)
-  const approved = isApprovedByScienceOfficer(status)
+  const decisionExists = !!data.decision
+  const approved = approvedByScienceOfficer
   const options = makeOptions(theme, approved)
 
   return (
     <Accordion label="Decision" startExpanded={decisionExists}>
       <FormWrapper>
-        <DecisionForm article={article} {...otherProps}>
+        <DecisionForm
+          data={data}
+          key={`decision-form-version-${data.id}`}
+          {...otherProps}
+        >
           {formProps => {
             const { errors, values } = formProps
 

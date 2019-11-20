@@ -1,36 +1,25 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { get, isNull, isUndefined } from 'lodash'
+import { isNull, isUndefined } from 'lodash'
 
-import { formValuesToData } from '../formElements/helpers'
 import { isTruthy } from '../../helpers/generic'
-import { setApproved } from '../../helpers/status'
 import { Form } from './index'
 
 const ScienceOfficerApprovalForm = props => {
-  const { article, updateArticle, ...otherProps } = props
+  const { approved, article, setSOApproval, ...otherProps } = props
 
-  let approved = get(article, 'status.scienceOfficer.approved')
+  let approvedValue
   if (!isUndefined(approved) && !isNull(approved))
-    approved = approved.toString()
+    approvedValue = approved.toString()
 
   const initialValues = {
-    approve: approved,
+    approve: approvedValue,
   }
 
   const handleSubmit = (values, formikBag) => {
     const { approve } = values
-    const { id, status } = article
-
-    const approval = isTruthy(approve)
-
-    const data = {
-      id,
-      status: setApproved(status, approval),
-    }
-
-    updateArticle({ variables: { data: formValuesToData(data) } })
+    setSOApproval(isTruthy(approve))
   }
 
   return (

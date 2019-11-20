@@ -3,26 +3,27 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
-import { get } from 'lodash'
+import { get, last } from 'lodash'
 
 import {
-  addExternalReviewer,
+  // queries
   getArticleReviewers,
   getGlobalTeams,
-  getTeamsForArticle,
   getUsers,
+
+  // mutations
+  addExternalReviewer,
   inviteReviewer,
   updateReviewerPool,
 } from './pieces'
 
-import { getRegularUsers, getReviewerTeams } from '../../helpers/teams'
+import { getRegularUsers } from '../../helpers/teams'
 
 /* eslint-disable sort-keys */
 const mapper = {
   // queries
   getArticleReviewers: props => getArticleReviewers(props),
   getGlobalTeams,
-  getTeamsForArticle: props => getTeamsForArticle(props),
   getUsers,
 
   // mutations
@@ -34,36 +35,49 @@ const mapper = {
 
 // eslint-disable-next-line arrow-body-style
 const mapProps = args => {
-  // console.log(args)
+  const data = get(args.getArticleReviewers, 'data.manuscript')
 
-  const allReviewerTeams = getReviewerTeams(
-    get(args.getTeamsForArticle, 'data.teamsForArticle'),
-  )
+  let reviewersTeam, suggested, version
 
-  const getTeam = type =>
-    allReviewerTeams && allReviewerTeams.find(t => t.role === type)
+  if (data) {
+    version = last(data.versions.filter(v => v.submitted))
+    reviewersTeam = version.teams.find(t => t.role === 'reviewer')
+    suggested = version.suggestedReviewer
+  }
+
+  const addExternalReviewerFn = input =>
+    args.addExternalReviewer.addExternalReviewer({
+      variables: {
+        input,
+        manuscriptVersionId: version.id,
+      },
+    })
+
+  const inviteReviewerFn = reviewerId =>
+    args.inviteReviewer.inviteReviewer({
+      variables: {
+        input: { reviewerId },
+        manuscriptVersionId: version.id,
+      },
+    })
 
   const updateReviewerPoolFn = input =>
     args.updateReviewerPool.updateReviewerPool({
-      variables: { input },
+      variables: {
+        input,
+        manuscriptVersionId: version.id,
+      },
     })
 
   return {
-    addExternalReviewer: args.addExternalReviewer.addExternalReviewer,
-    inviteReviewer: args.inviteReviewer.inviteReviewer,
+    addExternalReviewer: addExternalReviewerFn,
+    inviteReviewer: inviteReviewerFn,
     loading:
       args.getArticleReviewers.loading ||
       args.getUsers.loading ||
-      args.getGlobalTeams.loading ||
-      args.getTeamsForArticle.loading,
-    reviewersAcceptedTeam: getTeam('reviewersAccepted'),
-    reviewersInvitedTeam: getTeam('reviewersInvited'),
-    reviewersRejectedTeam: getTeam('reviewersRejected'),
-    reviewersTeam: getTeam('reviewers'),
-    suggested: get(
-      args.getArticleReviewers.data,
-      'manuscript.suggestedReviewer',
-    ),
+      args.getGlobalTeams.loading,
+    reviewersTeam,
+    suggested,
     updateReviewerPool: updateReviewerPoolFn,
     users: getRegularUsers(
       get(args.getUsers, 'data.users'),

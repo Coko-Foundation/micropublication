@@ -2,14 +2,24 @@
 
 import React from 'react'
 import { Mutation } from 'react-apollo'
+import gql from 'graphql-tag'
 
 import { GET_TEAMS } from './getTeams'
-import UPDATE_TEAM from '../../../mutations/updateTeam'
-import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
+import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
 import { GET_GLOBAL_TEAMS } from './getGlobalTeams'
 import { withCurrentUser } from '../../../userContext'
 
-const updateTeamMutation = ({ render }) => {
+const UPDATE_TEAM = gql`
+  mutation UpdateTeam($id: ID, $input: TeamInput!) {
+    updateTeam(id: $id, input: $input) {
+      id
+    }
+  }
+`
+
+const updateTeamMutation = props => {
+  const { currentUser, render } = props
+
   const refetch = [
     {
       query: GET_TEAMS,
@@ -18,8 +28,8 @@ const updateTeamMutation = ({ render }) => {
       query: GET_GLOBAL_TEAMS,
     },
     {
-      query: GET_DASHBOARD_ARTICLES,
-      // variables: { currentUserId: currentUser.id },
+      query: DASHBOARD_MANUSCRIPTS,
+      variables: { reviewerId: currentUser.id },
     },
   ]
 
@@ -31,6 +41,8 @@ const updateTeamMutation = ({ render }) => {
     </Mutation>
   )
 }
+
+export { UPDATE_TEAM }
 
 // TO DO -- withCurrentUser not needed
 export default withCurrentUser(updateTeamMutation)

@@ -13,7 +13,6 @@ const GET_TEAMS = gql`
           username
         }
       }
-      name
       object {
         objectId
       }

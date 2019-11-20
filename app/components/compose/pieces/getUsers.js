@@ -21,4 +21,5 @@ const GetUsersQuery = props => {
   return <Query query={GET_USERS}>{render}</Query>
 }
 
+export { GET_USERS }
 export default GetUsersQuery

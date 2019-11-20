@@ -162,14 +162,11 @@ const RowWithControls = props => {
     touched,
     values,
   } = props
-  // console.log('these', props)
-  // console.log(values, name, values[name])
 
   const base = `geneExpression.observeExpression[${name}][${position}]`
   const primaryFieldName = `${base}[${name}].name`
   const duringFieldName = `${base}.during.name`
   const subcellFieldName = `${base}.subcellularLocalization.name`
-  // console.log(base, values)
 
   const isEmpty = !(
     values[name].name ||
@@ -272,9 +269,6 @@ const RowArray = props => {
     touched,
     values,
   } = props
-
-  // console.log('here', data, name)
-  // console.log(data[name])
 
   const addItem = () => {
     const vals = cloneDeep(values)

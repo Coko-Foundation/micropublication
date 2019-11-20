@@ -3,11 +3,77 @@ const clone = require('lodash/clone')
 const difference = require('lodash/difference')
 const pick = require('lodash/pick')
 
-const { Team, TeamMember, User } = require('@pubsweet/models')
+const {
+  Identity,
+  Manuscript,
+  Team,
+  TeamMember,
+  User,
+} = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 
-const Manuscript = require('../../manuscript/src/manuscript')
-const notify = require('../../services/notify')
+const { REVIEWER_STATUSES } = require('../constants')
+const { notify } = require('../../services')
+
+// NO AUTH
+const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
+  const { email, givenNames, surname } = input
+  let user, teamMember
+
+  try {
+    await transaction(User.knex(), async trx => {
+      const userIdentity = await Identity.query(trx).findOne({ email })
+
+      if (userIdentity) {
+        // TO DO -- Give feedback that user already exists
+        user = await User.query(trx).findById(userIdentity.userId)
+      } else {
+        user = await User.query(trx).insert({
+          agreedTc: false,
+          givenNames,
+          surname,
+        })
+
+        await Identity.query(trx).insert({
+          email,
+          isConfirmed: false,
+          isDefault: true,
+          userId: user.id,
+        })
+      }
+
+      const reviewersTeam = await Team.query(trx).findOne({
+        objectId: manuscriptVersionId,
+        role: 'reviewer',
+      })
+
+      if (!reviewersTeam)
+        throw new Error('Add external reviewer: Reviewers team does not exist')
+
+      teamMember = await TeamMember.query(trx).findOne({
+        teamId: reviewersTeam.id,
+        userId: user.id,
+      })
+
+      if (teamMember) {
+        throw new Error(
+          'Add external reviewer: User has already been added to reviewer team',
+        )
+      } else {
+        teamMember = await TeamMember.query(trx).insert({
+          status: REVIEWER_STATUSES.added,
+          teamId: reviewersTeam.id,
+          userId: user.id,
+        })
+      }
+    })
+
+    return teamMember.id
+  } catch (e) {
+    logger.error('Add external reviewer: Transaction failed! Rolling back...')
+    throw new Error(e)
+  }
+}
 
 const cleanUpMembership = async (globalTeams, type) => {
   const globalTeam = globalTeams.find(t => t.role === type)
@@ -60,6 +126,50 @@ const cleanUpGlobalTeamMembership = async (_, __, ctx) => {
   return true
 }
 
+// NO AUTH
+const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
+  const { reviewerId } = input
+  let result
+
+  const reviewer = await TeamMember.query()
+    .leftJoin('teams', 'team_members.team_id', 'teams.id')
+    .findOne({
+      objectId: manuscriptVersionId,
+      role: 'reviewer',
+      userId: reviewerId,
+    })
+
+  if (!reviewer)
+    throw new Error(
+      'Invite reviewer: User was never added to the reviewer pool',
+    )
+
+  let alreadyInvited = false
+  const { invited, accepted, rejected } = REVIEWER_STATUSES
+  const alreadyInvitedStatuses = [invited, accepted, rejected]
+  if (alreadyInvitedStatuses.includes(reviewer.status)) alreadyInvited = true
+
+  if (!alreadyInvited) {
+    try {
+      result = await reviewer.$query().patchAndFetch({
+        status: REVIEWER_STATUSES.invited,
+      })
+    } catch (e) {
+      throw new Error(e)
+    }
+  } else {
+    result = reviewer
+  }
+
+  notify('reviewerInvited', {
+    reviewerId,
+    userId: context.user,
+    versionId: manuscriptVersionId,
+  })
+
+  return result
+}
+
 const updateAssignedGlobalUser = async (currentUserId, input, type) => {
   /* 
     Find the editor / science officer team for this manuscript
@@ -99,12 +209,37 @@ const updateAssignedGlobalUser = async (currentUserId, input, type) => {
   if (currentUserId !== userId) {
     notify('currentlyWith', {
       currentlyWithId: userId,
-      object: { id: manuscriptId },
+      manuscriptId,
       userId: currentUserId,
     })
   }
 
   return newAssignedUser.id
+}
+
+const reviewerStatus = async (manuscript, __, ctx) => {
+  const { id: manuscriptId } = manuscript
+  const { user: userId } = ctx
+
+  const queryStatus = await Manuscript.query()
+    .select('team_members.status')
+    .leftJoin(
+      'manuscript_versions',
+      'manuscripts.id',
+      'manuscript_versions.manuscript_id',
+    )
+    .leftJoin('teams', 'manuscript_versions.id', 'teams.object_id')
+    .leftJoin('team_members', 'team_members.team_id', 'teams.id')
+    .leftJoin('users', 'users.id', 'team_members.user_id')
+    .findOne({
+      'manuscripts.id': manuscriptId,
+      'teams.role': 'reviewer',
+      'users.id': userId,
+    })
+    .orderBy('manuscript_versions.created', 'desc')
+    .limit(1)
+
+  return queryStatus.status
 }
 
 const teams = async (_, __, ctx) => {
@@ -121,12 +256,13 @@ const updateAssignedScienceOfficer = async (_, { input }, ctx) =>
   updateAssignedGlobalUser(ctx.user, input, 'science-officer')
 
 // NO AUTH
-const updateReviewerPool = async (_, { input }, ctx) => {
-  const { manuscriptId, reviewerIds } = input
+const updateReviewerPool = async (_, { manuscriptVersionId, input }, ctx) => {
+  const { reviewerIds } = input
 
   const reviewerTeam = await Team.query()
     .findOne({
-      name: `reviewers-${manuscriptId}`,
+      objectId: manuscriptVersionId,
+      role: 'reviewer',
     })
     .eager('members.user')
 
@@ -141,7 +277,10 @@ const updateReviewerPool = async (_, { input }, ctx) => {
     reviewerIds,
     membersToUpsert.map(i => i.user.id),
   )
-  newMemberIds.forEach(id => membersToUpsert.push({ user: { id } }))
+  newMemberIds.forEach(id => {
+    const status = 'notInvited'
+    membersToUpsert.push({ status, user: { id } })
+  })
 
   const knex = Team.knex()
   try {
@@ -155,10 +294,29 @@ const updateReviewerPool = async (_, { input }, ctx) => {
       )
     })
   } catch (e) {
-    logger.error('Update reviewer pool: Transaction failed! Rolling back...', e)
+    logger.error('Update reviewer pool: Transaction failed! Rolling back...')
+    throw e
   }
 
   return true
+}
+
+const teamsForObject = async (object, __, ctx) =>
+  Team.query().where({
+    objectId: object.id,
+  })
+
+const globalTeams = async (_, __, ctx) => {
+  let globalTs
+  try {
+    globalTs = await Team.query()
+      .where('global', true)
+      .eager('[members.[user]]')
+  } catch (e) {
+    logger.error(e)
+    globalTs = []
+  }
+  return globalTs
 }
 
 const members = async (team, vars, ctx) =>
@@ -171,10 +329,15 @@ const teamMemberUser = async (teamMember, vars, ctx) =>
 
 /* eslint-disable-next-line import/prefer-default-export */
 module.exports = {
+  addExternalReviewer,
   cleanUpGlobalTeamMembership,
+  globalTeams,
+  inviteReviewer,
   members,
+  reviewerStatus,
   teamMemberUser,
   teams,
+  teamsForObject,
   updateAssignedEditor,
   updateAssignedScienceOfficer,
   updateReviewerPool,

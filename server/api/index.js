@@ -12,9 +12,8 @@ const loadGQLFiles = paths =>
     .join('')
 
 const typeDefinitionPaths = [
-  './addExternalReviewer/addExternalReviewer.graphql',
-  './teamsForArticle/teamsForArticle.graphql',
   './manuscript/manuscript.graphql',
+  './manuscriptVersion/manuscriptVersion.graphql',
   './review/review.graphql',
   './team/team.graphql',
   './user/user.graphql',

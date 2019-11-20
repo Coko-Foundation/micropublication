@@ -14,6 +14,7 @@ const {
 } = require('@pubsweet/errors')
 const { Identity, User } = require('@pubsweet/models')
 const authentication = require('pubsweet-server/src/authentication')
+const { auth } = require('../../services')
 
 /* eslint-disable import/no-dynamic-require */
 const mailerOptions = require(config.get('mailer.path'))
@@ -23,6 +24,9 @@ const currentUser = async (_, { input }, ctx) => {
   if (!userId) throw new Error('Current User: No user id provided')
 
   const user = await User.findById(userId)
+
+  const { createClientAuth } = auth
+  user.auth = await createClientAuth(userId)
   return user
 }
 

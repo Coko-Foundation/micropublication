@@ -27,11 +27,11 @@ const validations = yup.object().shape({
 })
 
 const DiscussForm = props => {
-  const { article, sendChat, ...otherProps } = props
+  const { articleId, sendChat, ...otherProps } = props
 
   const handleSubmit = (values, formikBag) => {
     const { content: message } = values
-    const { id: manuscriptId } = article
+    const manuscriptId = articleId
     const { resetForm, setStatus } = formikBag
 
     sendChat({

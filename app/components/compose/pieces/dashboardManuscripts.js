@@ -1,0 +1,227 @@
+/* eslint-disable react/prop-types */
+
+import React from 'react'
+import { Query } from 'react-apollo'
+import gql from 'graphql-tag'
+
+const DASHBOARD_MANUSCRIPTS = gql`
+  fragment ManuscriptFields on Manuscript {
+    id
+    dataType
+    isInitiallySubmitted
+    isDataTypeSelected
+  }
+
+  fragment VersionFields on ManuscriptVersion {
+    id
+    isApprovedByScienceOfficer
+    decision
+    submitted
+    title
+    updated
+  }
+
+  fragment TeamFields on Team {
+    id
+    role
+    members {
+      id
+      status
+      user {
+        id
+        displayName
+      }
+    }
+  }
+
+  query DashboardManuscripts {
+    author: manuscripts(role: "author") {
+      ...ManuscriptFields
+      versions {
+        ...VersionFields
+        reviews {
+          status {
+            submitted
+          }
+        }
+        teams {
+          ...TeamFields
+        }
+      }
+    }
+    reviewer: manuscripts(role: "reviewer") {
+      ...ManuscriptFields
+      reviewerStatus
+      versions(invitedToReviewOnly: true) {
+        ...VersionFields
+        reviews(currentUserOnly: true) {
+          status {
+            submitted
+          }
+        }
+        acknowledgements
+        authors {
+          affiliations
+          credit
+          email
+          name
+          submittingAuthor
+          WBId
+        }
+        comments
+        funding
+        geneExpression {
+          antibodyUsed
+          backboneVector {
+            name
+            WBId
+          }
+          coinjected
+          constructComments
+          constructionDetails
+          detectionMethod
+          dnaSequence {
+            name
+            WBId
+          }
+          expressionPattern {
+            name
+            WBId
+          }
+          fusionType {
+            name
+            WBId
+          }
+          genotype
+          injectionConcentration
+          inSituDetails
+          integratedBy {
+            name
+            WBId
+          }
+          observeExpression {
+            certainly {
+              certainly {
+                name
+                WBId
+              }
+              during {
+                name
+                WBId
+              }
+              id
+              subcellularLocalization {
+                name
+                WBId
+              }
+            }
+            partially {
+              partially {
+                name
+                WBId
+              }
+              during {
+                name
+                WBId
+              }
+              id
+              subcellularLocalization {
+                name
+                WBId
+              }
+            }
+            possibly {
+              possibly {
+                name
+                WBId
+              }
+              during {
+                name
+                WBId
+              }
+              id
+              subcellularLocalization {
+                name
+                WBId
+              }
+            }
+            not {
+              not {
+                name
+                WBId
+              }
+              during {
+                name
+                WBId
+              }
+              id
+              subcellularLocalization {
+                name
+                WBId
+              }
+            }
+          }
+          reporter {
+            name
+            WBId
+          }
+          species {
+            name
+            WBId
+          }
+          strain
+          transgeneName
+          transgeneUsed {
+            name
+            WBId
+          }
+          utr {
+            name
+            WBId
+          }
+          variation {
+            name
+            WBId
+          }
+        }
+        image {
+          name
+          url
+        }
+        imageCaption
+        laboratory {
+          name
+        }
+        methods
+        patternDescription
+        references
+      }
+    }
+    editor: manuscripts(role: "editor") {
+      ...ManuscriptFields
+      teams {
+        ...TeamFields
+      }
+      versions {
+        ...VersionFields
+        reviews {
+          status {
+            submitted
+          }
+        }
+        teams {
+          ...TeamFields
+        }
+      }
+    }
+  }
+`
+
+const DashboardManuscriptsQuery = props => {
+  const { render } = props
+
+  return <Query query={DASHBOARD_MANUSCRIPTS}>{render}</Query>
+}
+
+export { DASHBOARD_MANUSCRIPTS }
+export default DashboardManuscriptsQuery

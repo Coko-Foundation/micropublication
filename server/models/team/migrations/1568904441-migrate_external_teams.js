@@ -16,7 +16,7 @@ const getCorrespondingType = type =>
 
 const baseMessage = 'Migrate external teams:'
 const tableDoesNotExistMessage =
-  'Most likely "external_team" table does not exist'
+  'Most likely table "external_team" does not exist'
 
 exports.up = async knex => {
   let externalTeams = []
@@ -27,9 +27,9 @@ exports.up = async knex => {
       knex.raw(`jsonb_array_length("members"::jsonb) > 0`),
     )
   } catch (e) {
-    logger.error(
+    logger.warn(
       `${baseMessage} Failed to get external teams! ${tableDoesNotExistMessage}`,
-      e,
+      // e,
     )
   }
 

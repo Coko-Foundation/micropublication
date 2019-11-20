@@ -3,32 +3,50 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
-import { get } from 'lodash'
+import { get, last } from 'lodash'
 
 import { withCurrentUser } from '../../userContext'
 
 import {
-  getManuscriptForReview,
+  // queries
   getUserReviewsForArticle,
-  updateReview,
+
+  // mutations
+  submitReview,
 } from './pieces'
 import { ReviewerPanel } from '../ui'
 
 const mapper = {
-  getManuscriptForReview,
   getUserReviewsForArticle,
-  updateReview,
+  submitReview,
 }
 
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
+  const data = get(args.getUserReviewsForArticle, 'data.manuscript')
+  let versions, submitReviewFn
+
+  if (data) {
+    /* eslint-disable-next-line prefer-destructuring */
+    versions = data.versions.filter(v => v.reviews.length > 0)
+    const latestVersion = last(versions)
+    const latestReview = last(latestVersion.reviews)
+
+    if (!latestReview.submitted) {
+      submitReviewFn = input =>
+        args.submitReview.submitReview({
+          variables: {
+            input,
+            reviewId: latestReview.id,
+          },
+        })
+    }
+  }
+
   return {
-    loading:
-      args.getManuscriptForReview.loading ||
-      args.getUserReviewsForArticle.loading,
-    manuscript: args.getManuscriptForReview.data.manuscript,
-    reviews: get(args.getUserReviewsForArticle, 'data.userReviewsForArticle'),
-    updateReview: args.updateReview.updateReview,
+    loading: args.getUserReviewsForArticle.loading,
+    submitReview: submitReviewFn,
+    versions,
   }
 }
 
@@ -36,10 +54,10 @@ const Composed = adopt(mapper, mapProps)
 
 const ComposedReviewerPanel = props => {
   const { currentUser, match } = props
-  const articleVersionId = match.params.id
+  const articleId = match.params.id
 
   return (
-    <Composed articleVersionId={articleVersionId}>
+    <Composed articleId={articleId}>
       {mappedProps => (
         <ReviewerPanel currentUser={currentUser} {...mappedProps} />
       )}

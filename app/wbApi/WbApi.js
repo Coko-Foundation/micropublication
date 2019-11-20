@@ -23,7 +23,7 @@ const makeRequest = (objectType, req, res) => {
     },
     (error, response, body) => {
       // eslint-disable-next-line no-console
-      if (error) return console.log(error)
+      if (error) return console.error(error)
       return res.send({ values: cleanData(body) })
     },
   )
@@ -37,7 +37,7 @@ const makeValidateRequest = (objectType, req, res) => {
     },
     (error, response, body) => {
       // eslint-disable-next-line no-console
-      if (error) return console.log(error)
+      if (error) return console.error(error)
       const result = body.replace('\n', '') === 'true'
       return res.send({ data: { result } })
     },

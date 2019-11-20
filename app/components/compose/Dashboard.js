@@ -4,63 +4,230 @@ import React from 'react'
 import { Adopt } from 'react-adopt'
 import { withApollo } from 'react-apollo'
 import { withRouter } from 'react-router-dom'
-import { get } from 'lodash'
+import { last } from 'lodash'
 
 import { withCurrentUser } from '../../userContext'
 
 import {
-  createManuscript,
-  createReview,
-  deleteArticle,
-  getDashboardArticles as getDashboardArticlesQuery,
+  // queries
+  dashboardManuscripts as dashboardManuscriptsQuery,
   getGlobalTeams as getGlobalTeamsQuery,
+
+  // mutations
+  createManuscript,
+  deleteArticle,
   handleInvitation,
+  updateAssignedEditor,
+  updateAssignedScienceOfficer,
 } from './pieces'
 
 /* eslint-disable sort-keys */
 const mapper = {
   createManuscript,
-  createReview,
   deleteArticle,
-  getDashboardArticlesQuery,
+  dashboardManuscriptsQuery,
   getGlobalTeamsQuery,
   handleInvitation,
+  updateAssignedEditor,
+  updateAssignedScienceOfficer,
 }
 /* eslint-enable sort-keys */
 
 const getTeamByType = (teams, type) => teams && teams.find(t => t.role === type)
 
+const getCurrentStatus = manuscript => {
+  const { versions } = manuscript
+  const versionCount = versions.length
+  const lastVersion = last(versions)
+
+  if (lastVersion.decision === 'accept') return 'accepted'
+  if (lastVersion.decision === 'reject') return 'rejected'
+
+  if (versionCount > 1) {
+    const beforeLastVersion = versions[versions.length - 2]
+    if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      return 'under revision'
+    }
+  }
+
+  if (lastVersion.reviews) {
+    const hasSubmittedReview = !!lastVersion.reviews.find(
+      r => r.status.submitted,
+    )
+    if (hasSubmittedReview) return 'review submitted'
+  }
+
+  if (lastVersion.teams) {
+    const reviewerTeam = lastVersion.teams.find(t => t.role === 'reviewer')
+
+    const hasAcceptedReviewers = !!reviewerTeam.members.find(
+      m => m.status === 'acceptedInvitation',
+    )
+    if (hasAcceptedReviewers) return 'reviewer accepted'
+
+    const hasInvitedReviewers = !!reviewerTeam.members.find(
+      m => m.status === 'invited',
+    )
+    if (hasInvitedReviewers) return 'reviewer invited'
+  }
+
+  if (lastVersion.isApprovedByScienceOfficer)
+    return 'approved by science officer'
+  if (lastVersion.isApprovedByScienceOfficer === false)
+    return 'not approved by science officer'
+
+  if (lastVersion.submitted) return 'submitted'
+  if (manuscript.isDataTypeSelected) return 'datatype selected'
+  if (manuscript.isInitiallySubmitted) return 'initial submission ready'
+
+  return 'not submitted'
+}
+
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
-  // console.log(args)
+  const { data } = args.dashboardManuscriptsQuery
+  const { globalTeams } = args.getGlobalTeamsQuery.data
+
+  let handleInvitationFn
+
+  const makeArticleData = type =>
+    data &&
+    data[type] &&
+    data[type].map(manuscript => {
+      let version
+      if (type === 'author') {
+        version = last(manuscript.versions)
+      } else if (
+        manuscript.versions.length === 1 &&
+        manuscript.isInitiallySubmitted &&
+        !last(manuscript.versions).submitted
+      ) {
+        /* eslint-disable-next-line prefer-destructuring */
+        version = manuscript.versions[0]
+      } else {
+        version = last(manuscript.versions.filter(v => v.submitted))
+      }
+
+      let formattedData = {
+        displayStatus: getCurrentStatus(manuscript),
+        id: manuscript.id,
+        status: {},
+        title: version.title,
+        updated: version.updated,
+      }
+
+      formattedData.status.decision = version.decision
+      formattedData.status.submission = {
+        datatypeSelected: manuscript.isDataTypeSelected,
+        full: version.submitted,
+        initial: manuscript.isInitiallySubmitted,
+      }
+      formattedData.status.scienceOfficer = {
+        approved: version.isApprovedByScienceOfficer,
+        pending: version.isApprovedByScienceOfficer === null,
+      }
+
+      if (type === 'review')
+        formattedData.reviewerStatus = manuscript.reviewerStatus
+
+      if (type === 'editor') {
+        const authorTeam = version.teams.find(t => t.role === 'author')
+        const authorIds = authorTeam.members.map(m => m.user.id)
+        formattedData.authorIds = authorIds
+
+        const editorTeam = manuscript.teams.find(t => t.role === 'editor')
+        const editor = editorTeam.members[0] && editorTeam.members[0].user
+        formattedData.editor = editor
+
+        const scienceOfficerTeam = manuscript.teams.find(
+          t => t.role === 'scienceOfficer',
+        )
+        const scienceOfficer =
+          scienceOfficerTeam.members[0] && scienceOfficerTeam.members[0].user
+        formattedData.scienceOfficer = scienceOfficer
+      }
+
+      if (type === 'reviewer') {
+        const latestReview = last(version.reviews)
+        const reviewSubmitted = latestReview && latestReview.status.submitted
+
+        formattedData.reviewerStatus = manuscript.reviewerStatus
+        formattedData.reviewSubmitted = reviewSubmitted
+
+        if (manuscript.reviewerStatus === 'invited') {
+          formattedData.dataType = manuscript.dataType
+          const {
+            acknowledgements,
+            authors,
+            comments,
+            funding,
+            geneExpression,
+            image,
+            imageCaption,
+            laboratory,
+            methods,
+            patternDescription,
+            references,
+            suggestedReviewer,
+          } = version
+
+          formattedData = {
+            ...formattedData,
+            acknowledgements,
+            authors,
+            comments,
+            funding,
+            geneExpression,
+            image,
+            imageCaption,
+            laboratory,
+            methods,
+            patternDescription,
+            references,
+            suggestedReviewer,
+          }
+
+          handleInvitationFn = action =>
+            args.handleInvitation.handleInvitation({
+              variables: {
+                action,
+                articleVersionId: version.id,
+              },
+            })
+        }
+      }
+
+      return formattedData
+    })
+
+  const authorArticles = makeArticleData('author')
+  const reviewerArticles = makeArticleData('reviewer')
+  const editorArticles = makeArticleData('editor')
+
+  const loading =
+    args.getGlobalTeamsQuery.loading || args.dashboardManuscriptsQuery.loading
+
+  const allEditors =
+    globalTeams &&
+    getTeamByType(globalTeams, 'editors').members.map(m => m.user)
+
+  const allScienceOfficers =
+    globalTeams &&
+    getTeamByType(globalTeams, 'scienceOfficers').members.map(m => m.user)
+
   return {
-    authorArticles: get(
-      args.getDashboardArticlesQuery,
-      'data.dashboardArticles.author',
-    ),
+    allEditors,
+    allScienceOfficers,
+    authorArticles,
     createManuscript: args.createManuscript.createManuscript,
-    createReview: args.createReview.createReview,
     deleteArticle: args.deleteArticle.deleteArticle,
-    editorArticles: get(
-      args.getDashboardArticlesQuery,
-      'data.dashboardArticles.editor',
-    ),
-    globalEditorTeam: getTeamByType(
-      args.getGlobalTeamsQuery.data.globalTeams,
-      'editors',
-    ),
-    handleInvitation: args.handleInvitation.handleInvitation,
-    isGlobal: get(
-      args.getDashboardArticlesQuery,
-      'data.dashboardArticles.isGlobal',
-    ),
-    loading:
-      args.getGlobalTeamsQuery.loading ||
-      args.getDashboardArticlesQuery.loading,
-    reviewerArticles: get(
-      args.getDashboardArticlesQuery,
-      'data.dashboardArticles.reviewer',
-    ),
+    editorArticles,
+    handleInvitation: handleInvitationFn,
+    loading,
+    reviewerArticles,
+    updateAssignedEditor: args.updateAssignedEditor.updateAssignedEditor,
+    updateAssignedScienceOfficer:
+      args.updateAssignedScienceOfficer.updateAssignedScienceOfficer,
   }
 }
 

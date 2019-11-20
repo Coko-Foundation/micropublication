@@ -2,10 +2,12 @@
 
 import React from 'react'
 import styled, { withTheme } from 'styled-components'
+import { last } from 'lodash'
 
-import { Button, H2 } from '@pubsweet/ui'
+import { Button, DateParser, Tabs } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
+import PageHeader from './PageHeader'
 import { ReviewForm } from '../form'
 import { Checkbox, Radio as UIRadio, TextEditor } from '../formElements'
 import Loading from '../Loading'
@@ -33,10 +35,6 @@ const Editor = styled(TextEditor)`
   width: 100%;
 `
 
-const Header = styled(H2)`
-  color: ${th('colorText')};
-`
-
 const Radio = styled(UIRadio)`
   width: 100%;
 
@@ -45,87 +43,138 @@ const Radio = styled(UIRadio)`
   }
 `
 
+/* eslint-disable consistent-return */
+const Colorize = styled.span`
+  color: ${props => {
+    if (props.color === 'warning') return th('colorWarning')
+    if (props.color === 'success') return th('colorSuccess')
+    if (props.color === 'error') return th('colorError')
+  }};
+`
+
+const decisionColor = decision => {
+  if (decision === 'revise') return 'warning'
+  if (decision === 'accept') return 'success'
+  if (decision === 'reject') return 'error'
+}
+/* eslint-enable consistent-return */
+
 const Message = styled.div`
   color: ${th('colorPrimary')};
   margin-bottom: ${th('gridUnit')};
   text-transform: uppercase;
 `
 
+const Review = props => {
+  const { decision, options, review, submitReview, theme } = props
+
+  if (!review) return 'booya'
+  const { submitted } = review.status
+
+  if (decision && !submitted)
+    return <Message>You did not submit a review for this version</Message>
+
+  return (
+    <ReviewForm key={review.id} review={review} submitReview={submitReview}>
+      {formProps => {
+        const { errors, handleChange, values } = formProps
+
+        return (
+          <React.Fragment>
+            {submitted && <Message>Submitted</Message>}
+            {submitted && decision && (
+              <Message>
+                editor decision:{' '}
+                <Colorize color={decisionColor(decision)}>{decision}</Colorize>
+              </Message>
+            )}
+
+            <Editor
+              bold
+              error={errors.content}
+              italic
+              key={submitted}
+              label="Review text"
+              name="content"
+              placeholder="Write your review"
+              readOnly={submitted}
+              required
+              subscript
+              superscript
+              value={values.content}
+              {...formProps}
+            />
+
+            <Radio
+              error={errors.recommendation}
+              inline
+              label="Recommendation to the Editors"
+              name="recommendation"
+              options={options}
+              readOnly={submitted}
+              required
+              theme={theme}
+              value={values.recommendation}
+              {...formProps}
+            />
+
+            <Checkbox
+              checkBoxText="I would like to be openly acknowledged as the reviewer"
+              checked={values.openAcknowledgement}
+              name="openAcknowledgement"
+              onChange={handleChange}
+              readOnly={submitted}
+            />
+
+            {!submitted && (
+              <Button primary type="submit">
+                Submit
+              </Button>
+            )}
+          </React.Fragment>
+        )
+      }}
+    </ReviewForm>
+  )
+}
+
 const ReviewerPanel = props => {
-  const { loading, manuscript, reviews, theme, updateReview } = props
+  const { currentUser, loading, submitReview, theme, versions } = props
+  const { isAcceptedReviewerForVersion } = currentUser.auth
+
   if (loading) return <Loading />
 
   const options = makeOptions(theme)
-  const latestReview = reviews[0] // TO DO -- adjust when there are versions
+  const allowedVersions = versions.filter(v =>
+    isAcceptedReviewerForVersion.includes(v.id),
+  )
 
-  let submitted
-  if (
-    manuscript &&
-    latestReview &&
-    latestReview.status.version < manuscript.status.version
-  ) {
-    submitted = false
-  } else {
-    submitted = latestReview && latestReview.status.submitted
-  }
+  const tabSections = allowedVersions.map(version => {
+    const latestReview = last(version.reviews)
+
+    return {
+      content: (
+        <Review
+          decision={version.decision}
+          options={options}
+          review={latestReview}
+          submitReview={submitReview}
+          theme={theme}
+        />
+      ),
+      key: version.id,
+      label: (
+        <DateParser timestamp={new Date(Number(version.created))}>
+          {timestamp => <span>Version: {timestamp}</span>}
+        </DateParser>
+      ),
+    }
+  })
 
   return (
     <div>
-      <Header>Review</Header>
-      {submitted && <Message>Submitted</Message>}
-
-      <ReviewForm review={latestReview} updateReview={updateReview}>
-        {formProps => {
-          const { errors, handleChange, values } = formProps
-
-          return (
-            <React.Fragment>
-              <Editor
-                bold
-                error={errors.content}
-                italic
-                key={submitted}
-                label="Review text"
-                name="content"
-                placeholder="Write your review"
-                readOnly={submitted}
-                required
-                subscript
-                superscript
-                value={values.content}
-                {...formProps}
-              />
-
-              <Radio
-                error={errors.recommendation}
-                inline
-                label="Recommendation to the Editors"
-                name="recommendation"
-                options={options}
-                readOnly={submitted}
-                required
-                theme={theme}
-                value={values.recommendation}
-                {...formProps}
-              />
-
-              <Checkbox
-                checkBoxText="I would like to be openly acknowledged as the reviewer"
-                checked={values.openAcknowledgement}
-                name="openAcknowledgement"
-                onChange={handleChange}
-                readOnly={submitted}
-              />
-
-              {!submitted && (
-                <Button primary type="submit">
-                  Submit
-                </Button>
-              )}
-            </React.Fragment>
-          )
-        }}
-      </ReviewForm>
+      <PageHeader>Review</PageHeader>
+      <Tabs activeKey={last(versions).id} sections={tabSections} />
     </div>
   )
 }

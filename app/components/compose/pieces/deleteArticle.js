@@ -4,7 +4,7 @@ import React from 'react'
 import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
-import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
+import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
 import { withCurrentUser } from '../../../userContext'
 
 const DELETE_ARTICLE = gql`
@@ -14,12 +14,12 @@ const DELETE_ARTICLE = gql`
 `
 
 const DeleteArticleMutation = props => {
-  const { render } = props
+  const { currentUser, render } = props
 
   const refetch = [
     {
-      query: GET_DASHBOARD_ARTICLES,
-      // variables: { currentUserId: currentUser.id },
+      query: DASHBOARD_MANUSCRIPTS,
+      variables: { reviewerId: currentUser.id },
     },
   ]
 

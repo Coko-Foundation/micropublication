@@ -1,8 +1,33 @@
+extend type Query {
+  globalTeams: [Team!]
+}
+
 extend type Mutation {
+  addExternalReviewer(
+    manuscriptVersionId: ID!
+    input: AddExternalReviewerInput!
+  ): ID!
   cleanUpGlobalTeamMembership: Boolean!
+  inviteReviewer(
+    manuscriptVersionId: ID!
+    input: InviteReviewerInput!
+  ): TeamMember!
   updateAssignedEditor(input: UpdateAssignedInput): ID!
   updateAssignedScienceOfficer(input: UpdateAssignedInput): ID!
-  updateReviewerPool(input: UpdateReviewerPoolInput): Boolean!
+  updateReviewerPool(
+    manuscriptVersionId: ID!
+    input: UpdateReviewerPoolInput
+  ): Boolean!
+}
+
+input AddExternalReviewerInput {
+  email: String!
+  givenNames: String!
+  surname: String!
+}
+
+input InviteReviewerInput {
+  reviewerId: ID!
 }
 
 input UpdateAssignedInput {
@@ -11,6 +36,5 @@ input UpdateAssignedInput {
 }
 
 input UpdateReviewerPoolInput {
-  manuscriptId: ID!
-  reviewerIds: [ID]!
+  reviewerIds: [ID!]!
 }

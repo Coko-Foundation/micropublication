@@ -1,4 +1,4 @@
-import { clone, get, isUndefined, keys, pickBy, set } from 'lodash'
+import { clone, get, last, set } from 'lodash'
 
 /*
   CLEAN STATES
@@ -31,48 +31,7 @@ const createNewStatus = () => ({
   STATUS INFO
 */
 
-const getCurrentStatus = status => {
-  if (!status) throw new Error('No status object was provided')
-
-  if (isAccepted(status)) return 'Accepted'
-  if (isRejected(status)) return 'Rejected'
-  if (isRevise(status)) return 'Under revision'
-
-  if (isReviewerSubmitted(status)) return 'Review submitted'
-  if (isReviewerAccepted(status)) return 'Reviewer accepted'
-  if (isReviewerInvited(status)) return 'Reviewer invited'
-
-  if (isApprovedByScienceOfficer(status)) return 'Approved by Science Officer'
-  if (isNotApprovedByScienceOfficer(status))
-    return 'Not approved by Science Officer'
-
-  if (isFullSubmissionReady(status)) return 'Submitted'
-  if (isDatatypeSelected(status)) return 'Datatype Selected'
-  if (isInitialSubmissionReady(status)) return 'Initial submission ready'
-
-  return 'Not submitted'
-}
-
-const getStatus = article => {
-  if (!article) throw new Error('No article object was provided')
-  const { status } = article
-
-  return {
-    currentStatus: getCurrentStatus(status),
-    fullStatus: status,
-  }
-}
-
 /* Decision */
-const isAccepted = status => {
-  if (get(status, 'decision.accepted')) return true
-  return false
-}
-
-const isRejected = status => {
-  if (get(status, 'decision.rejected')) return true
-  return false
-}
 
 const isRevise = status => {
   if (get(status, 'decision.revise')) return true
@@ -92,17 +51,6 @@ const isReviewerAccepted = status => {
 
 const isReviewerSubmitted = status => {
   if (get(status, 'reviewers.submitted')) return true
-  return false
-}
-
-/* Science Officer */
-const isApprovedByScienceOfficer = status => {
-  if (get(status, 'scienceOfficer.approved')) return true
-  return false
-}
-
-const isNotApprovedByScienceOfficer = status => {
-  if (get(status, 'scienceOfficer.approved') === false) return true
   return false
 }
 
@@ -131,59 +79,7 @@ const isEditableByAuthor = status =>
   DECISION
 */
 
-const setAccepted = status => {
-  const newStatus = clone(status)
-  newStatus.decision = clone(cleanDecision)
-  set(newStatus, 'decision.accepted', true)
-  return newStatus
-}
-
-const setRejected = status => {
-  const newStatus = clone(status)
-  newStatus.decision = clone(cleanDecision)
-  set(newStatus, 'decision.rejected', true)
-  return newStatus
-}
-
-const setRevise = status => {
-  const newStatus = clone(status)
-  newStatus.decision = clone(cleanDecision)
-  set(newStatus, 'decision.revise', true)
-  return newStatus
-}
-
-const hasDecision = status =>
-  get(status, 'decision.accepted') === true ||
-  get(status, 'decision.rejected') === true ||
-  get(status, 'decision.revise') === true
-
-const getDecision = status => {
-  if (!status) throw new Error('No status provided!')
-  const truthy = keys(pickBy(status.decision, value => value === true))
-
-  if (truthy.length > 1)
-    throw new Error(
-      'There should only be one valid status in a decision object!',
-    )
-  if (truthy.length === 0) return null
-
-  return truthy[0]
-}
-
-const isUnderRevision = status => getDecision(status) === 'revise'
-
-/*
-  SCIENCE OFFICER APPROVAL
-*/
-
-const setApproved = (status, approved) => {
-  if (isUndefined(approved)) throw new Error('Approval needs a Boolean value')
-
-  const newStatus = clone(status)
-  newStatus.scienceOfficer = cleanScienceOfficer
-  set(newStatus, 'scienceOfficer.approved', approved)
-  return newStatus
-}
+const isUnderRevision = status => status.decision === 'revise'
 
 /*
   SUBMISSION
@@ -243,35 +139,37 @@ const updateSubmissionStatus = (status, newDatatype) => {
   )
 }
 
+// Returns boolean to decide whether to show a link to assign reviewers page
+const shouldShowAssignReviewersLink = manuscript => {
+  const lastVersion = last(manuscript.versions.filter(v => v.submitted))
+
+  if (!lastVersion) return false
+
+  const { decision, submitted } = lastVersion
+  const full = submitted
+
+  if (!full || decision) return false
+  return true
+}
+
 /*
   EXPORT
 */
 
 export {
   createNewStatus,
-  getCurrentStatus,
-  getDecision,
-  getStatus,
-  hasDecision,
-  isAccepted,
-  isApprovedByScienceOfficer,
   isDatatypeSelected,
   isEditableByAuthor,
   isFullSubmissionReady,
   isInitialSubmissionReady,
-  isNotApprovedByScienceOfficer,
-  isRejected,
   isReviewerAccepted,
   isReviewerInvited,
   isReviewerSubmitted,
   isRevise,
   isUnderRevision,
-  setApproved,
-  setAccepted,
+  shouldShowAssignReviewersLink,
   setDatatypeSelected,
   setFullSubmissionReady,
   setInitialSubmissionReady,
-  setRejected,
-  setRevise,
   updateSubmissionStatus,
 }

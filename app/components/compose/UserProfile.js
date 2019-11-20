@@ -98,7 +98,10 @@ const UpdatePasswordMutation = props => {
 }
 
 const mapper = {
+  // queries
   GetCurrentUserProfileQuery,
+
+  // mutations
   UpdatePasswordMutation,
   UpdatePersonalInformationMutation,
   UpdateUsernameMutation,

@@ -4,37 +4,32 @@ import React from 'react'
 import { Query } from 'react-apollo'
 import gql from 'graphql-tag'
 
-import { withCurrentUser } from '../../../userContext'
-
 const GET_USER_REVIEWS_FOR_ARTICLE = gql`
-  query GetUserReviewsForArticle($articleVersionId: ID!, $reviewerId: ID!) {
-    userReviewsForArticle(
-      articleVersionId: $articleVersionId
-      reviewerId: $reviewerId
-    ) {
-      articleVersionId
-      content
-      events {
-        createdAt
-      }
+  query GetUserReviewsForArticle($id: ID!) {
+    manuscript(id: $id) {
       id
-      openAcknowledgement
-      recommendation
-      status {
-        submitted
-        version
+      versions {
+        id
+        created
+        decision
+        reviews(currentUserOnly: true) {
+          id
+          content
+          created
+          openAcknowledgement
+          recommendation
+          status {
+            submitted
+          }
+        }
       }
     }
   }
 `
 
 const GetUserReviewsForArticleQuery = props => {
-  const { articleVersionId, currentUser, render } = props
-
-  const variables = {
-    articleVersionId,
-    reviewerId: currentUser.id,
-  }
+  const { articleId, render } = props
+  const variables = { id: articleId }
 
   return (
     <Query query={GET_USER_REVIEWS_FOR_ARTICLE} variables={variables}>
@@ -44,4 +39,4 @@ const GetUserReviewsForArticleQuery = props => {
 }
 
 export { GET_USER_REVIEWS_FOR_ARTICLE }
-export default withCurrentUser(GetUserReviewsForArticleQuery)
+export default GetUserReviewsForArticleQuery

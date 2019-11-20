@@ -81,11 +81,9 @@ const TextFieldGroup = props => {
   const handleAdd = () => {
     const { authors, handleChange, maxItems, name, setValues, values } = props
     let data = get(values, name)
-    // console.log('data', data)
 
     if (!data) data = []
     if (data.length >= maxItems) return
-    // console.log('pass')
 
     const newItem = {
       id: uuid(),
@@ -97,7 +95,6 @@ const TextFieldGroup = props => {
     }
 
     const newValues = data.push(newItem)
-    // console.log(newValues, data)
     setValues(values, name, newValues)
     handleChange(name)
   }

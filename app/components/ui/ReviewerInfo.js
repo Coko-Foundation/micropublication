@@ -3,12 +3,11 @@
 import React from 'react'
 import styled from 'styled-components'
 
-// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
-import Authorize from 'pubsweet-client/src/helpers/Authorize'
 import { Action } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { Accordion, ReviewersNumbers, ReviewsPreview } from './index'
+import { withCurrentUser } from '../../userContext'
 
 const StyledAction = styled(Action)`
   line-height: unset;
@@ -27,22 +26,31 @@ const ContentWrapper = styled.div`
 `
 
 const ReviewerInfo = props => {
-  const { articleId, requestReviewerAttention, reviewerCounts, reviews } = props
+  const {
+    articleId,
+    currentUser,
+    // requestReviewerAttention,
+    reviewerCounts,
+    reviews,
+    showReviewerAssignmentLink,
+  } = props
+
+  const isEditor = currentUser.auth.isGlobalEditor
 
   return (
     <Accordion data-id="yaw" label="Reviews">
       <ContentWrapper>
-        <Authorize operation="isEditor" unauthorize={null}>
+        {isEditor && showReviewerAssignmentLink && (
           <div>
             <StyledAction to={`/assign-reviewers/${articleId}`}>
               Go to Reviewer Assignment Page
             </StyledAction>
           </div>
-        </Authorize>
+        )}
 
         <ReviewersNumbers data={reviewerCounts} />
         <ReviewsPreview
-          requestReviewerAttention={requestReviewerAttention}
+          // requestReviewerAttention={requestReviewerAttention}
           reviews={reviews}
         />
       </ContentWrapper>
@@ -50,4 +58,4 @@ const ReviewerInfo = props => {
   )
 }
 
-export default ReviewerInfo
+export default withCurrentUser(ReviewerInfo)

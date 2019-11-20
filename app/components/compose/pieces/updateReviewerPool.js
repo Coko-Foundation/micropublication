@@ -3,11 +3,14 @@
 import React from 'react'
 import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
-import { GET_TEAMS_FOR_ARTICLE } from './getTeamsForArticle'
+import { GET_ARTICLE_REVIEWERS } from './getArticleReviewers'
 
 const UPDATE_REVIEWER_POOL = gql`
-  mutation UpdateReviewerPool($input: UpdateReviewerPoolInput!) {
-    updateReviewerPool(input: $input)
+  mutation UpdateReviewerPool(
+    $manuscriptVersionId: ID!
+    $input: UpdateReviewerPoolInput!
+  ) {
+    updateReviewerPool(manuscriptVersionId: $manuscriptVersionId, input: $input)
   }
 `
 
@@ -16,7 +19,7 @@ const UpdateReviewerPoolMutation = props => {
 
   const refetchQueries = [
     {
-      query: GET_TEAMS_FOR_ARTICLE,
+      query: GET_ARTICLE_REVIEWERS,
       variables: { id: articleId },
     },
   ]

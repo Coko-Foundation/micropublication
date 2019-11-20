@@ -1,17 +1,38 @@
 /* eslint-disable sort-keys */
 
-const addExternalReviewer = require('./addExternalReviewer/addExternalReviewer.resolver')
-const teamsForArticle = require('./teamsForArticle/teamsForArticle.resolver')
 const {
   createManuscript,
-  saveSubmissionForm,
+  deleteManuscript,
+  handleInvitation,
+  manuscript,
+  manuscriptMetadataUpdate,
+  manuscripts,
   sendChat,
+  setDataType,
 } = require('./manuscript/manuscript.resolver')
-const { requestReviewerAttention } = require('./review/review.resolver')
 const {
+  manuscriptVersions,
+  saveSubmissionForm,
+  setSOApproval,
+  submitDecision,
+  submitManuscript,
+} = require('./manuscriptVersion/manuscriptVersion.resolver')
+const {
+  manuscriptVersionReviews,
+  // requestReviewerAttention,
+  submitReview,
+  reviewer,
+  reviews,
+} = require('./review/review.resolver')
+const {
+  addExternalReviewer,
   cleanUpGlobalTeamMembership,
+  globalTeams,
+  inviteReviewer,
   members,
+  reviewerStatus,
   teams,
+  teamsForObject,
   teamMemberUser,
   updateAssignedEditor,
   updateAssignedScienceOfficer,
@@ -32,27 +53,56 @@ const {
 const resolvers = {
   Query: {
     currentUser,
+    globalTeams,
+    manuscript,
+    manuscripts,
+    reviews,
     teams,
-    teamsForArticle,
     users,
   },
   Mutation: {
     addExternalReviewer,
     cleanUpGlobalTeamMembership,
     createManuscript,
+    deleteManuscript,
+    handleInvitation,
+    inviteReviewer,
     login,
-    requestReviewerAttention,
+    manuscriptMetadataUpdate,
+    // requestReviewerAttention,
     resetPassword,
     saveSubmissionForm,
     sendChat,
     sendPasswordResetEmail,
+    setDataType,
+    setSOApproval,
     signUp,
+    submitDecision,
+    submitManuscript,
+    submitReview,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
     updateReviewerPool,
     updatePassword,
     updatePersonalInformation,
     updateUsername,
+  },
+  HistoryEntry: {
+    user(historyEntry, vars, ctx) {
+      return ctx.connectors.User.fetchOne(historyEntry.user, ctx)
+    },
+  },
+  Manuscript: {
+    reviewerStatus,
+    teams: teamsForObject,
+    versions: manuscriptVersions,
+  },
+  ManuscriptVersion: {
+    reviews: manuscriptVersionReviews,
+    teams: teamsForObject,
+  },
+  Review: {
+    reviewer,
   },
   Team: {
     members,

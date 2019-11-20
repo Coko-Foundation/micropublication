@@ -50,9 +50,6 @@ const Dropdown = props => {
     isDisabled,
   } = props
 
-  // console.log(error)
-  // console.log(props)
-
   const onChange = newValue => setFieldValue(name, newValue.value)
 
   return (

@@ -68,10 +68,9 @@ const NewEntry = props => (
 )
 
 const Discuss = props => {
-  const { article } = props
-  const { communicationHistory } = article
+  const { data } = props
 
-  let entries = clone(communicationHistory)
+  let entries = clone(data)
   const hasEntries = isArray(entries) && entries.length > 0
   if (hasEntries) entries = transformEntries(entries)
 

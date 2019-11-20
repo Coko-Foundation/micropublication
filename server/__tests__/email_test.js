@@ -29,7 +29,6 @@ describe('Email', () => {
       password: 'password',
       username: 'editor',
     }).save()
-    // console.log('fljdslfjklsdjs', editor.id)
 
     await new Team({
       global: true,

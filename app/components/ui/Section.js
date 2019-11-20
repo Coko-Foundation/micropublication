@@ -35,7 +35,7 @@ const NoItems = styled.div`
 `
 
 const Section = props => {
-  const { actions, itemComponent, editors, items, label, ...rest } = props
+  const { actions, itemComponent, items, label, ...rest } = props
 
   const hasItems = items && items.length > 0
   const emptyMessage = 'There are no articles to display'

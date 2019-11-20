@@ -1,41 +1,17 @@
 /* eslint-disable sort-keys */
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
-// const path = require('path')
-// const config = require('config')
 const babelIncludes = require('./babel-includes')
 
 const resolve = (type, entry) => {
   if (typeof entry === 'string') {
-    // return require.resolve(`babel-${type}-${entry}`)
     return require.resolve(`@babel/${type}-${entry}`)
   }
-  // return [require.resolve(`babel-${type}-${entry[0]}`), entry[1]]
   return [require.resolve(`@babel/${type}-${entry[0]}`), entry[1]]
 }
 
 const resolvePreset = entry => resolve('preset', entry)
 const resolvePlugin = entry => resolve('plugin', entry)
-
-/* eslint-disable import/no-dynamic-require, global-require */
-// const clientComponents = config.pubsweet.components.filter(name => {
-//   // eslint-disable-next-line global-require, import/no-dynamic-require
-//   // console.log(name)
-//   // const component = require(name)
-//   let component
-//   try {
-//     console.log(name)
-//     component = require(name)
-//   } catch (error) {
-//     console.log(error)
-//     component = require(path.join(__dirname, '..', name))
-//   }
-//   // console.log('pass')
-
-//   // Backwards compatibility - old name was 'frontend', new name is 'client'
-//   return component.client || component.frontend
-// })
-/* eslint-enable import/no-dynamic-require, global-require */
 
 module.exports = [
   {
@@ -107,15 +83,4 @@ module.exports = [
       },
     ],
   },
-  // {
-  //   test: /\.js$|\.jsx$/,
-  //   loader: 'string-replace-loader',
-  //   query: {
-  //     search: 'PUBSWEET_COMPONENTS',
-  //     replace: `[${clientComponents
-  //       .map(component => `require('${component}')`)
-  //       .join(', ')}]`,
-  //   },
-  //   include: babelIncludes,
-  // },
 ]

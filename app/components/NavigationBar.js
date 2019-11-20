@@ -5,15 +5,25 @@ import React from 'react'
 import { Query, withApollo } from 'react-apollo'
 import { matchPath } from 'react-router-dom'
 import styled from 'styled-components'
+import gql from 'graphql-tag'
 
 import { Action, AppBar, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
-// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
-import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import { withCurrentUser } from '../userContext'
-import { GET_ARTICLE } from './compose/pieces/getArticle'
-import { isFullSubmissionReady } from '../helpers/status'
+import { shouldShowAssignReviewersLink } from '../helpers/status'
+
+const GET_MANUSCRIPT_STATUS_FOR_NAVIGATION = gql`
+  query GetManuscriptStatusForNavigation($id: ID!) {
+    manuscript(id: $id) {
+      versions {
+        id
+        decision
+        submitted
+      }
+    }
+  }
+`
 
 const Section = styled.div`
   align-items: center;
@@ -48,6 +58,7 @@ const navLinks = (location, currentUser) => {
   const isTeamManager = location.pathname.match(/teams/g)
 
   const isAdmin = currentUser && currentUser.admin
+  const isEditor = currentUser && currentUser.auth.isGlobalEditor
 
   const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
   const match = matchPath(location.pathname, { path })
@@ -66,25 +77,25 @@ const navLinks = (location, currentUser) => {
     </Action>
   )
 
-  const reviewersLink = (
-    <Query query={GET_ARTICLE} variables={{ id }}>
+  const reviewersLink = isEditor ? (
+    <Query query={GET_MANUSCRIPT_STATUS_FOR_NAVIGATION} variables={{ id }}>
       {({ data, loading }) => {
         if (loading) return null
-        const { manuscript: article } = data
-        const { status } = article
-        const full = isFullSubmissionReady(status)
-        if (!full) return null
+        const { manuscript } = data
+        const showAssignReviewersLink = shouldShowAssignReviewersLink(
+          manuscript,
+        )
+
+        if (!showAssignReviewersLink) return null
 
         return (
-          <Authorize operation="isEditor" unauthorized={null}>
-            <Action active={isReviewers} to={`/assign-reviewers/${id}`}>
-              Assign Reviewers
-            </Action>
-          </Authorize>
+          <Action active={isReviewers} to={`/assign-reviewers/${id}`}>
+            Assign Reviewers
+          </Action>
         )
       }}
     </Query>
-  )
+  ) : null
 
   const teamsLink = (
     <Action active={isTeamManager} to="/teams">
@@ -96,7 +107,7 @@ const navLinks = (location, currentUser) => {
 
   if (isArticle || isReviewers) {
     links.push(submitLink)
-    links.push(reviewersLink)
+    if (reviewersLink !== null) links.push(reviewersLink)
   }
 
   if (isAdmin) links.push(teamsLink)

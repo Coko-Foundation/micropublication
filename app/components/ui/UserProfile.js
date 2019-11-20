@@ -3,10 +3,12 @@
 import React, { Fragment } from 'react'
 import styled from 'styled-components'
 import * as yup from 'yup'
+import { isEmpty } from 'lodash'
 
-import { Button, H3, H4 } from '@pubsweet/ui'
+import { Button, H4 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
+import PageHeader from './PageHeader'
 import RibbonFeedback from './RibbonFeedback'
 import Loading from '../Loading'
 import { TextField } from '../formElements'
@@ -15,12 +17,6 @@ import { Form } from '../form'
 const Wrapper = styled.div`
   margin: 0 auto;
   max-width: 800px;
-`
-
-const Header = styled(H3)`
-  border-bottom: 1px solid ${th('colorPrimary')};
-  margin: 0;
-  text-transform: uppercase;
 `
 
 const Separator = styled.div`
@@ -73,11 +69,11 @@ const PersonalInformation = props => {
                   errors,
                   handleBlur,
                   handleChange,
-                  isValid,
                   touched,
                   values,
                 } = formProps
 
+                const isValid = isEmpty(errors)
                 const disabled =
                   (values.givenNames === initialValues.givenNames &&
                     values.surname === initialValues.surname) ||
@@ -153,11 +149,11 @@ const Username = props => {
                   errors,
                   handleBlur,
                   handleChange,
-                  isValid,
                   touched,
                   values,
                 } = formProps
 
+                const isValid = isEmpty(errors)
                 const disabled =
                   values.username === initialValues.username || !isValid
 
@@ -327,7 +323,7 @@ const UserProfile = props => {
 
   return (
     <Wrapper>
-      <Header>User Profile</Header>
+      <PageHeader>User Profile</PageHeader>
 
       <PersonalInformation
         givenNames={givenNames}

@@ -4,7 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { State } from 'react-powerplug'
 
-import { Button, List } from '@pubsweet/ui'
+import { List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import {
@@ -63,34 +63,34 @@ const Acknowledgement = ({ open }) => {
 
 const Review = props => {
   const {
-    articleVersionId,
+    // articleVersionId,
     content,
-    onNotificationSent,
+    // onNotificationSent,
     openAcknowledgement,
-    requestReviewerAttention,
+    // requestReviewerAttention,
     recommendation,
     reviewer,
     status,
   } = props
 
-  const pingReviewer = () => {
-    const data = {
-      variables: {
-        input: {
-          manuscriptId: articleVersionId,
-          reviewerId: reviewer.id,
-        },
-      },
-    }
+  // const pingReviewer = () => {
+  //   const data = {
+  //     variables: {
+  //       input: {
+  //         manuscriptId: articleVersionId,
+  //         reviewerId: reviewer.id,
+  //       },
+  //     },
+  //   }
 
-    requestReviewerAttention(data)
-      .then(() => {
-        onNotificationSent('success')
-      })
-      .catch(e => {
-        onNotificationSent('error')
-      })
-  }
+  //   requestReviewerAttention(data)
+  //     .then(() => {
+  //       onNotificationSent('success')
+  //     })
+  //     .catch(e => {
+  //       onNotificationSent('error')
+  //     })
+  // }
 
   return (
     <ReviewWrapper>
@@ -108,16 +108,20 @@ const Review = props => {
 
       {!status.pending && <Editor readOnly value={content} />}
 
-      <Button onClick={pingReviewer} primary>
-        Request {reviewer.username}
+      {/* <Button onClick={pingReviewer} primary>
+        Request {reviewer.displayName}
         &#39;s attention
-      </Button>
+      </Button> */}
     </ReviewWrapper>
   )
 }
 
 const Reviews = props => {
-  const { requestReviewerAttention, reviews } = props
+  const {
+    // requestReviewerAttention,
+    reviews,
+  } = props
+
   const getRibbonMessage = status => {
     if (status === 'success') return 'Notification successfully sent'
     if (status === 'error') return 'Something went wrong'
@@ -152,7 +156,7 @@ const Reviews = props => {
                 component={Review}
                 items={reviews}
                 onNotificationSent={onNotificationSent}
-                requestReviewerAttention={requestReviewerAttention}
+                // requestReviewerAttention={requestReviewerAttention}
               />
             )}
           </div>

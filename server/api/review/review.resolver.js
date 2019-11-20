@@ -1,17 +1,102 @@
-const notify = require('../../services/notify')
+const clone = require('lodash/clone')
 
-const requestReviewerAttention = async (_, { input }, ctx) => {
-  const { manuscriptId, reviewerId } = input
+const { Review, User } = require('@pubsweet/models')
+const logger = require('@pubsweet/logger')
 
-  notify('requestReviewerAttention', {
-    manuscriptId,
-    reviewerId,
-    userId: ctx.user,
-  })
+const { notify } = require('../../services')
 
-  return true
+const reviewSubmittedStatus = {
+  pending: false,
+  submitted: true,
+}
+
+// const requestReviewerAttention = async (_, { input }, ctx) => {
+//   const { manuscriptId, reviewerId } = input
+
+//   notify('requestReviewerAttention', {
+//     manuscriptId,
+//     reviewerId,
+//     userId: ctx.user,
+//   })
+
+//   return true
+// }
+
+const submitReview = async (_, { reviewId, input }, ctx) => {
+  const userId = ctx.user
+  const data = clone(input)
+  data.status = reviewSubmittedStatus
+
+  try {
+    const updated = await Review.query().patchAndFetchById(reviewId, data)
+
+    notify('reviewSubmitted', {
+      reviewId,
+      userId,
+    })
+
+    return updated.id
+  } catch (e) {
+    throw new Error(e)
+  }
+}
+
+const reviewer = async (review, __, ctx) => {
+  try {
+    return User.query().findById(review.reviewerId)
+  } catch (e) {
+    throw new Error(e)
+  }
+}
+
+const reviews = async (_, { articleId, reviewerId }, ctx) => {
+  try {
+    return Review.query()
+      .leftJoin(
+        'manuscript_versions',
+        'reviews.article_version_id',
+        'manuscript_versions.id',
+      )
+      .leftJoin(
+        'manuscripts',
+        'manuscript_versions.manuscript_id',
+        'manuscripts.id',
+      )
+      .where({
+        'manuscripts.id': articleId,
+        reviewerId,
+      })
+      .orderBy('created')
+  } catch (e) {
+    throw new Error(e)
+  }
+}
+
+const manuscriptVersionReviews = async (
+  manuscriptVersion,
+  { currentUserOnly },
+  ctx,
+) => {
+  const { user: userId } = ctx
+  const { id: manuscriptVersionId } = manuscriptVersion
+
+  const where = { articleVersionId: manuscriptVersionId }
+  if (currentUserOnly) where.reviewerId = userId
+
+  try {
+    return Review.query()
+      .where(where)
+      .orderBy('created')
+  } catch (e) {
+    logger.error('Manuscript version reviews: Query failed!')
+    throw new Error(e)
+  }
 }
 
 module.exports = {
-  requestReviewerAttention,
+  manuscriptVersionReviews,
+  // requestReviewerAttention,
+  reviewer,
+  reviews,
+  submitReview,
 }

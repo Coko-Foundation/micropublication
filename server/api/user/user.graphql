@@ -8,9 +8,19 @@ extend type Mutation {
 
 extend type User {
   agreedTc: Boolean
+  auth: Auth!
   displayName: String
   givenNames: String
   surname: String
+}
+
+type Auth {
+  isAuthor: [ID!]!
+  isAcceptedReviewerForManuscript: [ID!]!
+  isAcceptedReviewerForVersion: [ID!]!
+  isGlobal: Boolean!
+  isGlobalEditor: Boolean!
+  isGlobalScienceOfficer: Boolean!
 }
 
 extend input UserInput {

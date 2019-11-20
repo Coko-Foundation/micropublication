@@ -20,11 +20,7 @@ const AssignReviewersForm = props => {
 
   const handleSubmit = (values, formikBag) => {
     const reviewerIds = values.reviewers.map(item => item.value)
-
-    updateReviewerPool({
-      manuscriptId: articleId,
-      reviewerIds,
-    }).then(() => formikBag.resetForm(values))
+    updateReviewerPool({ reviewerIds }).then(() => formikBag.resetForm(values))
   }
 
   return (

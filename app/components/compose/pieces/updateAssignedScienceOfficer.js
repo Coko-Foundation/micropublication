@@ -3,7 +3,8 @@
 import React from 'react'
 import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
-import { GET_TEAMS_FOR_ARTICLE } from './getTeamsForArticle'
+import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
+import { withCurrentUser } from '../../../userContext'
 
 const UPDATE_ASSIGNED_SCIENCE_OFFICER = gql`
   mutation UpdateAssignedScienceOfficer($input: UpdateAssignedInput!) {
@@ -12,12 +13,12 @@ const UPDATE_ASSIGNED_SCIENCE_OFFICER = gql`
 `
 
 const UpdateAssignedScienceOfficerMutation = props => {
-  const { articleId, render } = props
+  const { currentUser, render } = props
 
   const refetchQueries = [
     {
-      query: GET_TEAMS_FOR_ARTICLE,
-      variables: { id: articleId },
+      query: DASHBOARD_MANUSCRIPTS,
+      variables: { reviewerId: currentUser.id },
     },
   ]
 
@@ -36,4 +37,4 @@ const UpdateAssignedScienceOfficerMutation = props => {
   )
 }
 
-export default UpdateAssignedScienceOfficerMutation
+export default withCurrentUser(UpdateAssignedScienceOfficerMutation)

@@ -15,11 +15,11 @@ import {
 
 import ComposedDashboard from './compose/Dashboard'
 import Loading from './Loading'
-import { GET_DASHBOARD_ARTICLES } from './compose/pieces/getDashboardArticles'
+import { DASHBOARD_MANUSCRIPTS } from './compose/pieces/dashboardManuscripts'
 import { CURRENT_USER } from './Private'
 
 const SubmitButton = props => {
-  const { client, createManuscript, history } = props
+  const { client, createManuscript, currentUser, history } = props
 
   const onClick = () => {
     createManuscript().then(res => {
@@ -36,8 +36,8 @@ const SubmitButton = props => {
         .then(() => {
           client.query({
             fetchPolicy: 'network-only',
-            query: GET_DASHBOARD_ARTICLES,
-            // variables: { currentUserId: currentUser.id },
+            query: DASHBOARD_MANUSCRIPTS,
+            variables: { reviewerId: currentUser.id },
           })
 
           history.push(`/article/${manuscriptId}`)
@@ -63,22 +63,25 @@ const DashboardWrapper = styled.div`
 
 const Dashboard = props => {
   const {
+    allEditors,
+    allScienceOfficers,
     authorArticles,
     client,
     createManuscript,
-    createReview,
     currentUser,
     deleteArticle,
     editorArticles,
-    globalEditorTeam,
     handleInvitation,
     history,
-    isGlobal,
     loading,
     reviewerArticles,
+    updateAssignedEditor,
+    updateAssignedScienceOfficer,
   } = props
 
   if (loading) return <Loading />
+
+  const { isGlobal } = currentUser.auth
 
   const headerActions = [
     <SubmitButton
@@ -89,25 +92,6 @@ const Dashboard = props => {
       key="createManuscript"
     />,
   ]
-
-  const respondToInvitation = (articleId, action) => {
-    const variables = {
-      action,
-      articleId,
-      currentUserId: currentUser.id,
-    }
-
-    handleInvitation({ variables }).then(res => {
-      if (action === 'accept') {
-        const reviewInput = {
-          articleVersionId: articleId,
-          reviewerId: currentUser.id,
-        }
-
-        createReview({ variables: { input: reviewInput } })
-      }
-    })
-  }
 
   return (
     <State initial={{ previewData: null, showModal: false }}>
@@ -143,7 +127,7 @@ const Dashboard = props => {
               />
 
               <Section
-                handleInvitation={respondToInvitation}
+                handleInvitation={handleInvitation}
                 itemComponent={ReviewerSectionItem}
                 items={reviewerArticles}
                 label="Reviews"
@@ -152,10 +136,13 @@ const Dashboard = props => {
 
               {isGlobal && (
                 <Section
-                  editors={globalEditorTeam && globalEditorTeam.members}
+                  allEditors={allEditors}
+                  allScienceOfficers={allScienceOfficers}
                   itemComponent={EditorSectionItem}
                   items={editorArticles}
                   label="Editor Section"
+                  updateAssignedEditor={updateAssignedEditor}
+                  updateAssignedScienceOfficer={updateAssignedScienceOfficer}
                 />
               )}
             </DashboardWrapper>

@@ -26,12 +26,13 @@ const ReviewerSectionItem = props => {
     id: articleId,
     openReviewerPreviewModal,
     reviewerStatus: status,
+    reviewSubmitted,
     title,
   } = props
 
   let actions
 
-  const onInvitationClick = action => handleInvitation(articleId, action)
+  const onInvitationClick = action => handleInvitation(action)
 
   const InvitationActions = (
     <ActionsWrapper>
@@ -52,15 +53,15 @@ const ReviewerSectionItem = props => {
   const ReviewLink = (
     <ActionGroup>
       <Action to={`/article/${articleId}`}>
-        {status === 'accepted' && 'Review'}
-        {status === 'submitted' && 'Submitted review'}
+        {status === 'acceptedInvitation' && !reviewSubmitted && 'Review'}
+        {reviewSubmitted && 'Submitted review'}
       </Action>
     </ActionGroup>
   )
 
-  if (status === 'pendingDecision') actions = InvitationActions
-  if (status === 'accepted' || status === 'submitted') actions = ReviewLink
-  if (status === 'rejected')
+  if (status === 'invited') actions = InvitationActions
+  if (status === 'acceptedInvitation' || reviewSubmitted) actions = ReviewLink
+  if (status === 'rejectedInvitation')
     actions = <RejectNotification>Invitation Rejected</RejectNotification>
 
   return <SectionItem rightComponent={actions} title={title} />

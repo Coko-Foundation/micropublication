@@ -11,9 +11,9 @@ exports.up = async knex => {
   try {
     externalUsers = await knex('external_user')
   } catch (err) {
-    logger.error(
+    logger.warn(
       `${baseMessage} Failed to get external users. Most likely table "external_user" does not exist`,
-      err,
+      // err,
     )
   }
 

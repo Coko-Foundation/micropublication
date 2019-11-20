@@ -6,7 +6,7 @@ import gql from 'graphql-tag'
 
 // import { withCurrentUser } from '../../../userContext'
 // import { CURRENT_USER } from '../../Private'
-// import { GET_DASHBOARD_ARTICLES } from './getDashboardArticles'
+// import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
 
 const CREATE_MANUSCRIPT = gql`
   mutation CreateManuscript {
@@ -29,8 +29,7 @@ const CreateManuscriptMutation = props => {
   //     query: CURRENT_USER,
   //   },
   //   {
-  //     query: GET_DASHBOARD_ARTICLES,
-  //     variables: { currentUserId: currentUser.id },
+  //     query: DASHBOARD_MANUSCRIPTS,
   //   },
   // ]
 

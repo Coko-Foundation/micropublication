@@ -3,11 +3,10 @@
 import React from 'react'
 import styled from 'styled-components'
 import { Toggle } from 'react-powerplug'
-import { debounce, isEqual, omit } from 'lodash'
+import { debounce, isEqual, last, omit } from 'lodash'
 
+import { DateParser, Tabs } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
-// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
-import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import ComposedSubmit from './compose/Submit'
 import ReviewerPanel from './compose/ReviewerPanel'
@@ -15,12 +14,7 @@ import EditorPanel from './EditorPanel'
 import SubmitForm from './form/SubmissionForm'
 import Loading from './Loading'
 import SubmissionForm from './SubmissionForm'
-import { ArticlePreview } from './ui'
-import {
-  isEditableByAuthor,
-  isFullSubmissionReady,
-  isUnderRevision,
-} from '../helpers/status'
+import { ArticlePreview, PageHeader } from './ui'
 import { SubmissionSuccessModal } from '../ui'
 import { formValuesToData } from './formElements/helpers'
 
@@ -30,6 +24,7 @@ const SplitScreen = styled.div`
 
   > div {
     overflow-y: auto;
+    padding: 0 ${th('gridUnit')};
   }
 
   > div:first-child {
@@ -43,7 +38,6 @@ const SplitScreen = styled.div`
     flex-basis: 50%;
     height: 100%;
     margin-left: ${th('gridUnit')};
-    padding: ${th('gridUnit')};
   }
 `
 
@@ -94,13 +88,35 @@ class AutoSave extends React.Component {
 }
 
 const FormElement = props => {
-  const { article, showModal, update, upload, saveForm } = props
+  const {
+    article,
+    datatypeSelected,
+    full,
+    initial,
+    isAuthor,
+    isGlobal,
+    readOnly,
+    revisionState,
+    showModal,
+    saveForm,
+    setDataType,
+    submitManuscript,
+    upload,
+  } = props
 
   return (
     <SubmitForm
       article={article}
+      datatypeSelected={datatypeSelected}
+      full={full}
+      initial={initial}
+      isAuthor={isAuthor}
+      isGlobal={isGlobal}
+      readOnly={readOnly}
+      revisionState={revisionState}
+      setDataType={setDataType}
       showModal={showModal}
-      update={update}
+      submitManuscript={submitManuscript}
       upload={upload}
     >
       {formProps => (
@@ -115,41 +131,83 @@ const FormElement = props => {
 }
 
 const Form = props => {
-  const { article, saveForm, showModal, update, upload } = props
-  const editableByAuthor = isEditableByAuthor(article.status)
+  const {
+    article,
+    dataTypeSelected,
+    full,
+    initiallySubmitted,
+    isAuthor,
+    isGlobal,
+    saveForm,
+    setDataType,
+    showModal,
+    submitManuscript,
+    underRevision,
+    upload,
+  } = props
 
-  if (!editableByAuthor)
-    return (
-      <FormElement
-        article={article}
-        saveForm={saveForm}
-        showModal={showModal}
-        update={update}
-        upload={upload}
-      />
-    )
+  const version = article.versions.find(a => a.active)
+  article.version = version
+
+  const readOnly = (initiallySubmitted && !dataTypeSelected) || full
+  const revisionState = underRevision
+
+  const formValues = omit(version, ['active', 'decision'])
 
   return (
-    <Authorize object={article} operation="isAuthor">
-      <FormElement
-        article={article}
-        saveForm={saveForm}
-        showModal={showModal}
-        update={update}
-        upload={upload}
-      />
-    </Authorize>
+    <FormElement
+      article={formValues}
+      datatypeSelected={dataTypeSelected}
+      full={full}
+      initial={initiallySubmitted}
+      isAuthor={isAuthor}
+      isGlobal={isGlobal}
+      readOnly={readOnly}
+      revisionState={revisionState}
+      saveForm={saveForm}
+      setDataType={setDataType}
+      showModal={showModal}
+      submitManuscript={submitManuscript}
+      upload={upload}
+    />
   )
 }
 
 const Submit = props => {
-  const { article, exportManuscript, loading, saveForm, update, upload } = props
+  const {
+    article,
+    exportManuscript,
+    isAcceptedReviewerForManuscript,
+    isAcceptedReviewerForVersion,
+    isAuthor,
+    isGlobal,
+    loading,
+    saveForm,
+    setDataType,
+    submit,
+    upload,
+  } = props
 
   if (loading) return <Loading />
-  const { status } = article
-  const full = isFullSubmissionReady(status)
-  const editableByAuthor = isEditableByAuthor(status)
-  const underRevision = isUnderRevision(status)
+
+  const { versions } = article
+
+  const version = last(versions)
+  version.dataType = article.dataType
+
+  const initiallySubmitted = article.isInitiallySubmitted
+  const full = version.submitted
+
+  let underRevision
+  if (versions.length > 1) {
+    const previousVersion = versions[versions.length - 2]
+    underRevision = previousVersion.decision === 'revise' && !full
+  }
+
+  const dataTypeSelected = article.isDataTypeSelected
+
+  const editableByAuthor =
+    !initiallySubmitted || (dataTypeSelected && !full) || underRevision
 
   /*
     if not full:
@@ -173,70 +231,97 @@ const Submit = props => {
         const form = (
           <Form
             article={article}
+            dataTypeSelected={dataTypeSelected}
+            full={full}
+            initiallySubmitted={initiallySubmitted}
+            isAuthor={isAuthor}
+            isGlobal={isGlobal}
             saveForm={saveForm}
+            setDataType={setDataType}
             showModal={toggle}
-            update={update}
+            submitManuscript={submit}
+            underRevision={underRevision}
             upload={upload}
           />
         )
 
         const preview = (
           <ArticlePreview
-            article={article}
+            article={version}
+            articleId={article.id}
             exportManuscript={exportManuscript}
           />
         )
 
+        const makePreviewSections = () => {
+          let previewSectionVersions = []
+
+          if (isGlobal) {
+            previewSectionVersions = versions.filter(v => v.submitted)
+          } else if (isAcceptedReviewerForManuscript) {
+            previewSectionVersions = versions.filter(v =>
+              isAcceptedReviewerForVersion.includes(v.id),
+            )
+          }
+
+          const sections = previewSectionVersions.map(v => ({
+            content: (
+              <ArticlePreview
+                article={v}
+                articleId={article.id}
+                exportManuscript={exportManuscript}
+                showHeader={false}
+              />
+            ),
+            key: v.id,
+            label: (
+              <DateParser timestamp={new Date(Number(v.created))}>
+                {timestamp => <span>Version: {timestamp}</span>}
+              </DateParser>
+            ),
+          }))
+
+          return sections
+        }
+
+        const previewSections = makePreviewSections()
+
+        const editorView = (
+          <SplitScreen>
+            <div>
+              <PageHeader>Article Preview</PageHeader>
+              <Tabs
+                activeKey={last(previewSections) && last(previewSections).key}
+                sections={previewSections}
+              />
+            </div>
+            <div>
+              {isGlobal && <EditorPanel />}
+              {isAcceptedReviewerForManuscript && <ReviewerPanel />}
+            </div>
+          </SplitScreen>
+        )
+
         let display = null
 
-        if (!full || (full && underRevision)) {
+        if (!full) {
           if (editableByAuthor) {
-            display = (
-              <Authorize
-                object={article}
-                operation="isGlobalAndNotAuthor"
-                unauthorized={form}
-              >
-                {preview}
-              </Authorize>
-            )
+            if (underRevision && isGlobal && !isAuthor) {
+              display = editorView
+            } else {
+              display = isGlobal && !isAuthor ? preview : form
+            }
           } else {
-            display = (
-              <Authorize
-                object={article}
-                operation="isGlobalAndNotAuthor"
-                unauthorized={preview}
-              >
-                {form}
-              </Authorize>
-            )
+            display = isGlobal && !isAuthor ? form : preview
           }
         }
 
         if (full && !underRevision) {
-          display = (
-            <Authorize
-              object={article}
-              operation="isGlobalOrAcceptedReviewerAndNotAuthor"
-              unauthorized={preview}
-            >
-              <SplitScreen>
-                <div>{preview}</div>
-                <div>
-                  <Authorize operation="isGlobal" unauthorized={null}>
-                    <EditorPanel />
-                  </Authorize>
-                  <Authorize
-                    object={article}
-                    operation="isAcceptedReviewer"
-                    unauthorized={null}
-                  >
-                    <ReviewerPanel />
-                  </Authorize>
-                </div>
-              </SplitScreen>
-            </Authorize>
-          )
+          if ((isGlobal || isAcceptedReviewerForManuscript) && !isAuthor) {
+            display = editorView
+          } else {
+            display = preview
+          }
         }
 
         return (

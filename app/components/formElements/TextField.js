@@ -69,7 +69,6 @@ const Field = ({
   const touchedThis = get(touched, name)
 
   const showError = () => {
-    // console.log(error)
     if (!error) return false
     if (touchedThis) return true
 

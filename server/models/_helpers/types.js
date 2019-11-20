@@ -2,6 +2,10 @@ const boolean = {
   type: 'boolean',
 }
 
+const booleanNullable = {
+  type: ['boolean', 'null'],
+}
+
 const booleanDefaultFalse = {
   type: 'boolean',
   default: false,
@@ -22,6 +26,14 @@ const email = {
   format: 'email',
 }
 
+const object = {
+  type: 'object',
+}
+
+const objectNullable = {
+  type: ['object', 'null'],
+}
+
 const password = {
   type: 'string',
   minLength: 8,
@@ -36,10 +48,24 @@ const stringNotEmpty = {
   minLength: 1,
 }
 
+const stringNullable = {
+  type: ['string', null],
+}
+
 const arrayOfIds = {
   type: 'array',
   items: id,
   default: [],
+}
+
+const arrayOfObjects = {
+  type: 'array',
+  items: object,
+}
+
+const arrayOfObjectsNullable = {
+  type: ['array', 'null'],
+  items: object,
 }
 
 const arrayOfStrings = {
@@ -50,13 +76,19 @@ const arrayOfStrings = {
 
 module.exports = {
   arrayOfIds,
+  arrayOfObjects,
+  arrayOfObjectsNullable,
   arrayOfStrings,
   boolean,
+  booleanNullable,
   booleanDefaultFalse,
   booleanDefaultTrue,
   email,
   id,
+  object,
+  objectNullable,
   password,
   string,
   stringNotEmpty,
+  stringNullable,
 }

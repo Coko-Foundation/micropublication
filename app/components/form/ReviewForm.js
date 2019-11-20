@@ -12,7 +12,7 @@ const validations = yup.object().shape({
 })
 
 const ReviewForm = props => {
-  const { review, updateReview, ...rest } = props
+  const { review, submitReview, ...rest } = props
 
   // TO DO -- remove check when you start rendering form only when there is a review
   let content, openAcknowledgement, recommendation
@@ -25,15 +25,7 @@ const ReviewForm = props => {
   }
 
   const handleSubmit = (values, formikBag) => {
-    const variables = {
-      id: review.id,
-      input: {
-        submit: true,
-        ...values,
-      },
-    }
-
-    updateReview({ variables })
+    submitReview(values)
   }
 
   return (

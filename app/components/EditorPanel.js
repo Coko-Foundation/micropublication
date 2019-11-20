@@ -1,29 +1,22 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { Fragment } from 'react'
 import styled from 'styled-components'
+import { last } from 'lodash'
 
-import { H2 } from '@pubsweet/ui'
+import { DateParser, Tabs } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
-// import Authorize from 'pubsweet-client/src/helpers/AuthorizeWithGraphQL'
-import Authorize from 'pubsweet-client/src/helpers/Authorize'
 
 import ComposedEditorPanel from './compose/EditorPanel'
 import Loading from './Loading'
-
-import {
-  getDecision,
-  isAccepted,
-  isApprovedByScienceOfficer,
-  isNotApprovedByScienceOfficer,
-  isRejected,
-} from '../helpers/status'
+import { shouldShowAssignReviewersLink } from '../helpers/status'
 
 import {
   DecisionSection,
   Discuss,
   EditorPanelMetadata,
   EditorPanelRibbon,
+  PageHeader,
   PanelInfo,
   ReviewerInfo,
   ScienceOfficerSection,
@@ -33,40 +26,53 @@ const Wrapper = styled.div`
   padding-right: calc(${th('gridUnit')} * 2);
 `
 
-const Header = styled(H2)`
-  color: ${th('colorText')};
-`
+const Decision = ({ approved, version, submitDecision }) => (
+  <DecisionSection
+    approvedByScienceOfficer={approved}
+    data={version}
+    submitDecision={submitDecision}
+  />
+)
 
-const EditorPanel = props => {
+const Tab = props => {
   const {
-    article,
+    articleId,
+    communicationHistory,
     currentUser,
+    doi,
     editor,
-    editorSuggestedReviewers,
-    loading,
-    requestReviewerAttention,
-    reviewerCounts,
-    reviews,
+    isEditor,
+    isLastSubmittedVersion,
+    isScienceOfficer,
+    // requestReviewerAttention,
     scienceOfficer,
+    showReviewerAssignmentLink,
     sendChat,
-    updateArticle,
+    setSOApproval,
+    submitDecision,
     updateMetadata,
+    version,
   } = props
 
-  if (loading) return <Loading />
-
-  const { authors, status } = article
-  const decision = getDecision(status)
+  const {
+    authors,
+    decision,
+    editorSuggestedReviewers,
+    isApprovedByScienceOfficer,
+    latest,
+    reviewerCounts,
+    reviews,
+  } = version
 
   const author = authors.find(a => a.submittingAuthor)
-  const alreadyRejected = isRejected(status)
-  const approved = isApprovedByScienceOfficer(status)
-  const notApproved = isNotApprovedByScienceOfficer(status)
+  const alreadyRejected = decision === 'reject'
+  const approved = isApprovedByScienceOfficer === true
+  const notApproved = isApprovedByScienceOfficer === false
   const scienceOfficerHasDecision = approved || notApproved
 
   const deriveRibbonStatus = () => {
-    if (isAccepted(status)) return 'accepted'
-    if (isRejected(status)) return 'rejected'
+    if (decision === 'accept') return 'accepted'
+    if (decision === 'reject') return 'rejected'
     if (decision === 'revise') return 'revise'
     if (approved) return 'scienceOfficerApproved'
     if (notApproved) return 'scienceOfficerDeclined'
@@ -74,62 +80,126 @@ const EditorPanel = props => {
     return null
   }
 
-  const Decision = (
-    <DecisionSection article={article} updateArticle={updateArticle} />
+  return (
+    <Fragment>
+      <EditorPanelRibbon type={deriveRibbonStatus()} />
+
+      {latest && (
+        <PanelInfo
+          author={author}
+          editor={editor}
+          scienceOfficer={scienceOfficer}
+        />
+      )}
+
+      {!alreadyRejected && !decision && isScienceOfficer && (
+        <ScienceOfficerSection
+          approved={isApprovedByScienceOfficer}
+          editorSuggestedReviewers={editorSuggestedReviewers}
+          setSOApproval={setSOApproval}
+        />
+      )}
+
+      {latest && (
+        <Discuss
+          articleId={articleId}
+          currentUser={currentUser}
+          data={communicationHistory}
+          sendChat={sendChat}
+        />
+      )}
+
+      <ReviewerInfo
+        articleId={articleId}
+        // requestReviewerAttention={requestReviewerAttention}
+        reviewerCounts={reviewerCounts}
+        reviews={reviews}
+        showReviewerAssignmentLink={
+          showReviewerAssignmentLink && isLastSubmittedVersion
+        }
+      />
+
+      {(decision || (!decision && isEditor)) && (
+        <Decision
+          approved={isApprovedByScienceOfficer}
+          submitDecision={submitDecision}
+          version={version}
+        />
+      )}
+
+      {latest && (
+        <EditorPanelMetadata
+          articleId={articleId}
+          doi={doi}
+          updateMetadata={updateMetadata}
+        />
+      )}
+    </Fragment>
   )
+}
+
+const EditorPanel = props => {
+  const {
+    article,
+    currentUser,
+    editor,
+    loading,
+    // requestReviewerAttention,
+    scienceOfficer,
+    sendChat,
+    setSOApproval,
+    submitDecision,
+    updateMetadata,
+    versions,
+  } = props
+
+  if (loading) return <Loading />
+
+  const isEditor = currentUser.auth.isGlobalEditor
+  const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
+
+  const { id: articleId, communicationHistory, doi } = article
+
+  const lastSubmittedVersion = last(versions.filter(v => v.submitted))
+  const showReviewerAssignmentLink = shouldShowAssignReviewersLink(article)
+
+  const sections = versions.map((version, pos) => ({
+    content: (
+      <Tab
+        articleId={articleId}
+        communicationHistory={communicationHistory}
+        currentUser={currentUser}
+        doi={doi}
+        editor={editor}
+        isEditor={isEditor}
+        isLastSubmittedVersion={version.id === lastSubmittedVersion.id}
+        isScienceOfficer={isScienceOfficer}
+        // requestReviewerAttention={requestReviewerAttention}
+        scienceOfficer={scienceOfficer}
+        sendChat={sendChat}
+        setSOApproval={setSOApproval}
+        showReviewerAssignmentLink={showReviewerAssignmentLink}
+        submitDecision={submitDecision}
+        updateMetadata={updateMetadata}
+        version={version}
+      />
+    ),
+    key: version.id,
+    label: (
+      <DateParser timestamp={new Date(Number(version.created))}>
+        {timestamp => (
+          <span>
+            Version {pos + 1}: {timestamp}
+          </span>
+        )}
+      </DateParser>
+    ),
+  }))
 
   return (
     <Wrapper>
-      <Header>Editor Panel</Header>
-
-      {!loading && (
-        <React.Fragment>
-          <EditorPanelRibbon type={deriveRibbonStatus()} />
-
-          <PanelInfo
-            author={author}
-            editor={editor}
-            scienceOfficer={scienceOfficer}
-          />
-
-          {!alreadyRejected && !decision && (
-            <Authorize operation="isScienceOfficer" unauthorized={null}>
-              <ScienceOfficerSection
-                article={article}
-                editorSuggestedReviewers={editorSuggestedReviewers}
-                updateArticle={updateArticle}
-              />
-            </Authorize>
-          )}
-
-          <Discuss
-            article={article}
-            currentUser={currentUser}
-            sendChat={sendChat}
-          />
-
-          <ReviewerInfo
-            articleId={article.id}
-            requestReviewerAttention={requestReviewerAttention}
-            reviewerCounts={reviewerCounts}
-            reviews={reviews}
-          />
-
-          {!decision && (
-            <Authorize operation="isScienceOfficer" unauthorized={Decision}>
-              {null}
-            </Authorize>
-          )}
-
-          {decision && Decision}
-
-          <EditorPanelMetadata
-            articleId={article.id}
-            doi={article.doi}
-            updateMetadata={updateMetadata}
-          />
-        </React.Fragment>
-      )}
+      <PageHeader>Editor Panel</PageHeader>
+      <Tabs activeKey={last(versions).id} sections={sections} />
     </Wrapper>
   )
 }

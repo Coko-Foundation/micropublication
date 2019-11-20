@@ -15,22 +15,22 @@ const StatusRowWrapper = styled.div`
 `
 
 const StatusRow = props => {
-  const { articleId, status, updated } = props
+  const { displayStatus, updated } = props
 
   return (
     <StatusRowWrapper>
-      <StatusItem articleId={articleId} status={status} />
+      <StatusItem label={displayStatus} />
       {updated && <DashboardItemDate label="Last updated" value={updated} />}
     </StatusRowWrapper>
   )
 }
 
 const SectionItemWithStatus = props => {
-  const { actionsComponent, id: articleId, status, title, updated } = props
+  const { actionsComponent, displayStatus, title, updated } = props
 
   return (
     <React.Fragment>
-      <StatusRow articleId={articleId} status={status} updated={updated} />
+      <StatusRow displayStatus={displayStatus} updated={updated} />
       <SectionItem rightComponent={actionsComponent} title={title} />
     </React.Fragment>
   )

@@ -7,7 +7,7 @@ const JSZip = require('jszip')
 
 const logger = require('@pubsweet/logger')
 
-const Manuscript = require('../manuscript/src/manuscript')
+const { ManuscriptVersion } = require('@pubsweet/models')
 const HTMLExport = require('./HTML')
 
 const readFile = promisify(fs.readFile)
@@ -17,10 +17,13 @@ const exportEndpoints = app => {
   app.get('/api/export/:manuscriptId/html', async (req, res) => {
     const { manuscriptId } = req.params
 
-    // Get manuscript
-    let manuscript
+    // Get manuscript version
+    let version
     try {
-      manuscript = await Manuscript.query().findById(manuscriptId)
+      version = await ManuscriptVersion.query().findOne({
+        active: true,
+        manuscriptId,
+      })
     } catch (e) {
       logger.error(e)
       throw new Error(e)
@@ -30,7 +33,7 @@ const exportEndpoints = app => {
     const htmlFileName = `${manuscriptId}.html`
     const htmlFilePath = path.join(__dirname, '_tempFileStorage', htmlFileName)
 
-    const imageFileName = manuscript.image.url.substring(1)
+    const imageFileName = version.image.url.substring(1)
     const imageFilePath = path.join(
       __dirname,
       '..',
@@ -40,7 +43,7 @@ const exportEndpoints = app => {
     )
 
     const zip = new JSZip()
-    const zipFileName = `${manuscript.id}.zip`
+    const zipFileName = `${manuscriptId}.zip`
     const zipFilePath = path.join(__dirname, '_tempFileStorage', zipFileName)
 
     const deleteFiles = () => {
@@ -68,15 +71,15 @@ const exportEndpoints = app => {
         })
         .pipe(fs.createWriteStream(zipFilePath))
         .on('finish', () => {
-          logger.info(`Zip file created for manuscript ${manuscript.id}`)
+          logger.info(`Zip file created for manuscript ${manuscriptId}`)
           callback()
         })
     }
 
     // Make HTML file
-    const html = HTMLExport(manuscript, imageFileName)
+    const html = HTMLExport(version, imageFileName)
     await writeFile(htmlFilePath, html)
-    logger.info(`HTML file created for manuscript ${manuscript.id}`)
+    logger.info(`HTML file created for manuscript ${manuscriptId}`)
 
     // Add HTML and image to zip
     await Promise.all([
@@ -86,7 +89,7 @@ const exportEndpoints = app => {
       .then(() => {
         // Send zip file back to client for download
         createZipFile(() => {
-          res.download(zipFilePath, `microPublication_${manuscript.id}.zip`)
+          res.download(zipFilePath, `microPublication_${manuscriptId}.zip`)
         })
       })
       .catch(e => {

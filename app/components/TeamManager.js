@@ -7,13 +7,13 @@ import { Form, Formik } from 'formik'
 import { keys, sortBy } from 'lodash'
 import gql from 'graphql-tag'
 
-import { Button, H2, H4 } from '@pubsweet/ui'
+import { Button, H4 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import { Select } from './ui'
-import UPDATE_TEAM from '../mutations/updateTeam'
+import { PageHeader as DefaultPageHeader, Select } from './ui'
+import { UPDATE_TEAM } from './compose/pieces/updateTeam'
 import { GET_TEAMS } from './compose/pieces/getTeams'
-import GET_USERS from '../queries/getUsers'
+import { GET_USERS } from './compose/pieces/getUsers'
 
 import Loading from './Loading'
 
@@ -23,6 +23,15 @@ const CLEAN_UP_GLOBAL_TEAM_MEMBERSHIP = gql`
   }
 `
 
+const PageHeader = styled(DefaultPageHeader)`
+  margin-block-end: ${th('gridUnit')};
+`
+
+const teamNameMapper = {
+  editors: 'Editors',
+  scienceOfficers: 'Science Officers',
+}
+
 const TeamHeadingWrapper = styled(H4)`
   font-size: ${th('fontSizeHeading4')};
   line-height: ${th('lineHeightHeading3')};
@@ -30,7 +39,7 @@ const TeamHeadingWrapper = styled(H4)`
 `
 
 const TeamSectionWrapper = styled.div`
-  padding: calc(${th('gridUnit')} * 2) 0;
+  padding-bottom: calc(${th('gridUnit')} * 2);
 `
 
 const Ribbon = styled.div`
@@ -39,30 +48,18 @@ const Ribbon = styled.div`
   color: ${th('colorTextReverse')};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
-  margin-top: ${th('gridUnit')};
-  padding: calc(${th('gridUnit')} / 2) 0;
+  padding: calc(${th('gridUnit')} / 2);
   text-align: center;
   visibility: ${props => (props.hide ? 'hidden' : 'visible')};
-  width: 60%;
 `
 
 const ButtonWrapper = styled.div`
   padding: calc(${th('gridUnit')} * 2) 0;
 `
 
-const PageHeading = styled(H2)`
-  margin: 0;
-  padding: 0 calc(${th('gridUnit')} * 2);
-`
-
 const PageWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-
-  form {
-    width: 60%;
-  }
+  margin: 0 auto;
+  max-width: 800px;
 `
 
 const TeamHeading = props => {
@@ -71,7 +68,8 @@ const TeamHeading = props => {
 }
 
 const TeamSection = props => {
-  const { name, setFieldValue, type, users, value } = props
+  const { setFieldValue, type, users, value } = props
+  const name = teamNameMapper[type]
 
   const options = users
     ? users.map(user => ({
@@ -116,7 +114,6 @@ const TeamManagerForm = props => {
       {teams.map(team => (
         <TeamSection
           key={team.id}
-          name={team.name}
           setFieldValue={setFieldValue}
           type={team.role}
           users={users}
@@ -204,7 +201,7 @@ class TeamManager extends React.Component {
 
     return (
       <PageWrapper>
-        <PageHeading>Team Manager</PageHeading>
+        <PageHeader>Team Manager</PageHeader>
         <Ribbon hide={hideRibbon}>{infoMessage}</Ribbon>
 
         <Formik

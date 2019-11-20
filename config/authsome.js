@@ -62,17 +62,11 @@ const isGlobalTeamMember = async (user, roles, context) => {
 const isEditor = (user, context) =>
   isGlobalTeamMember(user, ['editors'], context)
 
-const isScienceOfficer = (user, context) =>
-  isGlobalTeamMember(user, ['scienceOfficers'], context)
-
 const isGlobal = (user, context) =>
   isGlobalTeamMember(user, ['editors', 'scienceOfficers'], context)
 
 const isAuthor = async (user, object, context, operation) =>
   isTeamMember(user, 'author', object, context, operation)
-
-const isAcceptedReviewer = (user, object, context, operation) =>
-  isTeamMember(user, 'reviewersAccepted', object, context, operation)
 
 const isInvitedReviewer = (user, object, context, operation) =>
   isTeamMember(user, 'reviewersInvited', object, context, operation)
@@ -105,8 +99,6 @@ const getId = objectOrString => {
 const permissions = {
   // eslint-disable-next-line consistent-return
   before: async (userId, operation, object, context) => {
-    if (operation === 'isGlobalAndNotAuthor') return false
-
     if (
       userId === undefined &&
       (operation === 'create' || operation === 'read') &&
@@ -321,44 +313,6 @@ const permissions = {
     }
 
     return false
-  },
-  isAcceptedReviewer: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    return isAcceptedReviewer(user, object, context, operation)
-  },
-  isAuthor: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    return isAuthor(user, object, context, operation)
-  },
-  isEditor: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    return isEditor(user, context)
-  },
-  isGlobal: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    return isGlobal(user, context)
-  },
-  isGlobalAndNotAuthor: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    const global = await isGlobal(user, context)
-    const author = await isAuthor(user, object, context, operation)
-    return (user.admin || global) && !author
-  },
-  isGlobalOrAcceptedReviewerAndNotAuthor: async (
-    userId,
-    operation,
-    object,
-    context,
-  ) => {
-    const user = await getUser(userId, operation, context)
-    const global = await isGlobal(user, context)
-    const accepted = await isAcceptedReviewer(user, object, context, operation)
-    const author = await isAuthor(user, object, context)
-    return (global || accepted) && !author
-  },
-  isScienceOfficer: async (userId, operation, object, context) => {
-    const user = await getUser(userId, operation, context)
-    return isScienceOfficer(user, context)
   },
 }
 

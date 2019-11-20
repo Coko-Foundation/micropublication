@@ -1,29 +1,75 @@
+extend type Query {
+  manuscript(id: ID!): Manuscript!
+  manuscripts(role: String!): [Manuscript]!
+  userTeams(id: ID!): [Team]
+}
+
+extend type Mutation {
+  createManuscript: ID!
+  deleteManuscript(id: ID!): ID!
+  handleInvitation(action: String!, articleVersionId: ID!): Boolean!
+  manuscriptMetadataUpdate(manuscriptId: ID!, data: MetadataInput!): ID!
+  sendChat(input: SendChatInput!): ID!
+  setDataType(manuscriptId: ID!, input: SetDataTypeInput!): ID!
+}
+
+type Manuscript {
+  communicationHistory: [HistoryEntry]
+  currentlyWith: ID
+  dataType: String
+  doi: String
+  id: ID!
+  isDataTypeSelected: Boolean
+  isInitiallySubmitted: Boolean
+  reviewerStatus: String
+  teams: [Team!]
+  versions(
+    activeOnly: Boolean
+    invitedToReviewOnly: Boolean
+    last: Int
+  ): [ManuscriptVersion!]
+}
+
 input SendChatInput {
   message: String!
   manuscriptId: ID!
 }
 
-input SaveSubmissionFormInput {
-  acknowledgements: String
-  authors: [AuthorInput]
-  comments: String
-  decisionLetter: String
-  disclaimer: Boolean
-  funding: String
-  geneExpression: GeneExpressionInput
+type HistoryEntry {
+  content: String
   id: ID!
-  image: FileInput
-  imageCaption: String
-  laboratory: WBItemInput
-  methods: String
-  patternDescription: String
-  references: String
-  suggestedReviewer: WBPersonInput
-  title: String
+  timestamp: String
+  user: User
 }
 
-extend type Mutation {
-  createManuscript: ID!
-  saveSubmissionForm(input: SaveSubmissionFormInput!): ID!
-  sendChat(input: SendChatInput!): ID!
+type Status {
+  reviewers: ReviewerStatus
+  scienceOfficer: ScienceOfficerStatus
+  submission: SubmissionStatus
+  version: Int
+}
+
+type ReviewerStatus {
+  accepted: Boolean
+  invited: Boolean
+  submitted: Boolean
+}
+
+type ScienceOfficerStatus {
+  approved: Boolean
+  pending: Boolean
+}
+
+type SubmissionStatus {
+  datatypeSelected: Boolean
+  full: Boolean
+  initial: Boolean
+}
+
+input MetadataInput {
+  doi: String!
+}
+
+input SetDataTypeInput {
+  dataType: String!
 }

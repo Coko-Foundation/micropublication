@@ -6,15 +6,14 @@ import { clone } from 'lodash'
 import ReactTable from 'react-table'
 import 'react-table/react-table.css'
 
-import { Accordion, Action, Button, H2, List } from '@pubsweet/ui'
+import { Accordion, Action, Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import ComposedAssignReviewers from './compose/AssignReviewers'
-import { Select as DefaultSelect } from './ui'
+import { PageHeader, Select as DefaultSelect } from './ui'
 import { TextField } from './formElements'
 import { AddReviewerForm, AssignReviewersForm } from './form'
 import Loading from './Loading'
-import { isMember } from '../helpers/teams'
 
 const Centered = styled.div`
   margin: 0 auto;
@@ -46,12 +45,6 @@ const Table = styled(ReactTable)`
   div.rt-noData {
     display: none;
   }
-`
-
-const PageHeading = styled(H2)`
-  margin: 0 auto calc(${th('gridUnit')} * 3);
-  padding: 0 calc(${th('gridUnit')} * 2);
-  text-align: center;
 `
 
 const ContentWrapper = styled.div`
@@ -87,16 +80,13 @@ const InviteSectionWrapper = styled.div`
 `
 
 const InviteSection = props => {
-  const { addExternalReviewer, articleId } = props
+  const { addExternalReviewer } = props
 
   return (
     <InviteSectionWrapper>
       <Action>Add a reviewer that is not in the system</Action>
 
-      <AddReviewerForm
-        addExternalReviewer={addExternalReviewer}
-        articleId={articleId}
-      >
+      <AddReviewerForm addExternalReviewer={addExternalReviewer}>
         {formProps => {
           const { errors, values, ...rest } = formProps
 
@@ -172,6 +162,8 @@ const LinkWrapper = styled.div`
   margin-bottom: ${th('gridUnit')};
 `
 
+const isMember = (members, userId) => members.find(m => m.user.id === userId)
+
 const ReviewerTable = props => {
   const {
     acceptedTeam,
@@ -211,15 +203,7 @@ const ReviewerTable = props => {
 
   const sendInvitation = (aritcleId, reviewer) => {
     const { id: reviewerId } = reviewer
-
-    inviteReviewer({
-      variables: {
-        input: {
-          manuscriptId: articleId,
-          reviewerId,
-        },
-      },
-    })
+    inviteReviewer(reviewerId)
   }
 
   const columns = [
@@ -285,9 +269,6 @@ const AssignReviewers = props => {
     loading,
     suggested,
     reviewersTeam,
-    reviewersAcceptedTeam,
-    reviewersRejectedTeam,
-    reviewersInvitedTeam,
     users,
     updateReviewerPool,
     ...otherProps
@@ -298,6 +279,16 @@ const AssignReviewers = props => {
   let suggestedReviewers
   if (suggested && suggested.name && suggested.name.length > 0)
     suggestedReviewers = [suggested]
+
+  const invitedTeam = reviewersTeam.members.filter(t => t.status === 'invited')
+
+  const acceptedTeam = reviewersTeam.members.filter(
+    t => t.status === 'acceptedInvitation',
+  )
+
+  const rejectedTeam = reviewersTeam.members.filter(
+    t => t.status === 'rejectedInvitation',
+  )
 
   const userOptions = users
     ? users.map(user => ({
@@ -310,7 +301,7 @@ const AssignReviewers = props => {
 
   return (
     <Centered>
-      <PageHeading>Assign Reviewers</PageHeading>
+      <PageHeader>Assign Reviewers</PageHeader>
 
       <LinkWrapper>
         <Action to={`/article/${articleId}`}>Back to Article</Action>
@@ -351,20 +342,17 @@ const AssignReviewers = props => {
           }}
         </AssignReviewersForm>
 
-        <InviteSection
-          addExternalReviewer={addExternalReviewer}
-          articleId={articleId}
-        />
+        <InviteSection addExternalReviewer={addExternalReviewer} />
       </Section>
 
       <Section label="Status">
         <ReviewerTable
-          acceptedTeam={reviewersAcceptedTeam}
+          acceptedTeam={acceptedTeam}
           articleId={articleId}
           data={reviewers}
-          invitedTeam={reviewersInvitedTeam}
+          invitedTeam={invitedTeam}
           inviteReviewer={inviteReviewer}
-          rejectedTeam={reviewersRejectedTeam}
+          rejectedTeam={rejectedTeam}
         />
       </Section>
     </Centered>

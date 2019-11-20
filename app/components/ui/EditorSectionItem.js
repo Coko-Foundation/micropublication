@@ -6,8 +6,7 @@ import styled from 'styled-components'
 import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import AssignEditor from '../dashboard/AssignEditor'
-import AssignScienceOfficer from '../dashboard/AssignScienceOfficer'
+import AssignToManuscript from './AssignToManuscript'
 import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
@@ -40,7 +39,16 @@ const Actions = ({ articleId }) => (
 )
 
 const EditorSectionItem = props => {
-  const { id: articleId } = props
+  const {
+    allEditors,
+    allScienceOfficers,
+    id: articleId,
+    authorIds,
+    editor,
+    scienceOfficer,
+    updateAssignedEditor,
+    updateAssignedScienceOfficer,
+  } = props
   const ActionsComponent = <Actions articleId={articleId} />
 
   return (
@@ -48,9 +56,25 @@ const EditorSectionItem = props => {
       <SectionItemWithStatus actionsComponent={ActionsComponent} {...props} />
 
       <EditorToolRow>
-        <AssignEditor articleId={articleId} />
+        <AssignToManuscript
+          allOptions={allEditors}
+          articleId={articleId}
+          authorIds={authorIds}
+          currentlyAssigned={editor}
+          label="Editor"
+          update={updateAssignedEditor}
+        />
+
         <Separator />
-        <AssignScienceOfficer articleId={articleId} />
+
+        <AssignToManuscript
+          allOptions={allScienceOfficers}
+          articleId={articleId}
+          authorIds={authorIds}
+          currentlyAssigned={scienceOfficer}
+          label="Science Officer"
+          update={updateAssignedScienceOfficer}
+        />
       </EditorToolRow>
     </Wrapper>
   )

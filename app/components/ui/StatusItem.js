@@ -4,17 +4,12 @@ import styled from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
 
-import { getCurrentStatus } from '../../helpers/status'
-
 const StatusLabel = styled.span`
   align-self: center;
-  color: ${props => {
-    if (props.decision) {
-      const { accepted, rejected, revise } = props.decision
-      if (accepted) return th('colorSuccess')
-      if (rejected) return th('colorError')
-      if (revise) return th('colorWarning')
-    }
+  color: ${({ label }) => {
+    if (label === 'accepted') return th('colorSuccess')
+    if (label === 'rejected') return th('colorError')
+    if (label === 'under revision') return th('colorWarning')
 
     return th('colorFurniture')
   }};
@@ -24,20 +19,8 @@ const StatusLabel = styled.span`
 `
 
 const StatusItem = props => {
-  const { articleId, label, status } = props
-
-  if (status) {
-    const statusLabel = getCurrentStatus(status)
-    return (
-      <StatusLabel
-        data-test-id={`status-item-${articleId}`}
-        decision={status.decision}
-      >
-        {statusLabel}
-      </StatusLabel>
-    )
-  }
-  return <StatusLabel>{label}</StatusLabel>
+  const { label } = props
+  return <StatusLabel label={label}>{label}</StatusLabel>
 }
 
 export default StatusItem

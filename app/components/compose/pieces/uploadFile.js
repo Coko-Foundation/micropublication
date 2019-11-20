@@ -2,8 +2,15 @@
 
 import React from 'react'
 import { Mutation } from 'react-apollo'
+import gql from 'graphql-tag'
 
-import UPLOAD_FILE from '../../../mutations/uploadFile'
+const UPLOAD_FILE = gql`
+  mutation UploadFile($file: Upload!) {
+    upload(file: $file) {
+      url
+    }
+  }
+`
 
 const UploadFileMutation = props => {
   const { render } = props

@@ -15,16 +15,14 @@ import {
 } from 'lodash'
 
 import config from 'config'
-import { Button, H2, H4, H6 } from '@pubsweet/ui'
+import { Button, H4, H6 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 import { AbstractEditor } from 'xpub-edit'
 
+import PageHeader from './PageHeader'
 import { unCamelCase } from '../../helpers/generic'
-import {
-  isAccepted,
-  isDatatypeSelected,
-  isFullSubmissionReady,
-} from '../../helpers/status'
+import { isDatatypeSelected, isFullSubmissionReady } from '../../helpers/status'
+import { withCurrentUser } from '../../userContext'
 
 const stripHTML = html => {
   const tmp = document.createElement('DIV')
@@ -97,10 +95,6 @@ const headingStyle = css`
   color: ${th('colorText')};
 `
 
-const PageHeader = styled(H2)`
-  ${headingStyle};
-`
-
 const HeaderWrapper = styled.div`
   display: flex;
   justify-content: space-between;
@@ -108,6 +102,7 @@ const HeaderWrapper = styled.div`
 
 const ExportWrapper = styled.div`
   display: flex;
+  margin-left: auto;
 
   button {
     align-self: center;
@@ -317,13 +312,12 @@ const Preview = props => {
         </Affiliations>
       </Section>
 
-      {image &&
-        image.url && (
-          <Section>
-            <Image alt={image.name} src={imageSource} />
-            <CaptionEditor key={uniqueId()} readonly value={imageCaption} />
-          </Section>
-        )}
+      {image && image.url && (
+        <Section>
+          <Image alt={image.name} src={imageSource} />
+          <CaptionEditor key={uniqueId()} readonly value={imageCaption} />
+        </Section>
+      )}
 
       {isHTMLNotEmpty(patternDescription) && (
         <Section>
@@ -428,17 +422,31 @@ const Preview = props => {
 }
 
 const ArticlePreview = props => {
-  const { article, exportManuscript, livePreview } = props
-  const { id: articleId, status } = article
-  const accepted = isAccepted(status)
+  // TO DO -- article is the version and article id is the manuscripts id. very confusing
+  const {
+    article,
+    articleId,
+    currentUser,
+    exportManuscript,
+    livePreview,
+    showHeader = true,
+  } = props
+
+  const { decision } = article
+  const accepted = decision === 'accept'
+  const { isGlobal } = currentUser.auth
 
   return (
     <Wrapper>
-      {!livePreview && (
-        <HeaderWrapper>
-          <PageHeader>Article Preview</PageHeader>
+      {!livePreview && !accepted && showHeader && (
+        <PageHeader>Article Preview</PageHeader>
+      )}
 
-          {accepted && (
+      {!livePreview && accepted && (
+        <HeaderWrapper>
+          {showHeader && <PageHeader>Article Preview</PageHeader>}
+
+          {isGlobal && (
             <ExportWrapper>
               <Button onClick={() => exportManuscript(articleId)} primary>
                 Export to HTML
@@ -454,4 +462,4 @@ const ArticlePreview = props => {
   )
 }
 
-export default ArticlePreview
+export default withCurrentUser(ArticlePreview)

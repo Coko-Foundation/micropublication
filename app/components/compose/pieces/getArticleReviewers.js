@@ -8,9 +8,26 @@ const GET_ARTICLE_REVIEWERS = gql`
   query GetArticleReviewers($id: ID!) {
     manuscript(id: $id) {
       id
-      suggestedReviewer {
-        name
-        WBId
+      versions {
+        id
+        submitted
+        suggestedReviewer {
+          name
+          WBId
+        }
+        teams {
+          id
+          role
+          members {
+            id
+            status
+            user {
+              id
+              agreedTc
+              displayName
+            }
+          }
+        }
       }
     }
   }
@@ -26,4 +43,5 @@ const GetArticleReviewersQuery = props => {
   )
 }
 
+export { GET_ARTICLE_REVIEWERS }
 export default GetArticleReviewersQuery

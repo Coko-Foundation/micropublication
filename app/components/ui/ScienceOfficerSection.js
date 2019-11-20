@@ -35,9 +35,10 @@ const Header = styled.div`
 `
 
 const ScienceOfficerSection = props => {
-  const { editorSuggestedReviewers, theme, ...otherProps } = props
+  const { approved, editorSuggestedReviewers, theme, ...otherProps } = props
   const options = makeOptions(theme)
-  const { approved, pending } = props.article.status.scienceOfficer
+
+  const pending = approved === null
 
   return (
     <Accordion label="Science Officer">
@@ -52,13 +53,13 @@ const ScienceOfficerSection = props => {
               <div>
                 {editorSuggestedReviewers.map(
                   (reviewer, i) =>
-                    `${reviewer.displayName}${
+                    `${reviewer.user.displayName}${
                       i === editorSuggestedReviewers.length - 1 ? '' : ', '
                     }`,
                 )}
               </div>
 
-              <ScienceOfficerApprovalForm {...otherProps}>
+              <ScienceOfficerApprovalForm approved={approved} {...otherProps}>
                 {formProps => (
                   <React.Fragment>
                     <Header>Approval</Header>

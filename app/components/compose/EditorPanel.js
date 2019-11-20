@@ -3,103 +3,114 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
-import { get } from 'lodash'
+import { clone, get, last } from 'lodash'
 
 import {
+  // queries
   getArticleForEditor,
-  getGlobalTeams,
-  getReviewsForArticle,
-  getTeamsForArticle,
-  requestReviewerAttention,
+
+  // mutations
+  // requestReviewerAttention,
   manuscriptMetadataUpdate,
-  updateArticleForEditor,
+  sendChat,
+  setSOApproval,
+  submitDecision,
 } from './pieces'
 
-import { sendChatMutation } from '../../graphql'
-
 import { withCurrentUser } from '../../userContext'
-import {
-  getEditor,
-  getReviewersTeamByType,
-  getScienceOfficer,
-} from '../../helpers/teams'
 
 const mapper = {
   getArticleForEditor: props => getArticleForEditor(props),
-  getGlobalTeams,
-  getReviewsForArticle: props => getReviewsForArticle(props),
-  getTeamsForArticle: props => getTeamsForArticle(props),
   manuscriptMetadataUpdate,
-  requestReviewerAttention,
-  sendChatMutation,
-  updateArticleForEditor,
+  // requestReviewerAttention,
+  sendChat,
+  setSOApproval,
+  submitDecision,
 }
 
-const getAllScienceOfficers = globalTeams =>
-  globalTeams &&
-  globalTeams.find(t => t.role === 'scienceOfficers').members.map(m => m.user)
-
-const getAllEditors = globalTeams =>
-  globalTeams &&
-  globalTeams.find(t => t.role === 'editors').members.map(m => m.user)
-
 const mapProps = args => {
-  const teams = get(args.getTeamsForArticle, 'data.teamsForArticle')
-  const { globalTeams } = args.getGlobalTeams.data
+  const data = get(args.getArticleForEditor, 'data.manuscript')
 
-  const getTeamMembers = type =>
-    get(getReviewersTeamByType(teams, type), 'members') &&
-    get(getReviewersTeamByType(teams, type), 'members').map(m => m.user)
+  let editor, scienceOfficer
+  let setSOApprovalFn, submitDecisionFn
+  let versions
 
-  const reviewersTeam = getTeamMembers('reviewers')
-  const invitedReviewers = getTeamMembers('reviewersInvited')
-  const acceptedReviewers = getTeamMembers('reviewersAccepted')
-  const rejectedReviewers = getTeamMembers('reviewersRejected')
+  if (data) {
+    const editorTeam = data.teams.find(t => t.role === 'editor')
+    editor = editorTeam.members[0] && editorTeam.members[0].user
 
-  const allScienceOfficerIds =
-    globalTeams && getAllScienceOfficers(globalTeams).map(so => so.id)
+    const scienceOfficerTeam = data.teams.find(t => t.role === 'scienceOfficer')
+    scienceOfficer =
+      scienceOfficerTeam.members[0] && scienceOfficerTeam.members[0].user
 
-  const scienceOfficer = getScienceOfficer(
-    args.getTeamsForArticle.data.teamsForArticle,
-  )
+    const activeVersion = data.versions.find(v => v.active && v.submitted)
 
-  const allEditorIds = globalTeams && getAllEditors(globalTeams).map(e => e.id)
+    if (activeVersion) {
+      setSOApprovalFn = approval =>
+        args.setSOApproval.setSOApproval({
+          variables: {
+            approval,
+            manuscriptVersionId: activeVersion.id,
+          },
+        })
 
-  const editor = getEditor(args.getTeamsForArticle.data.teamsForArticle)
+      submitDecisionFn = input =>
+        args.submitDecision.submitDecision({
+          variables: {
+            input,
+            manuscriptVersionId: activeVersion.id,
+          },
+        })
+    }
 
-  const invitedCount = invitedReviewers && invitedReviewers.length
-  const acceptedCount = acceptedReviewers && acceptedReviewers.length
-  const rejectedCount = rejectedReviewers && rejectedReviewers.length
+    versions = data.versions.map(v => {
+      const version = clone(v)
+
+      const reviewerTeam = version.teams.find(t => t.role === 'reviewer')
+      version.editorSuggestedReviewers = reviewerTeam.members
+
+      const invitedReviewers = reviewerTeam.members.filter(
+        m => m.status === 'invited',
+      )
+      const invitedCount = invitedReviewers && invitedReviewers.length
+
+      const acceptedReviewers = reviewerTeam.members.filter(
+        m => m.status === 'acceptedInvitation',
+      )
+      const acceptedCount = acceptedReviewers && acceptedReviewers.length
+
+      const rejectedReviewers = reviewerTeam.members.filter(
+        m => m.status === 'rejectedInvitation',
+      )
+      const rejectedCount = rejectedReviewers && rejectedReviewers.length
+
+      version.reviewerCounts = {
+        accepted: acceptedCount,
+        invited: invitedCount + acceptedCount + rejectedCount,
+        rejected: rejectedCount,
+      }
+
+      return version
+    })
+
+    versions = versions.filter(v => v.submitted)
+    const latest = last(versions)
+    latest.latest = true
+  }
 
   return {
-    article: args.getArticleForEditor.data.manuscript,
-    editor:
-      editor && allEditorIds && allEditorIds.includes(editor.user.id)
-        ? editor.user
-        : null,
-    editorSuggestedReviewers: reviewersTeam,
-    loading:
-      args.getTeamsForArticle.loading ||
-      args.getArticleForEditor.loading ||
-      args.getReviewsForArticle.loading,
-    requestReviewerAttention:
-      args.requestReviewerAttention.requestReviewerAttention,
-    reviewerCounts: {
-      accepted: acceptedCount,
-      invited: invitedCount,
-      rejected: rejectedCount,
-    },
-    reviews: get(args.getReviewsForArticle, 'data.reviewsForArticle'),
-    scienceOfficer:
-      scienceOfficer &&
-      allScienceOfficerIds &&
-      allScienceOfficerIds.includes(scienceOfficer.user.id)
-        ? scienceOfficer.user
-        : null,
-    sendChat: args.sendChatMutation.sendChat,
-    updateArticle: args.updateArticleForEditor.updateArticle,
+    article: data,
+    editor,
+    loading: args.getArticleForEditor.loading,
+    // requestReviewerAttention:
+    //   args.requestReviewerAttention.requestReviewerAttention,
+    scienceOfficer,
+    sendChat: args.sendChat.sendChat,
+    setSOApproval: setSOApprovalFn,
+    submitDecision: submitDecisionFn,
     updateMetadata:
       args.manuscriptMetadataUpdate.manuscriptMetadataUpdateMutation,
+    versions,
   }
 }
 

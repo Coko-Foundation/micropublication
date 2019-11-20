@@ -26,7 +26,7 @@ const options = {
     status: 'error',
   },
   revise: {
-    message: 'This article is marked for revision',
+    message: 'This version is marked for revision',
     status: 'warning',
   },
   scienceOfficerApproved: {

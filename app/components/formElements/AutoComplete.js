@@ -71,12 +71,6 @@ class AutoComplete extends React.Component {
     }
   }
 
-  // onBlur = e => {
-  //   console.log('here')
-  //   const { setTouched } = this.props
-  //   if (setTouched) setTouched()
-  // }
-
   componentWillReceiveProps(nextProps) {
     this.setState({
       value: nextProps.value,
@@ -154,7 +148,6 @@ class AutoComplete extends React.Component {
       'onBlur',
       'value',
     ])
-    // console.log(otherProps)
 
     const inputProps = {
       // onBlur: this.onBlur,

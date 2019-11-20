@@ -1,4 +1,4 @@
-import { isArray, isUndefined, uniq } from 'lodash'
+import { isArray, uniq } from 'lodash'
 
 /*
   GLOBAL TEAMS
@@ -33,10 +33,6 @@ const getRegularUsers = (users, globalTeams) => {
 /*
   PER ARTICLE TEAMS
 */
-const getEditor = teamsForArticle => {
-  const editorTeam = getEditorTeamForArticle(teamsForArticle)
-  return getFirstMemberOfTeam(editorTeam)
-}
 
 const getEditorTeamForArticle = teamsForArticle =>
   getOneTeamByType(teamsForArticle, 'editor')
@@ -45,22 +41,6 @@ const getEditorTeamId = teamsForArticle => {
   const editorTeam = getEditorTeamForArticle(teamsForArticle)
   if (!editorTeam) return null
   return editorTeam.id
-}
-
-const getReviewerTeams = teams => {
-  if (!teams) return null
-  return teams.filter(t => t.name.match(/^reviewers-/))
-}
-
-const getReviewersTeamByType = (teams, type) => {
-  if (!teams) return null
-  return teams.find(t => t.role === type) || null
-}
-
-// Get science officer assigned to article
-const getScienceOfficer = teamsForArticle => {
-  const scienceOfficerTeam = getScienceOfficerTeamForArticle(teamsForArticle)
-  return getFirstMemberOfTeam(scienceOfficerTeam)
 }
 
 const getScienceOfficerTeamForArticle = teamsForArticle =>
@@ -87,12 +67,6 @@ const getTeamMembers = team => {
 const getOneTeamByType = (teams, type) =>
   teams && teams.find(t => t.role === type)
 
-const isMember = (team, userId) => {
-  if (!team || !userId) return false
-  const userInTeam = team.members.find(m => m.user.id === userId)
-  return !isUndefined(userInTeam)
-}
-
 /*
   EXPORT
 */
@@ -101,16 +75,11 @@ export {
   getAllEditors,
   getAllScienceOfficers,
   getGlobalTeamMembersByType,
-  getEditor,
   getEditorTeamForArticle,
   getEditorTeamId,
   getRegularUsers,
-  getReviewerTeams,
-  getReviewersTeamByType,
-  getScienceOfficer,
   getScienceOfficerTeamForArticle,
   getFirstMemberOfTeam,
   getTeamMembers,
   getOneTeamByType,
-  isMember,
 }

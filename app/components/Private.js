@@ -10,6 +10,14 @@ const CURRENT_USER = gql`
   query CurrentUser {
     currentUser {
       admin
+      auth {
+        isAcceptedReviewerForManuscript
+        isAcceptedReviewerForVersion
+        isAuthor
+        isGlobal
+        isGlobalEditor
+        isGlobalScienceOfficer
+      }
       displayName
       id
       teams {

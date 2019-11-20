@@ -1,7 +1,7 @@
-// const Review = require('../server/review/src/review')
-const Manuscript = require('../server/manuscript/src/manuscript')
+/* eslint-disable */
+
 const { dbCleaner, api } = require('pubsweet-server/test')
-const { Team, User } = require('@pubsweet/models')
+const { Manuscript, Team, User } = require('@pubsweet/models')
 
 const fixtures = require('pubsweet-server/test/fixtures/fixtures')
 const authentication = require('pubsweet-server/src/authentication')

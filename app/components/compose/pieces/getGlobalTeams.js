@@ -3,7 +3,23 @@
 import React from 'react'
 import { Query } from 'react-apollo'
 
-import GET_GLOBAL_TEAMS from '../../../queries/getGlobalTeams'
+import gql from 'graphql-tag'
+
+const GET_GLOBAL_TEAMS = gql`
+  query GetGlobalTeams {
+    globalTeams {
+      id
+      role
+      members {
+        id
+        user {
+          id
+          displayName
+        }
+      }
+    }
+  }
+`
 
 const getGlobalTeamsQuery = ({ render }) => (
   <Query query={GET_GLOBAL_TEAMS}>{render}</Query>

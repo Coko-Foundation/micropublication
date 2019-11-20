@@ -5,15 +5,6 @@ import { get } from 'lodash'
 import { Toggle } from 'react-powerplug'
 
 import { Button } from '@pubsweet/ui'
-import Authorize from 'pubsweet-client/src/helpers/Authorize'
-
-import {
-  getCurrentStatus,
-  isDatatypeSelected,
-  isFullSubmissionReady,
-  isInitialSubmissionReady,
-  isUnderRevision,
-} from '../helpers/status'
 
 import { ArticlePreviewModal } from './ui'
 import { SubmissionConfirmationModal } from '../ui'
@@ -34,20 +25,8 @@ const options = {
   ],
 }
 
-const isReadOnly = status => {
-  const currentStatus = getCurrentStatus(status)
-
-  if (
-    currentStatus === 'Initial submission ready' ||
-    currentStatus === 'Submitted'
-  )
-    return true
-
-  return false
-}
-
 const DatatypeSelect = props => {
-  const { article, values } = props
+  const { isGlobal, values } = props
 
   const disabledSelect = (
     <Dropdown
@@ -64,55 +43,52 @@ const DatatypeSelect = props => {
     />
   )
 
+  if (!isGlobal) return disabledSelect
+
   return (
-    <Authorize
-      object={article}
-      operation="isGlobal"
-      unauthorized={disabledSelect}
-    >
-      <Dropdown
-        data-test-id="datatype-select"
-        error={get(props.errors, 'dataType')}
-        label="Choose a datatype"
-        name="dataType"
-        options={options.dataType}
-        required
-        touched={get(props.touched, 'dataType')}
-        value={options.dataType.find(o => o.value === get(values, 'dataType'))}
-        {...props}
-      />
-    </Authorize>
+    <Dropdown
+      data-test-id="datatype-select"
+      error={get(props.errors, 'dataType')}
+      label="Choose a datatype"
+      name="dataType"
+      options={options.dataType}
+      required
+      touched={get(props.touched, 'dataType')}
+      value={options.dataType.find(o => o.value === get(values, 'dataType'))}
+      {...props}
+    />
   )
 }
 
 const SubmissionForm = props => {
-  const { article, /* dirty, */ handleSubmit, isValid, values } = props
-
-  const { status } = values
-  const readOnly = isReadOnly(status)
-  const datatypeSelected = isDatatypeSelected(status)
-  const initial = isInitialSubmissionReady(status)
-  const full = isFullSubmissionReady(status)
+  const {
+    datatypeSelected,
+    full,
+    handleSubmit,
+    initial,
+    isAuthor,
+    isGlobal,
+    readOnly,
+    revisionState,
+    isValid,
+    values,
+  } = props
 
   const initialSubmissionState = !initial
   const dataTypeSelectionState = initial && !datatypeSelected
   const fullSubmissionState = initial && datatypeSelected && !full
-  const revisionState = isUnderRevision(status)
 
   return (
     <React.Fragment>
       <InitialSubmission readOnly={readOnly} values={values} {...props} />
 
       {dataTypeSelectionState && (
-        <DatatypeSelect article={article} values={values} {...props} />
+        <DatatypeSelect isGlobal={isGlobal} values={values} {...props} />
       )}
 
       {(fullSubmissionState || revisionState) &&
-        values.dataType === 'geneExpression' && (
-          <Authorize object={article} operation="isAuthor" unauthorized={null}>
-            <GeneExpressionForm readOnly={readOnly} {...props} />
-          </Authorize>
-        )}
+        values.dataType === 'geneExpression' &&
+        isAuthor && <GeneExpressionForm readOnly={readOnly} {...props} />}
 
       <Toggle initial={false}>
         {({ on, toggle }) => (

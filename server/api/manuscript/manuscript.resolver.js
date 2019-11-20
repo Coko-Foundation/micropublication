@@ -1,139 +1,252 @@
+const { raw, transaction } = require('objection')
 const clone = require('lodash/clone')
-const merge = require('lodash/merge')
+const reverse = require('lodash/reverse')
+const sortBy = require('lodash/sortBy')
 
-const { Team, TeamMember } = require('@pubsweet/models')
+const {
+  Manuscript,
+  ManuscriptVersion,
+  Review,
+  Team,
+  TeamMember,
+} = require('@pubsweet/models')
+const logger = require('@pubsweet/logger')
 
-const Manuscript = require('../../manuscript/src/manuscript')
-const notify = require('../../services/notify')
+const { REVIEWER_STATUSES } = require('../constants')
+const { notify } = require('../../services')
 
-const newStatus = {
-  decision: {
-    accepted: false,
-    rejected: false,
-    revise: false,
-  },
-  scienceOfficer: {
-    approved: null,
-    pending: false,
-  },
-  submission: {
-    datatypeSelected: false,
-    full: false,
-    initial: false,
-  },
-  version: 0,
-}
+const baseMessage = 'Manuscript resolver:'
+
+// const cleanScienceOfficerStatus = {
+//   approved: null,
+//   pending: false,
+// }
+
+// const runRevisionActions = async manuscriptId => {
+//   const manuscript = await Manuscript.query().findById(manuscriptId)
+//   const status = clone(manuscript.status)
+//   status.scienceOfficer = cleanScienceOfficerStatus
+//   await manuscript.$query().patch({ status })
+// }
 
 const createManuscript = async (_, variables, ctx) => {
   const { user: userId } = ctx
 
-  const manuscript = await new Manuscript({
-    status: newStatus,
-  }).save()
+  try {
+    let manuscript
 
-  // TO DO -- change objectType to manuscript
-  // Create teams for manuscript
-  const teams = [
-    // Author team with current user as member
-    {
-      // members: [userId],
-      name: `author-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'author',
-    },
+    await transaction(Manuscript.knex(), async trx => {
+      manuscript = await Manuscript.query(trx).insert({})
 
-    // Editor team
-    {
-      // members: [],
-      name: `editor-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'editor',
-    },
+      const version = await ManuscriptVersion.query(trx).insert({
+        active: true,
+        manuscriptId: manuscript.id,
+      })
 
-    // Science officer team
-    {
-      // members: [],
-      name: `science-officer-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'scienceOfficer',
-    },
+      // TO DO -- change objectType to manuscript
+      const teamData = [
+        // Teams on the manuscript
+        {
+          name: `editor-${manuscript.id}`,
+          objectId: manuscript.id,
+          objectType: 'article',
+          role: 'editor',
+        },
+        {
+          name: `science-officer-${manuscript.id}`,
+          objectId: manuscript.id,
+          objectType: 'article',
+          role: 'scienceOfficer',
+        },
+        // Teams on the version
+        {
+          name: `author-${version.id}`,
+          objectId: version.id,
+          objectType: 'manuscriptVersion',
+          role: 'author',
+        },
+        {
+          name: `reviewer-${version.id}`,
+          objectId: version.id,
+          objectType: 'manuscriptVersion',
+          role: 'reviewer',
+        },
+      ]
 
-    // Reviewer team
-    {
-      // members: [],
-      name: `reviewers-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'reviewers',
-    },
+      const teams = await Team.query(trx).insert(teamData)
+      const authorTeam = teams.find(t => t.role === 'author')
 
-    // Invited reviewers team
-    {
-      // members: [],
-      name: `reviewers-invited-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'reviewersInvited',
-    },
-
-    // Reviewers that accepted
-    {
-      // members: [],
-      name: `reviewers-accepted-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'reviewersAccepted',
-    },
-
-    // Reviewers that rejected
-    {
-      // members: [],
-      name: `reviewers-rejected-${manuscript.id}`,
-      objectId: manuscript.id,
-      objectType: 'article',
-      role: 'reviewersRejected',
-    },
-  ]
-
-  const createdTeamIds = {}
-
-  /* 
-    We unfortunately need to execute these serially, otherwise `user.teams`
-    gets corrupted. Replace with `Promise.all` once you stop using `user.teams`.
-  */
-  /* eslint-disable-next-line no-restricted-syntax */
-  for (const teamData of teams) {
-    /* eslint-disable-next-line no-await-in-loop */
-    await new Team(teamData).save().then(t => {
-      createdTeamIds[t.name] = t.id
+      await TeamMember.query(trx).insert({
+        teamId: authorTeam.id,
+        userId,
+      })
     })
+
+    return manuscript.id
+  } catch (e) {
+    logger.error(`${baseMessage} Create new manuscript failed! Rolling back...`)
+    throw new Error(e)
   }
-
-  await TeamMember.query().insert({
-    teamId: createdTeamIds[`author-${manuscript.id}`],
-    userId,
-  })
-
-  return manuscript.id
 }
 
-const saveSubmissionForm = async (_, { input }, ctx) => {
-  // console.log('input', input)
+const deleteManuscript = async (_, { id }) => {
+  try {
+    await transaction(Manuscript.knex(), async trx => {
+      const deletedVersions = await ManuscriptVersion.query(trx)
+        .delete()
+        .where({ manuscriptId: id })
+        .returning('id')
+      const deletedVersionIds = deletedVersions.map(v => v.id)
 
-  const manuscript = await ctx.connectors.Manuscript.fetchOne(input.id, ctx)
-  const update = merge({}, manuscript, input)
-  update.authors = input.authors
-  update.geneExpression.transgeneUsed = input.geneExpression.transgeneUsed
-  update.geneExpression.dnaSequence = input.geneExpression.dnaSequence
+      const deletedTeams = await Team.query(trx)
+        .delete()
+        .whereIn('objectId', [...deletedVersionIds, id])
+        .returning('id')
+      const deletedTeamIds = deletedTeams.map(t => t.id)
 
-  // console.log('update', update)
+      await TeamMember.query(trx)
+        .delete()
+        .whereIn('teamId', deletedTeamIds)
 
-  const updated = await ctx.connectors.Manuscript.update(input.id, update, ctx)
+      await Manuscript.query(trx).deleteById(id)
+    })
 
-  return updated.id
+    return id
+  } catch (e) {
+    logger.error('Delete manuscript: Transaction failed! Rolling back...')
+    throw new Error(e)
+  }
+}
+
+const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
+  const userId = ctx.user
+
+  if (action !== 'accept' && action !== 'reject')
+    throw new Error(
+      `Invalid action provided to handleInvitation:
+       Must be either "accept" or "reject"`,
+    )
+
+  try {
+    await transaction(Team.knex(), async trx => {
+      const reviewerTeamForVersion = await Team.query(trx).findOne({
+        objectId: articleVersionId,
+        role: 'reviewer',
+      })
+
+      if (!reviewerTeamForVersion)
+        throw new Error(
+          `Handle invitation: No reviewer team found for version ${articleVersionId}`,
+        )
+
+      let status
+      if (action === 'accept') status = REVIEWER_STATUSES.accepted
+      if (action === 'reject') status = REVIEWER_STATUSES.rejected
+
+      await TeamMember.query(trx)
+        .patch({ status })
+        .where({
+          teamId: reviewerTeamForVersion.id,
+          userId,
+        })
+
+      await Review.query(trx).insert({
+        articleVersionId,
+        reviewerId: userId,
+        status: {
+          pending: true,
+          submitted: false,
+        },
+      })
+    })
+
+    notify('reviewerInvitationResponse', {
+      action,
+      userId,
+      versionId: articleVersionId,
+    })
+
+    return true
+  } catch (e) {
+    logger.error(e.stack)
+    throw new Error(e)
+  }
+}
+
+const manuscript = async (_, { id }, ctx) => Manuscript.query().findById(id)
+
+const manuscripts = async (_, { role }, ctx) => {
+  const userId = ctx.user
+  const sortResult = result => reverse(sortBy(result, 'updated'))
+
+  const baseQuery = () =>
+    Manuscript.query()
+      .select(
+        raw('distinct on (manuscripts.id) manuscript_id'),
+        'manuscripts.*',
+        'members.status',
+      )
+      .leftJoin(
+        'manuscript_versions as versions',
+        'manuscripts.id',
+        'versions.manuscript_id',
+      )
+      .leftJoin('teams', 'versions.id', 'teams.object_id')
+      .leftJoin('team_members as members', 'members.team_id', 'teams.id')
+      .leftJoin('users', 'users.id', 'members.user_id')
+  // .orderBy('updated', 'desc')
+
+  if (role === 'author') {
+    const res = await baseQuery().where({
+      role,
+      userId,
+    })
+
+    return sortResult(res)
+  }
+
+  if (role === 'reviewer') {
+    const res = await baseQuery()
+      .where({
+        role,
+        userId,
+      })
+      .whereNot({
+        // Reviewers should only see manuscripts when they're invited
+        'members.status': REVIEWER_STATUSES.added,
+      })
+
+    return sortResult(res)
+  }
+
+  if (role === 'editor') {
+    /* 
+      Editors should NOT be able to 
+      - manage their own manuscripts
+      - see manuscripts that haven't been submitted yet
+    */
+    const res = await baseQuery()
+      .where({ role: 'author' })
+      .whereNot({
+        isInitiallySubmitted: false,
+        userId,
+      })
+
+    return sortResult(res)
+  }
+
+  return null
+}
+
+const manuscriptMetadataUpdate = async (_, { data, manuscriptId }, ctx) => {
+  try {
+    const { doi } = data
+    await Manuscript.query().patch({ doi })
+    return manuscriptId
+  } catch (e) {
+    logger.error('Update metadata: Update failed!')
+    throw new Error(e)
+  }
 }
 
 /* NOTE: No auth on this resolver */
@@ -148,16 +261,14 @@ const sendChat = async (_, variables, context) => {
     user: userId,
   }
 
-  const manuscript = await Manuscript.query().findById(manuscriptId)
-  const { communicationHistory } = manuscript
+  const article = await Manuscript.query().findById(manuscriptId)
+  const { communicationHistory } = article
 
-  const chat = communicationHistory
-    ? clone(manuscript.communicationHistory)
-    : []
+  const chat = communicationHistory ? clone(article.communicationHistory) : []
 
   chat.push(newMessage)
 
-  await manuscript.$query().patch({ communicationHistory: chat })
+  await article.$query().patch({ communicationHistory: chat })
 
   notify('chat', {
     manuscriptId,
@@ -165,11 +276,51 @@ const sendChat = async (_, variables, context) => {
     userId,
   })
 
-  return manuscript.id
+  return article.id
+}
+
+const setDataType = async (_, { manuscriptId, input }, ctx) => {
+  const { user: userId } = ctx
+  const { dataType } = input
+  let updated
+
+  try {
+    await transaction(Manuscript.knex(), async trx => {
+      const manuscriptItem = await Manuscript.query(trx).findById(manuscriptId)
+
+      if (manuscriptItem.isDataTypeSelected)
+        throw new Error('Datatype has already been set')
+
+      updated = await manuscriptItem.$query(trx).patchAndFetch({
+        dataType,
+        isDataTypeSelected: true,
+      })
+
+      if (dataType === 'noDatatype') {
+        await ManuscriptVersion.query(trx)
+          .patch({ submitted: true })
+          .findOne({
+            active: true,
+            manuscriptId,
+          })
+      }
+    })
+
+    notify('dataTypeSelected', { manuscript: updated, userId })
+    return updated.id
+  } catch (e) {
+    logger.error('Set datatype: Transaction failed! Rolling back...')
+    throw new Error(e)
+  }
 }
 
 module.exports = {
   createManuscript,
-  saveSubmissionForm,
+  deleteManuscript,
+  handleInvitation,
+  manuscript,
+  manuscriptMetadataUpdate,
+  manuscripts,
   sendChat,
+  setDataType,
 }

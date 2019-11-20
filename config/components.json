@@ -3,13 +3,14 @@
   "@pubsweet/model-user",
   "@pubsweet/component-password-reset-server",
   "@pubsweet/component-send-email",
-  "./app/wbApi",
   "./server/api",
-  "./server/export",
   "./server/models/identity",
+  "./server/models/manuscript",
+  "./server/models/manuscriptVersion",
+  "./server/models/review",
   "./server/models/team",
   "./server/models/teamMember",
   "./server/models/user",
-  "./server/manuscript/src",
-  "./server/review/src"
+  "./app/wbApi",
+  "./server/export"
 ]

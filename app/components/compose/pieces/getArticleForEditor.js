@@ -7,11 +7,6 @@ import gql from 'graphql-tag'
 const GET_ARTICLE_FOR_EDITOR = gql`
   query GetArticleForEditor($id: ID!) {
     manuscript(id: $id) {
-      authors {
-        email
-        name
-        submittingAuthor
-      }
       communicationHistory {
         content
         # id
@@ -22,23 +17,59 @@ const GET_ARTICLE_FOR_EDITOR = gql`
         }
       }
       currentlyWith
-      decisionLetter
       doi
       id
-      status {
-        decision {
-          accepted
-          rejected
-          revise
+      isDataTypeSelected
+      isInitiallySubmitted
+      teams {
+        id
+        role
+        members {
+          id
+          user {
+            id
+            displayName
+          }
         }
-        scienceOfficer {
-          approved
-          pending
+      }
+      versions {
+        id
+        created
+        active
+        isApprovedByScienceOfficer
+        submitted
+        authors {
+          email
+          name
+          submittingAuthor
         }
-        submission {
-          initial
-          datatypeSelected
-          full
+        decision
+        decisionLetter
+        reviews {
+          id
+          content
+          openAcknowledgement
+          recommendation
+          reviewer {
+            id
+            displayName
+          }
+          status {
+            pending
+            submitted
+          }
+        }
+        teams {
+          id
+          role
+          members {
+            id
+            status
+            user {
+              id
+              displayName
+            }
+          }
         }
       }
     }

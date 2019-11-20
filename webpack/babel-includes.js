@@ -8,5 +8,5 @@ module.exports = [
   /pubsweet-[^/\\]+\/(?!node_modules)/,
   /@pubsweet\/[^/\\]+\/(?!node_modules)/,
   // include other packages when this repo is mounted in a workspace
-  /packages\/[^/\\]+\/(?!node_modules)/,
+  // /packages\/[^/\\]+\/(?!node_modules)/,
 ]

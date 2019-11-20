@@ -389,8 +389,6 @@ const dataToFormValues = data => {
   const values = cloneDeep(data)
   const { authors, image } = data
 
-  // console.log('data', data)
-
   if (authors) {
     const modAuthors = authors.map(item => {
       const modAuthor = cloneDeep(item)
@@ -414,35 +412,11 @@ const dataToFormValues = data => {
 
   // eslint-disable-next-line no-underscore-dangle
   if (image && image.__typename) {
-    // console.log('here i am')
-    // delete image.__typename // eslint-disable-line no-underscore-dangle
     values.image = omit(image, '__typename')
   }
-  // console.log(image.__typename)
-  // console.log(values)
-  // console.log(data.patternDescription, values.patternDescription)
-  // console.log('values after data', merge(values, defaultFormValues))
-  // return merge(values, defaultFormValues)
-  // return merge(defaultFormValues, values)
-
-  // console.log(
-  //   'this',
-  //   mergeWith(defaultValues, values, (defaultValue, incomingValue) => {
-  //     // console.log(defaultValue, incomingValue)
-  //     if (Array.isArray(defaultValue)) {
-  //       // return defaultValue.concat(incomingValue)
-  //       // incomingValue = values(incomingValue)
-  //       return incomingValue === null ? defaultValue : _.values(incomingValue)
-  //     }
-  //     return incomingValue === null ? defaultValue : incomingValue
-  //   }),
-  // )
 
   return mergeWith(defaultValues, values, (defaultValue, incomingValue) => {
-    // console.log(defaultValue, incomingValue)
     if (Array.isArray(defaultValue)) {
-      // return defaultValue.concat(incomingValue)
-      // incomingValue = values(incomingValue)
       return incomingValue === null ? defaultValue : _.values(incomingValue)
     }
     return incomingValue === null ? defaultValue : incomingValue
@@ -577,6 +551,12 @@ const formValuesToData = values => {
     data.communicationHistory.forEach(item => {
       delete item.__typename
     })
+
+  delete data.active
+  delete data.dataType
+  delete data.submitted
+  delete data.created
+  delete data.isApprovedByScienceOfficer
 
   return data
 }
