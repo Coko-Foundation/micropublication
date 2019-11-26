@@ -1,7 +1,7 @@
 const request = require('request')
 
 const baseUrl =
-  'http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi'
+  'https://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi'
 
 const makeQuery = (objectType, query) => ({
   action: 'autocompleteXHR',
