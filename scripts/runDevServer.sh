@@ -1,4 +1,4 @@
-source ./scripts/setupDb.sh
+. ./scripts/setupDb.sh
 # node ./scripts/seedTeams.js
 node ./scripts/seedUsers.js
 

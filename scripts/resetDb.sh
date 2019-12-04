@@ -4,4 +4,4 @@
 node ./scripts/reset.js
 
 # CLOBBER=true
-source ./scripts/setupDb.sh
+. ./scripts/setupDb.sh

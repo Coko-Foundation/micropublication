@@ -17,7 +17,7 @@ echo "environment is set as $NODE_ENV"
 if [ -f "./config/$NODE_ENV.env" ]
 then
   echo "loading $NODE_ENV.env file"
-  source ./config/$NODE_ENV.env
+  . ./config/$NODE_ENV.env
 fi
 
 # Build setupdb options

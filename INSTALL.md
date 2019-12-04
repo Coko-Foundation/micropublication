@@ -50,7 +50,7 @@ The database (`Postgres`) comes in a docker container, and this container needs 
 Now you can run the database container:
 
 ```sh
-source production.env && docker-compose up -d
+. production.env && docker-compose up -d
 ```
 
 This will register the environment variables and run the docker container in the background. If you do not want the container to run in the background, but to keep it open in a terminal window, simply omit the `-d` flag from the command above.
@@ -92,7 +92,7 @@ Take a look at the `scripts/seedDemoData.js` file for these users' credentials. 
 If you haven't already done this in this terminal window / shell session, load the environment variables:
 
 ```sh
-source config/production.env
+. config/production.env
 ```
 
 Create an application local configuration file:
