@@ -48,12 +48,12 @@ const ReviewersNumbers = props => {
     {
       amount: data.accepted,
       id: 'accepted',
-      label: 'accepted',
+      label: 'accepted invitation',
     },
     {
       amount: data.rejected,
       id: 'rejected',
-      label: 'rejected',
+      label: 'rejected invitation',
     },
   ]
 
