@@ -38,7 +38,7 @@ const ScienceOfficerSection = props => {
   const { approved, editorSuggestedReviewers, theme, ...otherProps } = props
   const options = makeOptions(theme)
 
-  const pending = approved === null
+  const pending = approved !== true && approved !== false
 
   return (
     <Accordion label="Science Officer">
@@ -71,7 +71,10 @@ const ScienceOfficerSection = props => {
                     />
 
                     <Button
-                      disabled={String(approved) === formProps.values.approve}
+                      disabled={
+                        !formProps.values.approve ||
+                        String(approved) === formProps.values.approve
+                      }
                       onClick={() => notifyRibbon(true)}
                       primary
                       type="submit"
