@@ -4,12 +4,13 @@ import React, { Fragment } from 'react'
 import styled from 'styled-components'
 import { last } from 'lodash'
 
-import { DateParser, Tabs } from '@pubsweet/ui'
+import { DateParser } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import ComposedEditorPanel from './compose/EditorPanel'
 import Loading from './Loading'
 import { shouldShowAssignReviewersLink } from '../helpers/status'
+import TabContext from '../tabContext'
 
 import {
   DecisionSection,
@@ -20,10 +21,16 @@ import {
   PanelInfo,
   ReviewerInfo,
   ScienceOfficerSection,
+  Tabs,
 } from './ui'
 
 const Wrapper = styled.div`
   padding-right: calc(${th('gridUnit')} * 2);
+`
+
+const StyledPageHeader = styled(PageHeader)`
+  margin-bottom: 0;
+  margin-top: calc(${th('gridUnit')} * 2);
 `
 
 const Decision = ({ approved, version, submitDecision }) => (
@@ -197,10 +204,19 @@ const EditorPanel = props => {
   }))
 
   return (
-    <Wrapper>
-      <PageHeader>Editor Panel</PageHeader>
-      <Tabs activeKey={last(versions).id} sections={sections} />
-    </Wrapper>
+    <TabContext.Consumer>
+      {({ activeTab, locked, updateActiveTab }) => (
+        <Wrapper>
+          <StyledPageHeader>Editor Panel</StyledPageHeader>
+          <Tabs
+            activeKey={activeTab || last(versions).id}
+            alwaysUseActiveKeyFromProps={locked}
+            onTabClick={updateActiveTab}
+            sections={sections}
+          />
+        </Wrapper>
+      )}
+    </TabContext.Consumer>
   )
 }
 

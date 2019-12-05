@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { useState } from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
 import { get } from 'lodash'
@@ -16,6 +16,7 @@ import {
   uploadFile,
 } from './pieces'
 import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
+import TabContext from '../../tabContext'
 import { withCurrentUser } from '../../userContext'
 
 const mapper = {
@@ -75,19 +76,31 @@ const ComposedSubmit = props => {
   const { isAcceptedReviewerForVersion, isGlobal } = currentUser.auth
   const isAuthor = currentUser.auth.isAuthor.includes(articleId)
 
+  const [activeTab, setActiveTab] = useState(null)
+  const [locked, setLocked] = useState(true)
+
   return (
-    <Composed articleId={articleId} {...otherProps}>
-      {mappedProps =>
-        render({
-          articleId,
-          isAcceptedReviewerForManuscript,
-          isAcceptedReviewerForVersion,
-          isAuthor,
-          isGlobal,
-          ...mappedProps,
-        })
-      }
-    </Composed>
+    <TabContext.Provider
+      value={{
+        activeTab,
+        locked,
+        toggleLock: () => setLocked(!locked),
+        updateActiveTab: key => setActiveTab(key),
+      }}
+    >
+      <Composed articleId={articleId} {...otherProps}>
+        {mappedProps =>
+          render({
+            articleId,
+            isAcceptedReviewerForManuscript,
+            isAcceptedReviewerForVersion,
+            isAuthor,
+            isGlobal,
+            ...mappedProps,
+          })
+        }
+      </Composed>
+    </TabContext.Provider>
   )
 }
 

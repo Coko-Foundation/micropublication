@@ -5,7 +5,7 @@ import styled from 'styled-components'
 import { Toggle } from 'react-powerplug'
 import { debounce, isEqual, last, omit } from 'lodash'
 
-import { DateParser, Tabs } from '@pubsweet/ui'
+import { DateParser, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import ComposedSubmit from './compose/Submit'
@@ -14,32 +14,91 @@ import EditorPanel from './EditorPanel'
 import SubmitForm from './form/SubmissionForm'
 import Loading from './Loading'
 import SubmissionForm from './SubmissionForm'
-import { ArticlePreview, PageHeader } from './ui'
+import { ArticlePreview, PageHeader, Ribbon, Tabs } from './ui'
 import { SubmissionSuccessModal } from '../ui'
 import { formValuesToData } from './formElements/helpers'
+import TabContext from '../tabContext'
+
+const PageWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+`
+
+const StyledPageHeader = styled(PageHeader)`
+  margin-bottom: 0;
+  margin-top: calc(${th('gridUnit')} * 2);
+`
+
+const TopRow = styled.div`
+  display: flex;
+  margin-bottom: ${th('gridUnit')};
+`
+
+const TopRowMessage = styled(Ribbon)`
+  flex-grow: 1;
+  margin-bottom: 0;
+  margin-right: calc(${th('gridUnit')} * 2);
+`
+
+const LockWrapper = styled.div`
+  align-items: center;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  font-size: ${th('fontSizeBaseSmall')};
+  line-height: ${th('lineHeightBaseSmall')};
+  padding: 0 calc(${th('gridUnit')} / 2) 0 ${th('gridUnit')};
+  text-transform: uppercase;
+  transition: background ${th('transitionDuration')}
+    ${th('transitionTimingFunction')};
+  user-select: none;
+
+  :hover {
+    background: ${th('colorBackgroundHue')};
+  }
+
+  > :first-child {
+    align-items: center;
+    color: ${th('colorPrimary')};
+    display: inline-flex;
+    margin-top: 4px;
+  }
+`
 
 const SplitScreen = styled.div`
   display: flex;
+  flex-grow: 1;
   height: 100%;
 
   > div {
-    overflow-y: auto;
-    padding: 0 ${th('gridUnit')};
-  }
-
-  > div:first-child {
-    flex-grow: 1;
-  }
-
-  > div:last-child {
     border: ${th('borderWidth')} ${th('borderStyle')}
       ${th('colorBackgroundHue')};
     border-radius: ${th('borderRadius')};
-    flex-basis: 50%;
+
+    overflow-y: auto;
+    padding: 0 ${th('gridUnit')};
+    width: 50%;
+  }
+
+  > div:last-child {
     height: 100%;
     margin-left: ${th('gridUnit')};
   }
 `
+
+const Lock = ({ locked, onClick }) => {
+  const action = `${locked ? 'lock' : 'unlock'}`
+  const actionText = `${locked ? 'unlock' : 'lock'}`
+  const message = `Click to ${actionText} tabs`
+
+  return (
+    <LockWrapper onClick={onClick}>
+      <span>{message}</span>
+      <Icon size={2}>{action}</Icon>
+    </LockWrapper>
+  )
+}
 
 class AutoSave extends React.Component {
   // state = {
@@ -226,112 +285,143 @@ const Submit = props => {
   */
 
   return (
-    <Toggle initial={false}>
-      {({ on, toggle }) => {
-        const form = (
-          <Form
-            article={article}
-            dataTypeSelected={dataTypeSelected}
-            full={full}
-            initiallySubmitted={initiallySubmitted}
-            isAuthor={isAuthor}
-            isGlobal={isGlobal}
-            saveForm={saveForm}
-            setDataType={setDataType}
-            showModal={toggle}
-            submitManuscript={submit}
-            underRevision={underRevision}
-            upload={upload}
-          />
-        )
-
-        const preview = (
-          <ArticlePreview
-            article={version}
-            articleId={article.id}
-            exportManuscript={exportManuscript}
-          />
-        )
-
-        const makePreviewSections = () => {
-          let previewSectionVersions = []
-
-          if (isGlobal) {
-            previewSectionVersions = versions.filter(v => v.submitted)
-          } else if (isAcceptedReviewerForManuscript) {
-            previewSectionVersions = versions.filter(v =>
-              isAcceptedReviewerForVersion.includes(v.id),
+    <TabContext.Consumer>
+      {tabContextValue => (
+        <Toggle initial={false}>
+          {({ on, toggle }) => {
+            const form = (
+              <Form
+                article={article}
+                dataTypeSelected={dataTypeSelected}
+                full={full}
+                initiallySubmitted={initiallySubmitted}
+                isAuthor={isAuthor}
+                isGlobal={isGlobal}
+                saveForm={saveForm}
+                setDataType={setDataType}
+                showModal={toggle}
+                submitManuscript={submit}
+                underRevision={underRevision}
+                upload={upload}
+              />
             )
-          }
 
-          const sections = previewSectionVersions.map(v => ({
-            content: (
+            const preview = (
               <ArticlePreview
-                article={v}
+                article={version}
                 articleId={article.id}
                 exportManuscript={exportManuscript}
-                showHeader={false}
               />
-            ),
-            key: v.id,
-            label: (
-              <DateParser timestamp={new Date(Number(v.created))}>
-                {timestamp => <span>Version: {timestamp}</span>}
-              </DateParser>
-            ),
-          }))
+            )
 
-          return sections
-        }
+            const makePreviewSections = () => {
+              let previewSectionVersions = []
 
-        const previewSections = makePreviewSections()
+              if (isGlobal) {
+                previewSectionVersions = versions.filter(v => v.submitted)
+              } else if (isAcceptedReviewerForManuscript) {
+                previewSectionVersions = versions.filter(v =>
+                  isAcceptedReviewerForVersion.includes(v.id),
+                )
+              }
 
-        const editorView = (
-          <SplitScreen>
-            <div>
-              <PageHeader>Article Preview</PageHeader>
-              <Tabs
-                activeKey={last(previewSections) && last(previewSections).key}
-                sections={previewSections}
-              />
-            </div>
-            <div>
-              {isGlobal && <EditorPanel />}
-              {isAcceptedReviewerForManuscript && <ReviewerPanel />}
-            </div>
-          </SplitScreen>
-        )
+              const sections = previewSectionVersions.map(v => ({
+                content: (
+                  <ArticlePreview
+                    article={v}
+                    articleId={article.id}
+                    exportManuscript={exportManuscript}
+                    showHeader={false}
+                  />
+                ),
+                key: v.id,
+                label: (
+                  <DateParser timestamp={new Date(Number(v.created))}>
+                    {timestamp => <span>Version: {timestamp}</span>}
+                  </DateParser>
+                ),
+              }))
 
-        let display = null
-
-        if (!full) {
-          if (editableByAuthor) {
-            if (underRevision && isGlobal && !isAuthor) {
-              display = editorView
-            } else {
-              display = isGlobal && !isAuthor ? preview : form
+              return sections
             }
-          } else {
-            display = isGlobal && !isAuthor ? form : preview
-          }
-        }
 
-        if (full && !underRevision) {
-          if ((isGlobal || isAcceptedReviewerForManuscript) && !isAuthor) {
-            display = editorView
-          } else {
-            display = preview
-          }
-        }
+            const previewSections = makePreviewSections()
 
-        return (
-          <React.Fragment>
-            {display}
-            <SubmissionSuccessModal isOpen={on} onRequestClose={toggle} />
-          </React.Fragment>
-        )
-      }}
-    </Toggle>
+            const {
+              activeTab,
+              locked,
+              toggleLock,
+              updateActiveTab,
+            } = tabContextValue
+
+            const editorView = (
+              <PageWrapper>
+                <TopRow>
+                  <TopRowMessage
+                    message={
+                      locked
+                        ? ''
+                        : `Version tabs between the two panes are not in sync. 
+                           Make sure you are looking at the correct version of 
+                           the article.`
+                    }
+                    status="warning"
+                  />
+                  <Lock locked={locked} onClick={toggleLock} />
+                </TopRow>
+                <SplitScreen>
+                  <div>
+                    <StyledPageHeader>Article Preview</StyledPageHeader>
+                    <Tabs
+                      activeKey={
+                        activeTab ||
+                        (last(previewSections) && last(previewSections).key)
+                      }
+                      alwaysUseActiveKeyFromProps={locked}
+                      onTabClick={updateActiveTab}
+                      sections={previewSections}
+                    />
+                  </div>
+                  <div>
+                    {isGlobal && <EditorPanel />}
+                    {isAcceptedReviewerForManuscript && <ReviewerPanel />}
+                  </div>
+                </SplitScreen>
+              </PageWrapper>
+            )
+
+            let display = null
+
+            if (!full) {
+              if (editableByAuthor) {
+                if (underRevision && isGlobal && !isAuthor) {
+                  display = editorView
+                } else {
+                  display = isGlobal && !isAuthor ? preview : form
+                }
+              } else {
+                display = isGlobal && !isAuthor ? form : preview
+              }
+            }
+
+            if (full && !underRevision) {
+              if ((isGlobal || isAcceptedReviewerForManuscript) && !isAuthor) {
+                display = editorView
+              } else {
+                display = preview
+              }
+            }
+
+            return (
+              <React.Fragment>
+                {display}
+                <SubmissionSuccessModal isOpen={on} onRequestClose={toggle} />
+              </React.Fragment>
+            )
+          }}
+        </Toggle>
+      )}
+    </TabContext.Consumer>
   )
 }
 

@@ -4,13 +4,15 @@ import React from 'react'
 import styled, { withTheme } from 'styled-components'
 import { last } from 'lodash'
 
-import { Button, DateParser, Tabs } from '@pubsweet/ui'
+import { Button, DateParser } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
+import TabContext from '../../tabContext'
 import PageHeader from './PageHeader'
 import { ReviewForm } from '../form'
 import { Checkbox, Radio as UIRadio, TextEditor } from '../formElements'
 import Loading from '../Loading'
+import Tabs from './Tabs'
 
 const makeOptions = theme => [
   {
@@ -41,6 +43,11 @@ const Radio = styled(UIRadio)`
   label {
     width: unset;
   }
+`
+
+const StyledPageHeader = styled(PageHeader)`
+  margin-bottom: 0;
+  margin-top: calc(${th('gridUnit')} * 2);
 `
 
 /* eslint-disable consistent-return */
@@ -172,10 +179,19 @@ const ReviewerPanel = props => {
   })
 
   return (
-    <div>
-      <PageHeader>Review</PageHeader>
-      <Tabs activeKey={last(versions).id} sections={tabSections} />
-    </div>
+    <TabContext.Consumer>
+      {({ activeTab, locked, updateActiveTab }) => (
+        <div>
+          <StyledPageHeader>Review</StyledPageHeader>
+          <Tabs
+            activeKey={activeTab || last(versions).id}
+            alwaysUseActiveKeyFromProps={locked}
+            onTabClick={updateActiveTab}
+            sections={tabSections}
+          />
+        </div>
+      )}
+    </TabContext.Consumer>
   )
 }
 

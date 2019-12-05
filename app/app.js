@@ -4,29 +4,13 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import { hot } from 'react-hot-loader'
 
-// import createHistory from 'history/createBrowserHistory'
-
-import {
-  // configureStore,
-  Root,
-} from 'pubsweet-client'
-import theme from '@pubsweet/coko-theme'
+import { Root } from 'pubsweet-client'
 
 import routes from './routes'
-
-// const history = createHistory()
-// const store = configureStore(history, {})
+import theme from './theme'
 
 const rootEl = document.getElementById('root')
 
-ReactDOM.render(
-  <Root
-    // history={history}
-    routes={routes}
-    // store={store}
-    theme={theme}
-  />,
-  rootEl,
-)
+ReactDOM.render(<Root routes={routes} theme={theme} />, rootEl)
 
 export default hot(module)(Root)
