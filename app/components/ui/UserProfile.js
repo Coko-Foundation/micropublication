@@ -95,7 +95,7 @@ const PersonalInformation = props => {
                       error={errors.surname}
                       handleBlur={handleBlur}
                       handleChange={handleChange}
-                      label="Surame"
+                      label="Surname"
                       name="surname"
                       touched={touched}
                       value={values.surname}

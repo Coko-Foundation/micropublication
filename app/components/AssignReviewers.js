@@ -103,7 +103,7 @@ const InviteSection = props => {
 
               <TextField
                 error={errors.surname}
-                label="Surame"
+                label="Surname"
                 name="surname"
                 required
                 value={values.surname}
