@@ -56,6 +56,20 @@ const StyledAcknowledgement = styled.div`
   margin-left: auto; /* pull right */
 `
 
+const Recommendation = styled.div`
+  font-size: ${th('fontSizeBaseSmall')};
+  text-transform: uppercase;
+
+  > span {
+    color: ${props => {
+      if (props.status === 'revise') return th('colorWarning')
+      if (props.status === 'accept') return th('colorSuccess')
+      if (props.status === 'reject') return th('colorError')
+      return th('colorText')
+    }};
+  }
+`
+
 const Acknowledgement = ({ open }) => {
   const text = open ? 'open acknowledgement' : 'anonymous'
   return <StyledAcknowledgement open={open}>{text}</StyledAcknowledgement>
@@ -106,7 +120,14 @@ const Review = props => {
         {!status.pending && <Acknowledgement open={openAcknowledgement} />}
       </ReviewHeadWrapper>
 
-      {!status.pending && <Editor readOnly value={content} />}
+      {!status.pending && (
+        <>
+          <Recommendation status={recommendation}>
+            recommendation: <span>{recommendation}</span>
+          </Recommendation>
+          <Editor readOnly value={content} />
+        </>
+      )}
 
       {/* <Button onClick={pingReviewer} primary>
         Request {reviewer.displayName}
