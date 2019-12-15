@@ -41,6 +41,14 @@ class Identity extends BaseModel {
       },
     }
   }
+
+  $formatDatabaseJson(json) {
+    // eslint-disable-next-line no-param-reassign
+    json = super.$formatDatabaseJson(json)
+    const emailValue = json.email
+    if (emailValue) return { ...json, email: emailValue.toLowerCase() }
+    return { ...json }
+  }
 }
 
 module.exports = Identity
