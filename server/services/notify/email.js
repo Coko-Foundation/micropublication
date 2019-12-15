@@ -485,34 +485,35 @@ const initialSubmission = async context => {
   draw the reviewer's attention to a specific manuscript (most likely because
   of a new version).
 */
-// const requestReviewerAttention = async context => {
-//   const { manuscriptId, reviewerId } = context
-//   const manuscript = await getManuscriptById(manuscriptId)
+const requestReviewerAttention = async context => {
+  const { manuscriptId, reviewerId } = context
+  // const manuscript = await getManuscriptById(manuscriptId)
+  const version = await getLastSubmittedVersion(manuscriptId)
 
-//   const userToNotify = await getUserById(reviewerId)
-//   const userToNotifyIdentity = await Identity.query().findOne({
-//     isDefault: true,
-//     userId: userToNotify.id,
-//   })
-//   // const currentUser = await getCurrentUser(context)
+  const userToNotify = await getUserById(reviewerId)
+  const userToNotifyIdentity = await Identity.query().findOne({
+    isDefault: true,
+    userId: userToNotify.id,
+  })
+  // const currentUser = await getCurrentUser(context)
 
-//   const content = `
-//     <p>
-//       Please see the revised version for the article "${formatManuscriptTitle(
-//         version.title,
-//       )}" and let us know if you are satisfied with the author's revisions.
-//     </p>
-//     ${getArticleLink(version.manuscripIid)}
-//   `
+  const content = `
+    <p>
+      Please see the revised version for the article "${formatManuscriptTitle(
+        version.title,
+      )}" and let us know if you are satisfied with the author's revisions.
+    </p>
+    ${getArticleLink(manuscriptId)}
+  `
 
-//   const data = {
-//     content,
-//     subject: 'Attention requested',
-//     to: userToNotifyIdentity.email,
-//   }
+  const data = {
+    content,
+    subject: 'Attention requested',
+    to: userToNotifyIdentity.email,
+  }
 
-//   sendEmail(data)
-// }
+  sendEmail(data)
+}
 
 /* 
   Sends email to editors when a reviewer has responded to an invitation
@@ -671,7 +672,7 @@ const mapper = {
   dataTypeSelected,
   fullSubmission,
   initialSubmission,
-  // requestReviewerAttention,
+  requestReviewerAttention,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,

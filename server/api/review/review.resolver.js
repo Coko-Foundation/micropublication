@@ -10,17 +10,17 @@ const reviewSubmittedStatus = {
   submitted: true,
 }
 
-// const requestReviewerAttention = async (_, { input }, ctx) => {
-//   const { manuscriptId, reviewerId } = input
+const requestReviewerAttention = async (_, { input }, ctx) => {
+  const { manuscriptId, reviewerId } = input
 
-//   notify('requestReviewerAttention', {
-//     manuscriptId,
-//     reviewerId,
-//     userId: ctx.user,
-//   })
+  notify('requestReviewerAttention', {
+    manuscriptId,
+    reviewerId,
+    userId: ctx.user,
+  })
 
-//   return true
-// }
+  return true
+}
 
 const submitReview = async (_, { reviewId, input }, ctx) => {
   const userId = ctx.user
@@ -95,7 +95,7 @@ const manuscriptVersionReviews = async (
 
 module.exports = {
   manuscriptVersionReviews,
-  // requestReviewerAttention,
+  requestReviewerAttention,
   reviewer,
   reviews,
   submitReview,

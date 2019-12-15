@@ -51,7 +51,7 @@ const Tab = props => {
     isEditor,
     isLastSubmittedVersion,
     isScienceOfficer,
-    // requestReviewerAttention,
+    requestReviewerAttention,
     scienceOfficer,
     showReviewerAssignmentLink,
     sendChat,
@@ -118,7 +118,7 @@ const Tab = props => {
 
       <ReviewerInfo
         articleId={articleId}
-        // requestReviewerAttention={requestReviewerAttention}
+        requestReviewerAttention={requestReviewerAttention}
         reviewerCounts={reviewerCounts}
         reviews={reviews}
         showReviewerAssignmentLink={
@@ -151,7 +151,7 @@ const EditorPanel = props => {
     currentUser,
     editor,
     loading,
-    // requestReviewerAttention,
+    requestReviewerAttention,
     scienceOfficer,
     sendChat,
     setSOApproval,
@@ -181,7 +181,7 @@ const EditorPanel = props => {
         isEditor={isEditor}
         isLastSubmittedVersion={version.id === lastSubmittedVersion.id}
         isScienceOfficer={isScienceOfficer}
-        // requestReviewerAttention={requestReviewerAttention}
+        requestReviewerAttention={requestReviewerAttention}
         scienceOfficer={scienceOfficer}
         sendChat={sendChat}
         setSOApproval={setSOApproval}

@@ -29,7 +29,7 @@ const ReviewerInfo = props => {
   const {
     articleId,
     currentUser,
-    // requestReviewerAttention,
+    requestReviewerAttention,
     reviewerCounts,
     reviews,
     showReviewerAssignmentLink,
@@ -50,7 +50,8 @@ const ReviewerInfo = props => {
 
         <ReviewersNumbers data={reviewerCounts} />
         <ReviewsPreview
-          // requestReviewerAttention={requestReviewerAttention}
+          manuscriptId={articleId}
+          requestReviewerAttention={requestReviewerAttention}
           reviews={reviews}
         />
       </ContentWrapper>

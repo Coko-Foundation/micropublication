@@ -10,7 +10,7 @@ import {
   getArticleForEditor,
 
   // mutations
-  // requestReviewerAttention,
+  requestReviewerAttention,
   manuscriptMetadataUpdate,
   sendChat,
   setSOApproval,
@@ -22,7 +22,7 @@ import { withCurrentUser } from '../../userContext'
 const mapper = {
   getArticleForEditor: props => getArticleForEditor(props),
   manuscriptMetadataUpdate,
-  // requestReviewerAttention,
+  requestReviewerAttention,
   sendChat,
   setSOApproval,
   submitDecision,
@@ -102,8 +102,8 @@ const mapProps = args => {
     article: data,
     editor,
     loading: args.getArticleForEditor.loading,
-    // requestReviewerAttention:
-    //   args.requestReviewerAttention.requestReviewerAttention,
+    requestReviewerAttention:
+      args.requestReviewerAttention.requestReviewerAttention,
     scienceOfficer,
     sendChat: args.sendChat.sendChat,
     setSOApproval: setSOApprovalFn,

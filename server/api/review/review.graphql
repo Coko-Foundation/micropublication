@@ -3,7 +3,7 @@ extend type Query {
 }
 
 extend type Mutation {
-  # requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
+  requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
   submitReview(reviewId: ID!, input: SubmitReviewInput!): ID!
 }
 
@@ -32,10 +32,10 @@ type ReviewStatus {
   version: Int
 }
 
-# input RequestReviewerAttentionInput {
-#   manuscriptId: ID!
-#   reviewerId: ID!
-# }
+input RequestReviewerAttentionInput {
+  manuscriptId: ID!
+  reviewerId: ID!
+}
 
 input SubmitReviewInput {
   content: String

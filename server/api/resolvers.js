@@ -19,7 +19,7 @@ const {
 } = require('./manuscriptVersion/manuscriptVersion.resolver')
 const {
   manuscriptVersionReviews,
-  // requestReviewerAttention,
+  requestReviewerAttention,
   submitReview,
   reviewer,
   reviews,
@@ -69,7 +69,7 @@ const resolvers = {
     inviteReviewer,
     login,
     manuscriptMetadataUpdate,
-    // requestReviewerAttention,
+    requestReviewerAttention,
     resetPassword,
     saveSubmissionForm,
     sendChat,
