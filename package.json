@@ -145,6 +145,7 @@
     "url-loader": "^1.0.1"
   },
   "scripts": {
+    "cleardemo": "node ./scripts/clearDemo",
     "commitmsg": "commitlint -E GIT_PARAMS",
     "cypress": "cypress open",
     "cz": "git-cz",

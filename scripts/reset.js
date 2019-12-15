@@ -1,4 +1,9 @@
-// This resets Manuscript and Review tables
+/**
+ * Deletes all data from db
+ */
+
+const { transaction } = require('objection')
+const logger = require('@pubsweet/logger')
 
 const {
   Identity,
@@ -12,14 +17,27 @@ const {
 
 // Order matters. Do not change arbitrarily.
 const deleteAll = async () => {
-  await Identity.query().delete()
-  await User.query().delete()
-  await TeamMember.query().delete()
-  await Team.query().delete()
+  logger.info('Deleting all data from db')
 
-  await ManuscriptVersion.query().delete()
-  await Manuscript.query().delete()
-  await Review.query().delete()
+  try {
+    await transaction(Manuscript.knex(), async trx => {
+      logger.info('Transaction started')
+
+      await Identity.query(trx).delete()
+      await User.query(trx).delete()
+      await TeamMember.query(trx).delete()
+      await Team.query(trx).delete()
+
+      await ManuscriptVersion.query(trx).delete()
+      await Manuscript.query(trx).delete()
+      await Review.query(trx).delete()
+    })
+
+    logger.info('Data successfully deleted')
+  } catch (e) {
+    logger.error('Something went wrong. Rolling back...')
+    throw new Error(e)
+  }
 }
 
 deleteAll()
