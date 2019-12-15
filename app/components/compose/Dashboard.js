@@ -203,6 +203,7 @@ const mapProps = args => {
   const authorArticles = makeArticleData('author')
   const reviewerArticles = makeArticleData('reviewer')
   const editorArticles = makeArticleData('editor')
+  const scienceOfficerArticles = makeArticleData('scienceOfficer')
 
   const loading =
     args.getGlobalTeamsQuery.loading || args.dashboardManuscriptsQuery.loading
@@ -225,6 +226,7 @@ const mapProps = args => {
     handleInvitation: handleInvitationFn,
     loading,
     reviewerArticles,
+    scienceOfficerArticles,
     updateAssignedEditor: args.updateAssignedEditor.updateAssignedEditor,
     updateAssignedScienceOfficer:
       args.updateAssignedScienceOfficer.updateAssignedScienceOfficer,

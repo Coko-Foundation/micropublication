@@ -48,6 +48,7 @@ const EditorSectionItem = props => {
     scienceOfficer,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
+    variant,
   } = props
   const ActionsComponent = <Actions articleId={articleId} />
 
@@ -55,27 +56,29 @@ const EditorSectionItem = props => {
     <Wrapper>
       <SectionItemWithStatus actionsComponent={ActionsComponent} {...props} />
 
-      <EditorToolRow>
-        <AssignToManuscript
-          allOptions={allEditors}
-          articleId={articleId}
-          authorIds={authorIds}
-          currentlyAssigned={editor}
-          label="Editor"
-          update={updateAssignedEditor}
-        />
+      {variant === 'editor' && (
+        <EditorToolRow>
+          <AssignToManuscript
+            allOptions={allEditors}
+            articleId={articleId}
+            authorIds={authorIds}
+            currentlyAssigned={editor}
+            label="Editor"
+            update={updateAssignedEditor}
+          />
 
-        <Separator />
+          <Separator />
 
-        <AssignToManuscript
-          allOptions={allScienceOfficers}
-          articleId={articleId}
-          authorIds={authorIds}
-          currentlyAssigned={scienceOfficer}
-          label="Science Officer"
-          update={updateAssignedScienceOfficer}
-        />
-      </EditorToolRow>
+          <AssignToManuscript
+            allOptions={allScienceOfficers}
+            articleId={articleId}
+            authorIds={authorIds}
+            currentlyAssigned={scienceOfficer}
+            label="Science Officer"
+            update={updateAssignedScienceOfficer}
+          />
+        </EditorToolRow>
+      )}
     </Wrapper>
   )
 }

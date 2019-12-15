@@ -75,13 +75,15 @@ const Dashboard = props => {
     history,
     loading,
     reviewerArticles,
+    scienceOfficerArticles,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
   } = props
 
   if (loading) return <Loading />
 
-  const { isGlobal } = currentUser.auth
+  const isEditor = currentUser.auth.isGlobalEditor
+  const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
 
   const headerActions = [
     <SubmitButton
@@ -134,7 +136,7 @@ const Dashboard = props => {
                 openReviewerPreviewModal={openReviewerPreviewModal}
               />
 
-              {isGlobal && (
+              {isEditor && (
                 <Section
                   allEditors={allEditors}
                   allScienceOfficers={allScienceOfficers}
@@ -143,6 +145,15 @@ const Dashboard = props => {
                   label="Editor Section"
                   updateAssignedEditor={updateAssignedEditor}
                   updateAssignedScienceOfficer={updateAssignedScienceOfficer}
+                  variant="editor"
+                />
+              )}
+
+              {isScienceOfficer && (
+                <Section
+                  itemComponent={EditorSectionItem}
+                  items={scienceOfficerArticles}
+                  label="Science Officer Section"
                 />
               )}
             </DashboardWrapper>

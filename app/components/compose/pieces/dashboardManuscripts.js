@@ -214,6 +214,23 @@ const DASHBOARD_MANUSCRIPTS = gql`
         }
       }
     }
+    scienceOfficer: manuscripts(role: "scienceOfficer") {
+      ...ManuscriptFields
+      teams {
+        ...TeamFields
+      }
+      versions {
+        ...VersionFields
+        reviews {
+          status {
+            submitted
+          }
+        }
+        teams {
+          ...TeamFields
+        }
+      }
+    }
   }
 `
 

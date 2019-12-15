@@ -173,6 +173,7 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
   }
 }
 
+// TO DO -- throw if not found
 const manuscript = async (_, { id }, ctx) => Manuscript.query().findById(id)
 
 const manuscripts = async (_, { role }, ctx) => {
@@ -194,6 +195,7 @@ const manuscripts = async (_, { role }, ctx) => {
       .leftJoin('teams', 'versions.id', 'teams.object_id')
       .leftJoin('team_members as members', 'members.team_id', 'teams.id')
       .leftJoin('users', 'users.id', 'members.user_id')
+  // .debug()
   // .orderBy('updated', 'desc')
 
   if (role === 'author') {
@@ -231,6 +233,17 @@ const manuscripts = async (_, { role }, ctx) => {
         isInitiallySubmitted: false,
         userId,
       })
+
+    return sortResult(res)
+  }
+
+  if (role === 'scienceOfficer') {
+    const res = await Manuscript.query()
+      .leftJoin('teams', 'manuscripts.id', 'teams.object_id')
+      .leftJoin('team_members as members', 'members.team_id', 'teams.id')
+      .leftJoin('users', 'users.id', 'members.user_id')
+      .where({ role, userId })
+      .debug()
 
     return sortResult(res)
   }
