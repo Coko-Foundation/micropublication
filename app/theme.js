@@ -33,9 +33,18 @@ const Tab = css`
   ${props => props.active && activeTab};
 `
 
+const Button = css`
+  ${cokoTheme.cssOverrides.ui.Button};
+
+  /* stylelint-disable-next-line order/properties-alphabetical-order */
+  cursor: pointer;
+  line-height: calc(${th('gridUnit')} * 3);
+`
+
 const edits = {
   cssOverrides: {
     ui: {
+      Button,
       Tab,
     },
   },
