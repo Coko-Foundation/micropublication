@@ -59,7 +59,7 @@ const InitialSubmission = props => {
         error={get(errors, 'author.email')}
         label="Email address"
         name="author.email"
-        placeholder="this is the email"
+        placeholder="Please type in your email"
         required
         value={get(values, 'author.email')}
         {...props}
@@ -102,7 +102,7 @@ const InitialSubmission = props => {
         error={get(errors, 'funding')}
         label="Funding"
         name="funding"
-        placeholder="this is the funding"
+        placeholder="Please state the sources of your funding"
         required
         value={get(values, 'funding')}
         {...props}
