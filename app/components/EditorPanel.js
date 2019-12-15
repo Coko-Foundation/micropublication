@@ -170,7 +170,7 @@ const EditorPanel = props => {
   const lastSubmittedVersion = last(versions.filter(v => v.submitted))
   const showReviewerAssignmentLink = shouldShowAssignReviewersLink(article)
 
-  const sections = versions.map((version, pos) => ({
+  const sections = versions.map(version => ({
     content: (
       <Tab
         articleId={articleId}
@@ -193,12 +193,11 @@ const EditorPanel = props => {
     ),
     key: version.id,
     label: (
-      <DateParser timestamp={new Date(Number(version.created))}>
-        {timestamp => (
-          <span>
-            Version {pos + 1}: {timestamp}
-          </span>
-        )}
+      <DateParser
+        dateFormat="MM.DD.YY HH:mm"
+        timestamp={new Date(Number(version.created))}
+      >
+        {timestamp => <span>Version: {timestamp}</span>}
       </DateParser>
     ),
   }))

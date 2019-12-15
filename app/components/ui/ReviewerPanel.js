@@ -171,7 +171,10 @@ const ReviewerPanel = props => {
       ),
       key: version.id,
       label: (
-        <DateParser timestamp={new Date(Number(version.created))}>
+        <DateParser
+          dateFormat="MM.DD.YY HH:mm"
+          timestamp={new Date(Number(version.created))}
+        >
           {timestamp => <span>Version: {timestamp}</span>}
         </DateParser>
       ),
