@@ -1,3 +1,5 @@
+/* eslint-disable react/prop-types */
+
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 import { th } from '@pubsweet/ui-toolkit'
@@ -48,8 +50,8 @@ const LoadingPage = styled.div`
   padding-bottom: calc(${th('gridUnit')} * 2);
 `
 
-export default () => (
-  <LoadingPage>
+export default ({ className }) => (
+  <LoadingPage className={className}>
     <Spinner />
   </LoadingPage>
 )

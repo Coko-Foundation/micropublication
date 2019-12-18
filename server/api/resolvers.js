@@ -41,6 +41,8 @@ const {
 const {
   currentUser,
   login,
+  resendVerificationEmail,
+  resendVerificationEmailFromLogin,
   resetPassword,
   sendPasswordResetEmail,
   signUp,
@@ -48,6 +50,7 @@ const {
   updatePersonalInformation,
   updateUsername,
   users,
+  verifyEmail,
 } = require('./user/user.resolver')
 
 const resolvers = {
@@ -70,6 +73,8 @@ const resolvers = {
     login,
     manuscriptMetadataUpdate,
     requestReviewerAttention,
+    resendVerificationEmail,
+    resendVerificationEmailFromLogin,
     resetPassword,
     saveSubmissionForm,
     sendChat,
@@ -86,6 +91,7 @@ const resolvers = {
     updatePassword,
     updatePersonalInformation,
     updateUsername,
+    verifyEmail,
   },
   HistoryEntry: {
     user(historyEntry, vars, ctx) {

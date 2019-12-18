@@ -1,9 +1,15 @@
 extend type Mutation {
   login(input: LoginUserInput): LoginResult
+  resendVerificationEmail(token: String!): Boolean!
+  resendVerificationEmailFromLogin(
+    username: String!
+    password: String!
+  ): Boolean!
   signUp(input: UserInput): User!
   updatePassword(input: UpdatePasswordInput): ID!
   updatePersonalInformation(input: UpdatePersonalInformationInput!): User!
   updateUsername(input: UpdateUsernameInput!): User!
+  verifyEmail(token: String!): Boolean!
 }
 
 extend type User {

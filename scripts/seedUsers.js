@@ -84,7 +84,7 @@ const seed = async () => {
       let identity, user
 
       identity = await Identity.query().findOne({
-        email: data.email,
+        email: data.email.toLowerCase(),
       })
 
       if (identity) {

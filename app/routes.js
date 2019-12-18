@@ -10,6 +10,7 @@ import Login from './components/login/LoginContainer'
 import Signup from './components/signup/SignupContainer'
 import Submit from './components/Submit'
 import TeamManager from './components/TeamManager'
+import Verification from './components/signup/Verification'
 
 import UserProfile from './components/compose/UserProfile'
 
@@ -19,15 +20,20 @@ import PageLayout from './components/PageLayout'
 import Private from './components/Private'
 
 const routes = (
-  <Switch>
-    <Route component={Login} exact path="/login" />
-    <Route component={Signup} exact path="/signup" />
-    <Route component={PasswordReset} exact path="/password-reset" />
+  <PageLayout>
+    <Route component={NavigationBar} path="/" />
+    <Page>
+      <Switch>
+        <Route component={Login} exact path="/login" />
+        <Route component={Signup} exact path="/signup" />
+        <Route component={PasswordReset} exact path="/password-reset" />
+        <Route
+          component={Verification}
+          exact
+          path="/email-verification/:token"
+        />
 
-    <Private>
-      <PageLayout>
-        <Route component={NavigationBar} path="/" />
-        <Page>
+        <Private>
           <Switch>
             <Route component={Dashboard} exact path="/dashboard" />
             <Route
@@ -40,10 +46,10 @@ const routes = (
             <AdminRoute component={TeamManager} exact path="/teams" />
             <Redirect from="/" to="/dashboard" />
           </Switch>
-        </Page>
-      </PageLayout>
-    </Private>
-  </Switch>
+        </Private>
+      </Switch>
+    </Page>
+  </PageLayout>
 )
 
 export default routes

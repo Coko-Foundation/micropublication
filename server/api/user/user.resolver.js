@@ -14,7 +14,7 @@ const {
 } = require('@pubsweet/errors')
 const { Identity, User } = require('@pubsweet/models')
 const authentication = require('pubsweet-server/src/authentication')
-const { auth } = require('../../services')
+const { auth, notify } = require('../../services')
 
 /* eslint-disable import/no-dynamic-require */
 const mailerOptions = require(config.get('mailer.path'))
@@ -37,18 +37,24 @@ const login = async (_, { input }, ctx) => {
 
   try {
     user = await User.query().findOne({ username })
+    if (!user) throw new AuthorizationError('Wrong username or password.')
+    // throw new Error(`Login: No user with username ${username} exists`)
+
     isValid = await user.validPassword(password)
-  } catch (err) {
-    logger.debug(err)
-  }
+    if (!isValid) {
+      throw new AuthorizationError('Wrong username or password.')
+    }
 
-  if (!isValid) {
-    throw new AuthorizationError('Wrong username or password.')
-  }
+    const identities = await Identity.query().where({ userId: user.id })
+    const isConfirmed = identities.some(id => id.isConfirmed)
+    if (!isConfirmed) throw new Error('Login: Identity not confirmed')
 
-  return {
-    token: authentication.token.create(user),
-    // user,
+    return {
+      token: authentication.token.create(user),
+    }
+  } catch (e) {
+    logger.error('Login: Failed!')
+    throw new Error(e)
   }
 }
 
@@ -108,6 +114,75 @@ const sendPasswordResetEmail = async (_, { username }, ctx) => {
   await transport.sendMail(mailData)
 
   return true
+}
+
+const resendVerificationEmail = async (_, { token }) => {
+  try {
+    const identity = await Identity.query().findOne({
+      confirmationToken: token,
+    })
+
+    if (!identity)
+      throw new Error(
+        'Resend Verification Email: Token does not correspond to an identity',
+      )
+
+    const confirmationToken = crypto.randomBytes(64).toString('hex')
+    const confirmationTokenTimestamp = new Date()
+
+    await identity.$query().patch({
+      confirmationToken,
+      confirmationTokenTimestamp,
+    })
+
+    notify('identityVerification', {
+      confirmationToken,
+      email: identity.email,
+    })
+
+    return true
+  } catch (e) {
+    logger.error('Resend Verification Email: Something went wrong')
+    throw new Error(e)
+  }
+}
+
+const resendVerificationEmailFromLogin = async (_, { username, password }) => {
+  try {
+    const user = await User.query().findOne({ username })
+    if (!user)
+      throw new Error(
+        `Resend Verification Email From Login: No user with username ${username} found`,
+      )
+
+    const identity = await Identity.query().findOne({
+      isDefault: true,
+      userId: user.id,
+    })
+
+    if (!identity)
+      throw new Error(
+        `Resend Verification Email From Login: No default identity found for user with id ${user.id}`,
+      )
+
+    const confirmationToken = crypto.randomBytes(64).toString('hex')
+    const confirmationTokenTimestamp = new Date()
+
+    await identity.$query().patch({
+      confirmationToken,
+      confirmationTokenTimestamp,
+    })
+
+    notify('identityVerification', {
+      confirmationToken,
+      email: identity.email,
+    })
+
+    return true
+  } catch (e) {
+    logger.error('Resend Verification Email From Login: Something went wrong')
+    throw new Error(e)
+  }
 }
 
 const resetPassword = async (_, { token, password }, ctx) => {
@@ -180,17 +255,28 @@ const signUp = async (_, { input }, ctx) => {
           username,
         })
 
+        const confirmationToken = crypto.randomBytes(64).toString('hex')
+        const confirmationTokenTimestamp = new Date()
+
         await Identity.query(trx).insert({
+          confirmationToken,
+          confirmationTokenTimestamp,
           email,
           isConfirmed: false,
           isDefault: true,
           userId: newUser.id,
         })
+
+        notify('identityVerification', {
+          confirmationToken,
+          email,
+        })
       })
 
       return User.findById(newUser.id)
     } catch (e) {
-      logger.error('Signup: User creation failed! Rolling back...', e)
+      logger.error('Signup: User creation failed! Rolling back...')
+      throw new Error(e)
     }
   }
 }
@@ -233,9 +319,49 @@ const users = async (_, __, ctx) => {
   return withIdentity
 }
 
+const verifyEmail = async (_, { token }, ctx) => {
+  try {
+    const identity = await Identity.query().findOne({
+      confirmationToken: token,
+    })
+
+    if (!identity) throw new Error('Verify email: Invalid token')
+
+    if (identity.isConfirmed)
+      throw new Error('Verify email: Identity has already been confirmed')
+
+    if (!identity.confirmationTokenTimestamp) {
+      throw new Error(
+        'Verify email: Confirmation token does not have a corresponding timestamp',
+      )
+    }
+
+    if (
+      moment()
+        // .subtract(5, 'seconds')
+        .subtract(24, 'hours')
+        .isAfter(identity.confirmationTokenTimestamp)
+    ) {
+      throw new Error('Verify email: Token expired')
+    }
+
+    await identity.$query().patch({
+      // confirmationToken: null,
+      // confirmationTokenTimestamp: null,
+      isConfirmed: true,
+    })
+
+    return true
+  } catch (e) {
+    throw new Error(e)
+  }
+}
+
 module.exports = {
   currentUser,
   login,
+  resendVerificationEmail,
+  resendVerificationEmailFromLogin,
   resetPassword,
   sendPasswordResetEmail,
   signUp,
@@ -243,4 +369,5 @@ module.exports = {
   updatePersonalInformation,
   updateUsername,
   users,
+  verifyEmail,
 }

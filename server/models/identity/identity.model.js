@@ -1,6 +1,12 @@
 const BaseModel = require('@pubsweet/base-model')
 
-const { boolean, email, id, string } = require('../_helpers/types')
+const {
+  boolean,
+  dateNullable,
+  email,
+  id,
+  stringNullable,
+} = require('../_helpers/types')
 
 class Identity extends BaseModel {
   constructor(properties) {
@@ -21,7 +27,8 @@ class Identity extends BaseModel {
         email,
         isDefault: boolean,
         isConfirmed: boolean,
-        confirmationToken: string,
+        confirmationToken: stringNullable,
+        confirmationTokenTimestamp: dateNullable,
       },
     }
   }

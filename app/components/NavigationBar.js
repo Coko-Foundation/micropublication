@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { useContext } from 'react'
 // import PropTypes from 'prop-types'
 import { Query, withApollo } from 'react-apollo'
 import { matchPath } from 'react-router-dom'
@@ -10,7 +10,7 @@ import gql from 'graphql-tag'
 import { Action, AppBar, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import { withCurrentUser } from '../userContext'
+import CurrentUserContext from '../userContext'
 import { shouldShowAssignReviewersLink } from '../helpers/status'
 
 const GET_MANUSCRIPT_STATUS_FOR_NAVIGATION = gql`
@@ -38,6 +38,8 @@ const Item = styled.span`
 
 const StyledBar = styled(AppBar)`
   flex: initial;
+  height: calc(${th('gridUnit')} * 9);
+  min-height: unset;
 
   > div:first-child > span:first-child {
     background: ${th('colorPrimary')};
@@ -133,23 +135,25 @@ const RightComponent = ({ user, onLogoutClick, loginLink }) => (
         <Action onClick={onLogoutClick}>Logout</Action>
       </Item>
     )}
-
-    {!user && (
-      <Item>
-        <Action to={loginLink}>Login</Action>
-      </Item>
-    )}
   </Section>
 )
 
 const NavigationBar = props => {
-  const { currentUser, history, location } = props
-  const links = navLinks(location, currentUser)
+  const { history, location } = props
+  const { currentUser, setCurrentUser } = useContext(CurrentUserContext)
 
-  const onLogoutClick = () => {
-    props.client.cache.reset()
-    localStorage.removeItem('token')
-    history.push('/login')
+  let links = null
+  let onLogoutClick = () => {}
+
+  if (currentUser) {
+    links = navLinks(location, currentUser)
+
+    onLogoutClick = () => {
+      setCurrentUser(null) // clear user context
+      props.client.cache.reset() // clear apollo
+      localStorage.removeItem('token') // clear localstorage
+      history.push('/login')
+    }
   }
 
   return (
@@ -178,4 +182,4 @@ const NavigationBar = props => {
 //   }).isRequired,
 // }
 
-export default withApollo(withCurrentUser(NavigationBar))
+export default withApollo(NavigationBar)

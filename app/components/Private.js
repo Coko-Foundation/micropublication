@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
 import { Query } from 'react-apollo'
 import { Redirect, withRouter } from 'react-router-dom'
 import gql from 'graphql-tag'
 
-import { CurrentUserProvider } from '../userContext'
+import CurrentUserContext from '../userContext'
 
 const CURRENT_USER = gql`
   query CurrentUser {
@@ -28,39 +28,41 @@ const CURRENT_USER = gql`
   }
 `
 
-const Private = ({ children, location }) => (
-  <Query query={CURRENT_USER}>
-    {({ client, data, error, loading, networkStatus }) => {
-      if (loading) return null
+const Private = ({ children, location }) => {
+  const { currentUser, setCurrentUser } = useContext(CurrentUserContext)
 
-      // remove invalid token and prepare for login redirect
-      if (
-        (networkStatus === 7 &&
-          !loading &&
-          !error &&
-          data.currentUser === null) ||
-        error
-      ) {
-        client.cache.reset()
-        localStorage.removeItem('token')
-      }
+  return (
+    <Query query={CURRENT_USER}>
+      {({ client, data, error, loading, networkStatus }) => {
+        if (loading) return null
 
-      if (!localStorage.getItem('token')) {
-        const { pathname, search = '' } = location
-        const url = pathname + search
-        return <Redirect to={`/login?next=${url}`} />
-      }
+        // remove invalid token and prepare for login redirect
+        if (
+          (networkStatus === 7 &&
+            !loading &&
+            !error &&
+            data.currentUser === null) ||
+          error
+        ) {
+          client.cache.reset()
+          localStorage.removeItem('token')
+        }
 
-      const { currentUser } = data
+        if (!localStorage.getItem('token')) {
+          const { pathname, search = '' } = location
+          const url = pathname + search
+          return <Redirect to={`/login?next=${url}`} />
+        }
 
-      return (
-        <CurrentUserProvider value={{ currentUser }}>
-          {children}
-        </CurrentUserProvider>
-      )
-    }}
-  </Query>
-)
+        setCurrentUser(data.currentUser)
+
+        // wait for user context value to be updated
+        if (!currentUser) return null
+        return children
+      }}
+    </Query>
+  )
+}
 
 Private.propTypes = {
   children: PropTypes.node.isRequired,

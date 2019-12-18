@@ -5,7 +5,6 @@ import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
 import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
-import { withCurrentUser } from '../../../userContext'
 
 const DELETE_ARTICLE = gql`
   mutation DeleteArticle($id: ID!) {
@@ -14,12 +13,11 @@ const DELETE_ARTICLE = gql`
 `
 
 const DeleteArticleMutation = props => {
-  const { currentUser, render } = props
+  const { render } = props
 
   const refetch = [
     {
       query: DASHBOARD_MANUSCRIPTS,
-      variables: { reviewerId: currentUser.id },
     },
   ]
 
@@ -32,5 +30,4 @@ const DeleteArticleMutation = props => {
   )
 }
 
-// TODO -- withCurrentUser not needed
-export default withCurrentUser(DeleteArticleMutation)
+export default DeleteArticleMutation

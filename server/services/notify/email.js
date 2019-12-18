@@ -453,6 +453,27 @@ const fullSubmission = async context => {
   sendEmail(data)
 }
 
+/*
+  Sends email with email verification token to new users
+*/
+const identityVerification = async context => {
+  const { confirmationToken, email } = context
+  const link = `${baseUrl}/email-verification/${confirmationToken}`
+
+  const content = `
+    <p>Thank you for signing up!</p>
+    <p>Click on <a href="${link}">this link</a> to verify your account.</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Account Verification',
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
 /* 
   Sends email to editors that a new article has been submitted
 */
@@ -671,6 +692,7 @@ const mapper = {
   currentlyWith,
   dataTypeSelected,
   fullSubmission,
+  identityVerification,
   initialSubmission,
   requestReviewerAttention,
   reviewerInvitationResponse,

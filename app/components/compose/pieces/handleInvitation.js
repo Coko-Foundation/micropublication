@@ -4,7 +4,6 @@ import React from 'react'
 import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
-import { withCurrentUser } from '../../../userContext'
 import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
 import { CURRENT_USER } from '../../Private'
 
@@ -15,13 +14,14 @@ const HANDLE_INVITATION = gql`
 `
 
 const HandleInvitationMutation = props => {
-  const { currentUser, render } = props
+  const { render } = props
 
   const refetch = [
-    { query: CURRENT_USER },
+    {
+      query: CURRENT_USER,
+    },
     {
       query: DASHBOARD_MANUSCRIPTS,
-      variables: { reviewerId: currentUser.id, role: 'reviewer' },
     },
   ]
 
@@ -34,4 +34,4 @@ const HandleInvitationMutation = props => {
   )
 }
 
-export default withCurrentUser(HandleInvitationMutation)
+export default HandleInvitationMutation

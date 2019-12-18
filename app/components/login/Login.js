@@ -4,17 +4,21 @@ import React from 'react'
 import { Redirect } from 'react-router-dom'
 // import PropTypes from 'prop-types'
 import { Field } from 'formik'
-import { isEmpty } from 'lodash'
-import { override } from '@pubsweet/ui-toolkit'
+import { first, isEmpty, last } from 'lodash'
+import styled from 'styled-components'
+import { Mutation } from 'react-apollo'
+import gql from 'graphql-tag'
+
+import { fadeIn, override, th } from '@pubsweet/ui-toolkit'
 import {
   CenteredColumn,
   ErrorText,
   H1,
+  Icon,
   Link,
   Button,
   TextField,
 } from '@pubsweet/ui'
-import styled from 'styled-components'
 
 const Logo = styled.div`
   ${override('Login.Logo')};
@@ -25,9 +29,21 @@ const FormContainer = styled.div`
   ${override('Login.FormContainer')};
 `
 
+const UnverifiedWrapper = styled.div`
+  animation: ${fadeIn} 1s;
+  font-family: ${th('fontSizeInterface')};
+  margin-top: calc(${th('gridUnit')} * 25);
+  text-align: center;
+`
+
+const StyledIcon = styled(Icon)`
+  margin-bottom: calc(${th('gridUnit')} * 3);
+`
+
 const UsernameInput = props => (
   <TextField label="Username" placeholder="Username" {...props.field} />
 )
+
 const PasswordInput = props => (
   <TextField
     label="Password"
@@ -37,17 +53,91 @@ const PasswordInput = props => (
   />
 )
 
-const Login = ({
-  errors,
-  handleSubmit,
-  logo = null,
-  passwordReset = true,
-  redirectLink,
-  signup = true,
-}) =>
-  redirectLink ? (
-    <Redirect to={redirectLink} />
-  ) : (
+const makeErrorMessage = error => {
+  if (first(error.split(' ')) === 'AuthorizationError:')
+    return 'Invalid credentials'
+
+  return null
+}
+
+const unconfirmed = error => {
+  if (isEmpty(error)) return false
+  if (last(error.split(':')).trim() === 'Identity not confirmed') {
+    return true
+  }
+  return false
+}
+
+const ResendButton = styled.span`
+  color: ${th('colorPrimary')};
+  cursor: pointer;
+  font-weight: bold;
+`
+
+const RESEND_VERIFICATION_EMAIL = gql`
+  mutation ResendVerificationEmail($username: String!, $password: String!) {
+    resendVerificationEmailFromLogin(username: $username, password: $password)
+  }
+`
+
+const Login = props => {
+  const {
+    errors,
+    handleSubmit,
+    logo = null,
+    passwordReset = true,
+    redirectLink,
+    signup = true,
+    values,
+  } = props
+
+  if (redirectLink) return <Redirect to={redirectLink} />
+  const { password, username } = values
+
+  const isUnconfirmed = unconfirmed(errors)
+  if (isUnconfirmed)
+    return (
+      <Mutation
+        mutation={RESEND_VERIFICATION_EMAIL}
+        variables={{ password, username }}
+      >
+        {(resendVerificationEmail, { data, error, loading }) => {
+          const success = !loading && !error && data
+
+          if (!success) {
+            return (
+              <UnverifiedWrapper>
+                <StyledIcon color={th('colorError')} size={8}>
+                  alert_circle
+                </StyledIcon>
+                <br />
+                This account has not been verified yet.
+                <br />
+                Check your email for further instructions.
+                <br />
+                If you have not received an email, click{' '}
+                <ResendButton onClick={resendVerificationEmail}>
+                  here
+                </ResendButton>{' '}
+                to receive a new one.
+              </UnverifiedWrapper>
+            )
+          }
+
+          return (
+            <UnverifiedWrapper>
+              <StyledIcon color={th('colorSuccess')} size={8}>
+                check_circle
+              </StyledIcon>
+              <br />A new verification email has been sent to your email
+              address!
+            </UnverifiedWrapper>
+          )
+        }}
+      </Mutation>
+    )
+
+  return (
     <CenteredColumn small>
       {logo && (
         <Logo>
@@ -57,7 +147,8 @@ const Login = ({
       <FormContainer>
         <H1>Login</H1>
 
-        {!isEmpty(errors) && <ErrorText>{errors}</ErrorText>}
+        {!isEmpty(errors) && <ErrorText>{makeErrorMessage(errors)}</ErrorText>}
+
         <form onSubmit={handleSubmit}>
           <Field component={UsernameInput} name="username" />
           <Field component={PasswordInput} name="password" />
@@ -68,8 +159,10 @@ const Login = ({
 
         {signup && (
           <>
+            <br />
             <span>Don&apos;t have an account? </span>
             <Link to="/signup">Sign up</Link>
+            <br />
           </>
         )}
 
@@ -82,6 +175,7 @@ const Login = ({
       </FormContainer>
     </CenteredColumn>
   )
+}
 
 // Login.propTypes = {
 //   error: PropTypes.string,

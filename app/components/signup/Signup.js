@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { Field } from 'formik'
-import { override } from '@pubsweet/ui-toolkit'
+import { fadeIn, override, th } from '@pubsweet/ui-toolkit'
 import styled from 'styled-components'
 
 import {
@@ -10,6 +10,7 @@ import {
   Link,
   H1,
   ErrorText,
+  Icon,
   Button,
   TextField,
 } from '@pubsweet/ui'
@@ -31,6 +32,17 @@ const Logo = styled.div`
   ${override('Login.Logo')};
 `
 Logo.displayName = 'Logo'
+
+const SuccessWrapper = styled.div`
+  animation: ${fadeIn} 1s;
+  font-family: ${th('fontSizeInterface')};
+  margin-top: calc(${th('gridUnit')} * 25);
+  text-align: center;
+`
+
+const StyledIcon = styled(Icon)`
+  margin-bottom: calc(${th('gridUnit')} * 3);
+`
 
 const UsernameInput = props => (
   <TextField label="Username" {...props.field} placeholder="Username" />
@@ -57,36 +69,60 @@ const PasswordInput = props => (
   />
 )
 
-const Signup = ({ values, handleSubmit, status, logo = null }) => (
-  <CenteredColumn small>
-    {logo && (
-      <Logo>
-        <img alt="pubsweet-logo" src={`${logo}`} />
-      </Logo>
-    )}
-    <FormContainer>
-      <H1>Sign up</H1>
+const Signup = ({ values, handleSubmit, status, logo = null }) => {
+  const success = status && status.success
 
-      {status && status.success && <SuccessText>{status.success}</SuccessText>}
-      {status && status.error && <ErrorText>{status.error}</ErrorText>}
+  if (success)
+    return (
+      <SuccessWrapper>
+        <StyledIcon color={th('colorSuccess')} size={8}>
+          check_circle
+        </StyledIcon>
+        <br />
+        You have successfully signed up!
+        <br />
+        Your account still needs to be verified.
+        <br />
+        Please check your email for further instructions.
+      </SuccessWrapper>
+    )
 
-      <form onSubmit={handleSubmit}>
-        <Field component={UsernameInput} name="username" />
-        <Field component={GivenNamesInput} name="givenNames" />
-        <Field component={SurnameInput} name="surname" />
-        <Field component={EmailInput} name="email" />
-        <Field component={PasswordInput} name="password" />
-        <Button primary type="submit">
-          Sign up
-        </Button>
-      </form>
+  return (
+    <CenteredColumn small>
+      {logo && (
+        <Logo>
+          <img alt="pubsweet-logo" src={`${logo}`} />
+        </Logo>
+      )}
 
-      <div>
-        <span>Already have an account? </span>
-        <Link to="/login">Login</Link>
-      </div>
-    </FormContainer>
-  </CenteredColumn>
-)
+      {!success && (
+        <FormContainer>
+          <H1>Sign up</H1>
+
+          {status && status.success && (
+            <SuccessText>{status.success}</SuccessText>
+          )}
+          {status && status.error && <ErrorText>{status.error}</ErrorText>}
+
+          <form onSubmit={handleSubmit}>
+            <Field component={UsernameInput} name="username" />
+            <Field component={GivenNamesInput} name="givenNames" />
+            <Field component={SurnameInput} name="surname" />
+            <Field component={EmailInput} name="email" />
+            <Field component={PasswordInput} name="password" />
+            <Button primary type="submit">
+              Sign up
+            </Button>
+          </form>
+
+          <div>
+            <span>Already have an account? </span>
+            <Link to="/login">Login</Link>
+          </div>
+        </FormContainer>
+      )}
+    </CenteredColumn>
+  )
+}
 
 export default Signup

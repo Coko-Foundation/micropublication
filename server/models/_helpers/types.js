@@ -16,14 +16,19 @@ const booleanDefaultTrue = {
   default: true,
 }
 
-const id = {
-  type: 'string',
-  format: 'uuid',
+const dateNullable = {
+  type: ['string', 'object', 'null'],
+  format: 'date-time',
 }
 
 const email = {
   type: 'string',
   format: 'email',
+}
+
+const id = {
+  type: 'string',
+  format: 'uuid',
 }
 
 const object = {
@@ -83,6 +88,7 @@ module.exports = {
   booleanNullable,
   booleanDefaultFalse,
   booleanDefaultTrue,
+  dateNullable,
   email,
   id,
   object,

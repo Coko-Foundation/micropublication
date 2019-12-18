@@ -2,9 +2,12 @@
 
 import React from 'react'
 
-const { Provider, Consumer } = React.createContext({
+const CurrentUserContext = React.createContext({
   currentUser: null,
+  setCurrentUser: () => {},
 })
+
+const { Provider, Consumer } = CurrentUserContext
 
 const withCurrentUser = Component => {
   const C = props => (
@@ -21,3 +24,5 @@ export {
   Provider as CurrentUserProvider,
   withCurrentUser,
 }
+
+export default CurrentUserContext

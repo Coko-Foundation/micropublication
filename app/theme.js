@@ -23,12 +23,6 @@ const Tab = css`
   transition: all 0.1s ease-in;
   user-select: none;
 
-  &:hover {
-    background: rgba(11, 101, 203, 0.3);
-    border-color: rgba(11, 101, 203, 0.3);
-    color: ${th('colorTextReverse')};
-  }
-
   /* stylelint-disable-next-line order/properties-alphabetical-order, order/order */
   ${props => props.active && activeTab};
 `

@@ -12,6 +12,7 @@ const mapper = {
   currentlyWith: ['email'],
   dataTypeSelected: ['email'],
   fullSubmission: ['email'],
+  identityVerification: ['email'],
   initialSubmission: ['email'],
   requestReviewerAttention: ['email'], // TO DO -- DEPRECATE
   reviewerInvitationResponse: ['email'],
