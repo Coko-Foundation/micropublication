@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.17.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.16.0...v0.17.0) (2019-12-18)
+
+
+### Bug Fixes
+
+* change http to https for wbapi ([9d561be](https://gitlab.coko.foundation/micropubs/wormbase/commit/9d561be))
+* **assign reviewers:** take care of surname typos ([0d7435e](https://gitlab.coko.foundation/micropubs/wormbase/commit/0d7435e))
+* **client:** make buttons a little smaller ([7e9e5e0](https://gitlab.coko.foundation/micropubs/wormbase/commit/7e9e5e0))
+* **editor panel:** so button with no value should not say change ([9888f3d](https://gitlab.coko.foundation/micropubs/wormbase/commit/9888f3d))
+* **models:** force emails to be lowercase in db ([8055748](https://gitlab.coko.foundation/micropubs/wormbase/commit/8055748))
+* **submission form:** improve placeholder text for funding and email ([c6a49c8](https://gitlab.coko.foundation/micropubs/wormbase/commit/c6a49c8))
+
+
+### Features
+
+* sign up email verification ([c9bfe33](https://gitlab.coko.foundation/micropubs/wormbase/commit/c9bfe33))
+* **client:** new spinner ([e7b87de](https://gitlab.coko.foundation/micropubs/wormbase/commit/e7b87de))
+* **dashboard:** add dedicated science officer section ([49d949d](https://gitlab.coko.foundation/micropubs/wormbase/commit/49d949d))
+* **editor panel:** add reviewer recommendation in full text ([a32addd](https://gitlab.coko.foundation/micropubs/wormbase/commit/a32addd))
+* **editor panel:** add time to version tabs ([819a139](https://gitlab.coko.foundation/micropubs/wormbase/commit/819a139))
+* **editor panel:** improve reviewer count labels ([2f40807](https://gitlab.coko.foundation/micropubs/wormbase/commit/2f40807))
+* **editor panel:** keep version tabs in sync ([bab312c](https://gitlab.coko.foundation/micropubs/wormbase/commit/bab312c))
+* **editor panel:** reinstate request reviewer attention buttons ([5fb4f5c](https://gitlab.coko.foundation/micropubs/wormbase/commit/5fb4f5c))
+
+
+
 # [0.16.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.15.0...v0.16.0) (2019-11-20)
 
 
