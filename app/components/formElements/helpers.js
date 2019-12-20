@@ -19,7 +19,7 @@ import _, {
 const defaultFormValues = {
   acknowledgements: '',
   author: {
-    affiliations: '',
+    affiliations: [''],
     credit: [''],
     email: '',
     name: '',
@@ -27,7 +27,7 @@ const defaultFormValues = {
   },
   coAuthors: [
     {
-      affiliations: '',
+      affiliations: [''],
       credit: [''],
       id: uuid(),
       name: '',
@@ -397,6 +397,9 @@ const dataToFormValues = data => {
       //   delete modAuthor.wormBaseId
       // }
       modAuthor.id = uuid()
+      if (isEmpty(modAuthor.affiliations)) {
+        modAuthor.affiliations = ['']
+      }
       return omit(modAuthor, '__typename')
     })
 
@@ -441,6 +444,9 @@ const formValuesToData = values => {
         delete modAuthor.__typename
         if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
         if (!modAuthor.email) modAuthor.email = null
+        modAuthor.affiliations = modAuthor.affiliations.filter(
+          aff => aff !== '',
+        )
         return modAuthor
       })
       .filter(item => {

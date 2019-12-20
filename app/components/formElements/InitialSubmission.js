@@ -51,6 +51,7 @@ const InitialSubmission = props => {
         name="author"
         placeholder="Please type in your name"
         required
+        value={get(values, 'author')}
         {...props}
       />
 

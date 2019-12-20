@@ -4,7 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { get, has, omit } from 'lodash'
 
-import { Icon as UIIcon } from '@pubsweet/ui'
+import { Icon as UIIcon, Button } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { getWBPerson } from '../../fetch/WBApi'
@@ -24,6 +24,11 @@ const Wrapper = styled.div`
 const StyledAutoComplete = styled(AutoComplete)`
   margin-bottom: 0;
   margin-right: calc(${th('gridUnit')} * 3);
+`
+
+const StyledTextField = styled(TextField)`
+  margin-bottom: calc(${th('gridUnit')});
+  margin-right: calc(${th('gridUnit')} * 1);
 `
 
 const Label = styled.label`
@@ -47,7 +52,13 @@ const Icon = styled(UIIcon)`
 
 const AffiliationsWrapper = styled.div`
   display: flex;
+  flex-direction: column;
   justify-content: left;
+`
+
+const AffiliationLine = styled.div`
+  display: flex;
+  flex-direction: row;
 `
 
 const QuestionMark = () => (
@@ -60,6 +71,10 @@ const QuestionMark = () => (
     <Icon>help_circle</Icon>
   </a>
 )
+
+const IconButton = styled(Button)`
+  min-width: calc(${th('gridUnit')} * 6);
+`
 
 const AuthorInput = props => {
   const {
@@ -80,6 +95,8 @@ const AuthorInput = props => {
   const creditName = `${name}.credit`
   const affiliationsName = `${name}.affiliations`
 
+  const affiliations = get(values, affiliationsName)
+
   const err =
     get(errors, authorName) ||
     get(errors, creditName) ||
@@ -88,6 +105,20 @@ const AuthorInput = props => {
   const touchedThis = get(touched, name)
 
   const autoCompleteProps = omit(props, ['label', 'name', 'value'])
+
+  const handleAddAffiliations = () => {
+    const { value } = props
+    value.affiliations.push('')
+    setFieldValue(name, value)
+  }
+
+  const handleRemoveAffiliation = i => {
+    const affiliationsRemoved = get(values, affiliationsName).filter(
+      (_, index) => index !== i,
+    )
+    setFieldValue(affiliationsName, affiliationsRemoved)
+    handleChange(affiliationsName)
+  }
 
   return (
     <div data-test-id={`authorinput-${name}`}>
@@ -128,16 +159,32 @@ const AuthorInput = props => {
       </Wrapper>
 
       <AffiliationsWrapper>
-        <TextField
-          data-test-id={`authorinput-${affiliationsName}`}
-          inline
-          label="Affiliations"
-          name={affiliationsName}
-          value={get(values, affiliationsName)}
-          {...autoCompleteProps}
-          error={has(errors, affiliationsName)}
-          placeholder="The author's affiliations" // override placeholder
-        />
+        <Label>Affiliations</Label>
+        {affiliations &&
+          affiliations.length > 0 &&
+          affiliations.map((item, i) => (
+            <AffiliationLine>
+              <StyledTextField
+                name={`${affiliationsName}[${i}]`}
+                value={item}
+                {...autoCompleteProps}
+                error={has(errors, affiliationsName)}
+                placeholder="Enter affiliation" // override placeholder
+              />
+              {affiliations.length > 1 && !readOnly && (
+                <IconButton
+                  onClick={() => handleRemoveAffiliation(i)}
+                  title="Remove affiliation"
+                  value={i}
+                >
+                  <Icon>minus_circle</Icon>
+                </IconButton>
+              )}
+              {i === affiliations.length - 1 && !readOnly && (
+                <Button onClick={handleAddAffiliations}>Add Affiliation</Button>
+              )}
+            </AffiliationLine>
+          ))}
       </AffiliationsWrapper>
     </div>
   )

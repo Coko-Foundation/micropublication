@@ -12,7 +12,7 @@ const stripHTML = html => {
   return tmp.textContent || tmp.innerText || ''
 }
 
-const isCreditEmpty = arr => {
+const isArrayEmpty = arr => {
   if (!arr) return true
   if (arr.length === 0) return true
   if (arr.length === 1 && arr[0] === '') return true
@@ -38,7 +38,11 @@ const validateWBExists = function(val) {
 const initial = {
   acknowledgements: yup.string(),
   author: yup.object().shape({
-    affiliations: yup.string().required('Must provide author affiliations'),
+    affiliations: yup
+      .array()
+      .compact()
+      .of(yup.string())
+      .required('Must provide at least one author affiliation'),
     credit: yup
       .array()
       .of(yup.string().required('Must choose credit to assign to the author'))
@@ -58,17 +62,21 @@ const initial = {
   }),
   coAuthors: yup.array(
     yup.object().shape({
-      affiliations: yup.string().test(
-        'co-auhtor affiliations pass if all fields are empty',
-        'Affiliations are required for all authors',
-        // eslint-disable-next-line func-names, prefer-arrow-callback
-        function(val) {
-          const { credit, name } = this.parent
-          if (isCreditEmpty(credit) && isStringFieldEmpty(name)) return true
-          if (isStringFieldEmpty(val)) return false
-          return true
-        },
-      ),
+      affiliations: yup
+        .array()
+        .compact()
+        .of(yup.string())
+        .test(
+          'co-author affiliations pass if all fields are empty',
+          'Affiliations are required for all authors',
+          // eslint-disable-next-line func-names, prefer-arrow-callback
+          function(val) {
+            const { credit, name } = this.parent
+            if (isArrayEmpty(credit) && isStringFieldEmpty(name)) return true
+            if (isArrayEmpty(val)) return false
+            return true
+          },
+        ),
       credit: yup
         .array()
         .of(yup.string())
@@ -79,11 +87,11 @@ const initial = {
           function(val) {
             const { affiliations, name } = this.parent
 
-            if (isStringFieldEmpty(affiliations) && isStringFieldEmpty(name)) {
+            if (isArrayEmpty(affiliations) && isStringFieldEmpty(name)) {
               return true
             }
 
-            if (isCreditEmpty(val)) return false
+            if (isArrayEmpty(val)) return false
 
             return true
           },
@@ -97,7 +105,7 @@ const initial = {
           if (val && val.length > 0) return true
 
           const { affiliations, credit } = this.parent
-          if (isStringFieldEmpty(affiliations) && isCreditEmpty(credit)) {
+          if (isArrayEmpty(affiliations) && isArrayEmpty(credit)) {
             return true
           }
 

@@ -8,7 +8,7 @@ import {
   isUndefined,
   keys,
   pickBy,
-  pull,
+  // pull,
   sortBy,
   uniq,
   uniqueId,
@@ -32,6 +32,7 @@ const stripHTML = html => {
 
 const isHTMLNotEmpty = html => stripHTML(html).length > 0
 
+/*
 const mapAuthorsToValues = (authors, field) => {
   if (!authors) return null
   const affiliations = field === 'affiliations'
@@ -53,6 +54,25 @@ const mapAuthorsToValues = (authors, field) => {
   })
 
   return displayValues
+}
+*/
+
+const mapAffiliations = authors => {
+  if (!authors) return null
+  const affiliations = authors.map(author => author.affiliations)
+  return uniq(affiliations.flat())
+}
+
+const mapAuthorsAndAffiliations = authors => {
+  if (!authors) return null
+  const affiliations = authors.map(author => author.affiliations)
+  const affUniq = uniq(affiliations.flat())
+  return authors.map(author => ({
+    affiliations: author.affiliations.map(
+      affiliation => affUniq.indexOf(affiliation) + 1,
+    ),
+    name: author.name,
+  }))
 }
 
 const makeMetadataDisplayValues = geneExpression => {
@@ -290,8 +310,8 @@ const Preview = props => {
     } = geneExpression)
 
   const sortedAuthors = sortBy(authors, 'submittingAuthor')
-  const authorNames = mapAuthorsToValues(sortedAuthors, 'name')
-  const affiliations = mapAuthorsToValues(sortedAuthors, 'affiliations')
+  const authorNames = mapAuthorsAndAffiliations(sortedAuthors) // mapAuthorsToValues(sortedAuthors, 'name')
+  const affiliations = mapAffiliations(sortedAuthors) // mapAuthorsToValues(sortedAuthors, 'affiliations')
   const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
 
@@ -304,10 +324,20 @@ const Preview = props => {
     <React.Fragment>
       <Section>
         <Title key={uniqueId()} readonly value={title} />
-        <div>{authorNames}</div>
+        <div>
+          {authorNames.map((author, i, arr) => (
+            <span>
+              {author.name}
+              <sup>{author.affiliations.join(',')}</sup>
+              {i < arr.length - 1 && ', '}
+            </span>
+          ))}
+        </div>
         <Affiliations>
-          {affiliations.map(item => (
-            <div>{item}</div>
+          {affiliations.map((item, index) => (
+            <div>
+              <sup>{index + 1}</sup> {item}
+            </div>
           ))}
         </Affiliations>
       </Section>

@@ -91,7 +91,7 @@ const TextFieldGroup = props => {
     }
     if (authors) {
       newItem.credit = ['']
-      newItem.affiliations = ''
+      newItem.affiliations = ['']
     }
 
     const newValues = data.push(newItem)
@@ -125,7 +125,7 @@ const TextFieldGroup = props => {
     data = [{ name: '' }]
     if (authors) {
       data[0].credit = ['']
-      data[0].affiliations = ''
+      data[0].affiliations = ['']
     }
 
     setFieldValue(name, data)

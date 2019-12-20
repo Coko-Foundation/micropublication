@@ -59,7 +59,7 @@ input SubmissionFormInput {
 }
 
 type Author {
-  affiliations: String
+  affiliations: [String]
   credit: [String]
   email: String
   id: ID
@@ -69,7 +69,7 @@ type Author {
 }
 
 input AuthorInput {
-  affiliations: String
+  affiliations: [String]
   credit: [String]
   email: String
   id: ID
