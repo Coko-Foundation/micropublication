@@ -4,6 +4,7 @@ import styled, { css } from 'styled-components'
 import {
   clone,
   filter,
+  flatten,
   forIn,
   isUndefined,
   keys,
@@ -60,13 +61,15 @@ const mapAuthorsToValues = (authors, field) => {
 const mapAffiliations = authors => {
   if (!authors) return null
   const affiliations = authors.map(author => author.affiliations)
-  return uniq(affiliations.flat())
+  const flattened = flatten(affiliations)
+  return uniq(flattened)
 }
 
 const mapAuthorsAndAffiliations = authors => {
   if (!authors) return null
   const affiliations = authors.map(author => author.affiliations)
-  const affUniq = uniq(affiliations.flat())
+  const flattened = flatten(affiliations)
+  const affUniq = uniq(flattened)
   return authors.map(author => ({
     affiliations: author.affiliations.map(
       affiliation => affUniq.indexOf(affiliation) + 1,
