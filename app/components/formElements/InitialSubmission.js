@@ -82,38 +82,6 @@ const InitialSubmission = props => {
         {...props}
       />
 
-      <AutoComplete
-        data-test-id="laboratory"
-        error={get(errors, 'laboratory.name')}
-        fetchData={getWBLaboratory}
-        label="Laboratory"
-        name="laboratory.name"
-        onChange={e =>
-          onAutocompleteChange(
-            e,
-            'laboratory.name',
-            setFieldValue,
-            handleChange,
-          )
-        }
-        onSuggestionSelected={onSuggestionSelected}
-        placeholder="Enter your PI’s registered WormBase Laboratory"
-        required
-        value={get(values, 'laboratory.name')}
-        {...props}
-      />
-
-      <TextField
-        data-test-id="funding"
-        error={get(errors, 'funding')}
-        label="Funding"
-        name="funding"
-        placeholder="Please state the sources of your funding"
-        required
-        value={get(values, 'funding')}
-        {...props}
-      />
-
       <TextEditor
         bold
         data-test-id="title"
@@ -223,6 +191,37 @@ const InitialSubmission = props => {
         label="Acknowledgements"
         name="acknowledgements"
         value={get(values, 'acknowledgements')}
+        {...props}
+      />
+
+      <AutoComplete
+        data-test-id="laboratory"
+        error={get(errors, 'laboratory.name')}
+        fetchData={getWBLaboratory}
+        label="Laboratory"
+        name="laboratory.name"
+        onChange={e =>
+          onAutocompleteChange(
+            e,
+            'laboratory.name',
+            setFieldValue,
+            handleChange,
+          )
+        }
+        onSuggestionSelected={onSuggestionSelected}
+        placeholder="Enter your PI’s registered WormBase Laboratory"
+        value={get(values, 'laboratory.name')}
+        {...props}
+      />
+
+      <TextField
+        data-test-id="funding"
+        error={get(errors, 'funding')}
+        label="Funding"
+        name="funding"
+        placeholder="Please state the sources of your funding"
+        required
+        value={get(values, 'funding')}
         {...props}
       />
 
