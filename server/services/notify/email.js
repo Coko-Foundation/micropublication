@@ -176,7 +176,7 @@ const sendEmail = data => {
   const emailData = {
     from: config.get('mailer.from'),
     html: `<p>${content}</p>`,
-    subject: `microPublication | ${subject}`,
+    subject: `${subject}`,
     text: content,
     to,
   }
@@ -582,21 +582,74 @@ const reviewerInvited = async context => {
     userId: reviewerId,
   })
   const sendTo = identity.email
+  const name = await reviewer.displayName
 
   const secondPart = reviewer.agreedTc
     ? dashboardLink
-    : `<p>
-        Please <a href="${baseUrl}/signup">sign up</a> 
-        <strong>with this email</strong> to continue.
-      </p>`
+    : `
+    <p>
+      <em>microPublication Biology</em> publishes single experimental findings, with the goal of rapid dissemination of 
+      experimentally sound results to the community, through a citable article and seamless incorporation into 
+      research databases. You can learn more about the microPublication project at <a href="https://www.micropublication.org">micropublication.org</a>.  
+    </p>
+
+    <p>
+      As <em>microPublication Biology</em> publishes single experimental findings, review of the manuscript will only 
+      require a few minutes of your time. The review criteria is simple:
+      <ul>
+        <li>
+          Are results technically sound and adhere to reporting guidelines and community standards?
+        </li>
+        <li>
+          Do those results, and related information (e.g. statistical analysis) support the conclusions drawn?
+        </li>
+        <li>
+          Are the experiments sufficiently explained/referenced so that the findings can be reproduced by other researchers?
+        </li>
+        <li>
+          Is the microPublication presented in a logical progression, in standard English and with appropriate nomenclature?
+        </li>
+      </ul>
+      You can find more information in the Guidelines for reviewers <a href="https://www.micropublication.org/about/for-reviewers/">here</a>.
+    </p>
+ 
+    <p>
+      To review the article, click on this link to <a href="${baseUrl}/signup">sign up</a> <strong>with the email address ${identity.email}</strong> to create an account.
+    </p>
+    `
 
   const content = `
     <p>
-      You have been invited to review article "${formatManuscriptTitle(
-        version.title,
-      )}"!
+      Dear ${name},
     </p>
+    
+    <p>
+      We invite you to review the article "${formatManuscriptTitle(
+        version.title,
+      )}" for <em>microPublication Biology</em>.<br />
+      You have been chosen as a reviewer with expertise in the relevant research area either by the Editorial group or 
+      recommended by a colleague.
+    </p>
+
     ${secondPart}
+
+    <p>
+      We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
+      timely fashion.
+    </p>
+
+    <p>
+      Should you have any questions, please do not hesitate to contact us at 
+      <a href="mailto:contact@micropublication.org">contact@micropublication.org</a>.
+    </p>
+    
+    <p>
+      Thank you in advance for your time, and we look forward to hearing from you.
+    </p>
+
+    <p>
+      microPublication Editorial Team
+    </p>
   `
 
   const data = {

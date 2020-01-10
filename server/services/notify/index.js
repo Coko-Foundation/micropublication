@@ -10,7 +10,7 @@ const mapper = {
   articleRevision: ['email'],
   chat: ['email'],
   currentlyWith: ['email'],
-  dataTypeSelected: ['email'],
+  dataTypeSelected: [], // Disable notifications for now
   fullSubmission: ['email'],
   identityVerification: ['email'],
   initialSubmission: ['email'],
