@@ -19,7 +19,8 @@ const {
 } = require('./manuscriptVersion/manuscriptVersion.resolver')
 const {
   manuscriptVersionReviews,
-  requestReviewerAttention,
+  reinviteReviewer,
+  // requestReviewerAttention,
   submitReview,
   reviewer,
   reviews,
@@ -72,7 +73,8 @@ const resolvers = {
     inviteReviewer,
     login,
     manuscriptMetadataUpdate,
-    requestReviewerAttention,
+    reinviteReviewer,
+    // requestReviewerAttention,
     resendVerificationEmail,
     resendVerificationEmailFromLogin,
     resetPassword,

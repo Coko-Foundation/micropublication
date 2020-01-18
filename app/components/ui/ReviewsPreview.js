@@ -4,7 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { State } from 'react-powerplug'
 
-import { Button, List } from '@pubsweet/ui'
+import { List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import {
@@ -79,25 +79,25 @@ const Review = props => {
   const {
     // articleVersionId,
     content,
-    onNotificationSent,
+    // onNotificationSent,
     openAcknowledgement,
-    requestReviewerAttention,
+    // requestReviewerAttention,
     recommendation,
     reviewer,
     status,
   } = props
 
-  const pingReviewer = () => {
-    const data = { reviewerId: reviewer.id }
+  // const pingReviewer = () => {
+  //   const data = { reviewerId: reviewer.id }
 
-    requestReviewerAttention(data)
-      .then(() => {
-        onNotificationSent('success')
-      })
-      .catch(e => {
-        onNotificationSent('error')
-      })
-  }
+  //   requestReviewerAttention(data)
+  //     .then(() => {
+  //       onNotificationSent('success')
+  //     })
+  //     .catch(e => {
+  //       onNotificationSent('error')
+  //     })
+  // }
 
   return (
     <ReviewWrapper>
@@ -122,26 +122,24 @@ const Review = props => {
         </>
       )}
 
-      <Button onClick={pingReviewer} primary>
-        {/* Request {reviewer.displayName}
-        &#39;s attention */}
+      {/* <Button onClick={pingReviewer} primary>
         Request reviewer&#39;s attention
-      </Button>
+      </Button> */}
     </ReviewWrapper>
   )
 }
 
 const Reviews = props => {
-  const { manuscriptId, requestReviewerAttention, reviews } = props
-  const requestAttention = data =>
-    requestReviewerAttention({
-      variables: {
-        input: {
-          ...data,
-          manuscriptId,
-        },
-      },
-    })
+  const { /* manuscriptId, requestReviewerAttention, */ reviews } = props
+  // const requestAttention = data =>
+  //   requestReviewerAttention({
+  //     variables: {
+  //       input: {
+  //         ...data,
+  //         manuscriptId,
+  //       },
+  //     },
+  //   })
 
   const getRibbonMessage = status => {
     if (status === 'success') return 'Notification successfully sent'
@@ -151,38 +149,38 @@ const Reviews = props => {
 
   return (
     <State initial={{ notify: null }}>
-      {({ state, setState }) => {
-        const onNotificationSent = successStatus => {
-          setState({ notify: successStatus })
-          setTimeout(() => setState({ notify: null }), 4000)
-        }
+      {({ state, setState }) => (
+        // const onNotificationSent = successStatus => {
+        //   setState({ notify: successStatus })
+        //   setTimeout(() => setState({ notify: null }), 4000)
+        // }
 
-        return (
-          <div>
-            <PanelSectionHeader>Reviewer feedback</PanelSectionHeader>
+        <div>
+          <PanelSectionHeader>Reviewer feedback</PanelSectionHeader>
 
-            {(!reviews || reviews.length === 0) && (
-              <Message>No invited reviewers yet for this article</Message>
-            )}
+          {(!reviews || reviews.length === 0) && (
+            <Message>
+              No reviewers have accepted their invitation for this article yet
+            </Message>
+          )}
 
-            {state.notify && (
-              <Ribbon
-                message={getRibbonMessage(state.notify)}
-                status={state.notify}
-              />
-            )}
+          {state.notify && (
+            <Ribbon
+              message={getRibbonMessage(state.notify)}
+              status={state.notify}
+            />
+          )}
 
-            {reviews && reviews.length > 0 && (
-              <List
-                component={Review}
-                items={reviews}
-                onNotificationSent={onNotificationSent}
-                requestReviewerAttention={requestAttention}
-              />
-            )}
-          </div>
-        )
-      }}
+          {reviews && reviews.length > 0 && (
+            <List
+              component={Review}
+              items={reviews}
+              // onNotificationSent={onNotificationSent}
+              // requestReviewerAttention={requestAttention}
+            />
+          )}
+        </div>
+      )}
     </State>
   )
 }

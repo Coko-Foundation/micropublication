@@ -1,0 +1,22 @@
+{
+  "react-mp": {
+    "prefix": "react-mp",
+    "body": [
+      "// import React from 'react'",
+      "// import PropTypes from 'prop-types'",
+      "// import styled from 'styled-components'",
+      "",
+      "// import {} from '@pubsweet/ui'",
+      "// import { th } from '@pubsweet/ui-toolkit'",
+      "",
+      "const Comp = props => {}",
+      "",
+      "Comp.propTypes = {}",
+      "",
+      "Comp.defaultProps = {}",
+      "",
+      "export default Comp",
+      ""
+    ]
+  }
+}

@@ -243,7 +243,7 @@ const manuscripts = async (_, { role }, ctx) => {
       .leftJoin('team_members as members', 'members.team_id', 'teams.id')
       .leftJoin('users', 'users.id', 'members.user_id')
       .where({ role, userId })
-      .debug()
+    // .debug()
 
     return sortResult(res)
   }

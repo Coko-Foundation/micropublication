@@ -4,13 +4,13 @@ import { Accordion as UIAccordion } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 const Accordion = styled(UIAccordion)`
-  border-bottom: ${th('borderWidth')} ${th('borderStyle')} ${th('colorPrimary')};
+  box-shadow: 0 1px ${th('colorPrimary')};
   height: calc(${th('gridUnit')} * 3);
   margin: ${th('gridUnit')} 0;
+  transition: box-shadow 0.1s ease-in;
 
   &:hover {
-    border-bottom: calc(${th('borderWidth')} * 2) ${th('borderStyle')}
-      ${th('colorPrimary')};
+    box-shadow: 0 2px ${th('colorPrimary')};
   }
 
   > span {

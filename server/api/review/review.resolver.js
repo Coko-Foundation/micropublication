@@ -1,8 +1,15 @@
 const clone = require('lodash/clone')
 
-const { Review, User } = require('@pubsweet/models')
+const {
+  ManuscriptVersion,
+  Review,
+  Team,
+  TeamMember,
+  User,
+} = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 
+const { REVIEWER_STATUSES } = require('../constants')
 const { notify } = require('../../services')
 
 const reviewSubmittedStatus = {
@@ -10,17 +17,46 @@ const reviewSubmittedStatus = {
   submitted: true,
 }
 
-const requestReviewerAttention = async (_, { input }, ctx) => {
-  const { manuscriptId, reviewerId } = input
+const reinviteReviewer = async (_, { input }, ctx) => {
+  const { manuscriptVersionId, reviewerId } = input
 
-  notify('requestReviewerAttention', {
-    manuscriptId,
-    reviewerId,
-    userId: ctx.user,
-  })
+  try {
+    const manuscriptVersion = await ManuscriptVersion.query().findById(
+      manuscriptVersionId,
+    )
+    const { manuscriptId } = manuscriptVersion
 
-  return true
+    const team = await Team.query().findOne({
+      objectId: manuscriptVersionId,
+      role: 'reviewer',
+    })
+
+    await TeamMember.query().insert({
+      status: REVIEWER_STATUSES.invited,
+      teamId: team.id,
+      userId: reviewerId,
+    })
+
+    notify('reinviteReviewer', {
+      manuscriptId,
+      reviewerId,
+    })
+  } catch (e) {
+    throw new Error(e)
+  }
 }
+
+// const requestReviewerAttention = async (_, { input }, ctx) => {
+//   const { manuscriptId, reviewerId } = input
+
+//   notify('requestReviewerAttention', {
+//     manuscriptId,
+//     reviewerId,
+//     userId: ctx.user,
+//   })
+
+//   return true
+// }
 
 const submitReview = async (_, { reviewId, input }, ctx) => {
   const userId = ctx.user
@@ -95,7 +131,8 @@ const manuscriptVersionReviews = async (
 
 module.exports = {
   manuscriptVersionReviews,
-  requestReviewerAttention,
+  reinviteReviewer,
+  // requestReviewerAttention,
   reviewer,
   reviews,
   submitReview,

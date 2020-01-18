@@ -506,7 +506,7 @@ const initialSubmission = async context => {
   draw the reviewer's attention to a specific manuscript (most likely because
   of a new version).
 */
-const requestReviewerAttention = async context => {
+const reinviteReviewer = async context => {
   const { manuscriptId, reviewerId } = context
   // const manuscript = await getManuscriptById(manuscriptId)
   const version = await getLastSubmittedVersion(manuscriptId)
@@ -694,7 +694,7 @@ const mapper = {
   fullSubmission,
   identityVerification,
   initialSubmission,
-  requestReviewerAttention,
+  reinviteReviewer,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,

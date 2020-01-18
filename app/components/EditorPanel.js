@@ -51,7 +51,8 @@ const Tab = props => {
     isEditor,
     isLastSubmittedVersion,
     isScienceOfficer,
-    requestReviewerAttention,
+    reinviteReviewer,
+    // requestReviewerAttention,
     scienceOfficer,
     showReviewerAssignmentLink,
     sendChat,
@@ -67,6 +68,7 @@ const Tab = props => {
     editorSuggestedReviewers,
     isApprovedByScienceOfficer,
     latest,
+    previousReviewers,
     reviewerCounts,
     reviews,
   } = version
@@ -118,7 +120,9 @@ const Tab = props => {
 
       <ReviewerInfo
         articleId={articleId}
-        requestReviewerAttention={requestReviewerAttention}
+        previousReviewers={previousReviewers}
+        reinviteReviewer={reinviteReviewer}
+        // requestReviewerAttention={requestReviewerAttention}
         reviewerCounts={reviewerCounts}
         reviews={reviews}
         showReviewerAssignmentLink={
@@ -151,7 +155,8 @@ const EditorPanel = props => {
     currentUser,
     editor,
     loading,
-    requestReviewerAttention,
+    reinviteReviewer,
+    // requestReviewerAttention,
     scienceOfficer,
     sendChat,
     setSOApproval,
@@ -181,7 +186,8 @@ const EditorPanel = props => {
         isEditor={isEditor}
         isLastSubmittedVersion={version.id === lastSubmittedVersion.id}
         isScienceOfficer={isScienceOfficer}
-        requestReviewerAttention={requestReviewerAttention}
+        reinviteReviewer={reinviteReviewer}
+        // requestReviewerAttention={requestReviewerAttention}
         scienceOfficer={scienceOfficer}
         sendChat={sendChat}
         setSOApproval={setSOApproval}

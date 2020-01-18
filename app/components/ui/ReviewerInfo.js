@@ -7,7 +7,13 @@ import { Action } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { Accordion, ReviewersNumbers, ReviewsPreview } from './index'
+import PreviousReviewers from './PreviousReviewers'
+import RibbonFeedback from './RibbonFeedback'
 import { withCurrentUser } from '../../userContext'
+
+const AssignReviewerLinkWrapper = styled.div`
+  margin-top: ${th('gridUnit')};
+`
 
 const StyledAction = styled(Action)`
   line-height: unset;
@@ -16,11 +22,7 @@ const StyledAction = styled(Action)`
 const ContentWrapper = styled.div`
   margin-left: calc(${th('gridUnit')} * 3);
 
-  > div:first-child {
-    margin-top: calc(${th('gridUnit')} * 2);
-  }
-
-  > div:not(:last-child) {
+  > div:not(:first-child):not(:last-child) {
     margin-bottom: calc(${th('gridUnit')} * 2);
   }
 `
@@ -29,31 +31,59 @@ const ReviewerInfo = props => {
   const {
     articleId,
     currentUser,
-    requestReviewerAttention,
+    previousReviewers,
+    reinviteReviewer,
+    // requestReviewerAttention,
     reviewerCounts,
     reviews,
     showReviewerAssignmentLink,
   } = props
 
   const isEditor = currentUser.auth.isGlobalEditor
+  const showPreviousReviewers =
+    previousReviewers && previousReviewers.length > 0
 
   return (
-    <Accordion data-id="yaw" label="Reviews">
+    <Accordion label="Reviews">
       <ContentWrapper>
-        {isEditor && showReviewerAssignmentLink && (
-          <div>
-            <StyledAction to={`/assign-reviewers/${articleId}`}>
-              Go to Reviewer Assignment Page
-            </StyledAction>
-          </div>
-        )}
+        <RibbonFeedback
+          keepSpaceOccupied={false}
+          successMessage="Reviewer has been successfully reinivited"
+        >
+          {notifyRibbon => {
+            const reinvite = reviewerId =>
+              reinviteReviewer(reviewerId).then(() => notifyRibbon(true))
 
-        <ReviewersNumbers data={reviewerCounts} />
-        <ReviewsPreview
-          manuscriptId={articleId}
-          requestReviewerAttention={requestReviewerAttention}
-          reviews={reviews}
-        />
+            return (
+              <>
+                {isEditor && showReviewerAssignmentLink && (
+                  <>
+                    <AssignReviewerLinkWrapper>
+                      <StyledAction to={`/assign-reviewers/${articleId}`}>
+                        Go to Reviewer Assignment Page
+                      </StyledAction>
+                    </AssignReviewerLinkWrapper>
+
+                    {showPreviousReviewers && (
+                      <PreviousReviewers
+                        reinviteReviewer={reinvite}
+                        reviewers={previousReviewers}
+                      />
+                    )}
+                  </>
+                )}
+
+                <ReviewersNumbers data={reviewerCounts} />
+
+                <ReviewsPreview
+                  manuscriptId={articleId}
+                  // requestReviewerAttention={requestReviewerAttention}
+                  reviews={reviews}
+                />
+              </>
+            )
+          }}
+        </RibbonFeedback>
       </ContentWrapper>
     </Accordion>
   )

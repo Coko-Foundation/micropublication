@@ -3,15 +3,16 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
-import { clone, get, last } from 'lodash'
+import { clone, get, last, sortBy } from 'lodash'
 
 import {
   // queries
   getArticleForEditor,
 
   // mutations
-  requestReviewerAttention,
   manuscriptMetadataUpdate,
+  reinviteReviewer,
+  // requestReviewerAttention,
   sendChat,
   setSOApproval,
   submitDecision,
@@ -22,7 +23,8 @@ import { withCurrentUser } from '../../userContext'
 const mapper = {
   getArticleForEditor: props => getArticleForEditor(props),
   manuscriptMetadataUpdate,
-  requestReviewerAttention,
+  reinviteReviewer,
+  // requestReviewerAttention,
   sendChat,
   setSOApproval,
   submitDecision,
@@ -32,7 +34,7 @@ const mapProps = args => {
   const data = get(args.getArticleForEditor, 'data.manuscript')
 
   let editor, scienceOfficer
-  let setSOApprovalFn, submitDecisionFn
+  let setSOApprovalFn, submitDecisionFn, reinviteReviewerFn
   let versions
 
   if (data) {
@@ -96,14 +98,61 @@ const mapProps = args => {
     versions = versions.filter(v => v.submitted)
     const latest = last(versions)
     latest.latest = true
+
+    reinviteReviewerFn = reviewerId =>
+      args.reinviteReviewer.reinviteReviewer({
+        variables: {
+          input: {
+            manuscriptVersionId: latest.id,
+            reviewerId,
+          },
+        },
+      })
+
+    /*
+      Get all previous reviewers that have not been invited for this version
+    */
+    latest.previousReviewers = []
+    const currentReviewerIds = latest.reviews.map(review => review.reviewer.id)
+    const latestReviewerTeam = latest.teams.find(
+      team => team.role === 'reviewer',
+    )
+
+    // Sort by latest first, so that when a reviewer has more than one review
+    // we get the latest recommendation
+    sortBy(versions, ['created'])
+      .reverse()
+      .forEach(v => {
+        v.reviews.forEach(review => {
+          const { recommendation, reviewer } = review
+
+          if (!v.latest && !currentReviewerIds.includes(reviewer.id)) {
+            const isInvited = latestReviewerTeam.members.find(
+              member => member.user.id === reviewer.id,
+            )
+
+            const isCaptured = latest.previousReviewers.find(
+              r => r.id === reviewer.id,
+            )
+
+            if (!isInvited && !isCaptured) {
+              latest.previousReviewers.push({
+                ...reviewer,
+                recommendation,
+              })
+            }
+          }
+        })
+      })
   }
 
   return {
     article: data,
     editor,
     loading: args.getArticleForEditor.loading,
-    requestReviewerAttention:
-      args.requestReviewerAttention.requestReviewerAttention,
+    reinviteReviewer: reinviteReviewerFn,
+    // requestReviewerAttention:
+    //   args.requestReviewerAttention.requestReviewerAttention,
     scienceOfficer,
     sendChat: args.sendChat.sendChat,
     setSOApproval: setSOApprovalFn,

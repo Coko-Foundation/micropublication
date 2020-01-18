@@ -27,6 +27,10 @@ const Tab = css`
   ${props => props.active && activeTab};
 `
 
+const AccordionRoot = css`
+  cursor: default;
+`
+
 const Button = css`
   ${cokoTheme.cssOverrides.ui.Button};
 
@@ -38,6 +42,9 @@ const Button = css`
 const edits = {
   cssOverrides: {
     ui: {
+      Accordion: {
+        Root: AccordionRoot,
+      },
       Button,
       Tab,
     },

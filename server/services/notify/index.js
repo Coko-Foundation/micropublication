@@ -14,7 +14,7 @@ const mapper = {
   fullSubmission: ['email'],
   identityVerification: ['email'],
   initialSubmission: ['email'],
-  requestReviewerAttention: ['email'], // TO DO -- DEPRECATE
+  reinviteReviewer: ['email'],
   reviewerInvitationResponse: ['email'],
   reviewerInvited: ['email'],
   reviewSubmitted: ['email'],

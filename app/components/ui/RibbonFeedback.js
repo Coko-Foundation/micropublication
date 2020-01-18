@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import React, { Fragment, useState } from 'react'
+import React, { useState } from 'react'
 
 import Ribbon from './Ribbon'
 
@@ -41,7 +41,7 @@ const RibbonFeedback = props => {
   }
 
   return (
-    <Fragment>
+    <>
       <Ribbon
         message={getMessage()}
         status={successStatus ? 'success' : 'error'}
@@ -49,7 +49,7 @@ const RibbonFeedback = props => {
       />
 
       {children(notifyRibbon)}
-    </Fragment>
+    </>
   )
 }
 
