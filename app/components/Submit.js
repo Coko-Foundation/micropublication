@@ -69,20 +69,20 @@ const LockWrapper = styled.div`
 const SplitScreen = styled.div`
   display: flex;
   flex-grow: 1;
-  height: 100%;
+  /* Minus the height of the lock tabs row */
+  height: calc(100% - calc(${th('gridUnit')} * 4));
 
   > div {
     border: ${th('borderWidth')} ${th('borderStyle')}
       ${th('colorBackgroundHue')};
     border-radius: ${th('borderRadius')};
-
+    height: 100%;
     overflow-y: auto;
     padding: 0 ${th('gridUnit')};
     width: 50%;
   }
 
   > div:last-child {
-    height: 100%;
     margin-left: ${th('gridUnit')};
   }
 `
