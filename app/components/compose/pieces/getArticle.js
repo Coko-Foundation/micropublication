@@ -40,6 +40,7 @@ const GET_MANUSCRIPT = gql`
           WBId
         }
         methods
+        reagents
         patternDescription
         references
         suggestedReviewer {

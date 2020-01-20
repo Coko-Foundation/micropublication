@@ -172,13 +172,27 @@ const InitialSubmission = props => {
         error={get(props.errors, 'methods')}
         italic
         key={`methods-${props.readOnly}`}
-        label="Methods & Reagents"
+        label="Methods"
         name="methods"
-        placeholder="Provide the methods and reagents used"
-        required
+        placeholder="Describe the methods"
         subscript
         superscript
         value={get(values, 'methods')}
+        {...props}
+      />
+
+      <TextEditor
+        bold
+        data-test-id="reagents"
+        error={get(props.errors, 'reagents')}
+        italic
+        key={`reagents-${props.readOnly}`}
+        label="Reagents"
+        name="reagents"
+        placeholder="Provide the reagents used"
+        subscript
+        superscript
+        value={get(values, 'reagents')}
         {...props}
       />
 

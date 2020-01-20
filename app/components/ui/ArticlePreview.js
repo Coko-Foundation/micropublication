@@ -293,6 +293,7 @@ const Preview = props => {
     imageCaption,
     laboratory,
     methods,
+    reagents,
     patternDescription,
     references,
     status,
@@ -361,8 +362,15 @@ const Preview = props => {
 
       {isHTMLNotEmpty(methods) && (
         <Section>
-          <SectionHeader>Methods & Reagents:</SectionHeader>
+          <SectionHeader>Methods:</SectionHeader>
           <Editor key={uniqueId()} readonly value={methods} />
+        </Section>
+      )}
+
+      {isHTMLNotEmpty(reagents) && (
+        <Section>
+          <SectionHeader>Reagents:</SectionHeader>
+          <Editor key={uniqueId()} readonly value={reagents} />
         </Section>
       )}
 

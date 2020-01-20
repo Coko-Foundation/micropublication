@@ -238,6 +238,7 @@ const permissions = {
           'imageCaption',
           'laboratory',
           'methods',
+          'reagents',
           'patternDescription',
           'references',
           'suggestedReviewer',

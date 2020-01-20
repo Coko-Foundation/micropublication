@@ -23,6 +23,7 @@ type ManuscriptVersion {
   imageCaption: String
   laboratory: WBItem
   methods: String
+  reagents: String
   patternDescription: String
   references: String
   suggestedReviewer: WBPerson
@@ -52,6 +53,7 @@ input SubmissionFormInput {
   imageCaption: String
   laboratory: WBItemInput
   methods: String
+  reagents: String
   patternDescription: String
   references: String
   suggestedReviewer: WBPersonInput

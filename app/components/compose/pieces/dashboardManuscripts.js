@@ -193,6 +193,7 @@ const DASHBOARD_MANUSCRIPTS = gql`
           name
         }
         methods
+        reagents
         patternDescription
         references
       }

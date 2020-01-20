@@ -141,13 +141,13 @@ const initial = {
     // )
     WBId: yup.string(),
   }),
-  methods: yup
-    .string()
-    .test(
-      'methods-not-empty',
-      'Methods & Reagents is required',
-      val => stripHTML(val).length > 0,
-    ),
+  methods: yup.string(),
+  // .test(
+  // 'methods-not-empty',
+  //  'Methods & Reagents is required',
+  //  val => stripHTML(val).length > 0,
+  // ),
+  reagents: yup.string(),
   patternDescription: yup
     .string()
     .test(

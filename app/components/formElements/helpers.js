@@ -184,6 +184,7 @@ const defaultFormValues = {
     WBId: '',
   },
   methods: '<p></p>',
+  reagents: '<p></p>',
   patternDescription: '<p></p>',
   references: '<p></p>',
   suggestedReviewer: {
