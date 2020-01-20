@@ -40,7 +40,8 @@ const GET_ARTICLE_FOR_EDITOR = gql`
         submitted
         authors {
           email
-          name
+          firstName
+          lastName
           submittingAuthor
         }
         decision

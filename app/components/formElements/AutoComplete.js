@@ -121,8 +121,18 @@ class AutoComplete extends React.Component {
     if (onSuggestionSelected)
       onSuggestionSelected(event, options, setFieldValue, name)
 
-    // formik specific -- cannot stay here if this moves to ui lib
-    if (setFieldValue) setFieldValue(name, options.suggestionValue)
+    if (setFieldValue) {
+      // Split the name into first/last
+      if (name.indexOf('firstName') !== -1) {
+        const names = options.suggestionValue.split(' ')
+        const lastName = names.pop()
+        setFieldValue(name, names.join(' '))
+        setFieldValue(name.replace('first', 'last'), lastName)
+      } else {
+        // formik specific -- cannot stay here if this moves to ui lib
+        setFieldValue(name, options.suggestionValue)
+      }
+    }
   }
 
   render() {

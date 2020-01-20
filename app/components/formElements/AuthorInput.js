@@ -23,12 +23,12 @@ const Wrapper = styled.div`
 
 const StyledAutoComplete = styled(AutoComplete)`
   margin-bottom: 0;
-  margin-right: calc(${th('gridUnit')} * 3);
+  margin-right: ${th('gridUnit')};
 `
 
 const StyledTextField = styled(TextField)`
-  margin-bottom: calc(${th('gridUnit')});
-  margin-right: calc(${th('gridUnit')} * 1);
+  margin-bottom: 0;
+  margin-right: ${th('gridUnit')};
 `
 
 const Label = styled.label`
@@ -54,6 +54,7 @@ const AffiliationsWrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: left;
+  margin-bottom: ${th('gridUnit')};
 `
 
 const AffiliationLine = styled.div`
@@ -82,7 +83,6 @@ const AuthorInput = props => {
     handleChange,
     label,
     name,
-    placeholder,
     readOnly,
     required,
     setFieldTouched,
@@ -91,20 +91,27 @@ const AuthorInput = props => {
     values,
   } = props
 
-  const authorName = `${name}.name`
+  const authorFirstName = `${name}.firstName`
+  const authorLastName = `${name}.lastName`
   const creditName = `${name}.credit`
   const affiliationsName = `${name}.affiliations`
 
   const affiliations = get(values, affiliationsName)
 
   const err =
-    get(errors, authorName) ||
+    get(errors, authorFirstName) ||
+    get(errors, authorLastName) ||
     get(errors, creditName) ||
     get(errors, affiliationsName)
 
   const touchedThis = get(touched, name)
 
-  const autoCompleteProps = omit(props, ['label', 'name', 'value'])
+  const autoCompleteProps = omit(props, [
+    'label',
+    'name',
+    'value',
+    'placeholder',
+  ])
 
   const handleAddAffiliations = () => {
     const { value } = props
@@ -131,21 +138,39 @@ const AuthorInput = props => {
 
       <Wrapper>
         <StyledAutoComplete
-          data-test-id={`authorinput-${authorName}`}
-          error={get(errors, authorName)}
+          data-test-id={`authorinput-${authorFirstName}`}
+          error={get(errors, authorFirstName)}
           fetchData={getWBPerson}
           hideErrorMessage
-          name={authorName}
+          name={authorFirstName}
           onChange={e =>
-            onAutocompleteChange(e, authorName, setFieldValue, handleChange)
+            onAutocompleteChange(
+              e,
+              authorFirstName,
+              setFieldValue,
+              handleChange,
+            )
           }
           onSuggestionSelected={onSuggestionSelected}
-          placeholder={placeholder}
+          placeholder="First name"
           required
-          value={get(values, authorName)}
+          value={get(values, authorFirstName)}
           {...autoCompleteProps}
         />
 
+        <StyledTextField
+          data-test-id={`authorinput-${authorLastName}`}
+          error={get(errors, authorLastName)}
+          hideErrorMessage
+          name={authorLastName}
+          placeholder="Last name"
+          required
+          value={get(values, authorLastName)}
+          {...autoCompleteProps}
+        />
+      </Wrapper>
+
+      <Wrapper>
         <Credit
           name={creditName}
           readOnly={readOnly}

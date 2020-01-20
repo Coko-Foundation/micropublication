@@ -52,7 +52,7 @@ const initial = {
       .required('Email is required')
       .email('Invalid email adress')
       .nullable(),
-    name: yup.string().required('Name is required'),
+    lastName: yup.string().required('Name is required'),
     // .test(
     //   'is author valid',
     //   'Must be a registered WormBase Person',
@@ -97,7 +97,7 @@ const initial = {
           },
         )
         .nullable(),
-      name: yup.string().test(
+      lastName: yup.string().test(
         'co-author pass if all fields empty',
         'Name is required for all authors',
         // eslint-disable-next-line func-names, prefer-arrow-callback

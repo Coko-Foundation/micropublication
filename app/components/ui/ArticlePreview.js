@@ -74,7 +74,7 @@ const mapAuthorsAndAffiliations = authors => {
     affiliations: author.affiliations.map(
       affiliation => affUniq.indexOf(affiliation) + 1,
     ),
-    name: author.name,
+    name: `${author.firstName} ${author.lastName}`,
   }))
 }
 
@@ -332,7 +332,7 @@ const Preview = props => {
           {authorNames.map((author, i, arr) => (
             <span>
               {author.name}
-              <sup>{author.affiliations.join(',')}</sup>
+              <sup>{author.affiliations.sort().join(',')}</sup>
               {i < arr.length - 1 && ', '}
             </span>
           ))}

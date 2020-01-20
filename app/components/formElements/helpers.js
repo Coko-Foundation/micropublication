@@ -22,7 +22,8 @@ const defaultFormValues = {
     affiliations: [''],
     credit: [''],
     email: '',
-    name: '',
+    firstName: '',
+    lastName: '',
     WBId: '',
   },
   coAuthors: [
@@ -30,7 +31,8 @@ const defaultFormValues = {
       affiliations: [''],
       credit: [''],
       id: uuid(),
-      name: '',
+      firstName: '',
+      lastName: '',
       WBId: '',
     },
   ],
@@ -452,7 +454,7 @@ const formValuesToData = values => {
       })
       .filter(item => {
         if (
-          isEmpty(item.name) &&
+          isEmpty(item.firstName) &&
           (isEmpty(item.credit) || isEqual(item.credit, [''])) &&
           isEmpty(item.affiliations) &&
           !item.submittingAuthor

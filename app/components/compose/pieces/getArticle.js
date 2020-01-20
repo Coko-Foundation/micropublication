@@ -22,7 +22,8 @@ const GET_MANUSCRIPT = gql`
           affiliations
           credit
           email
-          name
+          firstName
+          lastName
           submittingAuthor
           WBId
         }

@@ -59,7 +59,7 @@ const PanelInfo = props => {
     },
     {
       label: 'Author',
-      value: `${author.name} ( ${author.email} )`,
+      value: `${author.firstName} ${author.lastName} ( ${author.email} )`,
     },
   ]
 

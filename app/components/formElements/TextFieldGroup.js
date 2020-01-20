@@ -87,7 +87,8 @@ const TextFieldGroup = props => {
 
     const newItem = {
       id: uuid(),
-      name: '',
+      firstName: '',
+      lastName: '',
     }
     if (authors) {
       newItem.credit = ['']
@@ -122,7 +123,7 @@ const TextFieldGroup = props => {
 
   let data = get(values, name)
   if (!data || data.length === 0) {
-    data = [{ name: '' }]
+    data = [{ firstName: '', lastName: '' }]
     if (authors) {
       data[0].credit = ['']
       data[0].affiliations = ['']

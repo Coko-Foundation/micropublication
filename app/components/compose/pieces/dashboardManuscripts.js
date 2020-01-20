@@ -64,7 +64,8 @@ const DASHBOARD_MANUSCRIPTS = gql`
           affiliations
           credit
           email
-          name
+          firstName
+          lastName
           submittingAuthor
           WBId
         }

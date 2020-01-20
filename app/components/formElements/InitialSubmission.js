@@ -46,6 +46,11 @@ const InitialSubmission = props => {
         corresponding, first, second, etc.
       </Info>
 
+      <Info>
+        Enter names in the preferred display format, including initials or
+        middle names.
+      </Info>
+
       <AuthorInput
         label="Name"
         name="author"
