@@ -3,7 +3,7 @@ import { v4 as uuid } from 'uuid'
 import _, {
   cloneDeep,
   // cloneDeepWith,
-  find,
+  // find,
   isEmpty,
   isEqual,
   // merge,
@@ -11,29 +11,24 @@ import _, {
   keys,
   // pickBy,
   omit,
-  omitBy,
+  // omitBy,
   // set,
   union,
 } from 'lodash'
 
 const defaultFormValues = {
   acknowledgements: '',
-  author: {
-    affiliations: [''],
-    credit: [''],
-    email: '',
-    firstName: '',
-    lastName: '',
-    WBId: '',
-  },
-  coAuthors: [
+  authors: [
     {
       affiliations: [''],
       credit: [''],
-      id: uuid(),
+      email: '',
       firstName: '',
       lastName: '',
       WBId: '',
+      submittingAuthor: false,
+      correspondingAuthor: false,
+      equalContribution: false,
     },
   ],
   comments: '',
@@ -186,8 +181,8 @@ const defaultFormValues = {
     WBId: '',
   },
   methods: '<p></p>',
-  reagents: '<p></p>',
   patternDescription: '<p></p>',
+  reagents: '<p></p>',
   references: '<p></p>',
   suggestedReviewer: {
     name: '',
@@ -406,14 +401,14 @@ const dataToFormValues = data => {
       return omit(modAuthor, '__typename')
     })
 
-    const author = find(modAuthors, entry => entry.submittingAuthor)
-    values.coAuthors = omitBy(modAuthors, entry => entry.submittingAuthor)
-    values.author = author
+    // const author = find(modAuthors, entry => entry.submittingAuthor)
+    // values.coAuthors = omitBy(modAuthors, entry => entry.submittingAuthor)
+    /// values.author = author
 
-    // values.coAuthors = authors
+    values.authors = modAuthors
   }
 
-  delete values.authors
+  // delete values.authors
   delete values.__typename // eslint-disable-line no-underscore-dangle
 
   // eslint-disable-next-line no-underscore-dangle
@@ -433,19 +428,19 @@ const dataToFormValues = data => {
 // TODO -- write data cleanup functions (eg. remove __typename)
 const formValuesToData = values => {
   const data = cloneDeep(values)
-  const { author, coAuthors, status } = data
+  const { authors, status } = data
 
-  if (author && coAuthors) {
-    data.authors = union([], coAuthors)
-    author.submittingAuthor = true
-    data.authors.push(author)
+  if (authors) {
+    data.authors = union([], authors)
+    // author.submittingAuthor = true
+    // data.authors.push(author)
 
     data.authors = data.authors
       .map(item => {
         const modAuthor = cloneDeep(item)
         delete modAuthor.id
         delete modAuthor.__typename
-        if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
+        // if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
         if (!modAuthor.email) modAuthor.email = null
         modAuthor.affiliations = modAuthor.affiliations.filter(
           aff => aff !== '',
@@ -473,8 +468,8 @@ const formValuesToData = values => {
     if (status.submission) delete status.submission.__typename
   }
 
-  delete data.author
-  delete data.coAuthors
+  // delete data.author
+  // delete data.coAuthors
 
   if (data.laboratory) delete data.laboratory.__typename
 

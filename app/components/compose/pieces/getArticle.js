@@ -25,6 +25,8 @@ const GET_MANUSCRIPT = gql`
           firstName
           lastName
           submittingAuthor
+          correspondingAuthor
+          equalContribution
           WBId
         }
         comments

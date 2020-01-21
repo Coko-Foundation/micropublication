@@ -10,7 +10,6 @@ import { getWBLaboratory, getWBPerson } from '../../fetch/WBApi'
 
 import { onAutocompleteChange, onSuggestionSelected } from './helpers'
 
-import { AuthorInput } from './index'
 import AutoComplete from './AutoComplete'
 import Checkbox from './Checkbox'
 import Image from './Image'
@@ -42,43 +41,23 @@ const InitialSubmission = props => {
   return (
     <React.Fragment>
       <Info>
-        Enter author names in the order they will appear in the article:
-        corresponding, first, second, etc.
+        Enter author names in the order they will appear in the article.
       </Info>
 
       <Info>
-        Enter names in the preferred display format, including initials or
-        middle names.
+        Note: Some fields query WormBase for autocomplete. Researchers
+        submitting non-C. elegans manuscripts should disregard the autocomplete
+        for those fields.
       </Info>
-
-      <AuthorInput
-        label="Name"
-        name="author"
-        placeholder="Please type in your name"
-        required
-        value={get(values, 'author')}
-        {...props}
-      />
-
-      <TextField
-        data-test-id="author-email"
-        error={get(errors, 'author.email')}
-        label="Email address"
-        name="author.email"
-        placeholder="Please type in your email"
-        required
-        value={get(values, 'author.email')}
-        {...props}
-      />
 
       <TextFieldGroup
         authors
         data={getWBPerson}
-        data-test-id="coauthors"
+        data-test-id="authors"
         handleChange={handleChange}
-        label="Co-Authors"
-        name="coAuthors"
-        placeholder="Please type a co-author's name"
+        label="Authors"
+        name="authors"
+        placeholder="Please type the author's name"
         {...props}
       />
 

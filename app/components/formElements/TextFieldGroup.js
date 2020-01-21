@@ -86,13 +86,15 @@ const TextFieldGroup = props => {
     if (data.length >= maxItems) return
 
     const newItem = {
-      id: uuid(),
+      email: '',
       firstName: '',
+      id: uuid(),
       lastName: '',
     }
     if (authors) {
       newItem.credit = ['']
       newItem.affiliations = ['']
+      newItem.submittingAuthor = false
     }
 
     const newValues = data.push(newItem)
@@ -123,7 +125,7 @@ const TextFieldGroup = props => {
 
   let data = get(values, name)
   if (!data || data.length === 0) {
-    data = [{ firstName: '', lastName: '' }]
+    data = [{ email: '', firstName: '', lastName: '' }]
     if (authors) {
       data[0].credit = ['']
       data[0].affiliations = ['']
@@ -141,11 +143,13 @@ const TextFieldGroup = props => {
   if (Array.isArray(error)) {
     const firstItemWithErr = error.find(e => !isEmpty(e))
 
-    if (name === 'coAuthors') {
+    if (name === 'authors') {
       err =
-        get(firstItemWithErr, 'name') ||
+        get(firstItemWithErr, 'firstName') ||
+        get(firstItemWithErr, 'lastName') ||
         get(firstItemWithErr, 'credit') ||
-        get(firstItemWithErr, 'affiliations')
+        get(firstItemWithErr, 'affiliations') ||
+        get(firstItemWithErr, 'email')
     } else {
       const firstKey = keys(firstItemWithErr) && keys(firstItemWithErr)[0]
       err = firstItemWithErr && firstItemWithErr[firstKey]
@@ -209,7 +213,7 @@ const TextFieldGroup = props => {
           onClick={handleAdd}
           primary
         >
-          Add another
+          Add author
         </StyledButton>
       )}
     </GroupWrapper>

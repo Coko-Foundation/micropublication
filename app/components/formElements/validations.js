@@ -37,88 +37,169 @@ const validateWBExists = function(val) {
 
 const initial = {
   acknowledgements: yup.string(),
-  author: yup.object().shape({
-    affiliations: yup
-      .array()
-      .compact()
-      .of(yup.string())
-      .required('Must provide at least one author affiliation'),
-    credit: yup
-      .array()
-      .of(yup.string().required('Must choose credit to assign to the author'))
-      .required('Must choose credit to assign to the author'),
-    email: yup
-      .string()
-      .required('Email is required')
-      .email('Invalid email adress')
-      .nullable(),
-    lastName: yup.string().required('Name is required'),
-    // .test(
-    //   'is author valid',
-    //   'Must be a registered WormBase Person',
-    //   validateWBExists,
-    // ),
-    WBId: yup.string(),
-  }),
-  coAuthors: yup.array(
-    yup.object().shape({
-      affiliations: yup
-        .array()
-        .compact()
-        .of(yup.string())
-        .test(
-          'co-author affiliations pass if all fields are empty',
-          'Affiliations are required for all authors',
-          // eslint-disable-next-line func-names, prefer-arrow-callback
-          function(val) {
-            const { credit, name } = this.parent
-            if (isArrayEmpty(credit) && isStringFieldEmpty(name)) return true
-            if (isArrayEmpty(val)) return false
-            return true
-          },
-        ),
-      credit: yup
-        .array()
-        .of(yup.string())
-        .test(
-          'coauthor has credit',
-          'Credit is required for all authors',
-          // eslint-disable-next-line func-names, prefer-arrow-callback
-          function(val) {
-            const { affiliations, name } = this.parent
+  // author: yup.object().shape({
+  //   affiliations: yup
+  //     .array()
+  //     .compact()
+  //     .of(yup.string())
+  //     .required('Must provide at least one author affiliation'),
+  //  credit: yup
+  //     .array()
+  //     .of(yup.string().required('Must choose credit to assign to the author'))
+  //     .required('Must choose credit to assign to the author'),
+  //   email: yup
+  //     .string()
+  //     .required('Email is required')
+  //     .email('Invalid email adress')
+  //     .nullable(),
+  //   name: yup.string().required('Name is required'),
+  // .test(
+  //   'is author valid',
+  //   'Must be a registered WormBase Person',
+  //   validateWBExists,
+  // ),
+  //  WBId: yup.string(),
+  // }),
+  authors: yup
+    .array(
+      yup.object().shape({
+        affiliations: yup
+          .array()
+          .compact()
+          .of(yup.string())
+          .test(
+            'author affiliations pass if all fields are empty',
+            'Affiliations are required for all authors',
+            // eslint-disable-next-line func-names, prefer-arrow-callback
+            function(val) {
+              const { credit, name, email } = this.parent
+              if (
+                isArrayEmpty(credit) &&
+                isStringFieldEmpty(name) &&
+                isStringFieldEmpty(email)
+              )
+                return true
+              if (isArrayEmpty(val)) return false
+              return true
+            },
+          ),
+        credit: yup
+          .array()
+          .of(yup.string())
+          .test(
+            'author has credit',
+            'Credit is required for all authors',
+            // eslint-disable-next-line func-names, prefer-arrow-callback
+            function(val) {
+              const { affiliations, name, email } = this.parent
 
-            if (isArrayEmpty(affiliations) && isStringFieldEmpty(name)) {
+              if (
+                isArrayEmpty(affiliations) &&
+                isStringFieldEmpty(name) &&
+                isStringFieldEmpty(email)
+              ) {
+                return true
+              }
+
+              if (isArrayEmpty(val)) return false
+
+              return true
+            },
+          )
+          .nullable(),
+        email: yup
+          .string()
+          .email('Invalid email format')
+          .test(
+            'email pass if all fields empty',
+            'Email is required for all authors',
+            // eslint-disable-next-line func-names, prefer-arrow-callback
+            function(val) {
+              if (val && val.length > 0) return true
+
+              const { affiliations, credit, name } = this.parent
+              if (
+                isArrayEmpty(affiliations) &&
+                isArrayEmpty(credit) &&
+                isStringFieldEmpty(name)
+              ) {
+                return true
+              }
+
+              return false
+            },
+          ),
+        firstName: yup.string().test(
+          'author pass if all fields empty',
+          'First name is required for all authors',
+          // eslint-disable-next-line func-names, prefer-arrow-callback
+          function(val) {
+            if (val && val.length > 0) return true
+
+            const { affiliations, credit, email } = this.parent
+            if (
+              isArrayEmpty(affiliations) &&
+              isArrayEmpty(credit) &&
+              isStringFieldEmpty(email)
+            ) {
               return true
             }
 
-            if (isArrayEmpty(val)) return false
-
-            return true
+            return false
           },
-        )
-        .nullable(),
-      lastName: yup.string().test(
-        'co-author pass if all fields empty',
-        'Name is required for all authors',
-        // eslint-disable-next-line func-names, prefer-arrow-callback
-        function(val) {
-          if (val && val.length > 0) return true
+        ),
+        lastName: yup.string().test(
+          'author pass if all fields empty',
+          'Last name is required for all authors',
+          // eslint-disable-next-line func-names, prefer-arrow-callback
+          function(val) {
+            if (val && val.length > 0) return true
 
-          const { affiliations, credit } = this.parent
-          if (isArrayEmpty(affiliations) && isArrayEmpty(credit)) {
-            return true
+            const { affiliations, credit, email } = this.parent
+            if (
+              isArrayEmpty(affiliations) &&
+              isArrayEmpty(credit) &&
+              isStringFieldEmpty(email)
+            ) {
+              return true
+            }
+
+            return false
+          },
+        ),
+        // .test(
+        //   'is co-author valid',
+        //   'Must be a registered WormBase Person',
+        //   validateWBExists,
+        // )
+      }),
+    )
+    .test(
+      'has one corresponding author',
+      'One author must be set as corresponding',
+      val => {
+        const corresponding = []
+        val.forEach(author => {
+          if (author.correspondingAuthor) {
+            corresponding.push(author)
           }
-
-          return false
-        },
-      ),
-      // .test(
-      //   'is co-author valid',
-      //   'Must be a registered WormBase Person',
-      //   validateWBExists,
-      // )
-    }),
-  ),
+        })
+        return corresponding.length === 1
+      },
+    )
+    .test(
+      'has one submitting author',
+      'One author must be set as submitting',
+      val => {
+        const submitting = []
+        val.forEach(author => {
+          if (author.submittingAuthor) {
+            submitting.push(author)
+          }
+        })
+        return submitting.length === 1
+      },
+    ),
   comments: yup.string(),
   disclaimer: yup.boolean().test('disclaimer', 'Required', val => val),
   funding: yup.string().required('Funding is required'),
@@ -147,7 +228,6 @@ const initial = {
   //  'Methods & Reagents is required',
   //  val => stripHTML(val).length > 0,
   // ),
-  reagents: yup.string(),
   patternDescription: yup
     .string()
     .test(
@@ -155,6 +235,7 @@ const initial = {
       'Pattern description is required',
       val => stripHTML(val).length > 0,
     ),
+  reagents: yup.string(),
   references: yup
     .string()
     .test(

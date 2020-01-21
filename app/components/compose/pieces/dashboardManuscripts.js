@@ -67,6 +67,8 @@ const DASHBOARD_MANUSCRIPTS = gql`
           firstName
           lastName
           submittingAuthor
+          correspondingAuthor
+          equalContribution
           WBId
         }
         comments

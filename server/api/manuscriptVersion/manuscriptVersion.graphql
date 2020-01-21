@@ -68,6 +68,8 @@ type Author {
   firstName: String
   lastName: String
   submittingAuthor: Boolean
+  correspondingAuthor: Boolean
+  equalContribution: Boolean
   WBId: String
 }
 
@@ -79,6 +81,8 @@ input AuthorInput {
   firstName: String
   lastName: String
   submittingAuthor: Boolean
+  correspondingAuthor: Boolean
+  equalContribution: Boolean
   WBId: String
 }
 

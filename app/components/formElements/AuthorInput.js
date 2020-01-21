@@ -12,6 +12,7 @@ import { onAutocompleteChange, onSuggestionSelected } from './helpers'
 import { Credit } from './index'
 import AutoComplete from './AutoComplete'
 import TextField from './TextField'
+import Checkbox from './Checkbox'
 
 const Wrapper = styled.div`
   align-items: flex-end;
@@ -95,6 +96,10 @@ const AuthorInput = props => {
   const authorLastName = `${name}.lastName`
   const creditName = `${name}.credit`
   const affiliationsName = `${name}.affiliations`
+  const emailName = `${name}.email`
+  const isCorrespondingName = `${name}.correspondingAuthor`
+  const isSubmittingName = `${name}.submittingAuthor`
+  const equalContributionName = `${name}.equalContribution`
 
   const affiliations = get(values, affiliationsName)
 
@@ -102,7 +107,8 @@ const AuthorInput = props => {
     get(errors, authorFirstName) ||
     get(errors, authorLastName) ||
     get(errors, creditName) ||
-    get(errors, affiliationsName)
+    get(errors, affiliationsName) ||
+    get(errors, emailName)
 
   const touchedThis = get(touched, name)
 
@@ -126,6 +132,24 @@ const AuthorInput = props => {
     setFieldValue(affiliationsName, affiliationsRemoved)
     handleChange(affiliationsName)
   }
+
+  const submittingAuthorText = (
+    <React.Fragment>
+      Is submitting author?
+      <Icon title="The submitting author is responsible for all correspondences during the submission, review, and revision stages of the article.">
+        help_circle
+      </Icon>
+    </React.Fragment>
+  )
+
+  const correspondingAuthorText = (
+    <React.Fragment>
+      Is corresponding author?
+      <Icon title="The corresponding author is responsible for all correspondences concerning the article after publication">
+        help_circle
+      </Icon>
+    </React.Fragment>
+  )
 
   return (
     <div data-test-id={`authorinput-${name}`}>
@@ -211,6 +235,49 @@ const AuthorInput = props => {
             </AffiliationLine>
           ))}
       </AffiliationsWrapper>
+
+      <TextField
+        data-test-id="author-email"
+        error={get(errors, emailName)}
+        hideErrorMessage
+        label="Email address"
+        name={emailName}
+        placeholder="Please type in the email"
+        {...autoCompleteProps}
+        value={get(values, emailName)}
+      />
+
+      <Wrapper>
+        <Checkbox
+          checkBoxText={correspondingAuthorText}
+          checked={get(values, isCorrespondingName)}
+          data-test-id={`author-input-${isCorrespondingName}`}
+          name={isCorrespondingName}
+          onChange={handleChange}
+          value={get(values, isCorrespondingName)}
+          {...autoCompleteProps}
+        />
+
+        <Checkbox
+          checkBoxText={submittingAuthorText}
+          checked={get(values, isSubmittingName)}
+          data-test-id={`author-input-${isSubmittingName}`}
+          name={isSubmittingName}
+          onChange={handleChange}
+          value={get(values, isSubmittingName)}
+          {...autoCompleteProps}
+        />
+
+        <Checkbox
+          checkBoxText="Has equal contribution?"
+          checked={get(values, equalContributionName)}
+          data-test-id={`author-input-${equalContributionName}`}
+          name={equalContributionName}
+          onChange={handleChange}
+          value={get(values, equalContributionName)}
+          {...autoCompleteProps}
+        />
+      </Wrapper>
     </div>
   )
 }
