@@ -72,10 +72,10 @@ const initial = {
             'Affiliations are required for all authors',
             // eslint-disable-next-line func-names, prefer-arrow-callback
             function(val) {
-              const { credit, name, email } = this.parent
+              const { credit, lastName, email } = this.parent
               if (
                 isArrayEmpty(credit) &&
-                isStringFieldEmpty(name) &&
+                isStringFieldEmpty(lastName) &&
                 isStringFieldEmpty(email)
               )
                 return true
@@ -91,11 +91,11 @@ const initial = {
             'Credit is required for all authors',
             // eslint-disable-next-line func-names, prefer-arrow-callback
             function(val) {
-              const { affiliations, name, email } = this.parent
+              const { affiliations, lastName, email } = this.parent
 
               if (
                 isArrayEmpty(affiliations) &&
-                isStringFieldEmpty(name) &&
+                isStringFieldEmpty(lastName) &&
                 isStringFieldEmpty(email)
               ) {
                 return true
@@ -117,11 +117,11 @@ const initial = {
             function(val) {
               if (val && val.length > 0) return true
 
-              const { affiliations, credit, name } = this.parent
+              const { affiliations, credit, lastName } = this.parent
               if (
                 isArrayEmpty(affiliations) &&
                 isArrayEmpty(credit) &&
-                isStringFieldEmpty(name)
+                isStringFieldEmpty(lastName)
               ) {
                 return true
               }
