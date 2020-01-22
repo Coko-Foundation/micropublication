@@ -1,9 +1,11 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { get } from 'lodash'
+import styled from 'styled-components'
+import { get, isEmpty } from 'lodash'
 import { Toggle } from 'react-powerplug'
 
+import { th } from '@pubsweet/ui-toolkit'
 import { Button } from '@pubsweet/ui'
 
 import { ArticlePreviewModal } from './ui'
@@ -11,6 +13,13 @@ import { SubmissionConfirmationModal } from '../ui'
 import Dropdown from './formElements/Dropdown'
 import InitialSubmission from './formElements/InitialSubmission'
 import GeneExpressionForm from './formElements/GeneExpressionForm'
+
+const InfoError = styled.div`
+  color: ${th('colorError')};
+  font-size: ${th('fontSizeBaseSmall')};
+  line-height: ${th('lineHeightBaseSmall')};
+  margin-top: ${th('gridUnit')};
+`
 
 const options = {
   dataType: [
@@ -63,14 +72,16 @@ const DatatypeSelect = props => {
 const SubmissionForm = props => {
   const {
     datatypeSelected,
+    errors,
     full,
     handleSubmit,
     initial,
     isAuthor,
     isGlobal,
+    isValid,
     readOnly,
     revisionState,
-    isValid,
+    submitCount,
     values,
   } = props
 
@@ -108,11 +119,7 @@ const SubmissionForm = props => {
           <Toggle intial={false}>
             {({ on, toggle }) => (
               <React.Fragment>
-                <Button
-                  /* disabled={dirty && !isValid} */
-                  onClick={toggle}
-                  primary
-                >
+                <Button onClick={toggle} primary>
                   Submit
                 </Button>
 
@@ -131,6 +138,12 @@ const SubmissionForm = props => {
         <Button data-test-id="submit-button" primary type="submit">
           Submit
         </Button>
+      )}
+
+      {submitCount > 0 && !isEmpty(errors) && !isValid && (
+        <InfoError>
+          Please review submission and fill out all required fields.
+        </InfoError>
       )}
     </React.Fragment>
   )
