@@ -83,7 +83,7 @@ const navLinks = (location, currentUser) => {
     <Query query={GET_MANUSCRIPT_STATUS_FOR_NAVIGATION} variables={{ id }}>
       {({ data, loading }) => {
         if (loading) return null
-        const { manuscript } = data
+        const manuscript = data && data.manuscript
         const showAssignReviewersLink = shouldShowAssignReviewersLink(
           manuscript,
         )

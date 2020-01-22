@@ -18,6 +18,7 @@ const DASHBOARD_MANUSCRIPTS = gql`
     decision
     submitted
     title
+    created
     updated
   }
 

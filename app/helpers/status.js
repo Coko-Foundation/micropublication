@@ -141,6 +141,7 @@ const updateSubmissionStatus = (status, newDatatype) => {
 
 // Returns boolean to decide whether to show a link to assign reviewers page
 const shouldShowAssignReviewersLink = manuscript => {
+  if (!manuscript || !manuscript.versions) return false
   const lastVersion = last(manuscript.versions.filter(v => v.submitted))
 
   if (!lastVersion) return false

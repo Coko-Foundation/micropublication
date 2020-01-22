@@ -4,7 +4,7 @@ import React from 'react'
 import { Adopt } from 'react-adopt'
 import { withApollo } from 'react-apollo'
 import { withRouter } from 'react-router-dom'
-import { last } from 'lodash'
+import { last, maxBy } from 'lodash'
 
 import { withCurrentUser } from '../../userContext'
 
@@ -87,8 +87,6 @@ const getCurrentStatus = manuscript => {
 const mapProps = args => {
   const { data } = args.dashboardManuscriptsQuery
   const { globalTeams } = args.getGlobalTeamsQuery.data
-
-  let handleInvitationFn
 
   const makeArticleData = type =>
     data &&
@@ -183,19 +181,11 @@ const mapProps = args => {
             imageCaption,
             laboratory,
             methods,
-            reagents,
             patternDescription,
+            reagents,
             references,
             suggestedReviewer,
           }
-
-          handleInvitationFn = action =>
-            args.handleInvitation.handleInvitation({
-              variables: {
-                action,
-                articleVersionId: version.id,
-              },
-            })
         }
       }
 
@@ -206,6 +196,20 @@ const mapProps = args => {
   const reviewerArticles = makeArticleData('reviewer')
   const editorArticles = makeArticleData('editor')
   const scienceOfficerArticles = makeArticleData('scienceOfficer')
+
+  const handleInvitationFn = (action, manuscriptId) => {
+    const manuscript =
+      data && data.reviewer && data.reviewer.find(m => manuscriptId === m.id)
+    if (!manuscript) throw new Error('Handle Invitation: Invalid manuscript id')
+    const latestVersion = maxBy(manuscript.versions, 'created')
+
+    return args.handleInvitation.handleInvitation({
+      variables: {
+        action,
+        articleVersionId: latestVersion.id,
+      },
+    })
+  }
 
   const loading =
     args.getGlobalTeamsQuery.loading || args.dashboardManuscriptsQuery.loading

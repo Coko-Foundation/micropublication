@@ -32,7 +32,7 @@ const ReviewerSectionItem = props => {
 
   let actions
 
-  const onInvitationClick = action => handleInvitation(action)
+  const onInvitationClick = action => handleInvitation(action, articleId)
 
   const InvitationActions = (
     <ActionsWrapper>
