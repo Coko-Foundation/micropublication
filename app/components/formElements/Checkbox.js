@@ -101,10 +101,18 @@ const Checkbox = props => {
     onChange,
     readOnly,
     required,
+    setFieldTouched,
+    touched,
     value,
   } = props
 
+  const touchedThis = touched[name]
   const error = typeof value !== 'undefined' && errors && errors[name]
+
+  const handleChange = e => {
+    setFieldTouched(name)
+    onChange(e)
+  }
 
   return (
     <Wrapper data-test-id={dataTestId}>
@@ -121,10 +129,10 @@ const Checkbox = props => {
           label={checkBoxText}
           name={name}
           onBlur={onBlur}
-          onChange={onChange}
+          onChange={handleChange}
           value={value}
         />
-        {error && <Error>{error}</Error>}
+        {touchedThis && error && <Error>{error}</Error>}
       </BoxWithError>
     </Wrapper>
   )
