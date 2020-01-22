@@ -21,14 +21,14 @@ const defaultFormValues = {
   authors: [
     {
       affiliations: [''],
+      correspondingAuthor: false,
       credit: [''],
       email: '',
+      equalContribution: false,
       firstName: '',
       lastName: '',
-      WBId: '',
       submittingAuthor: false,
-      correspondingAuthor: false,
-      equalContribution: false,
+      WBId: '',
     },
   ],
   comments: '',
@@ -183,7 +183,7 @@ const defaultFormValues = {
   methods: '<p></p>',
   patternDescription: '<p></p>',
   reagents: '<p></p>',
-  references: '<p></p>',
+  references: [],
   suggestedReviewer: {
     name: '',
     WBId: '',
@@ -385,7 +385,7 @@ const defaultFormValues = {
 const dataToFormValues = data => {
   const defaultValues = cloneDeep(defaultFormValues)
   const values = cloneDeep(data)
-  const { authors, image } = data
+  const { authors, image, references } = data
 
   if (authors) {
     const modAuthors = authors.map(item => {
@@ -408,6 +408,14 @@ const dataToFormValues = data => {
     values.authors = modAuthors
   }
 
+  if (references) {
+    values.references = references.map(item => {
+      const modReference = cloneDeep(item)
+      modReference.id = uuid()
+      return modReference
+    })
+  }
+
   // delete values.authors
   delete values.__typename // eslint-disable-line no-underscore-dangle
 
@@ -428,7 +436,7 @@ const dataToFormValues = data => {
 // TODO -- write data cleanup functions (eg. remove __typename)
 const formValuesToData = values => {
   const data = cloneDeep(values)
-  const { authors, status } = data
+  const { authors, status, references } = data
 
   if (authors) {
     data.authors = union([], authors)
@@ -466,6 +474,26 @@ const formValuesToData = values => {
     if (status.decision) delete status.decision.__typename
     if (status.scienceOfficer) delete status.scienceOfficer.__typename
     if (status.submission) delete status.submission.__typename
+  }
+
+  if (references) {
+    data.references = references
+      .map(item => {
+        const modReference = cloneDeep(item)
+        delete modReference.__typename
+        delete modReference.id
+        return modReference
+      })
+      .filter(item => {
+        if (
+          isEmpty(item.pubmedId) &&
+          isEmpty(item.doi) &&
+          (isEmpty(item.reference) || isEqual(item.reference, '<p></p>'))
+        ) {
+          return false
+        }
+        return true
+      })
   }
 
   // delete data.author

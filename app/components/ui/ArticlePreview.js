@@ -170,7 +170,7 @@ const Editor = styled(AbstractEditor)`
   font-family: ${th('fontReading')};
   font-size: ${th('fontSizeBase')};
   line-height: ${th('lineHeightBase')};
-  margin: 0;
+  margin-bottom: ${th('gridUnit')};
   padding: 0;
 `
 
@@ -408,13 +408,15 @@ const Preview = props => {
       {isHTMLNotEmpty(references) && (
         <Section>
           <SectionHeader>References:</SectionHeader>
-          <Editor
-            key={uniqueId()}
-            onBlur={() => {}}
-            onChange={() => {}}
-            readonly
-            value={references}
-          />
+          {references.map(reference => (
+            <Editor
+              key={uniqueId()}
+              onBlur={() => {}}
+              onChange={() => {}}
+              readonly
+              value={reference.reference}
+            />
+          ))}
         </Section>
       )}
 

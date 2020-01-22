@@ -45,7 +45,11 @@ const GET_MANUSCRIPT = gql`
         methods
         reagents
         patternDescription
-        references
+        references {
+          reference
+          pubmedId
+          doi
+        }
         suggestedReviewer {
           name
           WBId

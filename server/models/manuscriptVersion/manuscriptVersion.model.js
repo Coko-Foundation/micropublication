@@ -51,7 +51,7 @@ class ManuscriptVersion extends BaseModel {
         methods: stringNullable,
         reagents: stringNullable,
         patternDescription: stringNullable,
-        references: stringNullable,
+        references: arrayOfObjectsNullable,
         suggestedReviewer: objectNullable,
         title: stringNullable,
 

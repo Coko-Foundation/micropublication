@@ -2,9 +2,11 @@
 
 import React from 'react'
 import styled from 'styled-components'
-import { get } from 'lodash'
+import { get, isEmpty } from 'lodash'
+import { v4 as uuid } from 'uuid'
 
 import { th } from '@pubsweet/ui-toolkit'
+import { Button, Icon } from '@pubsweet/ui'
 
 import { getWBLaboratory, getWBPerson } from '../../fetch/WBApi'
 
@@ -18,9 +20,40 @@ import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
 
 const Info = styled.div`
+  border-bottom: 1px solid ${th('colorPrimary')};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};
+`
+
+const Error = styled.span`
+  color: ${th('colorError')};
+  font-size: ${th('fontSizeBaseSmall')};
+  line-height: ${th('lineHeightBaseSmall')};
+  padding-left: ${th('gridUnit')};
+`
+
+const ReferenceWrapper = styled.div`
+  margin-bottom: ${th('gridUnit')};
+  width: 620px;
+`
+
+const ReferenceField = styled(TextField)`
+  margin-right: calc(${th('gridUnit')} * 2);
+  width: 290px;
+`
+
+const FieldWrapper = styled.div`
+  border-bottom: 1px solid ${th('colorPrimary')};
+  display: flex;
+  flex-direction: row;
+`
+
+const IconButton = styled(Button)`
+  min-width: calc(${th('gridUnit')} * 6);
+  svg {
+    stroke: ${th('colorFurniture')};
+  }
 `
 
 const disclaimerDescription = (
@@ -37,6 +70,27 @@ const disclaimerDescription = (
 
 const InitialSubmission = props => {
   const { errors, handleChange, setFieldValue, values, upload } = props
+
+  const references = get(values, 'references')
+
+  const handleAddReference = () => {
+    references.push({ doi: '', id: uuid(), pubmedId: '', reference: '' })
+    setFieldValue('references', references)
+  }
+
+  const handleRemoveReference = async id => {
+    const referencesSaved = references.filter(val => val.id !== id)
+    setFieldValue('references', referencesSaved)
+    // handleChange('references')
+  }
+
+  const referenceError = () => {
+    const error = get(errors, 'references')
+    if (error) {
+      return error.find(e => !isEmpty(e))
+    }
+    return ''
+  }
 
   return (
     <React.Fragment>
@@ -148,21 +202,76 @@ const InitialSubmission = props => {
         {...props}
       />
 
-      <TextEditor
-        bold
-        data-test-id="references"
-        error={get(props.errors, 'references')}
-        italic
-        key={`references-${props.readOnly}`}
-        label="References"
-        name="references"
-        placeholder={`PMIDs are required unless they don't exist. Please enter references in this format: "Frokjaer-Jensen, C., Davis, M.W., Hopkins, C.E., Newman, B.J., Thummel, J.M., Olesen, S.P., Grunnet, M., and Jorgensen, E.M. (2008). Single-copy insertion of transgenes in Caenorhabditis elegans. Nat Genet 40, 1375-1383. Pubmed PMID: 18953339"`}
-        required
-        subscript
-        superscript
-        value={get(values, 'references')}
-        {...props}
-      />
+      <ReferenceWrapper>
+        <Info>
+          References
+          <p>
+            Please enter one reference per field in the following format:
+            &#34;Frokjaer-Jensen, C., Davis, M.W., Hopkins, C.E., Newman, B.J.,
+            Thummel, J.M., Olesen, S.P., Grunnet, M., and Jorgensen, E.M.
+            (2008). Single-copy insertion of transgenes in Caenorhabditis
+            elegans. Nat Genet 40, 1375-1383.&#34;
+          </p>
+          <Error>{referenceError()}</Error>
+        </Info>
+
+        {references &&
+          references.length > 0 &&
+          references.map((item, i) => {
+            if (!references[i].id) references[i].id = uuid()
+            const itemId = references[i].id
+
+            return (
+              <div key={itemId}>
+                <TextEditor
+                  bold
+                  data-test-id="references"
+                  error={get(props.errors, 'references')}
+                  italic
+                  name={`references[${i}].reference`}
+                  placeholder="Reference text"
+                  required
+                  subscript
+                  superscript
+                  value={item.reference}
+                  {...props}
+                />
+                <FieldWrapper>
+                  <ReferenceField
+                    label="Pubmed ID"
+                    name={`references[${i}].pubmedId`}
+                    placeholder={`Pubmed IDs are required unless they don't exist`}
+                    value={item.pubmedId}
+                    {...props}
+                  />
+
+                  <ReferenceField
+                    label="DOI"
+                    name={`references[${i}].doi`}
+                    placeholder="Recommended if Pubmed ID is not available"
+                    value={item.doi}
+                    {...props}
+                  />
+
+                  {references.length > 0 && !props.readOnly && (
+                    <IconButton
+                      onClick={() => handleRemoveReference(itemId)}
+                      title="Remove reference"
+                      value={itemId}
+                    >
+                      <Icon>minus_circle</Icon>
+                    </IconButton>
+                  )}
+                </FieldWrapper>
+              </div>
+            )
+          })}
+        {!props.readOnly && (
+          <Button onClick={handleAddReference} primary>
+            Add reference
+          </Button>
+        )}
+      </ReferenceWrapper>
 
       <TextField
         data-test-id="acknowledgements"

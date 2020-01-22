@@ -236,13 +236,38 @@ const initial = {
       val => stripHTML(val).length > 0,
     ),
   reagents: yup.string(),
-  references: yup
-    .string()
-    .test(
-      'references-not-empty',
-      'References are required',
-      val => stripHTML(val).length > 0,
-    ),
+  references: yup.array(
+    yup
+      .object()
+      .shape({
+        doi: yup.string(),
+        pubmedId: yup.string(), // 1-8 digit number
+        reference: yup.string(),
+      })
+      .test(
+        'reference and either pubmedid or doi',
+        'Reference text required',
+        val => {
+          const { doi, pubmedId, reference } = val
+          if (
+            isStringFieldEmpty(stripHTML(reference)) &&
+            isStringFieldEmpty(doi) &&
+            isStringFieldEmpty(pubmedId)
+          ) {
+            return true
+          }
+          if (isStringFieldEmpty(stripHTML(reference))) {
+            return false
+          }
+          return true
+        },
+      ),
+  ),
+  // .test(
+  //  'references-not-empty',
+  //  'References are required',
+  //  val => stripHTML(val).length > 0,
+  // ),
   suggestedReviewer: yup.object().shape({
     name: yup.string(),
     // .test(

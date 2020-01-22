@@ -25,7 +25,7 @@ type ManuscriptVersion {
   methods: String
   reagents: String
   patternDescription: String
-  references: String
+  references: [Reference]
   suggestedReviewer: WBPerson
   title: String
 
@@ -55,7 +55,7 @@ input SubmissionFormInput {
   methods: String
   reagents: String
   patternDescription: String
-  references: String
+  references: [ReferenceInput]
   suggestedReviewer: WBPersonInput
   title: String
 }
@@ -84,6 +84,18 @@ input AuthorInput {
   correspondingAuthor: Boolean
   equalContribution: Boolean
   WBId: String
+}
+
+type Reference {
+  reference: String
+  pubmedId: String
+  doi: String
+}
+
+input ReferenceInput {
+  reference: String
+  pubmedId: String
+  doi: String
 }
 
 type File {

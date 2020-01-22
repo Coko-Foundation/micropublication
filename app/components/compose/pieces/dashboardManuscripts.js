@@ -198,7 +198,11 @@ const DASHBOARD_MANUSCRIPTS = gql`
         methods
         reagents
         patternDescription
-        references
+        references {
+          reference
+          pubmedId
+          doi
+        }
       }
     }
     editor: manuscripts(role: "editor") {
