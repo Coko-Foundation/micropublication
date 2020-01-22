@@ -327,10 +327,17 @@ const Preview = props => {
   return (
     <React.Fragment>
       <Section>
-        <Title key={uniqueId()} readonly value={title} />
+        <Title
+          key={uniqueId()}
+          onBlur={() => {}}
+          onChange={() => {}}
+          readonly
+          value={title}
+        />
+
         <div>
           {authorNames.map((author, i, arr) => (
-            <span>
+            <span key={uniqueId('author-name-')}>
               {author.name}
               <sup>{author.affiliations.sort().join(',')}</sup>
               {i < arr.length - 1 && ', '}
@@ -339,7 +346,7 @@ const Preview = props => {
         </div>
         <Affiliations>
           {affiliations.map((item, index) => (
-            <div>
+            <div key={uniqueId('affiliation-')}>
               <sup>{index + 1}</sup> {item}
             </div>
           ))}
@@ -349,35 +356,65 @@ const Preview = props => {
       {image && image.url && (
         <Section>
           <Image alt={image.name} src={imageSource} />
-          <CaptionEditor key={uniqueId()} readonly value={imageCaption} />
+          <CaptionEditor
+            key={uniqueId()}
+            onBlur={() => {}}
+            onChange={() => {}}
+            readonly
+            value={imageCaption}
+          />
         </Section>
       )}
 
       {isHTMLNotEmpty(patternDescription) && (
         <Section>
           <SectionHeader>Description:</SectionHeader>
-          <Editor key={uniqueId()} readonly value={patternDescription} />
+          <Editor
+            key={uniqueId()}
+            onBlur={() => {}}
+            onChange={() => {}}
+            readonly
+            value={patternDescription}
+          />
         </Section>
       )}
 
       {isHTMLNotEmpty(methods) && (
         <Section>
           <SectionHeader>Methods:</SectionHeader>
-          <Editor key={uniqueId()} readonly value={methods} />
+          <Editor
+            key={uniqueId()}
+            onBlur={() => {}}
+            onChange={() => {}}
+            readonly
+            value={methods}
+          />
         </Section>
       )}
 
       {isHTMLNotEmpty(reagents) && (
         <Section>
           <SectionHeader>Reagents:</SectionHeader>
-          <Editor key={uniqueId()} readonly value={reagents} />
+          <Editor
+            key={uniqueId()}
+            onBlur={() => {}}
+            onChange={() => {}}
+            readonly
+            value={reagents}
+          />
         </Section>
       )}
 
       {isHTMLNotEmpty(references) && (
         <Section>
           <SectionHeader>References:</SectionHeader>
-          <Editor key={uniqueId()} readonly value={references} />
+          <Editor
+            key={uniqueId()}
+            onBlur={() => {}}
+            onChange={() => {}}
+            readonly
+            value={references}
+          />
         </Section>
       )}
 
@@ -401,7 +438,13 @@ const Preview = props => {
         {isHTMLNotEmpty(comments) && (
           <Section>
             <SectionHeader>Author Comments</SectionHeader>
-            <MetadataEditor key={uniqueId()} readonly value={comments} />
+            <MetadataEditor
+              key={uniqueId()}
+              onBlur={() => {}}
+              onChange={() => {}}
+              readonly
+              value={comments}
+            />
           </Section>
         )}
 

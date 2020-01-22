@@ -2,7 +2,7 @@
 
 import React from 'react'
 import styled from 'styled-components'
-import { get, has, omit } from 'lodash'
+import { get, has, omit, uniqueId } from 'lodash'
 
 import { Icon as UIIcon, Button } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -212,7 +212,7 @@ const AuthorInput = props => {
         {affiliations &&
           affiliations.length > 0 &&
           affiliations.map((item, i) => (
-            <AffiliationLine>
+            <AffiliationLine key={uniqueId('affiliation-line-')}>
               <StyledTextField
                 name={`${affiliationsName}[${i}]`}
                 value={item}

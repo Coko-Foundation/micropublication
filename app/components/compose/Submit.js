@@ -28,7 +28,8 @@ const mapper = {
 }
 
 const mapProps = args => {
-  const manuscriptId = get(args.getArticle, 'data.manuscript.id')
+  const manuscript = get(args.getArticle, 'data.manuscript')
+  const manuscriptId = get(manuscript, 'id')
 
   const saveFormFunction = data =>
     args.saveForm.saveForm({
@@ -55,7 +56,7 @@ const mapProps = args => {
     args.uploadFile.uploadFile({ variables: { file } })
 
   return {
-    article: args.getArticle.data && args.getArticle.data.manuscript,
+    article: manuscript,
     exportManuscript: exportManuscriptToHTML,
     loading: args.getArticle.loading,
     saveForm: saveFormFunction,

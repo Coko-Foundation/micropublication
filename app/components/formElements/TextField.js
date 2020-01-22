@@ -2,7 +2,7 @@
 
 import React from 'react'
 import styled, { css } from 'styled-components'
-import { get } from 'lodash'
+import { get, omit } from 'lodash'
 
 import { TextField as UiTextField } from '@pubsweet/ui'
 import { fadeIn, th } from '@pubsweet/ui-toolkit'
@@ -106,11 +106,12 @@ const FieldWithError = styled.div`
 
 const TextField = props => {
   const { className, inline, label } = props
+  const passProps = omit(props, ['data'])
 
   return (
     <Wrapper className={className} inline={inline}>
       {inline && <Label>{label}</Label>}
-      <Field {...props} />
+      <Field {...passProps} />
     </Wrapper>
   )
 }
