@@ -71,6 +71,7 @@ const Radio = props => {
     readOnly,
     required,
     setFieldValue,
+    touched,
     values,
   } = props
 
@@ -78,12 +79,14 @@ const Radio = props => {
   const onChange = newValue => setFieldValue(name, newValue)
 
   const radioProps = omit(props, 'required')
+  const touchedThis = touched && touched[name]
 
   return (
     <Wrapper className={className} data-test-id={dataTestId}>
       {label && (
         <Label>
-          {`${label}${required ? ' *' : ''}`} {error && <Error>{error}</Error>}
+          {`${label}${required ? ' *' : ''}`}{' '}
+          {touchedThis && error && <Error>{error}</Error>}
         </Label>
       )}
 

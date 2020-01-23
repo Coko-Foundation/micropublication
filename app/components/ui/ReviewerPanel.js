@@ -84,7 +84,13 @@ const Review = props => {
   return (
     <ReviewForm key={review.id} review={review} submitReview={submitReview}>
       {formProps => {
-        const { errors, handleChange, values } = formProps
+        const {
+          errors,
+          handleChange,
+          setFieldTouched,
+          touched,
+          values,
+        } = formProps
 
         return (
           <React.Fragment>
@@ -108,6 +114,7 @@ const Review = props => {
               required
               subscript
               superscript
+              touched={touched}
               value={values.content}
               {...formProps}
             />
@@ -121,6 +128,7 @@ const Review = props => {
               readOnly={submitted}
               required
               theme={theme}
+              touched={touched}
               value={values.recommendation}
               {...formProps}
             />
@@ -131,6 +139,8 @@ const Review = props => {
               name="openAcknowledgement"
               onChange={handleChange}
               readOnly={submitted}
+              setFieldTouched={setFieldTouched}
+              touched={touched}
             />
 
             {!submitted && (
