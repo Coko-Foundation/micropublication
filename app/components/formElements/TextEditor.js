@@ -61,6 +61,7 @@ const Error = styled.span`
 const TextEditor = props => {
   const {
     className,
+    createtable,
     error,
     label,
     name,
@@ -75,6 +76,7 @@ const TextEditor = props => {
     smallcaps,
     subscript,
     superscript,
+    table,
   } = props
 
   const handleChange = newValue => {
@@ -99,6 +101,7 @@ const TextEditor = props => {
       <Editor
         bold={bold || false}
         className={className}
+        createtable={createtable || false}
         debounceDelay={0}
         heading={heading || false}
         italic={italic || false}
@@ -110,6 +113,7 @@ const TextEditor = props => {
         smallcaps={smallcaps || false}
         subscript={subscript || false}
         superscript={superscript || false}
+        table={table || false}
         value={value || ''}
       />
     </Wrapper>

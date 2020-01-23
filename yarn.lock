@@ -1253,6 +1253,15 @@
     lodash "^4.17.4"
     styled-components "^4.1.1"
 
+"@pubsweet/ui-toolkit@^2.2.16":
+  version "2.2.16"
+  resolved "https://registry.yarnpkg.com/@pubsweet/ui-toolkit/-/ui-toolkit-2.2.16.tgz#9d45b6936e13d18e3eca986e2aba9f1cf5df600d"
+  integrity sha512-gTpaL44nEwgtI/G0SkV9ujvKOqGtvZWfx2kqEKoBXHEl7Vk78dy3t34u1Gl7KKMmLMGgBPx0IsC1zVFzA+buhQ==
+  dependencies:
+    color "^3.0.0"
+    lodash "^4.17.4"
+    styled-components "^4.1.1"
+
 "@pubsweet/ui@^10.3.10":
   version "10.3.10"
   resolved "https://registry.yarnpkg.com/@pubsweet/ui/-/ui-10.3.10.tgz#a59e2d4828f33971183e9c31698b1ab3ef3f0aad"
@@ -1275,13 +1284,12 @@
     recompose "^0.30.0"
     styled-components "^4.1.1"
 
-"@pubsweet/ui@^12.0.1":
-  version "12.0.1"
-  resolved "https://registry.yarnpkg.com/@pubsweet/ui/-/ui-12.0.1.tgz#90ba83857affb444c43371a34469bb245b2b724d"
-  integrity sha512-sd5JhcZ+3kEflQfnXJ7pF25Vy0vwgARUIxTZQVmp7VvDRyJBtfWFAnsPTt2mJ6+01AzchDzGPrlB/S5cUWoMRQ==
+"@pubsweet/ui@^12.2.0":
+  version "12.2.0"
+  resolved "https://registry.yarnpkg.com/@pubsweet/ui/-/ui-12.2.0.tgz#7d10d09882e05656e9f62cd35a25c2cf7994f14e"
+  integrity sha512-EszNqNlpsFGhOOeKOmt8vhRBObtsowtYvHu4WbeUEpodOLRw3Xpx5W9UfI55zyKeiC7bNz3Jva39IAZ8zDkDzQ==
   dependencies:
-    "@pubsweet/ui-toolkit" "^2.2.13"
-    classnames "^2.2.5"
+    "@pubsweet/ui-toolkit" "^2.2.16"
     enzyme "^3.7.0"
     enzyme-adapter-react-16 "^1.12.1"
     formik "^1.4.2"
@@ -1294,6 +1302,7 @@
     react-feather "^1.0.8"
     react-router-dom "^5.0.0"
     react-tag-autocomplete "^5.5.0"
+    react-uid "^2.2.0"
     recompose "^0.30.0"
     styled-components "^4.1.1"
 
@@ -12539,7 +12548,7 @@ prosemirror-state@^1.0.0, prosemirror-state@^1.0.1, prosemirror-state@^1.2.2:
     prosemirror-model "^1.0.0"
     prosemirror-transform "^1.0.0"
 
-prosemirror-tables@^0.7.5:
+prosemirror-tables@^0.7.11:
   version "0.7.11"
   resolved "https://registry.yarnpkg.com/prosemirror-tables/-/prosemirror-tables-0.7.11.tgz#400317df5898473f8c33eef8f8016451d0d1ceed"
   integrity sha512-IOvz4sE4RgEeI8aKbis6ADqXEZlqnU1aZ/hdZLj6F74HeCGv5cC/hnOkhlip+4IaQvqn1u3oyBWKMzjGlUJuww==
@@ -13313,6 +13322,11 @@ react-transition-group@^2.2.1:
     loose-envify "^1.4.0"
     prop-types "^15.6.2"
     react-lifecycles-compat "^3.0.4"
+
+react-uid@^2.2.0:
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/react-uid/-/react-uid-2.2.0.tgz#0f77e1e0594fbf29fc4fe528cc9aa415c5bf9159"
+  integrity sha512-z+g5+hFOQ08hCfrGcJ1PNs+cmvH8Uq2CVzCmPeWBsUi5A4W4NWXR5jouledzy3oSKGMU9HOzf8zFuGi15TXJoQ==
 
 react@^16.2.0, react@^16.3.2, react@^16.4.0, react@^16.8.6, react@^16.9.0:
   version "16.9.0"
@@ -16488,13 +16502,13 @@ xmlbuilder@~9.0.1:
   resolved "https://registry.yarnpkg.com/xmlbuilder/-/xmlbuilder-9.0.7.tgz#132ee63d2ec5565c557e20f4c22df9aca686b10d"
   integrity sha1-Ey7mPS7FVlxVfiD0wi35rKaGsQ0=
 
-xpub-edit@^2.5.23:
-  version "2.5.32"
-  resolved "https://registry.yarnpkg.com/xpub-edit/-/xpub-edit-2.5.32.tgz#c48ba033f74fd7e5a8fd874826980b5c7a52ef17"
-  integrity sha512-NYonHyZpIIFkCsZvjW9a25ihM0C+2Z+RP88dGsnA8Y87TFBa0ZK/qIWpiHUZbbmcU1ic0A66xqhARVl/MA3k5A==
+xpub-edit@^2.6.2:
+  version "2.6.2"
+  resolved "https://registry.yarnpkg.com/xpub-edit/-/xpub-edit-2.6.2.tgz#bc6463148e5050c264bb46dbf0f035930a6f5815"
+  integrity sha512-FVd9MmxaZ3mFBbHaBChM9qjgmsqehmc9NOZ0loG8JdLxpAhwx/wq+x4aWXsde4MkdDpkRN1shYe/7cV1wCoNqA==
   dependencies:
-    "@pubsweet/ui" "^12.0.1"
-    "@pubsweet/ui-toolkit" "^2.2.13"
+    "@pubsweet/ui" "^12.2.0"
+    "@pubsweet/ui-toolkit" "^2.2.16"
     classnames "^2.2.6"
     prosemirror-commands "^1.0.1"
     prosemirror-dropcursor "^1.0.0"
@@ -16506,7 +16520,7 @@ xpub-edit@^2.5.23:
     prosemirror-schema-basic "^1.0.0"
     prosemirror-schema-list "^1.0.0"
     prosemirror-state "^1.0.1"
-    prosemirror-tables "^0.7.5"
+    prosemirror-tables "^0.7.11"
     prosemirror-view "^1.0.0"
 
 xregexp@2.0.0:

@@ -158,6 +158,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        createtable
         data-test-id="pattern-description"
         error={get(props.errors, 'patternDescription')}
         italic
@@ -168,12 +169,14 @@ const InitialSubmission = props => {
         required
         subscript
         superscript
+        table
         value={get(values, 'patternDescription')}
         {...props}
       />
 
       <TextEditor
         bold
+        createtable
         data-test-id="methods"
         error={get(props.errors, 'methods')}
         italic
@@ -183,6 +186,7 @@ const InitialSubmission = props => {
         placeholder="Describe the methods"
         subscript
         superscript
+        table
         value={get(values, 'methods')}
         {...props}
       />
