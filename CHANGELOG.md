@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.18.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.17.0...v0.18.0) (2020-01-23)
+
+
+### Bug Fixes
+
+* **dashboard:** fix reviewer invitation response ([807ea69](https://gitlab.coko.foundation/micropubs/wormbase/commit/807ea69))
+* **editor panel:** fix split screen height going out of screen ([df4b81a](https://gitlab.coko.foundation/micropubs/wormbase/commit/df4b81a))
+* **reviewer panel:** fix form breaking & improve errors ([c3a508c](https://gitlab.coko.foundation/micropubs/wormbase/commit/c3a508c))
+* **submission form:** fix affiliations textbox not working ([9e2dadf](https://gitlab.coko.foundation/micropubs/wormbase/commit/9e2dadf))
+* **submission form:** fix disclaimer error showing up prematurely ([0ebd057](https://gitlab.coko.foundation/micropubs/wormbase/commit/0ebd057))
+* **submission form:** remove calls to flat() for compatibility ([8b60ba6](https://gitlab.coko.foundation/micropubs/wormbase/commit/8b60ba6))
+* **submission form:** validat lastName instead of name ([096fa23](https://gitlab.coko.foundation/micropubs/wormbase/commit/096fa23))
+
+
+### Features
+
+* **editor panel:** reinvite reviewers button ([e3b7a90](https://gitlab.coko.foundation/micropubs/wormbase/commit/e3b7a90))
+* **notifications:** expanded email for reviewer invite ([4cc8494](https://gitlab.coko.foundation/micropubs/wormbase/commit/4cc8494))
+* **submission form:** add author first/last name ([8d43659](https://gitlab.coko.foundation/micropubs/wormbase/commit/8d43659))
+* **submission form:** add submitting / corresponding / equal contribution author checkboxes ([e54f896](https://gitlab.coko.foundation/micropubs/wormbase/commit/e54f896))
+* **submission form:** allow mutliple references with doi/pubmedID ([828b207](https://gitlab.coko.foundation/micropubs/wormbase/commit/828b207))
+* **submission form:** allow tables in text editor ([d20c748](https://gitlab.coko.foundation/micropubs/wormbase/commit/d20c748))
+* **submission form:** error message near submit button ([c7fcecf](https://gitlab.coko.foundation/micropubs/wormbase/commit/c7fcecf))
+* **submission form:** multiple affiliations per author ([cf0f2dc](https://gitlab.coko.foundation/micropubs/wormbase/commit/cf0f2dc))
+* **submission-form:** split reagents out to its own field ([1f06386](https://gitlab.coko.foundation/micropubs/wormbase/commit/1f06386))
+
+
+
 # [0.17.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.16.0...v0.17.0) (2019-12-18)
 
 
