@@ -524,7 +524,7 @@ const reinviteReviewer = async context => {
         version.title,
       )}" and let us know if you are satisfied with the author's revisions.
     </p>
-    ${getArticleLink(manuscriptId)}
+    ${dashboardLink}
   `
 
   const data = {
