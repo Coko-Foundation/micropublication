@@ -26,8 +26,7 @@ const mapProps = args => {
   const data = get(args.getUserReviewsForArticle, 'data.manuscript')
   let versions, submitReviewFn
 
-  if (data) {
-    /* eslint-disable-next-line prefer-destructuring */
+  if (data && data.versions) {
     versions = data.versions.filter(v => v.reviews.length > 0)
     const latestVersion = last(versions)
     const latestReview = last(latestVersion.reviews)
