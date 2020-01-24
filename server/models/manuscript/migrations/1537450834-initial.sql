@@ -18,7 +18,7 @@ create table manuscripts (
     laboratory jsonb,
     methods text,
     pattern_description text,
-    "references" text,
+    "references" jsonb,
     status jsonb,
     suggested_reviewer jsonb,
     title text,
