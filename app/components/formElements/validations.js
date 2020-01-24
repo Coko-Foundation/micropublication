@@ -214,7 +214,7 @@ const initial = {
       val => stripHTML(val).length > 0,
     ),
   laboratory: yup.object().shape({
-    name: yup.string().required('Laboratory is required'),
+    name: yup.string(),
     // .test(
     //   'is-lab-valid',
     //   'Must a registered WormBase Laboratory',
