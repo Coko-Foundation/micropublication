@@ -10,7 +10,7 @@ import {
   keys,
   pickBy,
   // pull,
-  sortBy,
+  // sortBy,
   uniq,
   uniqueId,
 } from 'lodash'
@@ -321,9 +321,9 @@ const Preview = props => {
       species,
     } = geneExpression)
 
-  const sortedAuthors = sortBy(authors, 'submittingAuthor')
-  const authorNames = mapAuthorsAndAffiliations(sortedAuthors) // mapAuthorsToValues(sortedAuthors, 'name')
-  const affiliations = mapAffiliations(sortedAuthors) // mapAuthorsToValues(sortedAuthors, 'affiliations')
+  // const sortedAuthors = sortBy(authors, 'submittingAuthor')
+  const authorNames = mapAuthorsAndAffiliations(authors) // mapAuthorsToValues(sortedAuthors, 'name')
+  const affiliations = mapAffiliations(authors) // mapAuthorsToValues(sortedAuthors, 'affiliations')
   const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
 
