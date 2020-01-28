@@ -78,6 +78,7 @@ const mapAuthorsAndAffiliations = authors => {
       affiliation => affUniq.indexOf(affiliation) + 1,
     ),
     name: `${author.firstName} ${author.lastName}`,
+    correspondingAuthor: author.correspondingAuthor,
   }))
 }
 
@@ -109,6 +110,9 @@ const makeMetadataDisplayValues = geneExpression => {
 
   return extracted
 }
+
+const getCorresponding = authors =>
+  authors.filter(author => author.correspondingAuthor)
 
 const Wrapper = styled.div`
   font-family: ${th('fontReading')};
@@ -326,7 +330,8 @@ const Preview = props => {
   const affiliations = mapAffiliations(authors) // mapAuthorsToValues(sortedAuthors, 'affiliations')
   const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
-
+  const correspondingAuthors = getCorresponding(authors)
+  console.log(correspondingAuthors)
   const imageSource =
     image &&
     image.url &&
@@ -346,7 +351,7 @@ const Preview = props => {
         <div>
           {authorNames.map((author, i, arr) => (
             <span key={uniqueId('author-name-')}>
-              {author.name}
+              {author.name} {author.correspondingAuthor && <sup>&sect;</sup>}
               <sup>{author.affiliations.sort().join(',')}</sup>
               {i < arr.length - 1 && ', '}
             </span>
@@ -359,6 +364,17 @@ const Preview = props => {
             </div>
           ))}
         </Affiliations>
+        <div>
+          <sup>&sect;</sup>Correspondence to:
+          <span>
+            {correspondingAuthors
+              .map(
+                author =>
+                  ` ${author.firstName} ${author.lastName} (${author.email})`,
+              )
+              .join('; ')}
+          </span>
+        </div>
       </Section>
 
       {image && image.url && (
