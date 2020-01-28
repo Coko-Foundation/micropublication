@@ -20,7 +20,6 @@ import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
 
 const Info = styled.div`
-  border-bottom: 1px solid ${th('colorPrimary')};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};
