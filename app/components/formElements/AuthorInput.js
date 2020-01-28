@@ -47,6 +47,7 @@ const Error = styled.span`
 
 const Icon = styled(UIIcon)`
   svg {
+    height: calc(${th('gridUnit')} * 2);
     stroke: ${th('colorFurniture')};
   }
 `
@@ -68,7 +69,7 @@ const QuestionMark = () => (
     href="https://casrai.org/credit/"
     rel="noopener noreferrer"
     target="_blank"
-    title="What is this?"
+    title="See CRediT for definition of roles."
   >
     <Icon>help_circle</Icon>
   </a>
@@ -135,7 +136,7 @@ const AuthorInput = props => {
 
   const submittingAuthorText = (
     <React.Fragment>
-      Is submitting author?
+      Submitting author
       <Icon title="The submitting author is responsible for all correspondences during the submission, review, and revision stages of the article.">
         help_circle
       </Icon>
@@ -144,8 +145,8 @@ const AuthorInput = props => {
 
   const correspondingAuthorText = (
     <React.Fragment>
-      Is corresponding author?
-      <Icon title="The corresponding author is responsible for all correspondences concerning the article after publication">
+      Corresponding author
+      <Icon title="The corresponding author is responsible for all correspondences concerning the article after publication.">
         help_circle
       </Icon>
     </React.Fragment>
@@ -270,7 +271,7 @@ const AuthorInput = props => {
         />
 
         <Checkbox
-          checkBoxText="Has equal contribution?"
+          checkBoxText="Equal contribution"
           checked={get(values, equalContributionName)}
           data-test-id={`author-input-${equalContributionName}`}
           name={equalContributionName}
