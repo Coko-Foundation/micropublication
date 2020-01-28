@@ -2,7 +2,7 @@
 
 import React, { Fragment } from 'react'
 import styled from 'styled-components'
-import { last } from 'lodash'
+import { first, last } from 'lodash'
 
 import { DateParser } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -191,6 +191,7 @@ const EditorPanel = props => {
   const authorChatMessages = authorChat.messages
 
   const lastSubmittedVersion = last(versions.filter(v => v.submitted))
+  const firstSubmittedVersion = first(versions.filter(v => v.submitted))
   const showReviewerAssignmentLink = shouldShowAssignReviewersLink(article)
 
   const sections = versions.map(version => ({
@@ -222,10 +223,16 @@ const EditorPanel = props => {
     key: version.id,
     label: (
       <DateParser
-        dateFormat="MM.DD.YY HH:mm"
+        dateFormat="DD.MM.YY HH:mm"
         timestamp={new Date(Number(version.created))}
       >
-        {timestamp => <span>Version: {timestamp}</span>}
+        {timestamp => (
+          <span>
+            {firstSubmittedVersion.id === version.id
+              ? `Original: ${timestamp}`
+              : `Revision: ${timestamp}`}
+          </span>
+        )}
       </DateParser>
     ),
   }))

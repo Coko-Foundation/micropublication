@@ -3,7 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { Toggle } from 'react-powerplug'
-import { debounce, isEqual, last, omit } from 'lodash'
+import { debounce, first, isEqual, last, omit } from 'lodash'
 
 import { DateParser, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -256,6 +256,8 @@ const Submit = props => {
   const version = last(versions)
   version.dataType = article.dataType
 
+  const firstVersion = first(versions)
+
   const initiallySubmitted = article.isInitiallySubmitted
   const full = version.submitted
 
@@ -341,10 +343,16 @@ const Submit = props => {
                 key: v.id,
                 label: (
                   <DateParser
-                    dateFormat="MM.DD.YY HH:mm"
+                    dateFormat="DD.MM.YY HH:mm"
                     timestamp={new Date(Number(v.created))}
                   >
-                    {timestamp => <span>Version: {timestamp}</span>}
+                    {timestamp => (
+                      <span>
+                        {firstVersion.id === v.id
+                          ? `Original: ${timestamp}`
+                          : `Revision: ${timestamp}`}
+                      </span>
+                    )}
                   </DateParser>
                 ),
               }))
