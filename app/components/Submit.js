@@ -331,7 +331,7 @@ const Submit = props => {
                 )
               }
 
-              const sections = previewSectionVersions.map(v => ({
+              const sections = previewSectionVersions.map((v, index) => ({
                 content: (
                   <ArticlePreview
                     article={v}
@@ -350,7 +350,7 @@ const Submit = props => {
                       <span>
                         {firstVersion.id === v.id
                           ? `Original: ${timestamp}`
-                          : `Revision: ${timestamp}`}
+                          : `Revision ${index}: ${timestamp}`}
                       </span>
                     )}
                   </DateParser>

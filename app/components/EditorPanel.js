@@ -194,7 +194,7 @@ const EditorPanel = props => {
   const firstSubmittedVersion = first(versions.filter(v => v.submitted))
   const showReviewerAssignmentLink = shouldShowAssignReviewersLink(article)
 
-  const sections = versions.map(version => ({
+  const sections = versions.map((version, index) => ({
     content: (
       <Tab
         articleId={articleId}
@@ -230,7 +230,7 @@ const EditorPanel = props => {
           <span>
             {firstSubmittedVersion.id === version.id
               ? `Original: ${timestamp}`
-              : `Revision: ${timestamp}`}
+              : `Revision ${index}: ${timestamp}`}
           </span>
         )}
       </DateParser>
