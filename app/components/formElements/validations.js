@@ -176,7 +176,7 @@ const initial = {
     )
     .test(
       'has one corresponding author',
-      'One author must be set as corresponding',
+      'At least one author must be set as corresponding',
       val => {
         const corresponding = []
         val.forEach(author => {
@@ -184,12 +184,12 @@ const initial = {
             corresponding.push(author)
           }
         })
-        return corresponding.length === 1
+        return corresponding.length > 0
       },
     )
     .test(
       'has one submitting author',
-      'One author must be set as submitting',
+      'Only one author must be set as submitting',
       val => {
         const submitting = []
         val.forEach(author => {
@@ -232,7 +232,7 @@ const initial = {
     .string()
     .test(
       'pattern-description-not-empty',
-      'Pattern description is required',
+      'Text is required',
       val => stripHTML(val).length > 0,
     ),
   reagents: yup.string(),
