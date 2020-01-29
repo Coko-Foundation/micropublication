@@ -223,7 +223,7 @@ const EditorPanel = props => {
     key: version.id,
     label: (
       <DateParser
-        dateFormat="DD.MM.YY HH:mm"
+        dateFormat="MM.DD.YY HH:mm"
         timestamp={new Date(Number(version.created))}
       >
         {timestamp => (

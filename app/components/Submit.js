@@ -343,7 +343,7 @@ const Submit = props => {
                 key: v.id,
                 label: (
                   <DateParser
-                    dateFormat="DD.MM.YY HH:mm"
+                    dateFormat="MM.DD.YY HH:mm"
                     timestamp={new Date(Number(v.created))}
                   >
                     {timestamp => (
