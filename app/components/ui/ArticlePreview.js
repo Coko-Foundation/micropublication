@@ -363,18 +363,19 @@ const Preview = props => {
               <sup>{index + 1}</sup> {item}
             </div>
           ))}
+
+          <div>
+            <sup>&sect;</sup>Correspondence to:
+            <span>
+              {correspondingAuthors
+                .map(
+                  author =>
+                    ` ${author.firstName} ${author.lastName} (${author.email})`,
+                )
+                .join('; ')}
+            </span>
+          </div>
         </Affiliations>
-        <div>
-          <sup>&sect;</sup>Correspondence to:
-          <span>
-            {correspondingAuthors
-              .map(
-                author =>
-                  ` ${author.firstName} ${author.lastName} (${author.email})`,
-              )
-              .join('; ')}
-          </span>
-        </div>
       </Section>
 
       {image && image.url && (

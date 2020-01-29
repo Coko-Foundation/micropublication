@@ -192,6 +192,7 @@ const InitialSubmission = props => {
 
       <TextEditor
         bold
+        createtable
         data-test-id="reagents"
         error={get(props.errors, 'reagents')}
         italic
@@ -201,6 +202,7 @@ const InitialSubmission = props => {
         placeholder="Provide the reagents used"
         subscript
         superscript
+        table
         value={get(values, 'reagents')}
         {...props}
       />
