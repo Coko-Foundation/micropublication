@@ -1,6 +1,7 @@
 const Ajv = require('ajv')
 const beautify = require('js-beautify').html
 const uniq = require('lodash/uniq')
+const flatten = require('lodash/flatten')
 
 const logger = require('@pubsweet/logger')
 
@@ -85,7 +86,7 @@ const authorsEl = authors => {
     .join(', ')
 
   const affiliations = getFieldValues(authors, 'affiliations')
-  const affiliationsEls = uniq(affiliations)
+  const affiliationsEls = uniq(flatten(affiliations))
     .map(
       affiliation =>
         /* html */ `<div data-id="author-affiliation">${affiliation}</div>`,
@@ -206,14 +207,24 @@ const arrayNotEmpty = keys => ({
 const author = {
   type: 'object',
   properties: {
-    affiliations: stringNotEmpty,
+    affiliations: arrayOfStringsNotEmpty,
     credit: arrayOfStringsNotEmpty,
-    name: stringNotEmpty,
+    lastName: stringNotEmpty,
   },
-  required: ['affiliations', 'credit', 'name'],
+  required: ['affiliations', 'credit', 'lastName'],
 }
 
 const authors = arrayNotEmpty({ items: author })
+
+const reference = {
+  type: 'object',
+  properties: {
+    reference: stringNotEmpty,
+  },
+  required: ['reference'],
+}
+
+const references = arrayNotEmpty({ items: reference })
 
 const schema = {
   type: 'object',
@@ -223,7 +234,7 @@ const schema = {
     imageCaption: stringNotEmpty,
     methods: stringNotEmpty,
     patternDescription: stringNotEmpty,
-    references: stringNotEmpty,
+    references,
     title: stringNotEmpty,
   },
   required: [
