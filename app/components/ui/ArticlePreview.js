@@ -331,7 +331,6 @@ const Preview = props => {
   const lab = laboratory && laboratory.name
   const metadata = makeMetadataDisplayValues(geneExpression)
   const correspondingAuthors = getCorresponding(authors)
-  console.log(correspondingAuthors)
   const imageSource =
     image &&
     image.url &&
