@@ -2,7 +2,7 @@
 
 import React from 'react'
 import styled, { withTheme } from 'styled-components'
-import { debounce, isEqual, last } from 'lodash'
+import { debounce, isEqual, first, last } from 'lodash'
 import { Toggle } from 'react-powerplug'
 
 import { Button, DateParser } from '@pubsweet/ui'
@@ -231,7 +231,9 @@ const ReviewerPanel = props => {
     isAcceptedReviewerForVersion.includes(v.id),
   )
 
-  const tabSections = allowedVersions.map(version => {
+  const firstVersion = first(allowedVersions)
+
+  const tabSections = allowedVersions.map((version, index) => {
     const latestReview = last(version.reviews)
 
     return {
@@ -253,7 +255,13 @@ const ReviewerPanel = props => {
           dateFormat="MM.DD.YY HH:mm"
           timestamp={new Date(Number(version.created))}
         >
-          {timestamp => <span>Version: {timestamp}</span>}
+          {timestamp => (
+            <span>
+              {firstVersion.id === version.id
+                ? `Original: ${timestamp}`
+                : `Revision ${index}: ${timestamp}`}
+            </span>
+          )}
         </DateParser>
       ),
     }
