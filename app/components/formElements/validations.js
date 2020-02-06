@@ -189,7 +189,7 @@ const initial = {
     )
     .test(
       'has one submitting author',
-      'Only one author must be set as submitting',
+      'One author must be set as submitting',
       val => {
         const submitting = []
         val.forEach(author => {
