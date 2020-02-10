@@ -8,6 +8,17 @@ const GET_MANUSCRIPT = gql`
   query manuscript($id: ID!) {
     manuscript(id: $id) {
       id
+      chatThreads(type: author) {
+        id
+        chatType
+        messages {
+          content
+          timestamp
+          user {
+            displayName
+          }
+        }
+      }
       dataType
       isDataTypeSelected
       isInitiallySubmitted

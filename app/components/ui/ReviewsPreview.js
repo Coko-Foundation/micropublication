@@ -2,12 +2,14 @@
 
 import React from 'react'
 import styled from 'styled-components'
-import { State } from 'react-powerplug'
+import { Toggle, State } from 'react-powerplug'
 
 import { List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import {
+  ChatModal,
+  DiscreetButton,
   PanelSectionHeader,
   PanelTextEditor,
   RecommendationDot,
@@ -78,12 +80,14 @@ const Acknowledgement = ({ open }) => {
 const Review = props => {
   const {
     // articleVersionId,
+    chatThread,
     content,
     // onNotificationSent,
     openAcknowledgement,
     // requestReviewerAttention,
     recommendation,
     reviewer,
+    sendReviewerChatMessage,
     status,
   } = props
 
@@ -98,6 +102,9 @@ const Review = props => {
   //       onNotificationSent('error')
   //     })
   // }
+
+  const sendChatMessage = messageContent =>
+    sendReviewerChatMessage(messageContent, chatThread.id)
 
   return (
     <ReviewWrapper>
@@ -125,12 +132,35 @@ const Review = props => {
       {/* <Button onClick={pingReviewer} primary>
         Request reviewer&#39;s attention
       </Button> */}
+
+      <Toggle initial={false}>
+        {({ on, toggle }) => (
+          <>
+            <DiscreetButton onClick={toggle}>
+              Chat with {reviewer.displayName}
+            </DiscreetButton>
+
+            <ChatModal
+              headerText={`Chat with reviewer: ${reviewer.displayName}`}
+              isOpen={on}
+              messages={chatThread.messages}
+              onRequestClose={toggle}
+              sendMessage={sendChatMessage}
+            />
+          </>
+        )}
+      </Toggle>
     </ReviewWrapper>
   )
 }
 
 const Reviews = props => {
-  const { /* manuscriptId, requestReviewerAttention, */ reviews } = props
+  const {
+    // manuscriptId,
+    // requestReviewerAttention,
+    reviews,
+    sendReviewerChatMessage,
+  } = props
   // const requestAttention = data =>
   //   requestReviewerAttention({
   //     variables: {
@@ -177,6 +207,7 @@ const Reviews = props => {
               items={reviews}
               // onNotificationSent={onNotificationSent}
               // requestReviewerAttention={requestAttention}
+              sendReviewerChatMessage={sendReviewerChatMessage}
             />
           )}
         </div>

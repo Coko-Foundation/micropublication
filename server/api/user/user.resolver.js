@@ -19,6 +19,16 @@ const { auth, notify } = require('../../services')
 /* eslint-disable import/no-dynamic-require */
 const mailerOptions = require(config.get('mailer.path'))
 
+const chatMessageUser = async chatMessage => {
+  try {
+    const user = await User.findById(chatMessage.userId)
+    return user
+  } catch (e) {
+    logger.error('User: Chat message user: Failed!')
+    throw new Error(e)
+  }
+}
+
 const currentUser = async (_, { input }, ctx) => {
   const userId = ctx.user
   if (!userId) throw new Error('Current User: No user id provided')
@@ -358,6 +368,7 @@ const verifyEmail = async (_, { token }, ctx) => {
 }
 
 module.exports = {
+  chatMessageUser,
   currentUser,
   login,
   resendVerificationEmail,

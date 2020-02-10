@@ -6,6 +6,8 @@ const { transaction } = require('objection')
 const logger = require('@pubsweet/logger')
 
 const {
+  ChatMessage,
+  ChatThread,
   Identity,
   Manuscript,
   ManuscriptVersion,
@@ -22,6 +24,9 @@ const deleteAll = async () => {
   try {
     await transaction(Manuscript.knex(), async trx => {
       logger.info('Transaction started')
+
+      await ChatMessage.query(trx).delete()
+      await ChatThread.query(trx).delete()
 
       await Identity.query(trx).delete()
       await User.query(trx).delete()

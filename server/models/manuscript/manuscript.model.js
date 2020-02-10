@@ -1,13 +1,7 @@
 const BaseModel = require('@pubsweet/base-model')
 const { Team } = require('@pubsweet/models')
 
-const {
-  arrayOfObjects,
-  boolean,
-  id,
-  object,
-  string,
-} = require('../_helpers/types')
+const { boolean, id, object, string } = require('../_helpers/types')
 
 class Manuscript extends BaseModel {
   static get tableName() {
@@ -22,7 +16,6 @@ class Manuscript extends BaseModel {
   static get schema() {
     return {
       properties: {
-        communicationHistory: arrayOfObjects,
         currentlyWith: id,
         data: object,
         dataType: string,

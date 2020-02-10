@@ -7,14 +7,17 @@ import gql from 'graphql-tag'
 const GET_ARTICLE_FOR_EDITOR = gql`
   query GetArticleForEditor($id: ID!) {
     manuscript(id: $id) {
-      communicationHistory {
-        content
-        # id
-        timestamp
-        user {
-          id
-          username
+      chatThreads {
+        id
+        chatType
+        messages {
+          content
+          timestamp
+          user {
+            displayName
+          }
         }
+        reviewerId
       }
       currentlyWith
       doi

@@ -1,0 +1,18 @@
+module.exports = [
+  '@pubsweet/model-team',
+  '@pubsweet/model-user',
+  '@pubsweet/component-password-reset-server',
+  '@pubsweet/component-send-email',
+  './server/api',
+  './server/models/chatMessage',
+  './server/models/chatThread',
+  './server/models/identity',
+  './server/models/manuscript',
+  './server/models/manuscriptVersion',
+  './server/models/review',
+  './server/models/team',
+  './server/models/teamMember',
+  './server/models/user',
+  './app/wbApi',
+  './server/export',
+]

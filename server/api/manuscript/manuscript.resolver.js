@@ -1,9 +1,10 @@
 const { raw, transaction } = require('objection')
-const clone = require('lodash/clone')
 const reverse = require('lodash/reverse')
 const sortBy = require('lodash/sortBy')
 
 const {
+  ChatThread,
+  ChatMessage,
   Manuscript,
   ManuscriptVersion,
   Review,
@@ -17,18 +18,6 @@ const { notify } = require('../../services')
 
 const baseMessage = 'Manuscript resolver:'
 
-// const cleanScienceOfficerStatus = {
-//   approved: null,
-//   pending: false,
-// }
-
-// const runRevisionActions = async manuscriptId => {
-//   const manuscript = await Manuscript.query().findById(manuscriptId)
-//   const status = clone(manuscript.status)
-//   status.scienceOfficer = cleanScienceOfficerStatus
-//   await manuscript.$query().patch({ status })
-// }
-
 const createManuscript = async (_, variables, ctx) => {
   const { user: userId } = ctx
 
@@ -38,8 +27,20 @@ const createManuscript = async (_, variables, ctx) => {
     await transaction(Manuscript.knex(), async trx => {
       manuscript = await Manuscript.query(trx).insert({})
 
+      // Create first version
       const version = await ManuscriptVersion.query(trx).insert({
         active: true,
+        manuscriptId: manuscript.id,
+      })
+
+      // Create SO & author chat threads
+      await ChatThread.query(trx).insert({
+        chatType: 'scienceOfficer',
+        manuscriptId: manuscript.id,
+      })
+
+      await ChatThread.query(trx).insert({
+        chatType: 'author',
         manuscriptId: manuscript.id,
       })
 
@@ -74,6 +75,8 @@ const createManuscript = async (_, variables, ctx) => {
       ]
 
       const teams = await Team.query(trx).insert(teamData)
+
+      // Add author to author manuscript team
       const authorTeam = teams.find(t => t.role === 'author')
 
       await TeamMember.query(trx).insert({
@@ -92,22 +95,40 @@ const createManuscript = async (_, variables, ctx) => {
 const deleteManuscript = async (_, { id }) => {
   try {
     await transaction(Manuscript.knex(), async trx => {
+      // Delete chat thread and their messages
+      const threads = await ChatThread.query(trx)
+        .delete()
+        .where({ manuscriptId: id })
+        .returning('id')
+
+      const threadIds = threads.map(thread => thread.id)
+
+      await ChatMessage.query(trx)
+        .delete()
+        .whereIn('chatThreadId', threadIds)
+
+      // Delete versions
       const deletedVersions = await ManuscriptVersion.query(trx)
         .delete()
         .where({ manuscriptId: id })
         .returning('id')
+
       const deletedVersionIds = deletedVersions.map(v => v.id)
 
+      // Delete all teams and team members that belong to the manuscript,
+      // its versions or its chat threads
       const deletedTeams = await Team.query(trx)
         .delete()
         .whereIn('objectId', [...deletedVersionIds, id])
         .returning('id')
+
       const deletedTeamIds = deletedTeams.map(t => t.id)
 
       await TeamMember.query(trx)
         .delete()
         .whereIn('teamId', deletedTeamIds)
 
+      // Finally, delete the manuscript itself
       await Manuscript.query(trx).deleteById(id)
     })
 
@@ -120,6 +141,7 @@ const deleteManuscript = async (_, { id }) => {
 
 const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
   const userId = ctx.user
+  const manuscriptVersionId = articleVersionId
 
   if (action !== 'accept' && action !== 'reject')
     throw new Error(
@@ -130,13 +152,13 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
   try {
     await transaction(Team.knex(), async trx => {
       const reviewerTeamForVersion = await Team.query(trx).findOne({
-        objectId: articleVersionId,
+        objectId: manuscriptVersionId,
         role: 'reviewer',
       })
 
       if (!reviewerTeamForVersion)
         throw new Error(
-          `Handle invitation: No reviewer team found for version ${articleVersionId}`,
+          `Handle invitation: No reviewer team found for version ${manuscriptVersionId}`,
         )
 
       let status
@@ -151,19 +173,38 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
         })
 
       await Review.query(trx).insert({
-        articleVersionId,
+        articleVersionId: manuscriptVersionId,
         reviewerId: userId,
         status: {
           pending: true,
           submitted: false,
         },
       })
+
+      if (action === 'accept') {
+        const manuscriptVersion = await ManuscriptVersion.query(trx).findById(
+          manuscriptVersionId,
+        )
+        const { manuscriptId } = manuscriptVersion
+
+        const queryData = {
+          chatType: 'reviewer',
+          manuscriptId,
+          reviewerId: userId,
+        }
+
+        let reviewerChat = await ChatThread.query(trx).findOne(queryData)
+
+        if (!reviewerChat) {
+          reviewerChat = await ChatThread.query(trx).insert(queryData)
+        }
+      }
     })
 
     notify('reviewerInvitationResponse', {
       action,
       userId,
-      versionId: articleVersionId,
+      versionId: manuscriptVersionId,
     })
 
     return true
@@ -262,36 +303,6 @@ const manuscriptMetadataUpdate = async (_, { data, manuscriptId }, ctx) => {
   }
 }
 
-/* NOTE: No auth on this resolver */
-const sendChat = async (_, variables, context) => {
-  const { input } = variables
-  const { message, manuscriptId } = input
-  const { user: userId } = context
-
-  const newMessage = {
-    content: message,
-    timestamp: new Date(),
-    user: userId,
-  }
-
-  const article = await Manuscript.query().findById(manuscriptId)
-  const { communicationHistory } = article
-
-  const chat = communicationHistory ? clone(article.communicationHistory) : []
-
-  chat.push(newMessage)
-
-  await article.$query().patch({ communicationHistory: chat })
-
-  notify('chat', {
-    manuscriptId,
-    message: newMessage,
-    userId,
-  })
-
-  return article.id
-}
-
 const setDataType = async (_, { manuscriptId, input }, ctx) => {
   const { user: userId } = ctx
   const { dataType } = input
@@ -334,6 +345,5 @@ module.exports = {
   manuscript,
   manuscriptMetadataUpdate,
   manuscripts,
-  sendChat,
   setDataType,
 }

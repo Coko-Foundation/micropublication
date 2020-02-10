@@ -13,7 +13,7 @@ import {
   manuscriptMetadataUpdate,
   reinviteReviewer,
   // requestReviewerAttention,
-  sendChat,
+  sendChatMessage,
   setSOApproval,
   submitDecision,
 } from './pieces'
@@ -25,7 +25,7 @@ const mapper = {
   manuscriptMetadataUpdate,
   reinviteReviewer,
   // requestReviewerAttention,
-  sendChat,
+  sendChatMessage,
   setSOApproval,
   submitDecision,
 }
@@ -35,6 +35,8 @@ const mapProps = args => {
 
   let editor, scienceOfficer
   let setSOApprovalFn, submitDecisionFn, reinviteReviewerFn
+  let reviewerChatThreads
+  let sendSOChatMessage, sendAuthorChatMessage, sendReviewerChatMessage
   let versions
 
   if (data) {
@@ -144,6 +146,48 @@ const mapProps = args => {
           }
         })
       })
+
+    const SOChat = data.chatThreads.find(
+      thread => thread.chatType === 'scienceOfficer',
+    )
+
+    sendSOChatMessage = content =>
+      args.sendChatMessage.sendChatMessage({
+        variables: {
+          input: {
+            chatThreadId: SOChat.id,
+            content,
+          },
+        },
+      })
+
+    const authorChat = data.chatThreads.find(
+      thread => thread.chatType === 'author',
+    )
+
+    sendAuthorChatMessage = content =>
+      args.sendChatMessage.sendChatMessage({
+        variables: {
+          input: {
+            chatThreadId: authorChat.id,
+            content,
+          },
+        },
+      })
+
+    reviewerChatThreads = data.chatThreads.filter(
+      thread => thread.chatType === 'reviewer',
+    )
+
+    sendReviewerChatMessage = (content, chatThreadId) =>
+      args.sendChatMessage.sendChatMessage({
+        variables: {
+          input: {
+            chatThreadId,
+            content,
+          },
+        },
+      })
   }
 
   return {
@@ -153,8 +197,11 @@ const mapProps = args => {
     reinviteReviewer: reinviteReviewerFn,
     // requestReviewerAttention:
     //   args.requestReviewerAttention.requestReviewerAttention,
+    reviewerChatThreads,
     scienceOfficer,
-    sendChat: args.sendChat.sendChat,
+    sendAuthorChatMessage,
+    sendReviewerChatMessage,
+    sendSOChatMessage,
     setSOApproval: setSOApprovalFn,
     submitDecision: submitDecisionFn,
     updateMetadata:

@@ -9,17 +9,21 @@ import { Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { DiscussForm } from '../form'
-import { Accordion, PanelTextEditor as Editor } from './index'
+import PanelTextEditor from './PanelTextEditor'
 
 const DiscussionWrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
   margin-left: calc(${th('gridUnit')} * 3);
 `
 
+const Editor = styled(PanelTextEditor)`
+  box-sizing: border-box;
+`
+
 const transformEntries = entries =>
   entries.map(entry => ({
     id: entry.id || uuid(),
-    label: entry.user.username,
+    label: entry.user.displayName,
     readOnly: true,
     value: entry.content,
   }))
@@ -75,12 +79,10 @@ const Discuss = props => {
   if (hasEntries) entries = transformEntries(entries)
 
   return (
-    <Accordion label="Chat / Suggest Reviewer">
-      <DiscussionWrapper>
-        {hasEntries && <List component={Editor} items={entries} />}
-        <NewEntry {...props} />
-      </DiscussionWrapper>
-    </Accordion>
+    <DiscussionWrapper>
+      {hasEntries && <List component={Editor} items={entries} />}
+      <NewEntry {...props} />
+    </DiscussionWrapper>
   )
 }
 

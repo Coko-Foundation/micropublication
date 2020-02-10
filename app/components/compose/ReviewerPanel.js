@@ -12,19 +12,21 @@ import {
   getUserReviewsForArticle,
 
   // mutations
+  sendChatMessage,
   submitReview,
 } from './pieces'
 import { ReviewerPanel } from '../ui'
 
 const mapper = {
   getUserReviewsForArticle,
+  sendChatMessage,
   submitReview,
 }
 
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
   const data = get(args.getUserReviewsForArticle, 'data.manuscript')
-  let versions, submitReviewFn
+  let versions, submitReviewFn, chatThread, sendChatMessageFn
 
   if (data && data.versions) {
     versions = data.versions.filter(v => v.reviews.length > 0)
@@ -40,10 +42,25 @@ const mapProps = args => {
           },
         })
     }
+
+    /* eslint-disable-next-line prefer-destructuring */
+    chatThread = data.chatThreads[0]
+
+    sendChatMessageFn = content =>
+      args.sendChatMessage.sendChatMessage({
+        variables: {
+          input: {
+            chatThreadId: chatThread.id,
+            content,
+          },
+        },
+      })
   }
 
   return {
+    chatThread,
     loading: args.getUserReviewsForArticle.loading,
+    sendChatMessage: sendChatMessageFn,
     submitReview: submitReviewFn,
     versions,
   }

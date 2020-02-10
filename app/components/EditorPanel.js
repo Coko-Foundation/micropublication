@@ -14,7 +14,7 @@ import TabContext from '../tabContext'
 
 import {
   DecisionSection,
-  Discuss,
+  DiscussSection,
   EditorPanelMetadata,
   EditorPanelRibbon,
   PageHeader,
@@ -44,7 +44,7 @@ const Decision = ({ approved, version, submitDecision }) => (
 const Tab = props => {
   const {
     articleId,
-    communicationHistory,
+    authorChatMessages,
     currentUser,
     doi,
     editor,
@@ -53,10 +53,14 @@ const Tab = props => {
     isScienceOfficer,
     reinviteReviewer,
     // requestReviewerAttention,
+    reviewerChatThreads,
     scienceOfficer,
-    showReviewerAssignmentLink,
-    sendChat,
+    scienceOfficerChatMessages,
+    sendAuthorChatMessage,
+    sendReviewerChatMessage,
+    sendSOChatMessage,
     setSOApproval,
+    showReviewerAssignmentLink,
     submitDecision,
     updateMetadata,
     version,
@@ -96,8 +100,11 @@ const Tab = props => {
       {latest && (
         <PanelInfo
           author={author}
+          authorChatMessages={authorChatMessages}
           editor={editor}
+          isScienceOfficer={isScienceOfficer}
           scienceOfficer={scienceOfficer}
+          sendAuthorChatMessage={sendAuthorChatMessage}
         />
       )}
 
@@ -110,11 +117,10 @@ const Tab = props => {
       )}
 
       {latest && (
-        <Discuss
-          articleId={articleId}
+        <DiscussSection
           currentUser={currentUser}
-          data={communicationHistory}
-          sendChat={sendChat}
+          data={scienceOfficerChatMessages}
+          sendChat={sendSOChatMessage}
         />
       )}
 
@@ -123,8 +129,10 @@ const Tab = props => {
         previousReviewers={previousReviewers}
         reinviteReviewer={reinviteReviewer}
         // requestReviewerAttention={requestReviewerAttention}
+        reviewerChatThreads={reviewerChatThreads}
         reviewerCounts={reviewerCounts}
         reviews={reviews}
+        sendReviewerChatMessage={sendReviewerChatMessage}
         showReviewerAssignmentLink={
           showReviewerAssignmentLink && isLastSubmittedVersion
         }
@@ -157,8 +165,11 @@ const EditorPanel = props => {
     loading,
     reinviteReviewer,
     // requestReviewerAttention,
+    reviewerChatThreads,
     scienceOfficer,
-    sendChat,
+    sendAuthorChatMessage,
+    sendReviewerChatMessage,
+    sendSOChatMessage,
     setSOApproval,
     submitDecision,
     updateMetadata,
@@ -170,7 +181,14 @@ const EditorPanel = props => {
   const isEditor = currentUser.auth.isGlobalEditor
   const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
 
-  const { id: articleId, communicationHistory, doi } = article
+  const { id: articleId, chatThreads, doi } = article
+  const soChat = chatThreads.find(
+    thread => thread.chatType === 'scienceOfficer',
+  )
+  const soChatMessages = soChat.messages
+
+  const authorChat = chatThreads.find(thread => thread.chatType === 'author')
+  const authorChatMessages = authorChat.messages
 
   const lastSubmittedVersion = last(versions.filter(v => v.submitted))
   const showReviewerAssignmentLink = shouldShowAssignReviewersLink(article)
@@ -179,7 +197,7 @@ const EditorPanel = props => {
     content: (
       <Tab
         articleId={articleId}
-        communicationHistory={communicationHistory}
+        authorChatMessages={authorChatMessages}
         currentUser={currentUser}
         doi={doi}
         editor={editor}
@@ -188,8 +206,12 @@ const EditorPanel = props => {
         isScienceOfficer={isScienceOfficer}
         reinviteReviewer={reinviteReviewer}
         // requestReviewerAttention={requestReviewerAttention}
+        reviewerChatThreads={reviewerChatThreads}
         scienceOfficer={scienceOfficer}
-        sendChat={sendChat}
+        scienceOfficerChatMessages={soChatMessages}
+        sendAuthorChatMessage={sendAuthorChatMessage}
+        sendReviewerChatMessage={sendReviewerChatMessage}
+        sendSOChatMessage={sendSOChatMessage}
         setSOApproval={setSOApproval}
         showReviewerAssignmentLink={showReviewerAssignmentLink}
         submitDecision={submitDecision}

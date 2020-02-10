@@ -12,6 +12,8 @@ const loadGQLFiles = paths =>
     .join('')
 
 const typeDefinitionPaths = [
+  './chatMessage/chatMessage.graphql',
+  './chatThread/chatThread.graphql',
   './manuscript/manuscript.graphql',
   './manuscriptVersion/manuscriptVersion.graphql',
   './review/review.graphql',

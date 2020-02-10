@@ -14,12 +14,15 @@ import {
   uniq,
   uniqueId,
 } from 'lodash'
+import { Toggle } from 'react-powerplug'
 
 import config from 'config'
 import { Button, H4, H6 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 import { AbstractEditor } from 'xpub-edit'
 
+import DiscreetButton from './DiscreetButton'
+import ChatModal from './ChatModal'
 import PageHeader from './PageHeader'
 import { unCamelCase } from '../../helpers/generic'
 import { isDatatypeSelected, isFullSubmissionReady } from '../../helpers/status'
@@ -135,6 +138,11 @@ const ExportWrapper = styled.div`
 const SectionHeader = styled(H6)`
   margin: 0;
   ${headingStyle};
+`
+
+const ChatButtonWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end;
 `
 
 const MetadataHeader = styled(H4)`
@@ -512,27 +520,52 @@ const ArticlePreview = props => {
   const {
     article,
     articleId,
+    authorChatMessages,
     currentUser,
     exportManuscript,
     livePreview,
+    sendAuthorChatMessage,
     showHeader = true,
   } = props
 
   const { decision } = article
   const accepted = decision === 'accept'
   const { isGlobal } = currentUser.auth
+  const isAuthor = currentUser.auth.isAuthor.includes(articleId)
 
   return (
     <Wrapper>
       {!livePreview && !accepted && showHeader && (
-        <PageHeader>Article Preview</PageHeader>
+        <>
+          <PageHeader>Article Preview</PageHeader>
+
+          <Toggle initial={false}>
+            {({ on, toggle }) => (
+              <ChatButtonWrapper>
+                {isAuthor && (
+                  <DiscreetButton onClick={toggle}>
+                    chat with the editors
+                  </DiscreetButton>
+                )}
+
+                <ChatModal
+                  headerText="Chat with the editors"
+                  isOpen={on}
+                  messages={authorChatMessages}
+                  onRequestClose={toggle}
+                  sendMessage={sendAuthorChatMessage}
+                />
+              </ChatButtonWrapper>
+            )}
+          </Toggle>
+        </>
       )}
 
       {!livePreview && accepted && (
         <HeaderWrapper>
           {showHeader && <PageHeader>Article Preview</PageHeader>}
 
-          {isGlobal && (
+          {!isAuthor && isGlobal && (
             <ExportWrapper>
               <Button onClick={() => exportManuscript(articleId)} primary>
                 Export to HTML

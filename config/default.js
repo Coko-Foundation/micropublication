@@ -3,7 +3,7 @@ const path = require('path')
 const winston = require('winston')
 const mailgun = require('nodemailer-mailgun-transport')
 
-const components = require('./components.json')
+const components = require('./components')
 
 const mailTransport = mailgun({
   auth: {

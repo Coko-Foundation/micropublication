@@ -15,7 +15,7 @@ extend type Mutation {
 extend type User {
   agreedTc: Boolean
   auth: Auth!
-  displayName: String
+  displayName: String!
   givenNames: String
   surname: String
 }

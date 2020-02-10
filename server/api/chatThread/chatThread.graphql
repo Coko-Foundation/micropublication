@@ -1,0 +1,13 @@
+type ChatThread {
+  id: ID!
+  chatType: ChatType
+  manuscriptId: ID
+  reviewerId: ID
+  messages: [ChatMessage!]!
+}
+
+enum ChatType {
+  author
+  reviewer
+  scienceOfficer
+}

@@ -2,8 +2,12 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { Toggle } from 'react-powerplug'
 
 import { th } from '@pubsweet/ui-toolkit'
+
+import ChatModal from './ChatModal'
+import DiscreetButton from './DiscreetButton'
 
 const Wrapper = styled.div`
   display: flex;
@@ -42,11 +46,45 @@ const NotAssigned = styled.span`
   text-transform: uppercase;
 `
 
+const Chat = styled(DiscreetButton)`
+  align-self: flex-end;
+  padding-bottom: 2px;
+`
+
 const getName = user => (user ? user.displayName : null)
 const NotAssignedMessage = () => <NotAssigned>not assigned</NotAssigned>
 
+// TO DO -- hide for so
+const ChatWithAuthorButton = props => {
+  const { messages, sendMessage } = props
+
+  return (
+    <Toggle initial={false}>
+      {({ on, toggle }) => (
+        <>
+          <Chat onClick={toggle}>chat with author</Chat>
+          <ChatModal
+            headerText="Chat with author"
+            isOpen={on}
+            messages={messages}
+            onRequestClose={toggle}
+            sendMessage={sendMessage}
+          />
+        </>
+      )}
+    </Toggle>
+  )
+}
+
 const PanelInfo = props => {
-  const { author, editor, scienceOfficer } = props
+  const {
+    author,
+    authorChatMessages,
+    editor,
+    isScienceOfficer,
+    scienceOfficer,
+    sendAuthorChatMessage,
+  } = props
 
   const items = [
     {
@@ -76,6 +114,13 @@ const PanelInfo = props => {
           item.value ? <Name>{item.value}</Name> : <NotAssignedMessage />,
         )}
       </Side>
+
+      {!isScienceOfficer && (
+        <ChatWithAuthorButton
+          messages={authorChatMessages}
+          sendMessage={sendAuthorChatMessage}
+        />
+      )}
     </Wrapper>
   )
 }

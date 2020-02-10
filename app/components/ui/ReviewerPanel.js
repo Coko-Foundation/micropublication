@@ -3,16 +3,19 @@
 import React from 'react'
 import styled, { withTheme } from 'styled-components'
 import { last } from 'lodash'
+import { Toggle } from 'react-powerplug'
 
 import { Button, DateParser } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import TabContext from '../../tabContext'
 import PageHeader from './PageHeader'
+import DiscreetButton from './DiscreetButton'
 import { ReviewForm } from '../form'
 import { Checkbox, Radio as UIRadio, TextEditor } from '../formElements'
 import Loading from '../Loading'
 import Tabs from './Tabs'
+import ChatModal from './ChatModal'
 
 const makeOptions = theme => [
   {
@@ -59,6 +62,10 @@ const Colorize = styled.span`
   }};
 `
 
+const Chat = styled(DiscreetButton)`
+  float: right;
+`
+
 const decisionColor = decision => {
   if (decision === 'revise') return 'warning'
   if (decision === 'accept') return 'success'
@@ -73,90 +80,127 @@ const Message = styled.div`
 `
 
 const Review = props => {
-  const { decision, options, review, submitReview, theme } = props
+  const {
+    chatThread,
+    decision,
+    options,
+    review,
+    sendChatMessage,
+    submitReview,
+    theme,
+  } = props
 
-  if (!review) return 'booya'
+  if (!review) return null
   const { submitted } = review.status
 
   if (decision && !submitted)
     return <Message>You did not submit a review for this version</Message>
 
   return (
-    <ReviewForm key={review.id} review={review} submitReview={submitReview}>
-      {formProps => {
-        const {
-          errors,
-          handleChange,
-          setFieldTouched,
-          touched,
-          values,
-        } = formProps
+    <>
+      {chatThread && chatThread.messages && (
+        <Toggle initial={false}>
+          {({ on, toggle }) => (
+            <>
+              <Chat onClick={toggle}>chat with the editors</Chat>
+              <ChatModal
+                headerText="Chat with the editors"
+                isOpen={on}
+                messages={chatThread.messages}
+                onRequestClose={toggle}
+                sendMessage={sendChatMessage}
+              />
+            </>
+          )}
+        </Toggle>
+      )}
 
-        return (
-          <React.Fragment>
-            {submitted && <Message>Submitted</Message>}
-            {submitted && decision && (
-              <Message>
-                editor decision:{' '}
-                <Colorize color={decisionColor(decision)}>{decision}</Colorize>
-              </Message>
-            )}
+      <ReviewForm key={review.id} review={review} submitReview={submitReview}>
+        {formProps => {
+          const {
+            errors,
+            handleChange,
+            setFieldTouched,
+            touched,
+            values,
+          } = formProps
 
-            <Editor
-              bold
-              error={errors.content}
-              italic
-              key={submitted}
-              label="Review text"
-              name="content"
-              placeholder="Write your review"
-              readOnly={submitted}
-              required
-              subscript
-              superscript
-              touched={touched}
-              value={values.content}
-              {...formProps}
-            />
+          return (
+            <React.Fragment>
+              {submitted && <Message>Submitted</Message>}
+              {submitted && decision && (
+                <Message>
+                  editor decision:{' '}
+                  <Colorize color={decisionColor(decision)}>
+                    {decision}
+                  </Colorize>
+                </Message>
+              )}
 
-            <Radio
-              error={errors.recommendation}
-              inline
-              label="Recommendation to the Editors"
-              name="recommendation"
-              options={options}
-              readOnly={submitted}
-              required
-              theme={theme}
-              touched={touched}
-              value={values.recommendation}
-              {...formProps}
-            />
+              <Editor
+                bold
+                error={errors.content}
+                italic
+                key={submitted}
+                label="Review text"
+                name="content"
+                placeholder="Write your review"
+                readOnly={submitted}
+                required
+                subscript
+                superscript
+                touched={touched}
+                value={values.content}
+                {...formProps}
+              />
 
-            <Checkbox
-              checkBoxText="I would like to be openly acknowledged as the reviewer"
-              checked={values.openAcknowledgement}
-              name="openAcknowledgement"
-              onChange={handleChange}
-              readOnly={submitted}
-              setFieldTouched={setFieldTouched}
-              touched={touched}
-            />
+              <Radio
+                error={errors.recommendation}
+                inline
+                label="Recommendation to the Editors"
+                name="recommendation"
+                options={options}
+                readOnly={submitted}
+                required
+                theme={theme}
+                touched={touched}
+                value={values.recommendation}
+                {...formProps}
+              />
 
-            {!submitted && (
-              <Button primary type="submit">
-                Submit
-              </Button>
-            )}
-          </React.Fragment>
-        )
-      }}
-    </ReviewForm>
+              <Checkbox
+                checkBoxText="I would like to be openly acknowledged as the reviewer"
+                checked={values.openAcknowledgement}
+                name="openAcknowledgement"
+                onChange={handleChange}
+                readOnly={submitted}
+                setFieldTouched={setFieldTouched}
+                touched={touched}
+              />
+
+              {!submitted && (
+                <Button primary type="submit">
+                  Submit
+                </Button>
+              )}
+            </React.Fragment>
+          )
+        }}
+      </ReviewForm>
+    </>
   )
 }
 
 const ReviewerPanel = props => {
-  const { currentUser, loading, submitReview, theme, versions } = props
+  const {
+    chatThread,
+    currentUser,
+    loading,
+    sendChatMessage,
+    submitReview,
+    theme,
+    versions,
+  } = props
   const { isAcceptedReviewerForVersion } = currentUser.auth
 
   if (loading) return <Loading />
@@ -172,9 +216,11 @@ const ReviewerPanel = props => {
     return {
       content: (
         <Review
+          chatThread={chatThread}
           decision={version.decision}
           options={options}
           review={latestReview}
+          sendChatMessage={sendChatMessage}
           submitReview={submitReview}
           theme={theme}
         />

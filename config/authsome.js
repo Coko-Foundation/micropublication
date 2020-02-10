@@ -204,7 +204,6 @@ const permissions = {
 
       if (isGlobal(user, context)) {
         const editorWhitelist = [
-          'communicationHistory',
           'currentlyWith',
           'dataType',
           'decisionLetter',

@@ -170,53 +170,6 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
   return result
 }
 
-const updateAssignedGlobalUser = async (currentUserId, input, type) => {
-  /* 
-    Find the editor / science officer team for this manuscript
-    If there is an assigned editor / so already, remove them
-    Assign the given user id
-  */
-
-  const { manuscriptId, userId } = input
-
-  const assignmentTeam = await Team.query().findOne({
-    name: `${type}-${manuscriptId}`,
-  })
-
-  // There can be only one
-  const currentAssignedUser = await TeamMember.query().findOne({
-    teamId: assignmentTeam.id,
-  })
-
-  if (currentAssignedUser) {
-    await TeamMember.query().deleteById(currentAssignedUser.id)
-  }
-
-  const newAssignedUser = await TeamMember.query().insert({
-    teamId: assignmentTeam.id,
-    userId,
-  })
-
-  // TO DO -- currentlyWith should be deprecated
-  await Manuscript.query()
-    .where({
-      id: manuscriptId,
-    })
-    .patch({
-      currentlyWith: userId,
-    })
-
-  if (currentUserId !== userId) {
-    notify('currentlyWith', {
-      currentlyWithId: userId,
-      manuscriptId,
-      userId: currentUserId,
-    })
-  }
-
-  return newAssignedUser.id
-}
-
 const reviewerStatus = async (manuscript, __, ctx) => {
   const { id: manuscriptId } = manuscript
   const { user: userId } = ctx
@@ -245,6 +198,71 @@ const reviewerStatus = async (manuscript, __, ctx) => {
 const teams = async (_, __, ctx) => {
   const allTeams = await Team.query()
   return allTeams
+}
+
+const updateAssignedGlobalUser = async (currentUserId, input, type) => {
+  /* 
+    Find the editor / science officer team for this manuscript
+    If there is an assigned editor / so already, remove them
+    Assign the given user id
+  */
+
+  const { manuscriptId, userId } = input
+  let newAssignedMember
+
+  try {
+    await transaction(Team.knex(), async trx => {
+      const isAuthor = await TeamMember.query(trx)
+        .leftJoin('teams', 'teams.id', 'team_members.team_id')
+        .findOne({
+          objectId: manuscriptId,
+          role: 'author',
+        })
+
+      if (isAuthor)
+        throw new Error(
+          'Team: Update assigned global user: Cannot assign author of the manuscript to be an editor or science officer for it',
+        )
+
+      const assignmentTeam = await Team.query(trx).findOne({
+        name: `${type}-${manuscriptId}`,
+      })
+
+      // There can be only one
+      const currentAssignedMember = await TeamMember.query(trx).findOne({
+        teamId: assignmentTeam.id,
+      })
+
+      if (currentAssignedMember) {
+        await TeamMember.query(trx).deleteById(currentAssignedMember.id)
+      }
+
+      newAssignedMember = await TeamMember.query(trx).insert({
+        teamId: assignmentTeam.id,
+        userId,
+      })
+
+      // TO DO -- currentlyWith should be deprecated
+      await Manuscript.query(trx)
+        .where({ id: manuscriptId })
+        .patch({ currentlyWith: userId })
+    })
+
+    if (currentUserId !== userId) {
+      notify('currentlyWith', {
+        currentlyWithId: userId,
+        manuscriptId,
+        userId: currentUserId,
+      })
+    }
+
+    // TO DO -- this will not work if we introduce an option to simply
+    // unassign a member (instead of assigning someone else)
+    return newAssignedMember.userId
+  } catch (e) {
+    logger.error('Team: Update assigned global user: Failed! Rolling back...')
+    throw new Error(e)
+  }
 }
 
 // NO AUTH

@@ -79,7 +79,7 @@ const submitReview = async (_, { reviewId, input }, ctx) => {
 
 const reviewer = async (review, __, ctx) => {
   try {
-    return User.query().findById(review.reviewerId)
+    return User.findById(review.reviewerId)
   } catch (e) {
     throw new Error(e)
   }

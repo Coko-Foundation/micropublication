@@ -2,6 +2,7 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { clone } from 'lodash'
 
 import { Action } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -34,10 +35,22 @@ const ReviewerInfo = props => {
     previousReviewers,
     reinviteReviewer,
     // requestReviewerAttention,
+    reviewerChatThreads,
     reviewerCounts,
     reviews,
+    sendReviewerChatMessage,
     showReviewerAssignmentLink,
   } = props
+
+  const reviewsWithChat = reviews.map(review => {
+    const reviewWithChat = clone(review)
+
+    reviewWithChat.chatThread = reviewerChatThreads.find(
+      thread => thread.reviewerId === review.reviewer.id,
+    )
+
+    return reviewWithChat
+  })
 
   const isEditor = currentUser.auth.isGlobalEditor
   const showPreviousReviewers =
@@ -76,9 +89,11 @@ const ReviewerInfo = props => {
                 <ReviewersNumbers data={reviewerCounts} />
 
                 <ReviewsPreview
-                  manuscriptId={articleId}
+                  // manuscriptId={articleId}
                   // requestReviewerAttention={requestReviewerAttention}
-                  reviews={reviews}
+                  reviewerChatMessages={[]}
+                  reviews={reviewsWithChat}
+                  sendReviewerChatMessage={sendReviewerChatMessage}
                 />
               </>
             )

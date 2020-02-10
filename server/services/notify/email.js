@@ -288,17 +288,25 @@ const articleRevision = async context => {
   Email is sent to all other assigned editors / science officers.
 */
 const chat = async context => {
-  const { message, manuscriptId, userId } = context
+  const { messageContent, manuscriptId, reviewerId, type, userId } = context
 
   const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
-  const assignedScienceOfficerIds = await getAssignedScienceOfficerIds(
-    manuscriptId,
-  )
   const version = await getLastSubmittedVersion(manuscriptId)
   const user = await getUserById(userId)
 
+  let otherIds
+  if (type === 'scienceOfficer') {
+    otherIds = await getAssignedScienceOfficerIds(manuscriptId)
+  }
+  if (type === 'author') {
+    otherIds = await getAuthorIds(version.id)
+  }
+  if (type === 'reviewer' && reviewerId) {
+    otherIds = [reviewerId]
+  }
+
   // Send to all assigned editor and scienceOfficer ids, apart form sender
-  const assigned = new Set([...assignedEditorIds, ...assignedScienceOfficerIds])
+  const assigned = new Set([...assignedEditorIds, ...otherIds])
   assigned.delete(userId)
 
   const users = await Promise.all(
@@ -317,11 +325,11 @@ const chat = async context => {
 
   const content = `
     <p>
-      User ${user.username} sent the following chat message for article
+      User ${user.username} sent the following message for article
       "${formatManuscriptTitle(version.title)}":
     </p>
     <p>
-      ${message.content}
+      ${messageContent}
     </p>
     ${getArticleLink(manuscriptId)}
   `

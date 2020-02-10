@@ -8,6 +8,17 @@ const GET_USER_REVIEWS_FOR_ARTICLE = gql`
   query GetUserReviewsForArticle($id: ID!) {
     manuscript(id: $id) {
       id
+      chatThreads(currentReviewerOnly: true, type: reviewer) {
+        id
+        messages {
+          id
+          content
+          timestamp
+          user {
+            displayName
+          }
+        }
+      }
       versions {
         id
         created

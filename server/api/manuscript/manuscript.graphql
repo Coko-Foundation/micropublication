@@ -9,13 +9,12 @@ extend type Mutation {
   deleteManuscript(id: ID!): ID!
   handleInvitation(action: String!, articleVersionId: ID!): Boolean!
   manuscriptMetadataUpdate(manuscriptId: ID!, data: MetadataInput!): ID!
-  sendChat(input: SendChatInput!): ID!
   setDataType(manuscriptId: ID!, input: SetDataTypeInput!): ID!
 }
 
 type Manuscript {
-  communicationHistory: [HistoryEntry]
   currentlyWith: ID
+  chatThreads(currentReviewerOnly: Boolean, type: ChatType): [ChatThread!]!
   dataType: String
   doi: String
   id: ID!
@@ -28,18 +27,6 @@ type Manuscript {
     invitedToReviewOnly: Boolean
     last: Int
   ): [ManuscriptVersion!]
-}
-
-input SendChatInput {
-  message: String!
-  manuscriptId: ID!
-}
-
-type HistoryEntry {
-  content: String
-  id: ID!
-  timestamp: String
-  user: User
 }
 
 type Status {

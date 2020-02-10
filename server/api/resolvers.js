@@ -1,13 +1,17 @@
 /* eslint-disable sort-keys */
 
 const {
+  chatThreadMessages,
+  sendChatMessage,
+} = require('./chatMessage/chatMessage.resolver')
+const { manuscriptChatThreads } = require('./chatThread/chatThread.resolver')
+const {
   createManuscript,
   deleteManuscript,
   handleInvitation,
   manuscript,
   manuscriptMetadataUpdate,
   manuscripts,
-  sendChat,
   setDataType,
 } = require('./manuscript/manuscript.resolver')
 const {
@@ -40,6 +44,7 @@ const {
   updateReviewerPool,
 } = require('./team/team.resolver')
 const {
+  chatMessageUser,
   currentUser,
   login,
   resendVerificationEmail,
@@ -79,7 +84,7 @@ const resolvers = {
     resendVerificationEmailFromLogin,
     resetPassword,
     saveSubmissionForm,
-    sendChat,
+    sendChatMessage,
     sendPasswordResetEmail,
     setDataType,
     setSOApproval,
@@ -95,12 +100,14 @@ const resolvers = {
     updateUsername,
     verifyEmail,
   },
-  HistoryEntry: {
-    user(historyEntry, vars, ctx) {
-      return ctx.connectors.User.fetchOne(historyEntry.user, ctx)
-    },
+  ChatMessage: {
+    user: chatMessageUser,
+  },
+  ChatThread: {
+    messages: chatThreadMessages,
   },
   Manuscript: {
+    chatThreads: manuscriptChatThreads,
     reviewerStatus,
     teams: teamsForObject,
     versions: manuscriptVersions,

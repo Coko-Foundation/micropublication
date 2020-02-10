@@ -579,11 +579,6 @@ const formValuesToData = values => {
 
   delete data.__typename
 
-  if (data.communicationHistory)
-    data.communicationHistory.forEach(item => {
-      delete item.__typename
-    })
-
   delete data.active
   delete data.dataType
   delete data.submitted

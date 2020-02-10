@@ -235,6 +235,7 @@ const Form = props => {
 const Submit = props => {
   const {
     article,
+    authorChatMessages,
     exportManuscript,
     isAcceptedReviewerForManuscript,
     isAcceptedReviewerForVersion,
@@ -242,6 +243,7 @@ const Submit = props => {
     isGlobal,
     loading,
     saveForm,
+    sendAuthorChatMessage,
     setDataType,
     submit,
     upload,
@@ -310,7 +312,9 @@ const Submit = props => {
               <ArticlePreview
                 article={version}
                 articleId={article.id}
+                authorChatMessages={authorChatMessages}
                 exportManuscript={exportManuscript}
+                sendAuthorChatMessage={sendAuthorChatMessage}
               />
             )
 

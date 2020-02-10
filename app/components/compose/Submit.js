@@ -11,6 +11,7 @@ import {
 
   // mutations
   saveForm,
+  sendChatMessage,
   setDataType,
   submitManuscript,
   uploadFile,
@@ -22,6 +23,7 @@ import { withCurrentUser } from '../../userContext'
 const mapper = {
   getArticle: props => getArticle(props),
   saveForm,
+  sendChatMessage,
   setDataType,
   submitManuscript,
   uploadFile,
@@ -30,6 +32,23 @@ const mapper = {
 const mapProps = args => {
   const manuscript = get(args.getArticle, 'data.manuscript')
   const manuscriptId = get(manuscript, 'id')
+
+  const authorChat =
+    manuscript &&
+    manuscript.chatThreads &&
+    manuscript.chatThreads.find(thread => thread.chatType === 'author')
+
+  const authorChatMessages = authorChat && authorChat.messages
+
+  const sendAuthorChatMessage = content =>
+    args.sendChatMessage.sendChatMessage({
+      variables: {
+        input: {
+          chatThreadId: authorChat.id,
+          content,
+        },
+      },
+    })
 
   const saveFormFunction = data =>
     args.saveForm.saveForm({
@@ -57,9 +76,11 @@ const mapProps = args => {
 
   return {
     article: manuscript,
+    authorChatMessages,
     exportManuscript: exportManuscriptToHTML,
     loading: args.getArticle.loading,
     saveForm: saveFormFunction,
+    sendAuthorChatMessage,
     setDataType: setDataTypeFn,
     submit,
     upload: uploadFunction,
