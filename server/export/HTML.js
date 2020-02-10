@@ -67,7 +67,7 @@ const unCamelCase = string =>
 const authorContributionsEl = authors => {
   const data = authors.map(author => ({
     credit: author.credit,
-    name: author.name,
+    name: `${author.firstName} ${authors.lastName}`,
   }))
 
   const items = data.map(item => contributionItem(item)).join('; ')
@@ -80,9 +80,12 @@ const authorContributionsEl = authors => {
 }
 
 const authorsEl = authors => {
-  const names = getFieldValues(authors, 'name')
-  const nameEls = names
-    .map(name => /* html */ `<span data-id="author-name">${name}</span>`)
+  // const names = getFieldValues(authors, 'lastName')
+  const nameEls = authors
+    .map(
+      author =>
+        /* html */ `<span data-id="author-name">${author.firstName} ${author.lastName}</span>`,
+    )
     .join(', ')
 
   const affiliations = getFieldValues(authors, 'affiliations')
@@ -153,6 +156,13 @@ const methodsEl = methods =>
     name: 'methods',
   })
 
+const reagentsEl = reagents =>
+  textSectionWithHeader({
+    data: reagents,
+    label: 'Reagents',
+    name: 'reagents',
+  })
+
 const referencesEl = references =>
   textSectionWithHeader({
     data: references,
@@ -179,6 +189,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${imageEl(imageSrc, manuscript.imageCaption)}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
+  ${reagentsEl(manuscript.reagents)}
   ${referencesEl(manuscript.references)}
   ${fundingEl(manuscript.funding)}
   ${authorContributionsEl(manuscript.authors)}
@@ -216,34 +227,20 @@ const author = {
 
 const authors = arrayNotEmpty({ items: author })
 
-const reference = {
-  type: 'object',
-  properties: {
-    reference: stringNotEmpty,
-  },
-  required: ['reference'],
-}
-
-const references = arrayNotEmpty({ items: reference })
-
 const schema = {
   type: 'object',
   properties: {
     authors,
     funding: stringNotEmpty,
     imageCaption: stringNotEmpty,
-    methods: stringNotEmpty,
     patternDescription: stringNotEmpty,
-    references,
     title: stringNotEmpty,
   },
   required: [
     'authors',
     'funding',
     'imageCaption',
-    'methods',
     'patternDescription',
-    'references',
     'title',
   ],
 }
