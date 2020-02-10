@@ -5,6 +5,7 @@ extend type Query {
 extend type Mutation {
   reinviteReviewer(input: ReinviteReviewerInput!): Boolean
   # requestReviewerAttention(input: RequestReviewerAttentionInput!): Boolean
+  saveReview(reviewId: ID!, input: SubmitReviewInput!): Boolean!
   submitReview(reviewId: ID!, input: SubmitReviewInput!): ID!
 }
 

@@ -12,6 +12,7 @@ import {
   getUserReviewsForArticle,
 
   // mutations
+  saveReview,
   sendChatMessage,
   submitReview,
 } from './pieces'
@@ -19,6 +20,7 @@ import { ReviewerPanel } from '../ui'
 
 const mapper = {
   getUserReviewsForArticle,
+  saveReview,
   sendChatMessage,
   submitReview,
 }
@@ -27,6 +29,7 @@ const mapper = {
 const mapProps = args => {
   const data = get(args.getUserReviewsForArticle, 'data.manuscript')
   let versions, submitReviewFn, chatThread, sendChatMessageFn
+  let saveReviewFn
 
   if (data && data.versions) {
     versions = data.versions.filter(v => v.reviews.length > 0)
@@ -34,6 +37,14 @@ const mapProps = args => {
     const latestReview = last(latestVersion.reviews)
 
     if (!latestReview.submitted) {
+      saveReviewFn = input =>
+        args.saveReview.saveReview({
+          variables: {
+            input,
+            reviewId: latestReview.id,
+          },
+        })
+
       submitReviewFn = input =>
         args.submitReview.submitReview({
           variables: {
@@ -60,6 +71,7 @@ const mapProps = args => {
   return {
     chatThread,
     loading: args.getUserReviewsForArticle.loading,
+    saveReview: saveReviewFn,
     sendChatMessage: sendChatMessageFn,
     submitReview: submitReviewFn,
     versions,

@@ -58,6 +58,19 @@ const reinviteReviewer = async (_, { input }, ctx) => {
 //   return true
 // }
 
+const saveReview = async (_, { reviewId, input }, ctx) => {
+  try {
+    await Review.query()
+      .patch(input)
+      .findById(reviewId)
+
+    return true
+  } catch (e) {
+    logger.error('Review: Save review: Failed!')
+    throw new Error(e)
+  }
+}
+
 const submitReview = async (_, { reviewId, input }, ctx) => {
   const userId = ctx.user
   const data = clone(input)
@@ -73,6 +86,7 @@ const submitReview = async (_, { reviewId, input }, ctx) => {
 
     return updated.id
   } catch (e) {
+    logger.error('Review: Submit review: Failed!')
     throw new Error(e)
   }
 }
@@ -135,5 +149,6 @@ module.exports = {
   // requestReviewerAttention,
   reviewer,
   reviews,
+  saveReview,
   submitReview,
 }

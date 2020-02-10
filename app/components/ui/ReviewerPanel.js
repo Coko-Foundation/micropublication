@@ -2,7 +2,7 @@
 
 import React from 'react'
 import styled, { withTheme } from 'styled-components'
-import { last } from 'lodash'
+import { debounce, isEqual, last } from 'lodash'
 import { Toggle } from 'react-powerplug'
 
 import { Button, DateParser } from '@pubsweet/ui'
@@ -79,12 +79,30 @@ const Message = styled.div`
   text-transform: uppercase;
 `
 
+class AutoSave extends React.Component {
+  componentWillReceiveProps(nextProps, nextContext) {
+    if (!isEqual(nextProps.values, this.props.values)) {
+      this.save()
+    }
+  }
+
+  save = debounce(() => {
+    const { values } = this.props
+    Promise.resolve(this.props.onSave(values))
+  }, 500)
+
+  render() {
+    return null
+  }
+}
+
 const Review = props => {
   const {
     chatThread,
     decision,
     options,
     review,
+    saveReview,
     sendChatMessage,
     submitReview,
     theme,
@@ -126,7 +144,7 @@ const Review = props => {
           } = formProps
 
           return (
-            <React.Fragment>
+            <>
               {submitted && <Message>Submitted</Message>}
               {submitted && decision && (
                 <Message>
@@ -183,7 +201,9 @@ const Review = props => {
                   Submit
                 </Button>
               )}
-            </React.Fragment>
+
+              <AutoSave onSave={saveReview} values={values} />
+            </>
           )
         }}
       </ReviewForm>
@@ -196,6 +216,7 @@ const ReviewerPanel = props => {
     chatThread,
     currentUser,
     loading,
+    saveReview,
     sendChatMessage,
     submitReview,
     theme,
@@ -220,6 +241,7 @@ const ReviewerPanel = props => {
           decision={version.decision}
           options={options}
           review={latestReview}
+          saveReview={saveReview}
           sendChatMessage={sendChatMessage}
           submitReview={submitReview}
           theme={theme}
