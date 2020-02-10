@@ -89,9 +89,9 @@ const ReviewerInfo = props => {
                 <ReviewersNumbers data={reviewerCounts} />
 
                 <ReviewsPreview
+                  isEditor={isEditor}
                   // manuscriptId={articleId}
                   // requestReviewerAttention={requestReviewerAttention}
-                  reviewerChatMessages={[]}
                   reviews={reviewsWithChat}
                   sendReviewerChatMessage={sendReviewerChatMessage}
                 />

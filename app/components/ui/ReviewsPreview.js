@@ -82,6 +82,7 @@ const Review = props => {
     // articleVersionId,
     chatThread,
     content,
+    isEditor,
     // onNotificationSent,
     openAcknowledgement,
     // requestReviewerAttention,
@@ -133,29 +134,32 @@ const Review = props => {
         Request reviewer&#39;s attention
       </Button> */}
 
-      <Toggle initial={false}>
-        {({ on, toggle }) => (
-          <>
-            <DiscreetButton onClick={toggle}>
-              Chat with {reviewer.displayName}
-            </DiscreetButton>
+      {isEditor && (
+        <Toggle initial={false}>
+          {({ on, toggle }) => (
+            <>
+              <DiscreetButton onClick={toggle}>
+                Chat with {reviewer.displayName}
+              </DiscreetButton>
 
-            <ChatModal
-              headerText={`Chat with reviewer: ${reviewer.displayName}`}
-              isOpen={on}
-              messages={chatThread.messages}
-              onRequestClose={toggle}
-              sendMessage={sendChatMessage}
-            />
-          </>
-        )}
-      </Toggle>
+              <ChatModal
+                headerText={`Chat with reviewer: ${reviewer.displayName}`}
+                isOpen={on}
+                messages={chatThread.messages}
+                onRequestClose={toggle}
+                sendMessage={sendChatMessage}
+              />
+            </>
+          )}
+        </Toggle>
+      )}
     </ReviewWrapper>
   )
 }
 
 const Reviews = props => {
   const {
+    isEditor,
     // manuscriptId,
     // requestReviewerAttention,
     reviews,
@@ -204,6 +208,7 @@ const Reviews = props => {
           {reviews && reviews.length > 0 && (
             <List
               component={Review}
+              isEditor={isEditor}
               items={reviews}
               // onNotificationSent={onNotificationSent}
               // requestReviewerAttention={requestAttention}
