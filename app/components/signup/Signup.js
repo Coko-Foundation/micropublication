@@ -45,19 +45,35 @@ const StyledIcon = styled(Icon)`
 `
 
 const UsernameInput = props => (
-  <TextField label="Username" {...props.field} placeholder="Username" />
+  <TextField
+    label="Username"
+    {...props.field}
+    placeholder="Username"
+    required
+  />
 )
 
 const GivenNamesInput = props => (
-  <TextField label="Given Names" {...props.field} placeholder="Given names" />
+  <TextField
+    label="Given Names"
+    {...props.field}
+    placeholder="Given names"
+    required
+  />
 )
 
 const SurnameInput = props => (
-  <TextField label="Surname" {...props.field} placeholder="Surname" />
+  <TextField label="Surname" {...props.field} placeholder="Surname" required />
 )
 
 const EmailInput = props => (
-  <TextField label="Email" {...props.field} placeholder="Email" type="email" />
+  <TextField
+    label="Email"
+    {...props.field}
+    placeholder="Email"
+    required
+    type="email"
+  />
 )
 
 const PasswordInput = props => (
@@ -65,6 +81,7 @@ const PasswordInput = props => (
     label="Password"
     {...props.field}
     placeholder="Password"
+    required
     type="password"
   />
 )
