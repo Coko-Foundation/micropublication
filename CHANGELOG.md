@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.19.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.18.0...v0.19.0) (2020-02-11)
+
+
+### Bug Fixes
+
+* remove validations and print names in export HTML ([971b6f5](https://gitlab.coko.foundation/micropubs/wormbase/commit/971b6f5))
+* **api:** update html export to support model changes ([f46272a](https://gitlab.coko.foundation/micropubs/wormbase/commit/f46272a))
+* **editor panel:** hide reviewer chat from science officers ([d671b4a](https://gitlab.coko.foundation/micropubs/wormbase/commit/d671b4a))
+* **models:** make references column jsonb ([d06101c](https://gitlab.coko.foundation/micropubs/wormbase/commit/d06101c))
+* **notifications:** change reinvite email link to dashboard ([b1a3020](https://gitlab.coko.foundation/micropubs/wormbase/commit/b1a3020))
+* **preview:** preserve author order ([1108ba9](https://gitlab.coko.foundation/micropubs/wormbase/commit/1108ba9))
+* **reviewer panel:** fix possible crash if versions are not fetched yet ([4cfd0f4](https://gitlab.coko.foundation/micropubs/wormbase/commit/4cfd0f4))
+* **reviewer panel:** fix review autosave cache not being updated ([38a0863](https://gitlab.coko.foundation/micropubs/wormbase/commit/38a0863))
+* **submission form:** allow tables in reagents ([d98b9e7](https://gitlab.coko.foundation/micropubs/wormbase/commit/d98b9e7))
+* **submission form:** need to allow more than one corresponding author ([af0e524](https://gitlab.coko.foundation/micropubs/wormbase/commit/af0e524))
+* **submission form:** remove laboratory as required from validations ([6ef7999](https://gitlab.coko.foundation/micropubs/wormbase/commit/6ef7999))
+
+
+### Features
+
+* change labels for version tabs ([ef3f2ae](https://gitlab.coko.foundation/micropubs/wormbase/commit/ef3f2ae))
+* editors can chat with authors and reviewers ([81e6e2d](https://gitlab.coko.foundation/micropubs/wormbase/commit/81e6e2d))
+* **editor panel:** labels for version tabs ([a9ded5e](https://gitlab.coko.foundation/micropubs/wormbase/commit/a9ded5e))
+* **preview:** correspondence to ([c89e4d4](https://gitlab.coko.foundation/micropubs/wormbase/commit/c89e4d4))
+* **preview:** hide additional data box from reviewers ([5bc54cc](https://gitlab.coko.foundation/micropubs/wormbase/commit/5bc54cc))
+* **reviewer panel:** add revision labels ([d08c29f](https://gitlab.coko.foundation/micropubs/wormbase/commit/d08c29f))
+* **reviewer panel:** autosave reviews ([31782a8](https://gitlab.coko.foundation/micropubs/wormbase/commit/31782a8))
+
+
+
 # [0.18.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.17.0...v0.18.0) (2020-01-23)
 
 
