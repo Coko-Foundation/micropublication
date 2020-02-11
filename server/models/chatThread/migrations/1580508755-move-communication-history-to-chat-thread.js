@@ -1,5 +1,5 @@
 const { transaction } = require('objection')
-const { uniq } = require('lodash')
+const { isEqual, uniqWith } = require('lodash')
 
 const {
   ChatMessage,
@@ -56,6 +56,7 @@ exports.up = async knex => {
               'manuscripts.id as manuscriptId',
             )
             .where({
+              manuscriptId: manuscript.id,
               role: 'reviewer',
               status: 'acceptedInvitation',
             })
@@ -69,7 +70,10 @@ exports.up = async knex => {
             }
           })
 
-          const duplicateFreeReviewerChatData = uniq(reviewerChatData)
+          const duplicateFreeReviewerChatData = uniqWith(
+            reviewerChatData,
+            isEqual,
+          )
           await ChatThread.query(trx).insert(duplicateFreeReviewerChatData)
 
           // Populate SO chat with messages
