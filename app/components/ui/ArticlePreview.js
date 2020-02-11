@@ -77,8 +77,8 @@ const mapAuthorsAndAffiliations = authors => {
     affiliations: author.affiliations.map(
       affiliation => affUniq.indexOf(affiliation) + 1,
     ),
-    name: `${author.firstName} ${author.lastName}`,
     correspondingAuthor: author.correspondingAuthor,
+    name: `${author.firstName} ${author.lastName}`,
   }))
 }
 
@@ -292,7 +292,7 @@ const ObserveExpression = ({ data }) => {
 }
 
 const Preview = props => {
-  const { article, livePreview } = props
+  const { article, isAuthor, isGlobal, livePreview } = props
 
   const {
     authors,
@@ -337,7 +337,7 @@ const Preview = props => {
     (image.url.match(/^blob/) ? image.url : `/uploads/${image.url}`)
 
   return (
-    <React.Fragment>
+    <>
       <Section>
         <Title
           key={uniqueId()}
@@ -458,76 +458,79 @@ const Preview = props => {
         </Section>
       )}
 
-      <Metadata>
-        <MetadataHeader>Additional Data</MetadataHeader>
+      {(isGlobal || isAuthor) && (
+        <Metadata>
+          <MetadataHeader>Additional Data</MetadataHeader>
 
-        {isHTMLNotEmpty(comments) && (
-          <Section>
-            <SectionHeader>Author Comments</SectionHeader>
-            <MetadataEditor
-              key={uniqueId()}
-              onBlur={() => {}}
-              onChange={() => {}}
-              readonly
-              value={comments}
-            />
-          </Section>
-        )}
-
-        {lab && <InlineData label="Laboratory" value={lab} />}
-
-        {suggestedReviewer && (
-          <Section>
-            <InlineData
-              label="Suggested Reviewer"
-              value={suggestedReviewer.name}
-            />
-          </Section>
-        )}
-
-        {(dataTypeSelected || (livePreview && dataType)) && (
-          <Section>
-            <InlineData label="Datatype" value={unCamelCase(dataType)} />
-          </Section>
-        )}
-
-        {((dataTypeSelected && full) || (dataTypeSelected && livePreview)) && (
-          <React.Fragment>
+          {isHTMLNotEmpty(comments) && (
             <Section>
-              {species.name && (
-                <InlineData label="Species" value={species.name} />
-              )}
-
-              {expressionPattern.name && (
-                <InlineData
-                  label="Expression Pattern for Gene"
-                  value={expressionPattern.name}
-                />
-              )}
+              <SectionHeader>Author Comments</SectionHeader>
+              <MetadataEditor
+                key={uniqueId()}
+                onBlur={() => {}}
+                onChange={() => {}}
+                readonly
+                value={comments}
+              />
             </Section>
+          )}
 
+          {lab && <InlineData label="Laboratory" value={lab} />}
+
+          {suggestedReviewer && (
             <Section>
-              {detectionMethod && (
-                <InlineData
-                  label="Detection Method"
-                  value={unCamelCase(detectionMethod)}
-                />
-              )}
-
-              {metadata.map(item => (
-                <InlineData
-                  key={item.label}
-                  label={item.label}
-                  value={item.displayValue}
-                />
-              ))}
+              <InlineData
+                label="Suggested Reviewer"
+                value={suggestedReviewer.name}
+              />
             </Section>
+          )}
 
-            <ObserveExpression data={observeExpression} />
-          </React.Fragment>
-        )}
-      </Metadata>
-    </React.Fragment>
+          {(dataTypeSelected || (livePreview && dataType)) && (
+            <Section>
+              <InlineData label="Datatype" value={unCamelCase(dataType)} />
+            </Section>
+          )}
+
+          {((dataTypeSelected && full) ||
+            (dataTypeSelected && livePreview)) && (
+            <>
+              <Section>
+                {species.name && (
+                  <InlineData label="Species" value={species.name} />
+                )}
+
+                {expressionPattern.name && (
+                  <InlineData
+                    label="Expression Pattern for Gene"
+                    value={expressionPattern.name}
+                  />
+                )}
+              </Section>
+
+              <Section>
+                {detectionMethod && (
+                  <InlineData
+                    label="Detection Method"
+                    value={unCamelCase(detectionMethod)}
+                  />
+                )}
+
+                {metadata.map(item => (
+                  <InlineData
+                    key={item.label}
+                    label={item.label}
+                    value={item.displayValue}
+                  />
+                ))}
+              </Section>
+
+              <ObserveExpression data={observeExpression} />
+            </>
+          )}
+        </Metadata>
+      )}
+    </>
   )
 }
 
@@ -591,7 +594,14 @@ const ArticlePreview = props => {
         </HeaderWrapper>
       )}
 
-      {article && <Preview article={article} livePreview={livePreview} />}
+      {article && (
+        <Preview
+          article={article}
+          isAuthor={isAuthor}
+          isGlobal={isGlobal}
+          livePreview={livePreview}
+        />
+      )}
       {!article && 'No data'}
     </Wrapper>
   )
