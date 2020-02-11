@@ -3,6 +3,8 @@ import React from 'react'
 import { Mutation } from 'react-apollo'
 import gql from 'graphql-tag'
 
+import { GET_USER_REVIEWS_FOR_ARTICLE } from './getUserReviewsForArticle'
+
 const SAVE_REVIEW = gql`
   mutation SaveReview($reviewId: ID!, $input: SubmitReviewInput!) {
     saveReview(reviewId: $reviewId, input: $input)
@@ -10,10 +12,17 @@ const SAVE_REVIEW = gql`
 `
 
 const SaveReviewMutation = props => {
-  const { render } = props
+  const { articleId, render } = props
+
+  const refetch = [
+    {
+      query: GET_USER_REVIEWS_FOR_ARTICLE,
+      variables: { id: articleId },
+    },
+  ]
 
   return (
-    <Mutation mutation={SAVE_REVIEW}>
+    <Mutation mutation={SAVE_REVIEW} refetchQueries={refetch}>
       {(saveReview, saveReviewResponse) =>
         render({ saveReview, saveReviewResponse })
       }

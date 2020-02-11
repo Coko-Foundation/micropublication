@@ -227,9 +227,9 @@ const ReviewerPanel = props => {
   if (loading) return <Loading />
 
   const options = makeOptions(theme)
-  const allowedVersions = versions.filter(v =>
-    isAcceptedReviewerForVersion.includes(v.id),
-  )
+  const allowedVersions =
+    versions &&
+    versions.filter(v => isAcceptedReviewerForVersion.includes(v.id))
 
   const firstVersion = first(allowedVersions)
 
