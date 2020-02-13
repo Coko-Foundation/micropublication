@@ -240,15 +240,36 @@ const signUp = async (_, { input }, ctx) => {
     // If not agreed to tc, user's been invited but is now signing up
     delete userInput.email
 
-    const updatedUser = await User.query().patchAndFetchById(
-      existingIdentity.userId,
-      {
-        ...userInput,
-        agreedTc: true,
-      },
-    )
+    try {
+      let updatedUser, confirmationToken
 
-    return updatedUser
+      await transaction(User.knex(), async trx => {
+        updatedUser = await User.query(trx).patchAndFetchById(
+          existingIdentity.userId,
+          {
+            ...userInput,
+            agreedTc: true,
+          },
+        )
+
+        confirmationToken = crypto.randomBytes(64).toString('hex')
+        const confirmationTokenTimestamp = new Date()
+
+        await existingIdentity.$query(trx).patch({
+          confirmationToken,
+          confirmationTokenTimestamp,
+        })
+      })
+
+      notify('identityVerification', {
+        confirmationToken,
+        email,
+      })
+
+      return updatedUser
+    } catch (e) {
+      throw new Error(e)
+    }
   }
 
   if (!existingIdentity) {
