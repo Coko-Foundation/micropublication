@@ -79,25 +79,26 @@ const navLinks = (location, currentUser) => {
     </Action>
   )
 
-  const reviewersLink = isEditor ? (
-    <Query query={GET_MANUSCRIPT_STATUS_FOR_NAVIGATION} variables={{ id }}>
-      {({ data, loading }) => {
-        if (loading) return null
-        const manuscript = data && data.manuscript
-        const showAssignReviewersLink = shouldShowAssignReviewersLink(
-          manuscript,
-        )
+  const reviewersLink =
+    isEditor || isAdmin ? (
+      <Query query={GET_MANUSCRIPT_STATUS_FOR_NAVIGATION} variables={{ id }}>
+        {({ data, loading }) => {
+          if (loading) return null
+          const manuscript = data && data.manuscript
+          const showAssignReviewersLink = shouldShowAssignReviewersLink(
+            manuscript,
+          )
 
-        if (!showAssignReviewersLink) return null
+          if (!showAssignReviewersLink) return null
 
-        return (
-          <Action active={isReviewers} to={`/assign-reviewers/${id}`}>
-            Assign Reviewers
-          </Action>
-        )
-      }}
-    </Query>
-  ) : null
+          return (
+            <Action active={isReviewers} to={`/assign-reviewers/${id}`}>
+              Assign Reviewers
+            </Action>
+          )
+        }}
+      </Query>
+    ) : null
 
   const teamsLink = (
     <Action active={isTeamManager} to="/teams">

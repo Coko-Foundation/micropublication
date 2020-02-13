@@ -52,6 +52,7 @@ const ReviewerInfo = props => {
     return reviewWithChat
   })
 
+  const isAdmin = currentUser.admin
   const isEditor = currentUser.auth.isGlobalEditor
   const showPreviousReviewers =
     previousReviewers && previousReviewers.length > 0
@@ -69,7 +70,7 @@ const ReviewerInfo = props => {
 
             return (
               <>
-                {isEditor && showReviewerAssignmentLink && (
+                {(isEditor || isAdmin) && showReviewerAssignmentLink && (
                   <>
                     <AssignReviewerLinkWrapper>
                       <StyledAction to={`/assign-reviewers/${articleId}`}>

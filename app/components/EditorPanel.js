@@ -48,6 +48,7 @@ const Tab = props => {
     currentUser,
     doi,
     editor,
+    isAdmin,
     isEditor,
     isLastSubmittedVersion,
     isScienceOfficer,
@@ -108,7 +109,7 @@ const Tab = props => {
         />
       )}
 
-      {!alreadyRejected && !decision && isScienceOfficer && (
+      {!alreadyRejected && !decision && (isScienceOfficer || isAdmin) && (
         <ScienceOfficerSection
           approved={isApprovedByScienceOfficer}
           editorSuggestedReviewers={editorSuggestedReviewers}
@@ -138,7 +139,7 @@ const Tab = props => {
         }
       />
 
-      {(decision || (!decision && isEditor)) && (
+      {(decision || (!decision && (isEditor || isAdmin))) && (
         <Decision
           approved={isApprovedByScienceOfficer}
           submitDecision={submitDecision}
@@ -178,6 +179,7 @@ const EditorPanel = props => {
 
   if (loading) return <Loading />
 
+  const isAdmin = currentUser.admin
   const isEditor = currentUser.auth.isGlobalEditor
   const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
 
@@ -202,6 +204,7 @@ const EditorPanel = props => {
         currentUser={currentUser}
         doi={doi}
         editor={editor}
+        isAdmin={isAdmin}
         isEditor={isEditor}
         isLastSubmittedVersion={version.id === lastSubmittedVersion.id}
         isScienceOfficer={isScienceOfficer}

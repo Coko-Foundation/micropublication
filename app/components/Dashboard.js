@@ -82,6 +82,7 @@ const Dashboard = props => {
 
   if (loading) return <Loading />
 
+  const isAdmin = currentUser.admin
   const isEditor = currentUser.auth.isGlobalEditor
   const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
 
@@ -136,7 +137,7 @@ const Dashboard = props => {
                 openReviewerPreviewModal={openReviewerPreviewModal}
               />
 
-              {isEditor && (
+              {(isEditor || isAdmin) && (
                 <Section
                   allEditors={allEditors}
                   allScienceOfficers={allScienceOfficers}
