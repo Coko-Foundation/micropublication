@@ -1,6 +1,7 @@
 const config = require('config')
 const cheerio = require('cheerio')
 const without = require('lodash/without')
+const isEmpty = require('lodash/isEmpty')
 
 const mailer = require('@pubsweet/component-send-email')
 const {
@@ -129,6 +130,21 @@ const getEmailsByUserIds = async userIds => {
   const emails = identities.map(identity => identity.email).join(',')
   return emails
 }
+
+const getFirstVersion = async manuscriptId =>
+  ManuscriptVersion.query()
+    .leftJoin(
+      'manuscripts',
+      'manuscripts.id',
+      'manuscript_versions.manuscript_id',
+    )
+    .select('manuscript_versions.*', 'isInitiallySubmitted')
+    .where({
+      isInitiallySubmitted: true,
+      manuscriptId,
+    })
+    .orderBy('created', 'asc')
+    .first()
 
 const getLastSubmittedVersion = async manuscriptId =>
   ManuscriptVersion.query()
@@ -290,9 +306,34 @@ const articleRevision = async context => {
 const chat = async context => {
   const { messageContent, manuscriptId, reviewerId, type, userId } = context
 
-  const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
-  const version = await getLastSubmittedVersion(manuscriptId)
   const user = await getUserById(userId)
+
+  /*
+    Generally, send the message to the assigned editor(s).
+    If none are found, just send it to all global editors.
+  */
+  let editorIds
+  const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
+  if (isEmpty(assignedEditorIds)) {
+    editorIds = await getEditorIds()
+  } else {
+    editorIds = assignedEditorIds
+  }
+
+  /*
+    Get the latest submitted version, so that the authors are the last authors
+    that have been known to the editors. Same for the title.
+    If there is no submitted version (after initial submission, before full),
+    just get the first version of the manuscript (provided it's been submitted at all).
+  */
+  let version
+  const lastSubmittedVersion = await getLastSubmittedVersion(manuscriptId)
+  if (!lastSubmittedVersion) {
+    version = await getFirstVersion(manuscriptId)
+  } else {
+    version = lastSubmittedVersion
+  }
+  if (!version) throw new Error('Email: Chat: No version found!')
 
   let otherIds
   if (type === 'scienceOfficer') {
@@ -306,7 +347,7 @@ const chat = async context => {
   }
 
   // Send to all assigned editor and scienceOfficer ids, apart form sender
-  const assigned = new Set([...assignedEditorIds, ...otherIds])
+  const assigned = new Set([...editorIds, ...otherIds])
   assigned.delete(userId)
 
   const users = await Promise.all(
