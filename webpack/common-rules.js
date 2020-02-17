@@ -39,10 +39,10 @@ module.exports = [
     loader: [
       {
         loader: 'url-loader',
-        options: {
-          prefix: 'font',
-          limit: 1000,
-        },
+        // options: {
+        // prefix: 'font',
+        // limit: 1000,
+        // },
       },
     ],
   },

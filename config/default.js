@@ -66,9 +66,9 @@ module.exports = {
   },
   publicKeys: [
     'pubsweet-client',
-    'authsome',
-    'pubsweet',
-    'validations',
+    // 'authsome',
+    // 'pubsweet',
+    // 'validations',
     'detectionMethodCorrelations',
   ],
   pubsweet: { components },
