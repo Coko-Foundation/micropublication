@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.19.2](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.19.1...v0.19.2) (2020-02-19)
+
+
+### Bug Fixes
+
+* give admin full editor and so access ([cd0c2b2](https://gitlab.coko.foundation/micropubs/wormbase/commit/cd0c2b2))
+* **api:** send verification email to invited users when they sign up ([80c2c11](https://gitlab.coko.foundation/micropubs/wormbase/commit/80c2c11))
+* **notifications:** fix chat not sent if article is not submitted ([04f69ab](https://gitlab.coko.foundation/micropubs/wormbase/commit/04f69ab))
+* **user profile:** sign fields are required ([49c36f1](https://gitlab.coko.foundation/micropubs/wormbase/commit/49c36f1))
+
+
+
 ## [0.19.1](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.19.0...v0.19.1) (2020-02-11)
 
 
