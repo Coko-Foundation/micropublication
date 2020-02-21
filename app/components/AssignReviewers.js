@@ -307,6 +307,17 @@ const AssignReviewers = props => {
         <Action to={`/article/${articleId}`}>Back to Article</Action>
       </LinkWrapper>
 
+      <Section label="Status">
+        <ReviewerTable
+          acceptedTeam={acceptedTeam}
+          articleId={articleId}
+          data={reviewers}
+          invitedTeam={invitedTeam}
+          inviteReviewer={inviteReviewer}
+          rejectedTeam={rejectedTeam}
+        />
+      </Section>
+
       <Section label="Suggested Reviewer by the Author">
         <SuggestedReviewers data={suggestedReviewers} />
       </Section>
@@ -343,17 +354,6 @@ const AssignReviewers = props => {
         </AssignReviewersForm>
 
         <InviteSection addExternalReviewer={addExternalReviewer} />
-      </Section>
-
-      <Section label="Status">
-        <ReviewerTable
-          acceptedTeam={acceptedTeam}
-          articleId={articleId}
-          data={reviewers}
-          invitedTeam={invitedTeam}
-          inviteReviewer={inviteReviewer}
-          rejectedTeam={rejectedTeam}
-        />
       </Section>
     </Centered>
   )
