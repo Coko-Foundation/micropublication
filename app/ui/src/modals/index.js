@@ -6,3 +6,4 @@ export {
   default as SubmissionConfirmationModal,
 } from './SubmissionConfirmationModal'
 export { default as SubmissionSuccessModal } from './SubmissionSuccessModal'
+export { default as ReviewerCoiModal } from './ReviewerCoiModal'
