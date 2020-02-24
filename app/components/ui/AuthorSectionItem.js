@@ -10,6 +10,8 @@ import { isEditableByAuthor } from '../../helpers/status'
 import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
+  border-bottom: ${th('borderWidth')} ${th('borderStyle')}
+    ${th('colorFurniture')};
   margin-bottom: ${th('gridUnit')};
 `
 

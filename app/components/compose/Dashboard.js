@@ -78,7 +78,7 @@ const getCurrentStatus = manuscript => {
 
   if (lastVersion.submitted) return 'submitted'
   if (manuscript.isDataTypeSelected) return 'datatype selected'
-  if (manuscript.isInitiallySubmitted) return 'initial submission ready'
+  if (manuscript.isInitiallySubmitted) return 'submitted- needs triage'
 
   return 'not submitted'
 }
@@ -132,6 +132,9 @@ const mapProps = args => {
         const authorTeam = version.teams.find(t => t.role === 'author')
         const authorIds = authorTeam.members.map(m => m.user.id)
         formattedData.authorIds = authorIds
+
+        const submittingAuthor = version.authors.find(a => a.submittingAuthor)
+        formattedData.author = submittingAuthor
 
         const editorTeam = manuscript.teams.find(t => t.role === 'editor')
         const editor = editorTeam.members[0] && editorTeam.members[0].user

@@ -20,6 +20,12 @@ const ActionsWrapper = styled.div`
   flex-shrink: 0;
 `
 
+const StyledSectionItem = styled(SectionItem)`
+  border-bottom: ${th('borderWidth')} ${th('borderStyle')}
+    ${th('colorFurniture')};
+  margin-bottom: ${th('gridUnit')};
+`
+
 const ReviewerSectionItem = props => {
   const {
     handleInvitation,
@@ -64,7 +70,7 @@ const ReviewerSectionItem = props => {
   if (status === 'rejectedInvitation')
     actions = <RejectNotification>Invitation Rejected</RejectNotification>
 
-  return <SectionItem rightComponent={actions} title={title} />
+  return <StyledSectionItem rightComponent={actions} title={title} />
 }
 
 export default ReviewerSectionItem

@@ -10,11 +10,14 @@ import AssignToManuscript from './AssignToManuscript'
 import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
+  border-bottom: ${th('borderWidth')} ${th('borderStyle')}
+    ${th('colorFurniture')};
   margin-bottom: ${th('gridUnit')};
 `
 
 const EditorToolRow = styled.div`
   display: flex;
+  margin-bottom: ${th('gridUnit')};
 `
 
 const ActionsWrapper = styled.div`
@@ -43,6 +46,7 @@ const EditorSectionItem = props => {
     allEditors,
     allScienceOfficers,
     id: articleId,
+    author,
     authorIds,
     editor,
     scienceOfficer,
@@ -54,7 +58,11 @@ const EditorSectionItem = props => {
 
   return (
     <Wrapper>
-      <SectionItemWithStatus actionsComponent={ActionsComponent} {...props} />
+      <SectionItemWithStatus
+        actionsComponent={ActionsComponent}
+        author={author}
+        {...props}
+      />
 
       {variant === 'editor' && (
         <EditorToolRow>

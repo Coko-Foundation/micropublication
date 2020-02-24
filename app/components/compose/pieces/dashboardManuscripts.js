@@ -20,6 +20,11 @@ const DASHBOARD_MANUSCRIPTS = gql`
     title
     created
     updated
+    authors {
+      firstName
+      lastName
+      submittingAuthor
+    }
   }
 
   fragment TeamFields on Team {

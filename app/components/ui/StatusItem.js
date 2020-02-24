@@ -11,7 +11,7 @@ const StatusLabel = styled.span`
     if (label === 'rejected') return th('colorError')
     if (label === 'under revision') return th('colorWarning')
 
-    return th('colorFurniture')
+    return th('colorPrimary')
   }};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};

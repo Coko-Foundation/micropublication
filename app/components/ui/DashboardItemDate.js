@@ -39,7 +39,11 @@ const DateStatus = props => {
   return (
     <Wrapper>
       <Label>{label}</Label>
-      <DateParser humanizeThreshold={3} timestamp={dateValue}>
+      <DateParser
+        dateFormat="MM.DD.YYYY"
+        humanizeThreshold={3}
+        timestamp={dateValue}
+      >
         {timestamp => <span>{timestamp}</span>}
       </DateParser>
     </Wrapper>
