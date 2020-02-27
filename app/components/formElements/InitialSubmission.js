@@ -211,11 +211,11 @@ const InitialSubmission = props => {
         <Info>
           References
           <p>
-            Please enter one reference per field in the following format:
-            &#34;Frokjaer-Jensen, C., Davis, M.W., Hopkins, C.E., Newman, B.J.,
-            Thummel, J.M., Olesen, S.P., Grunnet, M., and Jorgensen, E.M.
-            (2008). Single-copy insertion of transgenes in Caenorhabditis
-            elegans. Nat Genet 40, 1375-1383.&#34;
+            Please enter one reference per field in alphabetical order in the
+            following format: &#34;Frokjaer-Jensen, C., Davis, M.W., Hopkins,
+            C.E., Newman, B.J., Thummel, J.M., Olesen, S.P., Grunnet, M., and
+            Jorgensen, E.M. (2008). Single-copy insertion of transgenes in
+            Caenorhabditis elegans. Nat Genet 40, 1375-1383.&#34;
           </p>
           <Error>{referenceError()}</Error>
         </Info>
@@ -234,7 +234,7 @@ const InitialSubmission = props => {
                   error={get(props.errors, 'references')}
                   italic
                   name={`references[${i}].reference`}
-                  placeholder="Reference text"
+                  placeholder="Reference text (only enter one per text box)"
                   required
                   subscript
                   superscript
@@ -273,7 +273,7 @@ const InitialSubmission = props => {
           })}
         {!props.readOnly && (
           <Button onClick={handleAddReference} primary>
-            Add reference
+            Add another reference
           </Button>
         )}
       </ReferenceWrapper>

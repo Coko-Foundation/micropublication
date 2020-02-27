@@ -183,7 +183,7 @@ const defaultFormValues = {
   methods: '<p></p>',
   patternDescription: '<p></p>',
   reagents: '<p></p>',
-  references: [],
+  references: [{ reference: '<p></p>', pubmedId: '', doi: '' }],
   suggestedReviewer: {
     name: '',
     WBId: '',
