@@ -395,6 +395,7 @@ const Preview = props => {
           <SectionHeader>Description:</SectionHeader>
           <Editor
             key={uniqueId()}
+            link
             onBlur={() => {}}
             onChange={() => {}}
             readonly
@@ -408,6 +409,7 @@ const Preview = props => {
           <SectionHeader>Methods:</SectionHeader>
           <Editor
             key={uniqueId()}
+            link
             onBlur={() => {}}
             onChange={() => {}}
             readonly
@@ -421,6 +423,7 @@ const Preview = props => {
           <SectionHeader>Reagents:</SectionHeader>
           <Editor
             key={uniqueId()}
+            link
             onBlur={() => {}}
             onChange={() => {}}
             readonly

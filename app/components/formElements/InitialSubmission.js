@@ -163,6 +163,7 @@ const InitialSubmission = props => {
         italic
         key={`pattern-description-${props.readOnly}`}
         label="Main article text"
+        link
         name="patternDescription"
         placeholder="Enter article text here"
         required
@@ -181,6 +182,7 @@ const InitialSubmission = props => {
         italic
         key={`methods-${props.readOnly}`}
         label="Methods"
+        link
         name="methods"
         placeholder="Describe the methods"
         subscript
@@ -198,6 +200,7 @@ const InitialSubmission = props => {
         italic
         key={`reagents-${props.readOnly}`}
         label="Reagents"
+        link
         name="reagents"
         placeholder="Provide the reagents used"
         subscript

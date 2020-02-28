@@ -77,6 +77,7 @@ const TextEditor = props => {
     subscript,
     superscript,
     table,
+    link,
   } = props
 
   const handleChange = newValue => {
@@ -105,6 +106,7 @@ const TextEditor = props => {
         debounceDelay={0}
         heading={heading || false}
         italic={italic || false}
+        link={link || false}
         onBlur={handleBlur}
         onChange={handleChange}
         placeholder={placeholder}
