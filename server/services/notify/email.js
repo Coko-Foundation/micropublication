@@ -637,26 +637,26 @@ const reviewerInvited = async context => {
     ? dashboardLink
     : `
     <p>
-      <em>microPublication Biology</em> publishes single experimental findings, with the goal of rapid dissemination of 
-      experimentally sound results to the community, through a citable article and seamless incorporation into 
-      research databases. You can learn more about the microPublication project at <a href="https://www.micropublication.org">micropublication.org</a>.  
+      <em>microPublication Biology</em> publishes single experimental findings, with the goal of rapid dissemination to the 
+      community through a citable article and seamless incorporation into research databases. You can learn more about the 
+      microPublication project at <a href="https://www.micropublication.org">micropublication.org</a>.  
     </p>
 
     <p>
-      As <em>microPublication Biology</em> publishes single experimental findings, review of the manuscript will only 
+      As <em>microPublication Biology</em> publishes single experiment findings, review of the manuscript will only 
       require a few minutes of your time. The review criteria is simple:
       <ul>
         <li>
-          Are results technically sound and adhere to reporting guidelines and community standards?
+          Are results technically sound and do they adhere to reporting guidelines and community standards?
         </li>
         <li>
-          Do those results, and related information (e.g. statistical analysis) support the conclusions drawn?
+          Do the results, and related information (e.g. statistical analysis), support the conclusions drawn?
         </li>
         <li>
           Are the experiments sufficiently explained/referenced so that the findings can be reproduced by other researchers?
         </li>
         <li>
-          Is the microPublication presented in a logical progression, in standard English and with appropriate nomenclature?
+          Is the microPublication presented in a logical progression, in standard English, and with appropriate nomenclature?
         </li>
       </ul>
       You can find more information in the Guidelines for reviewers <a href="https://www.micropublication.org/about/for-reviewers/">here</a>.
@@ -684,11 +684,7 @@ const reviewerInvited = async context => {
 
     <p>
       We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
-      timely fashion.
-    </p>
-
-    <p>
-      Should you have any questions, please do not hesitate to contact us at 
+      timely fashion. Should you have any questions, please do not hesitate to contact us at 
       <a href="mailto:contact@micropublication.org">contact@micropublication.org</a>.
     </p>
     
@@ -719,6 +715,8 @@ const reviewSubmitted = async context => {
   const review = await getReviewById(reviewId)
   const version = await getVersionById(review.articleVersionId)
   const reviewer = await getUserById(userId)
+  const reviewerEmail = await getEmailsByUserIds([userId])
+  const reviewerName = await reviewer.displayName
 
   const content = `
     <p>
@@ -735,6 +733,26 @@ const reviewSubmitted = async context => {
   }
 
   sendEmail(data)
+
+  const reviewerContent = `
+    <p>
+      Dear ${reviewerName},
+    </p>
+    <p>
+      Thank you for reviewing. We appreciate your time and effort.
+    </p>
+    <p>
+      microPublication Editorial Team
+    </p>
+  `
+
+  const reviewerData = {
+    content: reviewerContent,
+    subject: 'Review submitted',
+    to: reviewerEmail,
+  }
+
+  sendEmail(reviewerData)
 }
 
 /* 
