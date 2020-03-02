@@ -115,7 +115,6 @@ const InitialSubmission = props => {
       />
 
       <TextEditor
-        bold
         data-test-id="title"
         error={get(errors, 'title')}
         italic
