@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import styled, { css } from 'styled-components'
-import { Mutation } from 'react-apollo'
+import { Mutation } from '@apollo/react-components'
 import gql from 'graphql-tag'
 
 import { Icon } from '@pubsweet/ui'

@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { Query, Mutation } from 'react-apollo'
+import { Query, Mutation } from '@apollo/react-components'
 import styled from 'styled-components'
 import { Form, Formik } from 'formik'
 import { keys, sortBy } from 'lodash'

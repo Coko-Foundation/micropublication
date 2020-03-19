@@ -4,7 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { AbstractEditor } from 'xpub-edit'
+import { AbstractEditor } from '../../xpubEdit'
 
 const stripHTML = html => {
   const tmp = document.createElement('DIV')

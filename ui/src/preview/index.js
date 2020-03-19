@@ -1,0 +1,8 @@
+export { default as Affiliation } from './Affiliation'
+export { default as Author } from './Author'
+export { default as DiffArray } from './DiffArray'
+export { default as Editor } from './Editor'
+export { default as CorrespondingAuthors } from './CorrespondingAuthors'
+export { default as Image } from './Image'
+export { default as TextBlock } from './TextBlock'
+export { default as Label } from './Label'

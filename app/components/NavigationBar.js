@@ -2,7 +2,8 @@
 
 import React, { useContext } from 'react'
 // import PropTypes from 'prop-types'
-import { Query, withApollo } from 'react-apollo'
+import { Query } from '@apollo/react-components'
+import { withApollo } from '@apollo/react-hoc'
 import { matchPath } from 'react-router-dom'
 import styled from 'styled-components'
 import gql from 'graphql-tag'

@@ -1,8 +1,8 @@
 {
-  "react-mp": {
-    "prefix": "react-mp",
+  "micropublication": {
+    "prefix": "react",
     "body": [
-      "// import React from 'react'",
+      "import React from 'react'",
       "// import PropTypes from 'prop-types'",
       "// import styled from 'styled-components'",
       "",
@@ -16,6 +16,23 @@
       "Comp.defaultProps = {}",
       "",
       "export default Comp",
+      ""
+    ]
+  },
+  "story": {
+    "prefix": "story",
+    "body": [
+      "import React from 'react'",
+      "// import { lorem } from 'faker'",
+      "",
+      "// import x from '../../src/'",
+      "",
+      "export const Base = () => ()",
+      "",
+      "export default {",
+      "  component: x,",
+      "  title: '/'",
+      "}",
       ""
     ]
   }

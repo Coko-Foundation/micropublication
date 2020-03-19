@@ -337,6 +337,9 @@ const Submit = props => {
                     article={v}
                     articleId={article.id}
                     exportManuscript={exportManuscript}
+                    previousVersion={
+                      index > 0 ? previewSectionVersions[index - 1] : null
+                    }
                     showHeader={false}
                   />
                 ),

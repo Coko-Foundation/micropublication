@@ -6,7 +6,7 @@ import { Redirect } from 'react-router-dom'
 import { Field } from 'formik'
 import { first, isEmpty, last } from 'lodash'
 import styled from 'styled-components'
-import { Mutation } from 'react-apollo'
+import { Mutation } from '@apollo/react-components'
 import gql from 'graphql-tag'
 
 import { fadeIn, override, th } from '@pubsweet/ui-toolkit'

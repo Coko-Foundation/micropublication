@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { Query } from 'react-apollo'
+import { Query } from '@apollo/react-components'
 
 import gql from 'graphql-tag'
 

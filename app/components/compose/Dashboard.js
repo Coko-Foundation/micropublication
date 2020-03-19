@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { Adopt } from 'react-adopt'
-import { withApollo } from 'react-apollo'
+import { withApollo } from '@apollo/react-hoc'
 import { withRouter } from 'react-router-dom'
 import { last, maxBy } from 'lodash'
 
@@ -78,7 +78,7 @@ const getCurrentStatus = manuscript => {
 
   if (lastVersion.submitted) return 'submitted'
   if (manuscript.isDataTypeSelected) return 'datatype selected'
-  if (manuscript.isInitiallySubmitted) return 'submitted- needs triage'
+  if (manuscript.isInitiallySubmitted) return 'submitted - needs triage'
 
   return 'not submitted'
 }
@@ -86,7 +86,9 @@ const getCurrentStatus = manuscript => {
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
   const { data } = args.dashboardManuscriptsQuery
-  const { globalTeams } = args.getGlobalTeamsQuery.data
+  const { data: globalTeamsData } = args.getGlobalTeamsQuery
+
+  const globalTeams = globalTeamsData && globalTeamsData.globalTeams
 
   const makeArticleData = type =>
     data &&

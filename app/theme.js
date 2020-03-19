@@ -40,6 +40,8 @@ const Button = css`
 `
 
 const edits = {
+  colorAddition: 'palegreen',
+  colorRemoval: 'lightcoral',
   cssOverrides: {
     ui: {
       Accordion: {

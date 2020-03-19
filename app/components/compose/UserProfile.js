@@ -2,7 +2,7 @@
 
 import React from 'react'
 // import { useQuery } from '@apollo/react-hooks'
-import { Query, Mutation } from 'react-apollo'
+import { Query, Mutation } from '@apollo/react-components'
 import { Adopt } from 'react-adopt'
 import gql from 'graphql-tag'
 

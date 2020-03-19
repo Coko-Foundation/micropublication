@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
-import { Query } from 'react-apollo'
+import { Query } from '@apollo/react-components'
 import { Redirect, withRouter } from 'react-router-dom'
 import gql from 'graphql-tag'
 

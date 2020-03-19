@@ -6,11 +6,16 @@ module.exports = {
   },
   extends: 'pubsweet',
   rules: {
+    'sort-keys': 'off',
     'import/no-extraneous-dependencies': [
       'error',
       {
         // devDependencies: ['client/.storybook/**', 'client/stories/**'],
-        devDependencies: ['webpack/webpack.development.config.js'],
+        devDependencies: [
+          '.storybook/**',
+          'ui/stories/**',
+          'webpack/webpack.development.config.js',
+        ],
       },
     ],
   },

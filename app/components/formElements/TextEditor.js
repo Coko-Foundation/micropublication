@@ -5,7 +5,7 @@ import styled, { css } from 'styled-components'
 import { get } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { AbstractEditor } from 'xpub-edit'
+import { AbstractEditor } from '../../xpubEdit'
 
 // TO DO -- extract Labels from TextField
 const Label = styled.label`
