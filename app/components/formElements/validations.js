@@ -109,6 +109,7 @@ const initial = {
           .nullable(),
         email: yup
           .string()
+          .trim()
           .email('Invalid email format')
           .test(
             'email pass if all fields empty',

@@ -450,6 +450,8 @@ const formValuesToData = values => {
         delete modAuthor.__typename
         // if (!modAuthor.submittingAuthor) modAuthor.submittingAuthor = null
         if (!modAuthor.email) modAuthor.email = null
+        else modAuthor.email = modAuthor.email.trim()
+
         modAuthor.affiliations = modAuthor.affiliations.filter(
           aff => aff !== '',
         )
