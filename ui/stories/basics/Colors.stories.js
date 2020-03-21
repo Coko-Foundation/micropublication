@@ -3,6 +3,8 @@
 import React from 'react'
 import styled, { withTheme } from 'styled-components'
 
+import { th } from '@pubsweet/ui-toolkit'
+
 const ColorWrapper = styled.div`
   align-items: center;
   display: flex;
@@ -11,9 +13,9 @@ const ColorWrapper = styled.div`
 `
 
 const Label = styled.div`
-  color: ${props => props.theme.colorTextPlaceholder};
-  font-family: ${props => props.theme.fontInterface};
-  font-size: ${props => props.theme.fontSizeBaseSmall};
+  color: ${th('colorTextPlaceholder')};
+  font-family: ${th('fontInterface')};
+  font-size: ${th('fontSizeBaseSmall')};
   padding-left: 16px;
 `
 
@@ -48,6 +50,7 @@ const Wrapper = styled.div`
 
 const Colors = props => {
   const {
+    colorAddition,
     colorBackground,
     colorBackgroundHue,
     colorBorder,
@@ -57,6 +60,7 @@ const Colors = props => {
     colorFurniture,
     colorSecondary,
     colorPrimary,
+    colorRemoval,
     colorText,
     colorTextPlaceholder,
     colorTextReverse,
@@ -76,8 +80,16 @@ const Colors = props => {
       <Color color={colorTextPlaceholder} label="colorTextPlaceholder" />
       <Color color={colorTextReverse} label="colorTextReverse" />
       <Color color={colorBorder} label="colorBorder" />
+      <Color color={colorAddition} label="colorAddition" />
+      <Color color={colorRemoval} label="colorRemoval" />
     </Wrapper>
   )
 }
 
-export default withTheme(Colors)
+const ThemedColors = withTheme(Colors)
+
+export const Base = () => <ThemedColors />
+
+export default {
+  title: 'Basics/Colors',
+}
