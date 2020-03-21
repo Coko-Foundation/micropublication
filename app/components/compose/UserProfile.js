@@ -5,6 +5,7 @@ import React from 'react'
 import { Query, Mutation } from '@apollo/react-components'
 import { Adopt } from 'react-adopt'
 import gql from 'graphql-tag'
+import { get } from 'lodash'
 
 import { CURRENT_USER } from '../Private'
 import { withCurrentUser } from '../../userContext'
@@ -130,7 +131,7 @@ const mapProps = args => {
     })
 
   return {
-    data: args.GetCurrentUserProfileQuery.data.currentUser,
+    data: get(args.GetCurrentUserProfileQuery, 'data.currentUser'),
     loading: args.GetCurrentUserProfileQuery.loading,
     updatePassword,
     updatePersonalInformation,
