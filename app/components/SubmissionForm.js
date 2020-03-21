@@ -124,8 +124,10 @@ const SubmissionForm = props => {
                 </Button>
 
                 <SubmissionConfirmationModal
-                  initial={initialSubmissionState}
+                  isFullSubmission={fullSubmissionState && !revisionState}
+                  isInitialSubmission={initialSubmissionState}
                   isOpen={on}
+                  isRevisionSubmission={revisionState}
                   onConfirm={handleSubmit}
                   onRequestClose={toggle}
                 />
