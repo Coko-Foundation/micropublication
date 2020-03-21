@@ -35,11 +35,11 @@ const Title = styled(AbstractEditor)`
 `
 
 const SectionItem = props => {
-  const { rightComponent, title } = props
+  const { className, rightComponent, title } = props
   const titleValue = isHTMLNotEmpty(title) ? title : 'Untitled'
 
   return (
-    <Wrapper>
+    <Wrapper className={className}>
       <Title
         onBlur={() => {}}
         onChange={() => {}}
