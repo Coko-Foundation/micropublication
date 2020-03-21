@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 import Dropzone from 'react-dropzone'
 import { get } from 'lodash'
@@ -47,11 +47,14 @@ class DropArea extends React.Component {
       file,
       uploading: false,
     }
+
+    this.maxSize = 10 * 1024 * 1024
   }
 
   handleDrop = fileList => {
     const file = fileList[0]
-    const { name, setFieldValue, upload } = this.props
+    if (!file) return
+    const { name, setFieldValue, setInternalError, upload } = this.props
 
     this.setState({
       file,
@@ -73,7 +76,33 @@ class DropArea extends React.Component {
         this.setState({
           uploading: false,
         })
+
+        setInternalError('An error occured during upload')
+        setTimeout(() => {
+          setInternalError(null)
+        }, 5000)
       })
+  }
+
+  handleDropRejected = rejectedFiles => {
+    const file = rejectedFiles[0]
+    const { name, setFieldTouched, setInternalError } = this.props
+
+    let error = 'Something went wrong, please re-upload the file'
+
+    if (file.size > this.maxSize) {
+      error = 'Image size size must be no greater than 10 MB'
+    }
+
+    if (!['image/jpeg', 'image/png'].includes(file.type))
+      error = 'Image type must be either jpeg or png'
+
+    setInternalError(error)
+    setFieldTouched(name)
+
+    setTimeout(() => {
+      setInternalError(null)
+    }, 5000)
   }
 
   render() {
@@ -85,14 +114,16 @@ class DropArea extends React.Component {
         {uploading && <div>Uploading...</div>}
         {!readOnly && (
           <StyledDropzone
-            accept="image/*"
+            accept="image/jpeg, image/png"
             data-test-id={`${this.props['data-test-id']}-dropzone`}
+            maxSize={this.maxSize}
             onDrop={this.handleDrop}
+            onDropRejected={this.handleDropRejected}
             style={{}}
           >
             <p>
-              Drop an image here {file && 'to replace current'} <br /> or click
-              to select
+              Drop an image (jpeg or png under 10 MB) <br />
+              here {file && 'to replace current'} or click to select
             </p>
           </StyledDropzone>
         )}
@@ -128,18 +159,21 @@ const Wrapper = styled.div`
 `
 
 const Image = props => {
-  const error = get(props.errors, 'image.url')
+  const [internalError, setInternalError] = useState(null)
+  const formError = get(props.errors, 'image.url')
   const touched = get(props.touched, 'image')
+
+  const error = internalError || (touched && formError)
 
   return (
     <Wrapper>
       {props.label && (
-        <React.Fragment>
+        <>
           <Label>{`${props.label}${props.required && ' *'}`}</Label>
-          {touched && <Error>{error}</Error>}
-        </React.Fragment>
+          {error && <Error>{error}</Error>}
+        </>
       )}
-      <StyledDropArea {...props} />
+      <StyledDropArea {...props} setInternalError={setInternalError} />
     </Wrapper>
   )
 }
