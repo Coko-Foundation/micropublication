@@ -36,7 +36,7 @@ const devServer = {
   // compress: true,
   // contentBase: outputPath,
   historyApiFallback: true,
-  // hot: true,
+  hot: true,
   port: devServerPort,
   proxy: {
     '/subscriptions': {
