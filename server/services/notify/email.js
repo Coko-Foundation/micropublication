@@ -52,6 +52,14 @@ const getAssignedEditorIds = async manuscriptId => {
   return editorTeam.users.map(u => u.id)
 }
 
+// Try to get assigned editors. If not found, return all editors.
+const getAssignedOrAllEditorIds = async manuscriptId => {
+  const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
+
+  if (isEmpty(assignedEditorIds)) return getEditorIds()
+  return assignedEditorIds
+}
+
 const getAssignedScienceOfficerIds = async manuscriptId => {
   const scienceOfficerTeam = await Team.query()
     .findOne({
@@ -469,7 +477,8 @@ const fullSubmission = async context => {
     triggers the full submission, not the author. In this scenario, send the
     email to all other editors.
   */
-  let editorIds = await getEditorIds()
+  let editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+
   const isCurrentUserEditor = editorIds.includes(currentUser.id)
   if (isCurrentUserEditor) editorIds = without(editorIds, currentUser.id)
   const editorEmails = await getEmailsByUserIds(editorIds)
@@ -593,12 +602,13 @@ const reviewerInvitationResponse = async context => {
 
   if (action !== 'accept' && action !== 'reject')
     throw new Error(`
-      Reviewer Invitation Response: Invalid action ${action} provided
+    Reviewer Invitation Response: Invalid action ${action} provided
     `)
 
-  const editorEmails = await getEditorEmails()
-  const currentUser = await getUserById(context.userId)
   const version = await getVersionById(versionId)
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
+  const currentUser = await getUserById(context.userId)
 
   const invitationText = action === 'accept' ? 'accepted' : 'rejected'
 
@@ -711,12 +721,14 @@ const reviewerInvited = async context => {
 */
 const reviewSubmitted = async context => {
   const { reviewId, userId } = context
-  const editorEmails = await getEditorEmails()
   const review = await getReviewById(reviewId)
   const version = await getVersionById(review.articleVersionId)
   const reviewer = await getUserById(userId)
   const reviewerEmail = await getEmailsByUserIds([userId])
   const reviewerName = await reviewer.displayName
+
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
 
   const content = `
     <p>
@@ -760,7 +772,9 @@ const reviewSubmitted = async context => {
 */
 const revisionSubmitted = async context => {
   const { version } = context
-  const editorEmails = await getEditorEmails()
+
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
 
   const content = `
     <p>
@@ -784,8 +798,10 @@ const revisionSubmitted = async context => {
   of an article
 */
 const scienceOfficerApprovalStatusChange = async context => {
-  const editorEmails = await getEditorEmails()
   const version = await getVersionById(context.versionId)
+
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
 
   const content = `
     <p>
