@@ -39,6 +39,7 @@ const GET_MANUSCRIPT = gql`
           correspondingAuthor
           equalContribution
           WBId
+          orcid
         }
         comments
         decision

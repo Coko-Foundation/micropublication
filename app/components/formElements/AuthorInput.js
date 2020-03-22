@@ -101,6 +101,7 @@ const AuthorInput = props => {
   const isCorrespondingName = `${name}.correspondingAuthor`
   const isSubmittingName = `${name}.submittingAuthor`
   const equalContributionName = `${name}.equalContribution`
+  const orcidName = `${name}.orcid`
 
   const affiliations = get(values, affiliationsName)
 
@@ -238,16 +239,29 @@ const AuthorInput = props => {
           ))}
       </AffiliationsWrapper>
 
-      <TextField
-        data-test-id="author-email"
-        error={get(errors, emailName)}
-        hideErrorMessage
-        label="Email address"
-        name={emailName}
-        placeholder="Please type in the email"
-        {...autoCompleteProps}
-        value={get(values, emailName)}
-      />
+      <Wrapper>
+        <StyledTextField
+          data-test-id="author-email"
+          error={get(errors, emailName)}
+          hideErrorMessage
+          label="Email address"
+          name={emailName}
+          placeholder="Please type in the email"
+          {...autoCompleteProps}
+          value={get(values, emailName)}
+        />
+
+        <StyledTextField
+          data-test-id="author-orcid"
+          error={get(errors, orcidName)}
+          hideErrorMessage
+          label="ORCID iD"
+          name={orcidName}
+          placeholder="Optional"
+          {...autoCompleteProps}
+          value={get(values, orcidName)}
+        />
+      </Wrapper>
 
       <Wrapper>
         <Checkbox

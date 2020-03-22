@@ -47,7 +47,7 @@ const Wrapper = styled.div`
   > div > div:first-child {
     margin: ${th('gridUnit')} 0 0 0;
 
-    ${props => props.bold && menuStyles};
+    ${props => (props.bold || props.italic) && menuStyles};
   }
 `
 

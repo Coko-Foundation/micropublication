@@ -71,6 +71,7 @@ type Author {
   correspondingAuthor: Boolean
   equalContribution: Boolean
   WBId: String
+  orcid: String
 }
 
 input AuthorInput {
@@ -84,6 +85,7 @@ input AuthorInput {
   correspondingAuthor: Boolean
   equalContribution: Boolean
   WBId: String
+  orcid: String
 }
 
 type Reference {

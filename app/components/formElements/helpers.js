@@ -27,6 +27,7 @@ const defaultFormValues = {
       equalContribution: false,
       firstName: '',
       lastName: '',
+      orcid: '',
       submittingAuthor: false,
       WBId: '',
     },
@@ -462,7 +463,8 @@ const formValuesToData = values => {
           isEmpty(item.firstName) &&
           (isEmpty(item.credit) || isEqual(item.credit, [''])) &&
           isEmpty(item.affiliations) &&
-          !item.submittingAuthor
+          !item.submittingAuthor &&
+          isEmpty(item.orcid)
         ) {
           return false
         }

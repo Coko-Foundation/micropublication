@@ -168,6 +168,7 @@ const initial = {
             return false
           },
         ),
+        ordid: yup.string(),
         // .test(
         //   'is co-author valid',
         //   'Must be a registered WormBase Person',
