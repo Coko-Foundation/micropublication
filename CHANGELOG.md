@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.20.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.19.2...v0.20.0) (2020-03-23)
+
+
+### Bug Fixes
+
+* **assign reviewers:** move status section to top ([c8ed432](https://gitlab.coko.foundation/micropubs/wormbase/commit/c8ed432))
+* **dashboard:** apply border to reviewer list ([099e6df](https://gitlab.coko.foundation/micropubs/wormbase/commit/099e6df))
+* **notifications:** only notify assigned editor when possible ([3b12563](https://gitlab.coko.foundation/micropubs/wormbase/commit/3b12563))
+* **submission form:** emails with whitespace fail validation ([bf2a7a7](https://gitlab.coko.foundation/micropubs/wormbase/commit/bf2a7a7))
+* **submission form:** remove bold from title field ([b0691f4](https://gitlab.coko.foundation/micropubs/wormbase/commit/b0691f4))
+* **user profile:** fix potential page crash ([58a7121](https://gitlab.coko.foundation/micropubs/wormbase/commit/58a7121))
+
+
+### Features
+
+* **dashboard:** show author in editor dashboard ([341654d](https://gitlab.coko.foundation/micropubs/wormbase/commit/341654d))
+* **dashboard:** show conflict of interest disclaimer for reviewers ([db62a79](https://gitlab.coko.foundation/micropubs/wormbase/commit/db62a79))
+* **notifications:** send reviewer thank you email on review submission ([681fa5f](https://gitlab.coko.foundation/micropubs/wormbase/commit/681fa5f))
+* **preview:** highlight differences between versions ([79aa7bd](https://gitlab.coko.foundation/micropubs/wormbase/commit/79aa7bd))
+* **submission form:** add limits to image size & restrict file extensions ([a317e12](https://gitlab.coko.foundation/micropubs/wormbase/commit/a317e12))
+* **submission form:** add orcid to authors ([4f2142d](https://gitlab.coko.foundation/micropubs/wormbase/commit/4f2142d))
+* **submission form:** allow link creation in text editors ([e640c19](https://gitlab.coko.foundation/micropubs/wormbase/commit/e640c19))
+* **submission form:** change text for submission modals ([700c3c3](https://gitlab.coko.foundation/micropubs/wormbase/commit/700c3c3))
+* **submission form:** clarify references text ([cc8a740](https://gitlab.coko.foundation/micropubs/wormbase/commit/cc8a740))
+
+
+
 ## [0.19.2](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.19.1...v0.19.2) (2020-02-19)
 
 
