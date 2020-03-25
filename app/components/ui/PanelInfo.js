@@ -81,7 +81,7 @@ const PanelInfo = props => {
     author,
     authorChatMessages,
     editor,
-    isScienceOfficer,
+    isEditor,
     scienceOfficer,
     sendAuthorChatMessage,
   } = props
@@ -115,7 +115,7 @@ const PanelInfo = props => {
         )}
       </Side>
 
-      {!isScienceOfficer && (
+      {isEditor && (
         <ChatWithAuthorButton
           messages={authorChatMessages}
           sendMessage={sendAuthorChatMessage}

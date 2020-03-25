@@ -103,7 +103,7 @@ const Tab = props => {
           author={author}
           authorChatMessages={authorChatMessages}
           editor={editor}
-          isScienceOfficer={isScienceOfficer}
+          isEditor={isEditor}
           scienceOfficer={scienceOfficer}
           sendAuthorChatMessage={sendAuthorChatMessage}
         />
