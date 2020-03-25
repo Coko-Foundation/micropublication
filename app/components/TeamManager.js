@@ -226,9 +226,9 @@ export default () => (
       <Mutation mutation={CLEAN_UP_GLOBAL_TEAM_MEMBERSHIP}>
         {cleanUp => (
           <Query query={GET_TEAMS}>
-            {({ data: { teams }, loading }) => (
+            {({ data: { teams } = {}, loading }) => (
               <Query query={GET_USERS}>
-                {({ data: { users } }) => (
+                {({ data: { users } = {} }) => (
                   <TeamManager
                     cleanUp={cleanUp}
                     loading={loading}
