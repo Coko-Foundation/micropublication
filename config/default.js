@@ -79,6 +79,9 @@ module.exports = {
     baseUrl: deferConfig(
       cfg => `${cfg['pubsweet-server'].host}:${cfg['pubsweet-server'].port}`,
     ),
+    cron: {
+      path: path.join(__dirname, '..', 'server', 'services', 'cron'),
+    },
     enableExperimentalGraphql: true,
     logger,
     pool: { min: 0, max: 10, idleTimeoutMillis: 1000 },

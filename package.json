@@ -17,6 +17,7 @@
     "@apollo/react-common": "^3.1.3",
     "@apollo/react-components": "^3.1.3",
     "@apollo/react-hoc": "^3.1.3",
+    "@coko/server": "^0.0.2",
     "@pubsweet/base-model": "^3.4.3",
     "@pubsweet/coko-theme": "^5.1.13",
     "@pubsweet/component-password-reset-client": "3.1.22",
@@ -33,7 +34,7 @@
     "apollo-client": "^2.6.3",
     "app-module-path": "^2.2.0",
     "babel-preset-minify": "^0.5.0-alpha.3cc09dcf",
-    "bcrypt": "^3.0.6",
+    "bcrypt": "3.0.6",
     "cheerio": "^1.0.0-rc.2",
     "classnames": "2.2.6",
     "compression-webpack-plugin": "^1.1.11",
@@ -44,7 +45,6 @@
     "flat": "^4.1.0",
     "formik": "^1.5.1",
     "fs-extra": "^6.0.1",
-    "graphql": "^0.13.2",
     "graphql-tag": "^2.9.2",
     "history": "^4.7.2",
     "html-webpack-plugin": "^3.2.0",
@@ -73,9 +73,7 @@
     "prosemirror-state": "1.2.4",
     "prosemirror-tables": "0.7.11",
     "prosemirror-view": "1.11.1",
-    "pubsweet": "^5.1.6",
     "pubsweet-client": "^10.2.0",
-    "pubsweet-server": "^13.9.0",
     "react": "^16.13.0",
     "react-adopt": "^0.6.0",
     "react-apollo": "^2.5.8",
@@ -163,6 +161,9 @@
     "supertest": "^3.3.0",
     "url-loader": "^1.0.1",
     "webpack-cli": "^3.3.11"
+  },
+  "resolutions": {
+    "@pubsweet/model-user/bcrypt": "3.0.6"
   },
   "scripts": {
     "cleardemo": "node ./scripts/clearDemo",

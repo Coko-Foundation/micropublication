@@ -13,7 +13,8 @@ const {
   ValidationError,
 } = require('@pubsweet/errors')
 const { Identity, User } = require('@pubsweet/models')
-const authentication = require('pubsweet-server/src/authentication')
+const { createJWT } = require('@coko/server')
+
 const { auth, notify } = require('../../services')
 
 /* eslint-disable import/no-dynamic-require */
@@ -60,7 +61,7 @@ const login = async (_, { input }, ctx) => {
     if (!isConfirmed) throw new Error('Login: Identity not confirmed')
 
     return {
-      token: authentication.token.create(user),
+      token: createJWT(user),
     }
   } catch (e) {
     logger.error('Login: Failed!')
