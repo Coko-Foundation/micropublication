@@ -16,6 +16,34 @@ All notable changes to this project will be documented in this file. See [standa
 
 
 
+# [0.22.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.20.0...v0.22.0) (2020-03-30)
+
+
+### Bug Fixes
+
+* **team manager:** allow for empty graphql responses ([e48735f](https://gitlab.coko.foundation/micropubs/wormbase/commit/e48735f))
+
+
+### Features
+
+* **server:** add recurring task support with cron ([649a53a](https://gitlab.coko.foundation/micropubs/wormbase/commit/649a53a))
+
+
+
+# [0.21.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.20.0...v0.21.0) (2020-03-30)
+
+
+### Bug Fixes
+
+* **team manager:** allow for empty graphql responses ([e48735f](https://gitlab.coko.foundation/micropubs/wormbase/commit/e48735f))
+
+
+### Features
+
+* **server:** add recurring task support with cron ([649a53a](https://gitlab.coko.foundation/micropubs/wormbase/commit/649a53a))
+
+
+
 # [0.20.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.19.2...v0.20.0) (2020-03-23)
 
 
