@@ -111,6 +111,7 @@ const InitialSubmission = props => {
         label="Authors"
         name="authors"
         placeholder="Please type the author's name"
+        required
         {...props}
       />
 
@@ -183,7 +184,7 @@ const InitialSubmission = props => {
         label="Methods"
         link
         name="methods"
-        placeholder="Describe the methods"
+        placeholder="Describe the methods (optional)"
         subscript
         superscript
         table
@@ -201,7 +202,7 @@ const InitialSubmission = props => {
         label="Reagents"
         link
         name="reagents"
-        placeholder="Provide the reagents used"
+        placeholder="Provide the reagents used (optional)"
         subscript
         superscript
         table
@@ -285,6 +286,7 @@ const InitialSubmission = props => {
         error={get(errors, 'acknowledgements')}
         label="Acknowledgements"
         name="acknowledgements"
+        placeholder="Enter acknowledgements (optional)"
         value={get(values, 'acknowledgements')}
         {...props}
       />
@@ -304,7 +306,7 @@ const InitialSubmission = props => {
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Enter your PI’s registered WormBase Laboratory"
+        placeholder="Enter your PI’s registered WormBase Laboratory (optional)"
         value={get(values, 'laboratory.name')}
         {...props}
       />
@@ -335,7 +337,7 @@ const InitialSubmission = props => {
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please suggest a reviewer"
+        placeholder="Please suggest a reviewer (optional)"
         value={get(values, 'suggestedReviewer.name')}
         {...props}
       />
@@ -359,6 +361,7 @@ const InitialSubmission = props => {
         key={`comments-${props.readOnly}`}
         label="Comments to the editor"
         name="comments"
+        placeholder="Enter comments (optional)"
         value={get(values, 'comments')}
         {...props}
       />

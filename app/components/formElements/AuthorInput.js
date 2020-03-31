@@ -119,6 +119,7 @@ const AuthorInput = props => {
     'name',
     'value',
     'placeholder',
+    'required',
   ])
 
   const handleAddAffiliations = () => {
@@ -210,7 +211,7 @@ const AuthorInput = props => {
       </Wrapper>
 
       <AffiliationsWrapper>
-        <Label>Affiliations</Label>
+        <Label>Affiliations *</Label>
         {affiliations &&
           affiliations.length > 0 &&
           affiliations.map((item, i) => (
@@ -247,6 +248,7 @@ const AuthorInput = props => {
           label="Email address"
           name={emailName}
           placeholder="Please type in the email"
+          required
           {...autoCompleteProps}
           value={get(values, emailName)}
         />

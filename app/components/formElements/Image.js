@@ -169,8 +169,10 @@ const Image = props => {
     <Wrapper>
       {props.label && (
         <>
-          <Label>{`${props.label}${props.required && ' *'}`}</Label>
-          {error && <Error>{error}</Error>}
+          <Label>
+            {props.label} {props.required && ' *'}
+          </Label>
+          {touched && <Error>{error}</Error>}
         </>
       )}
       <StyledDropArea {...props} setInternalError={setInternalError} />
