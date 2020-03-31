@@ -58,6 +58,7 @@ const GET_ARTICLE_FOR_EDITOR = gql`
             id
             displayName
           }
+          askedToSeeRevision
           status {
             pending
             submitted

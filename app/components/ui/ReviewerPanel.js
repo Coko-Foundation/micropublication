@@ -196,6 +196,16 @@ const Review = props => {
                 touched={touched}
               />
 
+              <Checkbox
+                checkBoxText="I would like to see the revised article"
+                checked={values.askedToSeeRevision}
+                name="askedToSeeRevision"
+                onChange={handleChange}
+                readOnly={submitted}
+                setFieldTouched={setFieldTouched}
+                touched={touched}
+              />
+
               {!submitted && (
                 <Button primary type="submit">
                   Submit

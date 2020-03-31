@@ -20,6 +20,7 @@ type Review {
   reviewerId: ID
   reviewer: User
   status: ReviewStatus
+  askedToSeeRevision: Boolean
 }
 
 type ReviewEvents {
@@ -48,6 +49,7 @@ input SubmitReviewInput {
   content: String
   openAcknowledgement: Boolean
   recommendation: String
+  askedToSeeRevision: Boolean
 }
 
 type ReviewForArticle {
@@ -59,4 +61,5 @@ type ReviewForArticle {
   recommendation: String
   reviewer: User
   status: ReviewStatus
+  askedToSeeRevision: Boolean
 }

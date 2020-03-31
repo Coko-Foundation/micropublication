@@ -28,6 +28,7 @@ const GET_USER_REVIEWS_FOR_ARTICLE = gql`
           content
           created
           openAcknowledgement
+          askedToSeeRevision
           recommendation
           status {
             submitted

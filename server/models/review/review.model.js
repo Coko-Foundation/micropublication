@@ -21,6 +21,7 @@ class Review extends BaseModel {
         reviewerId: { type: 'string', format: 'uuid' },
         recommendation: { type: 'string' },
         openAcknowledgement: { type: 'boolean' },
+        askedToSeeRevision: { type: 'boolean' },
       },
     }
   }

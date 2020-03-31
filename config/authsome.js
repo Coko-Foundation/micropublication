@@ -306,6 +306,7 @@ const permissions = {
         'openAcknowledgement',
         'recommendation',
         'status',
+        'askedToSeeRevision',
       ]
       const changedFields = Object.keys(update)
       const updateAllowedByWhitelist = arrayContains(whiteList, changedFields)

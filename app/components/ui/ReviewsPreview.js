@@ -77,6 +77,11 @@ const Acknowledgement = ({ open }) => {
   return <StyledAcknowledgement open={open}>{text}</StyledAcknowledgement>
 }
 
+const showReviewerRevision = show =>
+  show
+    ? 'Reviewer would like to see revision'
+    : 'Reviewer does not need to see revision'
+
 const Review = props => {
   const {
     // articleVersionId,
@@ -90,6 +95,7 @@ const Review = props => {
     reviewer,
     sendReviewerChatMessage,
     status,
+    askedToSeeRevision,
   } = props
 
   // const pingReviewer = () => {
@@ -125,6 +131,7 @@ const Review = props => {
         <>
           <Recommendation status={recommendation}>
             recommendation: <span>{recommendation}</span>
+            <div>{showReviewerRevision(askedToSeeRevision)}</div>
           </Recommendation>
           <Editor readOnly value={content} />
         </>
