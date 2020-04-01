@@ -97,6 +97,9 @@ const ComposedSubmit = props => {
   )
   const { isAcceptedReviewerForVersion, isGlobal } = currentUser.auth
   const isAuthor = currentUser.auth.isAuthor.includes(articleId)
+  const isReviewer = currentUser.auth.isAcceptedReviewerForManuscript.includes(
+    articleId,
+  )
 
   const [activeTab, setActiveTab] = useState(null)
   const [locked, setLocked] = useState(true)
@@ -118,6 +121,7 @@ const ComposedSubmit = props => {
             isAcceptedReviewerForVersion,
             isAuthor,
             isGlobal,
+            isReviewer,
             ...mappedProps,
           })
         }

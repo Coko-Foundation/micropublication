@@ -241,6 +241,7 @@ const Submit = props => {
     isAcceptedReviewerForVersion,
     isAuthor,
     isGlobal,
+    isReviewer,
     loading,
     saveForm,
     sendAuthorChatMessage,
@@ -412,7 +413,7 @@ const Submit = props => {
 
             if (!full) {
               if (editableByAuthor) {
-                if (underRevision && isGlobal && !isAuthor) {
+                if (underRevision && ((isGlobal && !isAuthor) || isReviewer)) {
                   display = editorView
                 } else {
                   display = isGlobal && !isAuthor ? preview : form
