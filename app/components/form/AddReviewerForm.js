@@ -14,10 +14,17 @@ const initialValues = {
 const validations = yup.object().shape({
   email: yup
     .string()
+    .trim()
     .required('Email is required')
     .email('Invalid email address'),
-  givenNames: yup.string().required('Given names are required'),
-  surname: yup.string().required('Surname is required'),
+  givenNames: yup
+    .string()
+    .trim()
+    .required('Given names are required'),
+  surname: yup
+    .string()
+    .trim()
+    .required('Surname is required'),
 })
 
 const AddReviewerForm = props => {
@@ -27,9 +34,9 @@ const AddReviewerForm = props => {
     const { email, givenNames, surname } = formValues
 
     const input = {
-      email,
-      givenNames,
-      surname,
+      email: email.trim(),
+      givenNames: givenNames.trim(),
+      surname: surname.trim(),
     }
 
     addExternalReviewer(input).then(() => formikBag.resetForm())
