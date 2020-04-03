@@ -179,7 +179,7 @@ const AuthorInput = props => {
             )
           }
           onSuggestionSelected={onSuggestionSelected}
-          placeholder="First name"
+          placeholder="First name e.g. John W"
           required
           value={get(values, authorFirstName)}
           {...autoCompleteProps}

@@ -103,7 +103,8 @@ const InitialSubmission = props => {
   return (
     <>
       <Info>
-        Enter author names in the order they will appear in the article.
+        Enter author names in the order they will appear in the article. If you
+        have a middle initial, enter it after your fist name.
       </Info>
 
       <Info>
