@@ -150,10 +150,19 @@ const Dashboard = props => {
     ? JSON.parse(localStorage.getItem('selectedStatuses'))
     : []
 
+  const initialArticles = () => {
+    if (storedStatuses.length > 0) {
+      return editorArticles.filter(article =>
+        storedStatuses.map(s => s.value).includes(article.displayStatus),
+      )
+    }
+    return editorArticles
+  }
+
   return (
     <State
       initial={{
-        filteredArticles: editorArticles,
+        filteredArticles: initialArticles(),
         previewData: null,
         savedStatuses: storedStatuses,
         showModal: false,
