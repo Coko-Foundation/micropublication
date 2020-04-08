@@ -1,1 +1,1 @@
-require('./sample')
+require('./report')
