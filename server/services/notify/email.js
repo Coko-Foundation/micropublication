@@ -1144,10 +1144,31 @@ const scienceOfficerApprovalStatusChange = async context => {
     </p>
     ${getArticleLink(version.manuscriptId)}
   `
-
   const data = {
     content,
     subject: 'Approval status change',
+    to: editorEmails,
+  }
+
+  sendEmail(data)
+}
+
+const editorReport = async context => {
+  const { accepted, rejected, submitted, inTheWorks } = context
+  const editorIds = await getEditorIds()
+  const editorEmails = await getEmailsByUserIds(editorIds)
+  const content = `
+    <ul>
+    <li>Accepted: ${accepted}</li>
+    <li>Rejected: ${rejected}</li>
+    <li>Submitted: ${submitted}</li>
+    <li>In the works: ${inTheWorks}</li>
+    </ul>
+  `
+
+  const data = {
+    content,
+    subject: 'Weekly portal report',
     to: editorEmails,
   }
 
@@ -1176,6 +1197,7 @@ const mapper = {
   reviewSubmitted,
   revisionSubmitted,
   scienceOfficerApprovalStatusChange,
+  editorReport,
 }
 
 const email = async (type, context) => {
