@@ -17,7 +17,7 @@ const notify = require('../notify')
 //   })
 // })
 
-cron.schedule('*/1 * * * *', async () => {
+cron.schedule('* * * * 0', async () => {
   const manuscripts = await Manuscript.query().where({
     isInitiallySubmitted: true,
   })
@@ -39,7 +39,7 @@ cron.schedule('*/1 * * * *', async () => {
     const created = new Date(Number(version.created))
     const updated = new Date(Number(version.updated))
     const now = Date.now()
-    const week = 24 * 60 * 60 * 1000 * 30
+    const week = 24 * 60 * 60 * 1000 * 7
     if (now - created < week) {
       counts.submitted += 1
     } else if (now - updated < week) {
