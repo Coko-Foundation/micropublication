@@ -1,7 +1,11 @@
 const { cron } = require('@coko/server')
 const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
 
+<<<<<<< HEAD
 const notify = require('../notify')
+=======
+// const notify = require('../notify')
+>>>>>>> 2db6257... feat(*): cron report
 
 // Log this every second
 // cron.schedule('* * * * * *', () => {
