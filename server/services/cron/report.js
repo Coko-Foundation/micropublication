@@ -19,11 +19,15 @@ const notify = require('../notify')
 //   })
 // })
 
+<<<<<<< HEAD
 cron.schedule('0 0 * * 2', async () => {
   //  const now = Date.now()
   // const week = 24 * 60 * 60 * 1000 * 7
   const counts = { accepted: 0, rejected: 0, submitted: 0, inTheWorks: 0 }
 
+=======
+cron.schedule('* * * * 0', async () => {
+>>>>>>> f8bd50e... feat(notifications): only notify ME
   const manuscripts = await Manuscript.query().where({
     isInitiallySubmitted: true,
   })
