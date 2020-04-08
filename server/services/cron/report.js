@@ -1,7 +1,7 @@
 const { cron } = require('@coko/server')
 const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
 
-// const notify = require('../notify')
+const notify = require('../notify')
 
 // Log this every second
 // cron.schedule('* * * * * *', () => {
@@ -53,5 +53,6 @@ cron.schedule('*/1 * * * *', async () => {
       counts.inTheWorks += 1
     }
   })
-  // console.log(counts)
+
+  notify('editorReport', counts)
 })
