@@ -19,7 +19,6 @@ const notify = require('../notify')
 //   })
 // })
 
-<<<<<<< HEAD
 cron.schedule('0 0 * * 2', async () => {
   const counts = {
     accepted: 0,
@@ -29,9 +28,6 @@ cron.schedule('0 0 * * 2', async () => {
     inTheWorks: 0,
   }
 
-=======
-cron.schedule('* * * * 0', async () => {
->>>>>>> aed6fc2... feat(notifications): only notify ME
   const manuscripts = await Manuscript.query().where({
     isInitiallySubmitted: true,
   })
@@ -57,7 +53,6 @@ cron.schedule('* * * * 0', async () => {
   )
 
   versions.forEach(version => {
-<<<<<<< HEAD
     const { decision, updated } = version
     if (
       moment()
@@ -65,16 +60,6 @@ cron.schedule('* * * * 0', async () => {
         .isBefore(updated)
     ) {
       if (decision === 'accept') {
-=======
-    const created = new Date(Number(version.created))
-    const updated = new Date(Number(version.updated))
-    const now = Date.now()
-    const week = 24 * 60 * 60 * 1000 * 7
-    if (now - created < week) {
-      counts.submitted += 1
-    } else if (now - updated < week) {
-      if (version.decision === 'accept') {
->>>>>>> aed6fc2... feat(notifications): only notify ME
         counts.accepted += 1
       } else if (decision === 'reject') {
         counts.rejected += 1
