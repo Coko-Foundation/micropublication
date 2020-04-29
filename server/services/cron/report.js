@@ -17,7 +17,7 @@ const notify = require('../notify')
 //   })
 // })
 
-cron.schedule('* * * * 0', async () => {
+cron.schedule('0 0 * * 2', async () => {
   const manuscripts = await Manuscript.query().where({
     isInitiallySubmitted: true,
   })
