@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.22.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.21.0...v0.22.0) (2020-04-30)
+
+
+### Bug Fixes
+
+* **client:** allow cors requests from client on another port ([edcbb32](https://gitlab.coko.foundation/micropubs/wormbase/commit/edcbb32))
+* **editor panel:** only editor can see chats ([43ee9f5](https://gitlab.coko.foundation/micropubs/wormbase/commit/43ee9f5))
+* **reviewer panel:** fix case where reviewer would see the form ([2f7866d](https://gitlab.coko.foundation/micropubs/wormbase/commit/2f7866d))
+* **submission form:** identify optional fields ([a727ba6](https://gitlab.coko.foundation/micropubs/wormbase/commit/a727ba6))
+
+
+### Features
+
+* add section editor role ([4f0c2ac](https://gitlab.coko.foundation/micropubs/wormbase/commit/4f0c2ac))
+* **dashboard:** filter by status in editor section ([0d6915c](https://gitlab.coko.foundation/micropubs/wormbase/commit/0d6915c))
+* **reviewer panel:** ask reviewer if they want to look at revision ([6cfbc3a](https://gitlab.coko.foundation/micropubs/wormbase/commit/6cfbc3a))
+
+
+
 # [0.21.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.20.0...v0.21.0) (2020-03-30)
 
 ### Bug Fixes
