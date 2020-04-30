@@ -17,12 +17,16 @@ import Loading from './Loading'
 
 const Centered = styled.div`
   margin: 0 auto;
-  /* max-width: 770px; */
-  width: 60%;
+  max-width: 1024px;
+  /* width: 60%; */
 
   > div {
     margin-bottom: calc(${th('gridUnit')} * 2);
   }
+`
+
+const StyledPageHeader = styled(PageHeader)`
+  margin-top: 0;
 `
 
 const Invite = styled(Action)`
@@ -301,7 +305,7 @@ const AssignReviewers = props => {
 
   return (
     <Centered>
-      <PageHeader>Assign Reviewers</PageHeader>
+      <StyledPageHeader>Assign Reviewers</StyledPageHeader>
 
       <LinkWrapper>
         <Action to={`/article/${articleId}`}>Back to Article</Action>

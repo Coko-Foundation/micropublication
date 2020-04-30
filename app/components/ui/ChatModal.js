@@ -2,7 +2,8 @@
 import React from 'react'
 
 import Discuss from './Discuss'
-import { Modal, ModalHeader } from '../../ui/'
+import Modal from '../../../ui/src/modals/Modal'
+import ModalHeader from '../../../ui/src/modals/ModalHeader'
 
 const ChatModal = props => {
   const { headerText, messages, sendMessage, ...rest } = props

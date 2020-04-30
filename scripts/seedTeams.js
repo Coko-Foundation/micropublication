@@ -6,6 +6,8 @@ const { Team } = require('@pubsweet/models')
 const names = {
   editors: 'Editors',
   scienceOfficers: 'Science Officers',
+  globalSectionEditor: 'Section Editors',
+  globalCurator: 'Curators',
 }
 
 const makeTeam = async type => {
@@ -43,6 +45,8 @@ const seed = async () => {
 
   await makeTeam('editors')
   await makeTeam('scienceOfficers')
+  await makeTeam('globalSectionEditor')
+  await makeTeam('globalCurator')
 }
 
 seed()

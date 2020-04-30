@@ -130,7 +130,7 @@ const mapProps = args => {
       if (type === 'review')
         formattedData.reviewerStatus = manuscript.reviewerStatus
 
-      if (type === 'editor') {
+      if (type === 'editor' || type === 'sectionEditor') {
         const authorTeam = version.teams.find(t => t.role === 'author')
         const authorIds = authorTeam.members.map(m => m.user.id)
         formattedData.authorIds = authorIds
@@ -201,6 +201,7 @@ const mapProps = args => {
   const reviewerArticles = makeArticleData('reviewer')
   const editorArticles = makeArticleData('editor')
   const scienceOfficerArticles = makeArticleData('scienceOfficer')
+  const sectionEditorArticles = makeArticleData('sectionEditor')
 
   const handleInvitationFn = (action, manuscriptId) => {
     const manuscript =
@@ -238,6 +239,7 @@ const mapProps = args => {
     loading,
     reviewerArticles,
     scienceOfficerArticles,
+    sectionEditorArticles,
     updateAssignedEditor: args.updateAssignedEditor.updateAssignedEditor,
     updateAssignedScienceOfficer:
       args.updateAssignedScienceOfficer.updateAssignedScienceOfficer,

@@ -3,27 +3,34 @@ import React from 'react'
 import styled from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { List } from '@pubsweet/ui'
+import { H4, List } from '@pubsweet/ui'
 
-const Title = styled.h2`
+const Wrapper = styled.div`
+  margin-bottom: calc(${th('gridUnit')} * 3);
+`
+
+const Title = styled(H4)`
   align-self: flex-end;
   color: ${th('colorPrimary')};
-  line-height: 20px;
+  font-weight: 400;
+  /* line-height: 20px; */
   margin: 0 ${th('gridUnit')} 0 0;
   text-transform: uppercase;
 `
 
 const Header = styled.div`
   align-items: flex-end;
+  border-bottom: 2px solid ${th('colorPrimary')};
   display: flex;
   flex: 0 1 100%;
   flex-flow: row wrap;
   justify-content: flex-start;
-  margin: calc(${th('gridUnit')} * 2) auto;
+  /* margin: calc(${th('gridUnit')} * 2) auto; */
+  margin: 0 0 ${th('gridUnit')} 0;
 `
 
+//  /* border-bottom: ${th('borderWidth')} ${th('borderStyle')} ${th('colorBorder')}; */
 const HeaderActions = styled.div`
-  border-bottom: ${th('borderWidth')} ${th('borderStyle')} ${th('colorBorder')};
   display: flex;
   flex-grow: 1;
   justify-content: flex-end;
@@ -41,7 +48,7 @@ const Section = props => {
   const emptyMessage = 'There are no articles to display'
 
   return (
-    <div data-test-id="dashboard-section">
+    <Wrapper data-test-id="dashboard-section">
       <Header>
         <Title>{label}</Title>
         <HeaderActions>{actions}</HeaderActions>
@@ -50,7 +57,7 @@ const Section = props => {
       {hasItems && <List component={itemComponent} items={items} {...rest} />}
 
       {!hasItems && <NoItems>{emptyMessage}</NoItems>}
-    </div>
+    </Wrapper>
   )
 }
 

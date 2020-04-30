@@ -16,9 +16,8 @@ const isHTMLNotEmpty = html => stripHTML(html).length > 0
 
 const Wrapper = styled.div`
   align-items: center;
-  border-left: ${th('borderWidth')} ${th('borderStyle')} ${th('colorBorder')};
   display: flex;
-  margin-bottom: calc(${th('gridUnit')});
+  /* margin-bottom: calc(${th('gridUnit')}); */
 
   > div:first-child {
     flex-grow: 1;
@@ -28,9 +27,10 @@ const Wrapper = styled.div`
 const Title = styled(AbstractEditor)`
   border: 0;
   font-family: ${th('fontReading')};
-  font-size: ${th('fontSizeHeading4')};
-  line-height: ${th('lineHeightHeading4')};
-  margin: 0 0 0 ${th('gridUnit')};
+  font-size: ${th('fontSizeHeading5')};
+  line-height: ${th('lineHeightHeading5')};
+  /* margin: 0 0 0 ${th('gridUnit')}; */
+  margin: 0;
   padding: 0;
 `
 

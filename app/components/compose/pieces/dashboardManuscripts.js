@@ -228,6 +228,23 @@ const DASHBOARD_MANUSCRIPTS = gql`
         }
       }
     }
+    sectionEditor: manuscripts(role: "sectionEditor") {
+      ...ManuscriptFields
+      teams {
+        ...TeamFields
+      }
+      versions {
+        ...VersionFields
+        reviews {
+          status {
+            submitted
+          }
+        }
+        teams {
+          ...TeamFields
+        }
+      }
+    }
     scienceOfficer: manuscripts(role: "scienceOfficer") {
       ...ManuscriptFields
       teams {

@@ -77,6 +77,7 @@ const Dashboard = props => {
     loading,
     reviewerArticles,
     scienceOfficerArticles,
+    sectionEditorArticles,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
   } = props
@@ -86,6 +87,7 @@ const Dashboard = props => {
   const isAdmin = currentUser.admin
   const isEditor = currentUser.auth.isGlobalEditor
   const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
+  const isSectionEditor = currentUser.auth.isGlobalSectionEditor
 
   const options = [
     {
@@ -207,7 +209,7 @@ const Dashboard = props => {
         ]
 
         return (
-          <React.Fragment>
+          <>
             <DashboardWrapper>
               <Section
                 actions={headerActions}
@@ -239,6 +241,20 @@ const Dashboard = props => {
                 />
               )}
 
+              {isSectionEditor && (
+                <Section
+                  actions={editorActions}
+                  allEditors={allEditors}
+                  allScienceOfficers={allScienceOfficers}
+                  itemComponent={EditorSectionItem}
+                  items={sectionEditorArticles}
+                  label="Editor Section"
+                  updateAssignedEditor={updateAssignedEditor}
+                  updateAssignedScienceOfficer={updateAssignedScienceOfficer}
+                  variant="editor"
+                />
+              )}
+
               {isScienceOfficer && (
                 <Section
                   itemComponent={EditorSectionItem}
@@ -253,7 +269,7 @@ const Dashboard = props => {
               isOpen={showModal}
               onRequestClose={closeModal}
             />
-          </React.Fragment>
+          </>
         )
       }}
     </State>

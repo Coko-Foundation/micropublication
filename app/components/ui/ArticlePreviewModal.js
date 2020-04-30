@@ -2,7 +2,8 @@
 import React from 'react'
 
 import ArticlePreview from './ArticlePreview'
-import { Modal, ModalHeader } from '../../ui'
+import Modal from '../../../ui/src/modals/Modal'
+import ModalHeader from '../../../ui/src/modals/ModalHeader'
 
 import { formValuesToData } from '../formElements/helpers'
 
@@ -16,7 +17,8 @@ const ArticlePreviewModal = props => {
     <Modal headerComponent={Header} size="large" {...rest}>
       <ArticlePreview
         article={article || formValuesToData(values)}
-        livePreview
+        // livePreview
+        showHeader={false}
       />
     </Modal>
   )

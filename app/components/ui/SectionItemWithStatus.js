@@ -11,7 +11,7 @@ import SectionItem from './SectionItem'
 
 const StatusRowWrapper = styled.div`
   display: flex;
-  margin-bottom: calc(${th('gridUnit')});
+  /* margin-bottom: calc(${th('gridUnit')}); */
 `
 
 const AuthorWrapper = styled.div`
@@ -65,14 +65,14 @@ const SectionItemWithStatus = props => {
   const { actionsComponent, author, displayStatus, title, updated } = props
 
   return (
-    <React.Fragment>
+    <>
       <StatusRow
         author={author}
         displayStatus={displayStatus}
         updated={updated}
       />
       <SectionItem rightComponent={actionsComponent} title={title} />
-    </React.Fragment>
+    </>
   )
 }
 

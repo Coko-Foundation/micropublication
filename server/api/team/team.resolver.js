@@ -14,6 +14,7 @@ const logger = require('@pubsweet/logger')
 
 const { REVIEWER_STATUSES } = require('../constants')
 const { notify } = require('../../services')
+const useTransaction = require('../../models/_helpers/useTransaction')
 
 // NO AUTH
 const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
@@ -73,57 +74,6 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
     logger.error('Add external reviewer: Transaction failed! Rolling back...')
     throw new Error(e)
   }
-}
-
-const cleanUpMembership = async (globalTeams, type) => {
-  const globalTeam = globalTeams.find(t => t.role === type)
-  const globalMemberIdsForType = globalTeam.members.map(m => m.userId)
-
-  // eg. type "editors" will give "editor"
-  const manuscriptType = type.slice(0, -1)
-
-  const allManuscriptTeamsForType = await Team.query()
-    .eager('users')
-    .where({
-      role: manuscriptType,
-    })
-
-  const toUnassign = []
-
-  allManuscriptTeamsForType.forEach(team => {
-    team.users.forEach(user => {
-      if (!globalMemberIdsForType.includes(user.id)) {
-        toUnassign.push({
-          teamId: team.id,
-          userId: user.id,
-        })
-      }
-    })
-  })
-
-  return Promise.all(
-    toUnassign.map(condition =>
-      TeamMember.query()
-        .delete()
-        .where(condition),
-    ),
-  )
-}
-
-/* 
-  This ensures that if there are any assigned editors or science officers
-  assigned to a manuscript that have been removed from the corresponding global
-  team, they are unassigned.
-*/
-const cleanUpGlobalTeamMembership = async (_, __, ctx) => {
-  const globalTeams = await Team.query()
-    .eager('members')
-    .where({ global: true })
-
-  await cleanUpMembership(globalTeams, 'editors')
-  await cleanUpMembership(globalTeams, 'scienceOfficers')
-
-  return true
 }
 
 // NO AUTH
@@ -319,11 +269,60 @@ const updateReviewerPool = async (_, { manuscriptVersionId, input }, ctx) => {
   return true
 }
 
+const updateGlobalTeamMembership = async (_, { input }, ctx) => {
+  const { teams: inputTeams } = input
+
+  try {
+    await useTransaction(async trx =>
+      Promise.all(
+        inputTeams.map(team =>
+          Team.updateMembershipByTeamId(team.teamId, team.members, { trx }),
+        ),
+      ),
+    )
+    return true
+  } catch (e) {
+    logger.error('Team resolver: Update global team membership: Failed!')
+    throw new Error(e)
+  }
+}
+
+// TO DO -- refactor, same as updateGlobalTeamMembership
+// AUTH NOTE: should section editors be able to assign another editor ???
+const updateManuscriptTeamMembership = async (_, { input }, ctx) => {
+  const { teams: inputTeams } = input
+
+  try {
+    await useTransaction(async trx =>
+      Promise.all(
+        inputTeams.map(team =>
+          Team.updateMembershipByTeamId(team.teamId, team.members, { trx }),
+        ),
+      ),
+    )
+
+    return true
+  } catch (e) {
+    logger.error('Team resolver: Update manuscript team membership: Failed!')
+    throw new Error(e)
+  }
+}
+
 const teamsForObject = async (object, __, ctx) =>
   Team.query().where({
     objectId: object.id,
   })
 
+const getGlobalTeams = async (_, __, ___) => {
+  try {
+    return Team.findAllGlobalTeams()
+  } catch (e) {
+    logger.error('Team resolver: Get global teams: Query failed!')
+    throw new Error(e)
+  }
+}
+
+// TO DO -- DEPRECATE THIS VERSION IN FAVOUR OF THE ABOVE
 const globalTeams = async (_, __, ctx) => {
   let globalTs
   try {
@@ -348,7 +347,7 @@ const teamMemberUser = async (teamMember, vars, ctx) =>
 /* eslint-disable-next-line import/prefer-default-export */
 module.exports = {
   addExternalReviewer,
-  cleanUpGlobalTeamMembership,
+  getGlobalTeams,
   globalTeams,
   inviteReviewer,
   members,
@@ -358,5 +357,7 @@ module.exports = {
   teamsForObject,
   updateAssignedEditor,
   updateAssignedScienceOfficer,
+  updateGlobalTeamMembership,
+  updateManuscriptTeamMembership,
   updateReviewerPool,
 }

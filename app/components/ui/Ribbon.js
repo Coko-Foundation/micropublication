@@ -28,6 +28,7 @@ const StyledRibbon = styled.div`
   background: ${background};
   border-radius: 2px;
   color: ${color};
+  font-family: ${th('fontInterface')};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};

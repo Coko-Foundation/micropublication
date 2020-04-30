@@ -36,11 +36,12 @@ const Img = styled.img`
 class DropArea extends React.Component {
   constructor(props) {
     super(props)
+    const { values } = props
 
     const file = {
-      name: props.values.image.name,
-      preview: `/uploads/${props.values.image.url}`,
-      url: props.values.image.url,
+      name: values.image.name,
+      preview: `/uploads/${values.image.url}`,
+      url: values.image.url,
     }
 
     this.state = {
@@ -106,16 +107,16 @@ class DropArea extends React.Component {
   }
 
   render() {
-    const { readOnly } = this.props
+    const { readOnly, 'data-test-id': dataTestId } = this.props
     const { file, uploading } = this.state
 
     return (
-      <div data-test-id={this.props['data-test-id']}>
+      <div data-test-id={dataTestId}>
         {uploading && <div>Uploading...</div>}
         {!readOnly && (
           <StyledDropzone
             accept="image/jpeg, image/png"
-            data-test-id={`${this.props['data-test-id']}-dropzone`}
+            data-test-id={`${dataTestId}-dropzone`}
             maxSize={this.maxSize}
             onDrop={this.handleDrop}
             onDropRejected={this.handleDropRejected}
@@ -159,23 +160,47 @@ const Wrapper = styled.div`
 `
 
 const Image = props => {
-  const [internalError, setInternalError] = useState(null)
-  const formError = get(props.errors, 'image.url')
-  const touched = get(props.touched, 'image')
+  const {
+    'data-test-id': dataTestId,
+    errors,
+    label,
+    name,
+    readOnly,
+    required,
+    setFieldTouched,
+    setFieldValue,
+    touched,
+    upload,
+    values,
+  } = props
 
-  const error = internalError || (touched && formError)
+  const [internalError, setInternalError] = useState(null)
+
+  const formError = get(errors, 'image.url')
+  const touchedThis = get(touched, 'image')
+  const error = internalError || (touchedThis && formError)
 
   return (
     <Wrapper>
-      {props.label && (
+      {label && (
         <>
           <Label>
-            {props.label} {props.required && ' *'}
+            {label} {required && ' *'}
           </Label>
           {touched && <Error>{error}</Error>}
         </>
       )}
-      <StyledDropArea {...props} setInternalError={setInternalError} />
+
+      <StyledDropArea
+        data-test-id={dataTestId}
+        name={name}
+        readOnly={readOnly}
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        setInternalError={setInternalError}
+        upload={upload}
+        values={values}
+      />
     </Wrapper>
   )
 }

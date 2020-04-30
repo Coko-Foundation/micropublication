@@ -24,9 +24,14 @@ type Auth {
   isAuthor: [ID!]!
   isAcceptedReviewerForManuscript: [ID!]!
   isAcceptedReviewerForVersion: [ID!]!
+  isAssignedCurator: [ID!]!
+  isAssignedEditor: [ID!]!
+  isAssignedScienceOfficer: [ID!]!
   isGlobal: Boolean!
+  isGlobalCurator: Boolean!
   isGlobalEditor: Boolean!
   isGlobalScienceOfficer: Boolean!
+  isGlobalSectionEditor: Boolean!
 }
 
 extend input UserInput {

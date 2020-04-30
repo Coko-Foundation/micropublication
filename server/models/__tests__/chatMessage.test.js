@@ -13,6 +13,11 @@ describe('ChatMessage model', () => {
   beforeAll(() => clearDb())
   afterEach(() => clearDb())
 
+  afterAll(() => {
+    const knex = ChatMessage.knex()
+    knex.destroy()
+  })
+
   test('creates a new chat message', async () => {
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})

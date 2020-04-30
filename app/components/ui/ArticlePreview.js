@@ -1,138 +1,151 @@
 /* eslint-disable react/prop-types */
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
-import { Toggle } from 'react-powerplug'
 
-import { Button } from '@pubsweet/ui'
+// import { Button } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
+import { grid } from '../../../ui/src/_helpers'
+
+import Ribbon from './Ribbon'
 import Manuscript from '../../../ui/src/preview/Manuscript'
+import { ChatModal } from '../../../ui/'
 
 import DiscreetButton from './DiscreetButton'
-import ChatModal from './ChatModal'
+// import ChatModal from './ChatModal'
 import PageHeader from './PageHeader'
-import { withCurrentUser } from '../../userContext'
 
 const Wrapper = styled.div`
   font-family: ${th('fontReading')};
   margin: 0 auto;
   max-width: 1024px;
-  padding: 0 calc(${th('gridUnit')} * 7) 0 calc(${th('gridUnit')} * 6);
+  /* padding: 0 calc(${th('gridUnit')} * 7) 0 calc(${th('gridUnit')} * 6); */
+  /* padding: ${grid(2)} ${grid(7)} 0 ${grid(6)}; */
+  padding: ${grid(2)};
 `
 
-const HeaderWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
+const StyledPageHeader = styled(PageHeader)`
+  margin-top: 0;
 `
 
-const ExportWrapper = styled.div`
-  display: flex;
-  margin-left: auto;
+// const HeaderWrapper = styled.div`
+//   display: flex;
+//   justify-content: space-between;
+// `
 
-  button {
-    align-self: center;
-  }
-`
+// const ExportWrapper = styled.div`
+//   display: flex;
+//   margin-left: auto;
+
+//   button {
+//     align-self: center;
+//   }
+// `
 
 const ChatButtonWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
 `
 
-const Preview = props => {
-  const {
-    article,
-    // livePreview,
-    previousVersion,
-    showAdditionalData,
-    // showDiff,
-  } = props
-
-  return (
-    <Manuscript
-      previousVersion={previousVersion}
-      showAdditionalData={showAdditionalData}
-      version={article}
-    />
-  )
-}
-
 const ArticlePreview = props => {
-  // TO DO -- article is the version and article id is the manuscript id. very confusing
   const {
-    article,
-    articleId,
+    article, // rename
     authorChatMessages,
-    currentUser,
     exportManuscript,
-    livePreview,
+    isAuthor,
+    isEditor,
+    showAdditionalData,
+    // livePreview,
+    manuscriptId,
     previousVersion,
     sendAuthorChatMessage,
     showHeader = true,
   } = props
 
+  const [showChatModal, setShowChatModal] = useState(false)
+
   const { decision } = article
   const accepted = decision === 'accept'
-  const { isGlobal } = currentUser.auth
-  const isAuthor = currentUser.auth.isAuthor.includes(articleId)
+  const rejected = decision === 'reject'
 
-  const showDiff = true
-  const showAdditionalData = isGlobal || isAuthor
+  let ribbonMessage = `
+    Your submission is with the editorial team. 
+    You will be notified when there are updates.
+  `
+  if (accepted) ribbonMessage = 'This article has been accepted'
+  if (rejected) ribbonMessage = 'This article has been rejected'
+
+  let ribbonStatus
+  if (accepted) ribbonStatus = 'success'
+  if (rejected) ribbonStatus = 'error'
+
+  // const showAdditionalData = isEditor || isAuthor
+  const showChat = isEditor || isAuthor
+  const chatMessage =
+    showChat && `chat with the ${isEditor ? 'author' : 'editors'}`
+  const showExport = isEditor && accepted
 
   return (
     <Wrapper>
-      {!livePreview && !accepted && showHeader && (
+      {showHeader && (
         <>
-          <PageHeader>Article Preview</PageHeader>
-
-          <Toggle initial={false}>
-            {({ on, toggle }) => (
-              <ChatButtonWrapper>
-                {isAuthor && (
-                  <DiscreetButton onClick={toggle}>
-                    chat with the editors
-                  </DiscreetButton>
-                )}
-
-                <ChatModal
-                  headerText="Chat with the editors"
-                  isOpen={on}
-                  messages={authorChatMessages}
-                  onRequestClose={toggle}
-                  sendMessage={sendAuthorChatMessage}
-                />
-              </ChatButtonWrapper>
-            )}
-          </Toggle>
+          <StyledPageHeader>Article Preview</StyledPageHeader>
+          {isAuthor && <Ribbon message={ribbonMessage} status={ribbonStatus} />}
         </>
       )}
 
-      {!livePreview && accepted && (
+      {showChat && (
+        <ChatButtonWrapper>
+          {showExport && (
+            <DiscreetButton
+              onClick={() => exportManuscript(manuscriptId)}
+              primary
+            >
+              Export to HTML
+            </DiscreetButton>
+          )}
+
+          <DiscreetButton onClick={() => setShowChatModal(true)}>
+            {chatMessage}
+          </DiscreetButton>
+
+          <ChatModal
+            headerText="Chat with the editors"
+            isOpen={showChatModal}
+            messages={authorChatMessages}
+            onRequestClose={() => setShowChatModal(false)}
+            sendMessage={sendAuthorChatMessage}
+          />
+        </ChatButtonWrapper>
+      )}
+
+      {/* {!livePreview && accepted && (
         <HeaderWrapper>
           {showHeader && <PageHeader>Article Preview</PageHeader>}
 
-          {!isAuthor && isGlobal && (
+          {!isAuthor && isEditor && (
             <ExportWrapper>
-              <Button onClick={() => exportManuscript(articleId)} primary>
+              <Button onClick={() => exportManuscript(manuscriptId)} primary>
                 Export to HTML
               </Button>
             </ExportWrapper>
           )}
         </HeaderWrapper>
-      )}
+      )} */}
 
       {article && (
-        <Preview
-          article={article}
-          livePreview={livePreview}
+        <Manuscript
+          // livePreview={livePreview}
           previousVersion={previousVersion}
           showAdditionalData={showAdditionalData}
-          showDiff={showDiff}
+          version={article}
+          // showDiff={showDiff}
         />
       )}
+
       {!article && 'No data'}
     </Wrapper>
   )
 }
 
-export default withCurrentUser(ArticlePreview)
+export default ArticlePreview

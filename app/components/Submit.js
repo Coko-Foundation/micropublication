@@ -15,7 +15,7 @@ import SubmitForm from './form/SubmissionForm'
 import Loading from './Loading'
 import SubmissionForm from './SubmissionForm'
 import { ArticlePreview, PageHeader, Ribbon, Tabs } from './ui'
-import { SubmissionSuccessModal } from '../ui'
+import SubmissionSuccessModal from '../../ui/src/modals/SubmissionSuccessModal'
 import { formValuesToData } from './formElements/helpers'
 import TabContext from '../tabContext'
 

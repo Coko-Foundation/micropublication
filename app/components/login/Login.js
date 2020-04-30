@@ -13,12 +13,17 @@ import { fadeIn, override, th } from '@pubsweet/ui-toolkit'
 import {
   CenteredColumn,
   ErrorText,
-  H1,
+  H3 as UIH3,
   Icon,
   Link,
   Button,
   TextField,
 } from '@pubsweet/ui'
+
+const H3 = styled(UIH3)`
+  border-bottom: 2px ${th('borderStyle')} ${th('colorPrimary')};
+  text-transform: uppercase;
+`
 
 const Logo = styled.div`
   ${override('Login.Logo')};
@@ -145,7 +150,7 @@ const Login = props => {
         </Logo>
       )}
       <FormContainer>
-        <H1>Login</H1>
+        <H3>Login</H3>
 
         {!isEmpty(errors) && <ErrorText>{makeErrorMessage(errors)}</ErrorText>}
 

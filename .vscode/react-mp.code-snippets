@@ -6,8 +6,7 @@
       "// import PropTypes from 'prop-types'",
       "// import styled from 'styled-components'",
       "",
-      "// import {} from '@pubsweet/ui'",
-      "// import { th } from '@pubsweet/ui-toolkit'",
+      "// import { th } from '../_helpers'",
       "",
       "const Comp = props => {}",
       "",
@@ -33,6 +32,32 @@
       "  component: x,",
       "  title: '/'",
       "}",
+      ""
+    ]
+  },
+  "page": {
+    "prefix": "apollo",
+    "body": [
+      "import React from 'react'",
+      "import { useQuery } from '@apollo/react-hooks'",
+      "",
+      "import {  } from '../graphql'",
+      "import {  } from '../../ui'",
+      "",
+      "const Comp = props => {}",
+      "",
+      "export default Comp",
+      ""
+    ]
+  },
+  "graphql-client": {
+    "prefix": "graphql-client",
+    "body": [
+      "import gql from 'graphql-tag'",
+      "",
+      "const SOMETHING = gql``",
+      "",
+      "export default SOMETHING",
       ""
     ]
   }

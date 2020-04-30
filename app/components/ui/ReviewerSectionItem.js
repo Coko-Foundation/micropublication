@@ -8,7 +8,7 @@ import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import SectionItem from './SectionItem'
-import { ReviewerCoiModal } from '../../ui'
+import ReviewerCoiModal from '../../../ui/src/modals/ReviewerCoiModal'
 
 const RejectNotification = styled.div`
   color: ${th('colorError')};
@@ -25,7 +25,8 @@ const ActionsWrapper = styled.div`
 const StyledSectionItem = styled(SectionItem)`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')}
     ${th('colorFurniture')};
-  margin-bottom: ${th('gridUnit')};
+  /* margin-bottom: ${th('gridUnit')}; */
+  padding: 4px 0;
 `
 
 const ReviewerSectionItem = props => {

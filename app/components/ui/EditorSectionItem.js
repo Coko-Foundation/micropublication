@@ -6,27 +6,28 @@ import styled from 'styled-components'
 import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import AssignToManuscript from './AssignToManuscript'
+// import AssignToManuscript from './AssignToManuscript'
 import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')}
     ${th('colorFurniture')};
-  margin-bottom: ${th('gridUnit')};
+  /* margin-bottom: ${th('gridUnit')}; */
+  padding: 4px 0;
 `
 
-const EditorToolRow = styled.div`
-  display: flex;
-  margin-bottom: ${th('gridUnit')};
-`
+// const EditorToolRow = styled.div`
+//   display: flex;
+//   margin-bottom: ${th('gridUnit')};
+// `
 
 const ActionsWrapper = styled.div`
   flex-shrink: 0;
 `
 
-const Separator = styled.span`
-  width: calc(${th('gridUnit')} * 2);
-`
+// const Separator = styled.span`
+//   width: calc(${th('gridUnit')} * 2);
+// `
 
 const Actions = ({ articleId }) => (
   <ActionsWrapper>
@@ -43,16 +44,16 @@ const Actions = ({ articleId }) => (
 
 const EditorSectionItem = props => {
   const {
-    allEditors,
-    allScienceOfficers,
+    // allEditors,
+    // allScienceOfficers,
     id: articleId,
     author,
-    authorIds,
-    editor,
-    scienceOfficer,
-    updateAssignedEditor,
-    updateAssignedScienceOfficer,
-    variant,
+    // authorIds,
+    // editor,
+    // scienceOfficer,
+    // updateAssignedEditor,
+    // updateAssignedScienceOfficer,
+    // variant,
   } = props
   const ActionsComponent = <Actions articleId={articleId} />
 
@@ -64,7 +65,7 @@ const EditorSectionItem = props => {
         {...props}
       />
 
-      {variant === 'editor' && (
+      {/* {variant === 'editor' && (
         <EditorToolRow>
           <AssignToManuscript
             allOptions={allEditors}
@@ -86,7 +87,7 @@ const EditorSectionItem = props => {
             update={updateAssignedScienceOfficer}
           />
         </EditorToolRow>
-      )}
+      )} */}
     </Wrapper>
   )
 }

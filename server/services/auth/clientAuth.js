@@ -7,7 +7,7 @@ const { REVIEWER_STATUSES } = require('../../api/constants')
   HELPERS
 */
 
-const manuscriptFromMemberQuery = () =>
+const manuscriptVersionFromMemberQuery = () =>
   TeamMember.query()
     .select(
       'team_members.*',
@@ -26,6 +26,12 @@ const manuscriptFromMemberQuery = () =>
       'manuscript_versions.manuscript_id',
       'manuscripts.id',
     )
+
+const manuscriptFromMemberQuery = () =>
+  TeamMember.query()
+    .select('team_members.*', 'teams.role', 'manuscripts.id as manuscriptId')
+    .leftJoin('teams', 'team_members.team_id', 'teams.id')
+    .leftJoin('manuscripts', 'teams.object_id', 'manuscripts.id')
 
 const teamFromMemberQuery = () =>
   TeamMember.query()
@@ -52,11 +58,17 @@ const createClientAuth = async userId => {
   const isGlobalScienceOfficer = !!globalMembership.find(
     t => t.role === 'scienceOfficers',
   )
+  const isGlobalCurator = !!globalMembership.find(
+    t => t.role === 'globalCurator',
+  )
+  const isGlobalSectionEditor = !!globalMembership.find(
+    t => t.role === 'globalSectionEditor',
+  )
 
   /* 
     Manuscripts that the user is an author of
   */
-  const authorManuscripts = await manuscriptFromMemberQuery().where({
+  const authorManuscripts = await manuscriptVersionFromMemberQuery().where({
     role: 'author',
     userId,
   })
@@ -64,10 +76,45 @@ const createClientAuth = async userId => {
   const isAuthor = authorManuscripts.map(m => m.manuscriptId)
 
   /*
+    Manuscripts that the user is assigned to as a science officer
+  */
+
+  const scienceOfficerManuscripts = await manuscriptFromMemberQuery().where({
+    role: 'scienceOfficer',
+    userId,
+  })
+
+  const isAssignedScienceOfficer = scienceOfficerManuscripts.map(
+    m => m.manuscriptId,
+  )
+
+  /*
+    Manuscripts that the user is assigned to as an editor
+  */
+
+  const editorManuscripts = await manuscriptFromMemberQuery().where({
+    role: 'editor',
+    userId,
+  })
+
+  const isAssignedEditor = editorManuscripts.map(m => m.manuscriptId)
+
+  /*
+    Manuscripts that the user is assigned to as a curator
+  */
+
+  const curatorManuscripts = await manuscriptFromMemberQuery().where({
+    role: 'curator',
+    userId,
+  })
+
+  const isAssignedCurator = curatorManuscripts.map(m => m.manuscriptId)
+
+  /*
     Manuscripts (not versions) that the user has accepted an invitation
     to review
   */
-  const acceptedReviewInvitationManuscripts = await manuscriptFromMemberQuery().where(
+  const acceptedReviewInvitationManuscripts = await manuscriptVersionFromMemberQuery().where(
     {
       role: 'reviewer',
       'team_members.status': REVIEWER_STATUSES.accepted,
@@ -86,10 +133,15 @@ const createClientAuth = async userId => {
   return {
     isAcceptedReviewerForManuscript,
     isAcceptedReviewerForVersion,
+    isAssignedCurator,
+    isAssignedEditor,
+    isAssignedScienceOfficer,
     isAuthor,
     isGlobal,
+    isGlobalCurator,
     isGlobalEditor,
     isGlobalScienceOfficer,
+    isGlobalSectionEditor,
   }
 }
 

@@ -10,13 +10,16 @@ module.exports = {
     'import/no-extraneous-dependencies': [
       'error',
       {
-        // devDependencies: ['client/.storybook/**', 'client/stories/**'],
         devDependencies: [
           '.storybook/**',
           'ui/stories/**',
           'webpack/webpack.development.config.js',
         ],
       },
+    ],
+    'react/prop-types': [
+      2,
+      { ignore: ['children', 'className', 'onClick', 'theme'] },
     ],
   },
 }

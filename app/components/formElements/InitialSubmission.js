@@ -68,7 +68,16 @@ const disclaimerDescription = (
 )
 
 const InitialSubmission = props => {
-  const { errors, handleChange, setFieldValue, values, upload } = props
+  const {
+    errors,
+    handleBlur,
+    handleChange,
+    setFieldTouched,
+    setFieldValue,
+    touched,
+    values,
+    upload,
+  } = props
 
   const references = get(values, 'references')
 
@@ -92,7 +101,7 @@ const InitialSubmission = props => {
   }
 
   return (
-    <React.Fragment>
+    <>
       <Info>
         Enter author names in the order they will appear in the article.
       </Info>
@@ -107,12 +116,17 @@ const InitialSubmission = props => {
         authors
         data={getWBPerson}
         data-test-id="authors"
+        errors={errors}
+        handleBlur={handleBlur}
         handleChange={handleChange}
         label="Authors"
         name="authors"
         placeholder="Please type the author's name"
         required
-        {...props}
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        touched={touched}
+        values={values}
       />
 
       <TextEditor
@@ -124,19 +138,25 @@ const InitialSubmission = props => {
         name="title"
         placeholder="Please enter the title of your manuscript"
         required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
         subscript
         superscript
+        touched={touched}
         value={get(values, 'title')}
-        {...props}
       />
 
       <Image
         data-test-id="image"
+        errors={errors}
         label="Image"
         name="image"
         required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        touched={touched}
         upload={upload}
-        {...props}
+        values={values}
       />
 
       <TextEditor
@@ -149,10 +169,12 @@ const InitialSubmission = props => {
         name="imageCaption"
         placeholder="Image caption"
         required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
         subscript
         superscript
+        touched={touched}
         value={get(values, 'imageCaption')}
-        {...props}
       />
 
       <TextEditor
@@ -167,11 +189,13 @@ const InitialSubmission = props => {
         name="patternDescription"
         placeholder="Enter article text here"
         required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
         subscript
         superscript
         table
+        touched={touched}
         value={get(values, 'patternDescription')}
-        {...props}
       />
 
       <TextEditor
@@ -185,11 +209,13 @@ const InitialSubmission = props => {
         link
         name="methods"
         placeholder="Describe the methods (optional)"
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
         subscript
         superscript
         table
+        touched={touched}
         value={get(values, 'methods')}
-        {...props}
       />
 
       <TextEditor
@@ -203,11 +229,13 @@ const InitialSubmission = props => {
         link
         name="reagents"
         placeholder="Provide the reagents used (optional)"
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
         subscript
         superscript
         table
+        touched={touched}
         value={get(values, 'reagents')}
-        {...props}
       />
 
       <ReferenceWrapper>
@@ -239,18 +267,24 @@ const InitialSubmission = props => {
                   name={`references[${i}].reference`}
                   placeholder="Reference text (only enter one per text box)"
                   required
+                  setFieldTouched={setFieldTouched}
+                  setFieldValue={setFieldValue}
                   subscript
                   superscript
+                  touched={touched}
                   value={item.reference}
-                  {...props}
                 />
+
                 <FieldWrapper>
                   <ReferenceField
+                    // handleBlur={handleBlur}
+                    // handleChange={handleChange}
                     label="Pubmed ID"
                     name={`references[${i}].pubmedId`}
                     placeholder={`Pubmed IDs are required unless they don't exist`}
+                    // touched={touched}
                     value={item.pubmedId}
-                    {...props}
+                    // {...props}
                   />
 
                   <ReferenceField
@@ -284,17 +318,20 @@ const InitialSubmission = props => {
       <TextField
         data-test-id="acknowledgements"
         error={get(errors, 'acknowledgements')}
+        handleBlur={handleBlur}
+        handleChange={handleChange}
         label="Acknowledgements"
         name="acknowledgements"
         placeholder="Enter acknowledgements (optional)"
+        touched={touched}
         value={get(values, 'acknowledgements')}
-        {...props}
       />
 
       <AutoComplete
         data-test-id="laboratory"
         error={get(errors, 'laboratory.name')}
         fetchData={getWBLaboratory}
+        handleBlur={handleBlur}
         label="Laboratory"
         name="laboratory.name"
         onChange={e =>
@@ -307,25 +344,28 @@ const InitialSubmission = props => {
         }
         onSuggestionSelected={onSuggestionSelected}
         placeholder="Enter your PI’s registered WormBase Laboratory (optional)"
+        setFieldValue={setFieldValue}
         value={get(values, 'laboratory.name')}
-        {...props}
       />
 
       <TextField
         data-test-id="funding"
         error={get(errors, 'funding')}
+        handleBlur={handleBlur}
+        handleChange={handleChange}
         label="Funding"
         name="funding"
         placeholder="Please state the sources of your funding"
         required
+        touched={touched}
         value={get(values, 'funding')}
-        {...props}
       />
 
       <AutoComplete
         data-test-id="suggested-reviewer"
         error={get(errors, 'suggestedReviewer.name')}
         fetchData={getWBPerson}
+        handleBlur={handleBlur}
         label="Suggested Reviewer"
         name="suggestedReviewer.name"
         onChange={e =>
@@ -338,8 +378,8 @@ const InitialSubmission = props => {
         }
         onSuggestionSelected={onSuggestionSelected}
         placeholder="Please suggest a reviewer (optional)"
+        setFieldValue={setFieldValue}
         value={get(values, 'suggestedReviewer.name')}
-        {...props}
       />
 
       <Checkbox
@@ -347,12 +387,15 @@ const InitialSubmission = props => {
         checked={get(values, 'disclaimer')}
         data-test-id="disclaimer"
         description={disclaimerDescription}
+        errors={errors}
         label="Disclaimer"
         name="disclaimer"
+        // onBlur
         onChange={handleChange}
         required
+        setFieldTouched={setFieldTouched}
+        touched={touched}
         value={get(values, 'disclaimer')}
-        {...props}
       />
 
       <TextEditor
@@ -362,10 +405,12 @@ const InitialSubmission = props => {
         label="Comments to the editor"
         name="comments"
         placeholder="Enter comments (optional)"
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        touched={touched}
         value={get(values, 'comments')}
-        {...props}
       />
-    </React.Fragment>
+    </>
   )
 }
 

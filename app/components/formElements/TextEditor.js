@@ -61,7 +61,6 @@ const Error = styled.span`
 const TextEditor = props => {
   const {
     className,
-    createtable,
     error,
     label,
     name,
@@ -69,15 +68,19 @@ const TextEditor = props => {
     readOnly,
     required,
     setFieldValue,
-    italic,
+    setFieldTouched,
+    touched,
     value,
+    // editor props
     bold,
+    createtable,
     heading,
+    italic,
+    link,
     smallcaps,
     subscript,
     superscript,
     table,
-    link,
   } = props
 
   const handleChange = newValue => {
@@ -85,10 +88,10 @@ const TextEditor = props => {
   }
 
   const handleBlur = e => {
-    props.setFieldTouched(name, true)
+    setFieldTouched(name, true)
   }
 
-  const touchedThis = get(props.touched, name)
+  const touchedThis = get(touched, name)
 
   return (
     <Wrapper className={className} {...props}>

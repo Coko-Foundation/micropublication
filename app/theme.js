@@ -39,6 +39,10 @@ const Button = css`
   line-height: calc(${th('gridUnit')} * 3);
 `
 
+const HeadingWeight = css`
+  font-weight: 400;
+`
+
 const edits = {
   colorAddition: 'palegreen',
   colorRemoval: 'lightcoral',
@@ -48,6 +52,12 @@ const edits = {
         Root: AccordionRoot,
       },
       Button,
+      H1: HeadingWeight,
+      H2: HeadingWeight,
+      H3: HeadingWeight,
+      H4: HeadingWeight,
+      H5: HeadingWeight,
+      H6: HeadingWeight,
       Tab,
     },
   },

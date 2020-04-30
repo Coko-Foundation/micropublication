@@ -12,7 +12,8 @@ import SectionItemWithStatus from './SectionItemWithStatus'
 const Wrapper = styled.div`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')}
     ${th('colorFurniture')};
-  margin-bottom: ${th('gridUnit')};
+  /* margin-bottom: ${th('gridUnit')}; */
+  padding: 4px 0;
 `
 
 const ActionsWrapper = styled.div`

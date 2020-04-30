@@ -50,6 +50,7 @@ const StyledBar = styled(AppBar)`
 
     a {
       color: ${th('colorTextReverse')};
+      font-weight: 500;
     }
   }
 `
@@ -60,13 +61,16 @@ const navLinks = (location, currentUser) => {
   const isReviewers = location.pathname.match(/assign-reviewers/g)
   const isTeamManager = location.pathname.match(/teams/g)
 
-  const isAdmin = currentUser && currentUser.admin
-  const isEditor = currentUser && currentUser.auth.isGlobalEditor
-
   const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
   const match = matchPath(location.pathname, { path })
   let id
   if (match) ({ id } = match.params)
+
+  const isAdmin = currentUser && currentUser.admin
+  const isEditor =
+    currentUser &&
+    (currentUser.auth.isGlobalEditor ||
+      currentUser.auth.isAssignedEditor.includes(id))
 
   const dashboardLink = (
     <Action active={isDashboard} to="/dashboard">

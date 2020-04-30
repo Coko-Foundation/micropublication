@@ -35,6 +35,20 @@ const userData = [
     username: 'reviewer',
     password: 'password',
   },
+  {
+    email: 'sectioneditor@example.com',
+    givenNames: 'SectionEditor',
+    surname: 'SectionEditorius',
+    username: 'sectionEditor',
+    password: 'password',
+  },
+  {
+    email: 'curator@example.com',
+    givenNames: 'Curator',
+    surname: 'Curatorius',
+    username: 'curator',
+    password: 'password',
+  },
 ]
 
 const assignGlobalUser = async (type, users) => {

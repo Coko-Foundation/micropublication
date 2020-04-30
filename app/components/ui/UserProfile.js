@@ -5,7 +5,7 @@ import styled from 'styled-components'
 import * as yup from 'yup'
 import { isEmpty } from 'lodash'
 
-import { Button, H4 } from '@pubsweet/ui'
+import { Button, H5 } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import PageHeader from './PageHeader'
@@ -16,7 +16,12 @@ import { Form } from '../form'
 
 const Wrapper = styled.div`
   margin: 0 auto;
-  max-width: 800px;
+  /* max-width: 800px; */
+  max-width: 1024px;
+`
+
+const StyledPageHeader = styled(PageHeader)`
+  margin-top: 0;
 `
 
 const Separator = styled.div`
@@ -29,7 +34,7 @@ const SectionWrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
 `
 
-const SectionHeader = styled(H4)`
+const SectionHeader = styled(H5)`
   margin: calc(${th('gridUnit')} * 2) 0;
 `
 
@@ -323,7 +328,7 @@ const UserProfile = props => {
 
   return (
     <Wrapper>
-      <PageHeader>User Profile</PageHeader>
+      <StyledPageHeader>User Profile</StyledPageHeader>
 
       <PersonalInformation
         givenNames={givenNames}

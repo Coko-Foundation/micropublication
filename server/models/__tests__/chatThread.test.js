@@ -10,12 +10,12 @@ const {
 const clearDb = require('./helpers/clearDb')
 
 describe('ChatThread Model', () => {
-  beforeAll(async () => {
-    await clearDb()
-  })
+  beforeAll(() => clearDb())
+  afterEach(() => clearDb())
 
-  afterEach(async () => {
-    await clearDb()
+  afterAll(() => {
+    const knex = ChatThread.knex()
+    knex.destroy()
   })
 
   test('creates a new thread', async () => {

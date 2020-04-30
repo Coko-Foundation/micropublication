@@ -79,7 +79,7 @@ const Error = styled.span`
 
 const TextFieldGroup = props => {
   const handleAdd = () => {
-    const { authors, handleChange, maxItems, name, setValues, values } = props
+    const { authors, handleChange, maxItems, name, values } = props
     let data = get(values, name)
 
     if (!data) data = []
@@ -91,14 +91,16 @@ const TextFieldGroup = props => {
       id: uuid(),
       lastName: '',
     }
+
     if (authors) {
       newItem.credit = ['']
       newItem.affiliations = ['']
       newItem.submittingAuthor = false
     }
 
-    const newValues = data.push(newItem)
-    setValues(values, name, newValues)
+    const newValues = data.concat(newItem)
+    // setValues(values, name, newValues)
+    setFieldValue(name, newValues)
     handleChange(name)
   }
 
@@ -207,6 +209,7 @@ const TextFieldGroup = props => {
           {...passProps}
         />
       )}
+
       {!readOnly && (
         <StyledButton
           data-test-id={`${props['data-test-id']}-add-button`}

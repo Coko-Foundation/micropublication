@@ -8,12 +8,17 @@ import styled from 'styled-components'
 import {
   CenteredColumn,
   Link,
-  H1,
+  H3 as UIH3,
   ErrorText,
   Icon,
   Button,
   TextField,
 } from '@pubsweet/ui'
+
+const H3 = styled(UIH3)`
+  border-bottom: 2px ${th('borderStyle')} ${th('colorPrimary')};
+  text-transform: uppercase;
+`
 
 const FormContainer = styled.div`
   ${override('Login.FormContainer')};
@@ -114,7 +119,7 @@ const Signup = ({ values, handleSubmit, status, logo = null }) => {
 
       {!success && (
         <FormContainer>
-          <H1>Sign up</H1>
+          <H3>Sign up</H3>
 
           {status && status.success && (
             <SuccessText>{status.success}</SuccessText>
@@ -131,6 +136,8 @@ const Signup = ({ values, handleSubmit, status, logo = null }) => {
               Sign up
             </Button>
           </form>
+
+          <br />
 
           <div>
             <span>Already have an account? </span>

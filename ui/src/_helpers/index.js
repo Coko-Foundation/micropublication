@@ -1,4 +1,5 @@
 const stripHTML = html => {
+  // if (!html) return null
   const tmp = document.createElement('DIV')
   tmp.innerHTML = html
   return tmp.textContent || tmp.innerText || ''
@@ -6,5 +7,7 @@ const stripHTML = html => {
 
 const isHTMLEmpty = html => stripHTML(html).length === 0
 
-/* eslint-disable-next-line import/prefer-default-export */
-export { isHTMLEmpty, stripHTML }
+const grid = value => props => `calc(${props.theme.gridUnit} * ${value})`
+
+export { grid, isHTMLEmpty, stripHTML }
+export * from '@pubsweet/ui-toolkit'

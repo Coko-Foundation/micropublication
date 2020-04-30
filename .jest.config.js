@@ -10,26 +10,22 @@ module.exports = {
   ],
   coverageDirectory: '<rootDir>/coverage',
   projects: [
+    // {
+    //   displayName: 'app',
+    //   // not needed?
+    //   moduleNameMapper: {
+    //     '\\.s?css$': 'identity-obj-proxy',
+    //   },
+    //   rootDir: '<rootDir>/app',
+    //   // setupTestFrameworkScriptFile: '<rootDir>/test/setup.js',
+    //   setupFilesAfterEnv: ['<rootDir>/test/setup.js'],
+    //   snapshotSerializers: ['enzyme-to-json/serializer'],
+    //   transformIgnorePatterns: ['node_modules/(?!(@?pubsweet|xpub-edit))'],
+    // },
     {
-      displayName: 'app',
-      // not needed?
-      moduleNameMapper: {
-        '\\.s?css$': 'identity-obj-proxy',
-      },
-      rootDir: '<rootDir>/app',
-      setupTestFrameworkScriptFile: '<rootDir>/test/setup.js',
-      snapshotSerializers: ['enzyme-to-json/serializer'],
-      transformIgnorePatterns: ['node_modules/(?!(@?pubsweet|xpub-edit))'],
-    },
-    {
-      displayName: 'server',
-      rootDir: '<rootDir>/server',
+      displayName: 'models',
       testEnvironment: 'node',
-      testRegex: 'server/*/.+test.jsx?$',
-    },
-    {
-      displayName: 'auth',
-      testRegex: '(?<!(app|server))/test/.+test.jsx?$',
+      testRegex: 'server/models/__tests__/.+test.js$',
     },
   ],
 }

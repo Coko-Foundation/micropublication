@@ -289,10 +289,23 @@ const manuscripts = async (_, { role }, ctx) => {
     return sortResult(res)
   }
 
+  if (role === 'sectionEditor') {
+    const res = await Manuscript.query()
+      .leftJoin('teams', 'manuscripts.id', 'teams.object_id')
+      .leftJoin('team_members as members', 'members.team_id', 'teams.id')
+      .leftJoin('users', 'users.id', 'members.user_id')
+      .where({
+        role: 'editor',
+        userId,
+      })
+
+    return sortResult(res)
+  }
+
   return null
 }
 
-const manuscriptMetadataUpdate = async (_, { data, manuscriptId }, ctx) => {
+const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   try {
     const { doi } = data
     await Manuscript.query().patch({ doi })
@@ -343,7 +356,7 @@ module.exports = {
   deleteManuscript,
   handleInvitation,
   manuscript,
-  manuscriptMetadataUpdate,
+  updateManuscriptMetadata,
   manuscripts,
   setDataType,
 }

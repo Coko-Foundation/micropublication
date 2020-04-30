@@ -8,8 +8,6 @@ import AssignReviewers from './components/AssignReviewers'
 import NavigationBar from './components/NavigationBar'
 import Login from './components/login/LoginContainer'
 import Signup from './components/signup/SignupContainer'
-import Submit from './components/Submit'
-import TeamManager from './components/TeamManager'
 import Verification from './components/signup/Verification'
 
 import UserProfile from './components/compose/UserProfile'
@@ -18,6 +16,8 @@ import AdminRoute from './components/AdminRoute'
 import Page from './components/Page'
 import PageLayout from './components/PageLayout'
 import Private from './components/Private'
+
+import { Article, TeamManager } from './pages'
 
 const routes = (
   <PageLayout>
@@ -41,7 +41,7 @@ const routes = (
               exact
               path="/assign-reviewers/:id"
             />
-            <Route component={Submit} exact path="/article/:id" />
+            <Route component={Article} exact path="/article/:id" />
             <Route component={UserProfile} exact path="/profile" />
             <AdminRoute component={TeamManager} exact path="/teams" />
             <Redirect from="/" to="/dashboard" />

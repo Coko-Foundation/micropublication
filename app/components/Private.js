@@ -13,10 +13,15 @@ const CURRENT_USER = gql`
       auth {
         isAcceptedReviewerForManuscript
         isAcceptedReviewerForVersion
+        isAssignedCurator
+        isAssignedEditor
+        isAssignedScienceOfficer
         isAuthor
         isGlobal
+        isGlobalCurator
         isGlobalEditor
         isGlobalScienceOfficer
+        isGlobalSectionEditor
       }
       displayName
       id

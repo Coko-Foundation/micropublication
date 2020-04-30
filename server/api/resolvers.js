@@ -10,7 +10,7 @@ const {
   deleteManuscript,
   handleInvitation,
   manuscript,
-  manuscriptMetadataUpdate,
+  updateManuscriptMetadata,
   manuscripts,
   setDataType,
 } = require('./manuscript/manuscript.resolver')
@@ -32,7 +32,7 @@ const {
 } = require('./review/review.resolver')
 const {
   addExternalReviewer,
-  cleanUpGlobalTeamMembership,
+  getGlobalTeams,
   globalTeams,
   inviteReviewer,
   members,
@@ -42,6 +42,8 @@ const {
   teamMemberUser,
   updateAssignedEditor,
   updateAssignedScienceOfficer,
+  updateGlobalTeamMembership,
+  updateManuscriptTeamMembership,
   updateReviewerPool,
 } = require('./team/team.resolver')
 const {
@@ -63,6 +65,7 @@ const {
 const resolvers = {
   Query: {
     currentUser,
+    getGlobalTeams,
     globalTeams,
     manuscript,
     manuscripts,
@@ -72,13 +75,12 @@ const resolvers = {
   },
   Mutation: {
     addExternalReviewer,
-    cleanUpGlobalTeamMembership,
     createManuscript,
     deleteManuscript,
     handleInvitation,
     inviteReviewer,
     login,
-    manuscriptMetadataUpdate,
+    updateManuscriptMetadata,
     reinviteReviewer,
     // requestReviewerAttention,
     resendVerificationEmail,
@@ -96,6 +98,8 @@ const resolvers = {
     submitReview,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
+    updateGlobalTeamMembership,
+    updateManuscriptTeamMembership,
     updateReviewerPool,
     updatePassword,
     updatePersonalInformation,
