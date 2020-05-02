@@ -282,7 +282,7 @@ p.references {
 }
 </style>
 </head>
-<body>
+<body onLoad="window.print()">
 <table>
 <thead><tr><td style="border: 0;">
 <div class="header-space">&nbsp;</div>
