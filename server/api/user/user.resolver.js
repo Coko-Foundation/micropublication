@@ -38,6 +38,14 @@ const currentUser = async (_, { input }, ctx) => {
 
   const { createClientAuth } = auth
   user.auth = await createClientAuth(userId)
+
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: user.id,
+  })
+
+  user.orcid = identity.orcid
+
   return user
 }
 
@@ -220,7 +228,7 @@ const resetPassword = async (_, { token, password }, ctx) => {
 /* eslint-disable-next-line consistent-return */
 const signUp = async (_, { input }, ctx) => {
   const userInput = clone(input)
-  const { email, givenNames, password, surname, username } = userInput
+  const { email, givenNames, password, surname, username, orcid } = userInput
 
   const usernameExists = await User.query().findOne({ username })
   if (usernameExists) {
@@ -297,6 +305,7 @@ const signUp = async (_, { input }, ctx) => {
           isConfirmed: false,
           isDefault: true,
           userId: newUser.id,
+          orcid,
         })
 
         notify('identityVerification', {
@@ -329,7 +338,14 @@ const updatePassword = async (_, { input }, ctx) => {
 // NO AUTH
 const updatePersonalInformation = async (_, { input }, ctx) => {
   const userId = ctx.user
-  const { givenNames, surname } = input
+  const { givenNames, surname, orcid } = input
+
+  await Identity.query()
+    .patch({ orcid })
+    .where({
+      isDefault: true,
+      userId,
+    })
 
   return User.query().patchAndFetchById(userId, {
     givenNames,

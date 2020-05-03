@@ -39,15 +39,17 @@ const SectionHeader = styled(H5)`
 `
 
 const PersonalInformation = props => {
-  const { givenNames, surname, update } = props
+  const { givenNames, surname, update, orcid } = props
 
   const initialValues = {
     givenNames,
+    orcid,
     surname,
   }
 
   const validations = yup.object().shape({
     givenNames: yup.string().required('Given names are required'),
+    orcid: yup.string(),
     surname: yup.string().required('Surname is required'),
   })
 
@@ -81,7 +83,8 @@ const PersonalInformation = props => {
                 const isValid = isEmpty(errors)
                 const disabled =
                   (values.givenNames === initialValues.givenNames &&
-                    values.surname === initialValues.surname) ||
+                    values.surname === initialValues.surname &&
+                    values.orcid === initialValues.orcid) ||
                   !isValid
 
                 return (
@@ -104,6 +107,15 @@ const PersonalInformation = props => {
                       name="surname"
                       touched={touched}
                       value={values.surname}
+                    />
+
+                    <TextField
+                      handleBlur={handleBlur}
+                      handleChange={handleChange}
+                      label="ORCID iD"
+                      name="orcid"
+                      touched={touched}
+                      value={values.orcid}
                     />
 
                     <Button disabled={disabled} primary type="submit">
@@ -324,7 +336,7 @@ const UserProfile = props => {
   } = props
 
   if (loading) return <Loading />
-  const { givenNames, surname, username } = data
+  const { givenNames, surname, username, orcid } = data
 
   return (
     <Wrapper>
@@ -332,6 +344,7 @@ const UserProfile = props => {
 
       <PersonalInformation
         givenNames={givenNames}
+        orcid={orcid}
         surname={surname}
         update={updatePersonalInformation}
       />

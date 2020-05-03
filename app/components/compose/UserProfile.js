@@ -18,6 +18,7 @@ const GET_CURRENT_USER_PROFILE = gql`
       givenNames
       surname
       username
+      orcid
     }
   }
 `

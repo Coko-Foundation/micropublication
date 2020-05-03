@@ -29,6 +29,7 @@ class Identity extends BaseModel {
         isConfirmed: boolean,
         confirmationToken: stringNullable,
         confirmationTokenTimestamp: dateNullable,
+        orcid: stringNullable,
       },
     }
   }

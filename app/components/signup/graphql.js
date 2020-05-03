@@ -7,6 +7,7 @@ const SIGNUP_USER = gql`
       type
       username
       email
+      orcid
     }
   }
 `

@@ -81,6 +81,10 @@ const EmailInput = props => (
   />
 )
 
+const OrcidInput = props => (
+  <TextField label="ORCID iD" {...props.field} placeholder="Optional" />
+)
+
 const PasswordInput = props => (
   <TextField
     label="Password"
@@ -131,6 +135,7 @@ const Signup = ({ values, handleSubmit, status, logo = null }) => {
             <Field component={GivenNamesInput} name="givenNames" />
             <Field component={SurnameInput} name="surname" />
             <Field component={EmailInput} name="email" />
+            <Field component={OrcidInput} name="orcid" />
             <Field component={PasswordInput} name="password" />
             <Button primary type="submit">
               Sign up

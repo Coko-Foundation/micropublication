@@ -18,6 +18,7 @@ extend type User {
   displayName: String!
   givenNames: String
   surname: String
+  orcid: String
 }
 
 type Auth {
@@ -37,11 +38,13 @@ type Auth {
 extend input UserInput {
   givenNames: String!
   surname: String!
+  orcid: String
 }
 
 input UpdatePersonalInformationInput {
   givenNames: String!
   surname: String!
+  orcid: String
 }
 
 input UpdateUsernameInput {
