@@ -1,4 +1,4 @@
-import { union } from 'lodash'
+import { unionBy } from 'lodash'
 
 import {
   getInvitedReviewersTeam,
@@ -75,7 +75,7 @@ export default (data, mutations) => {
   const curators = disableAuthors(globalCurators, authorIds)
   // either a global or a section editor can be assigned as editor on a manuscript
   const editors = disableAuthors(
-    union(globalEditors, globalSectionEditors),
+    unionBy(globalEditors, globalSectionEditors, 'id'),
     authorIds,
   )
 
