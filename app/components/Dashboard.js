@@ -241,7 +241,7 @@ const Dashboard = props => {
                 />
               )}
 
-              {isSectionEditor && (
+              {isSectionEditor && !isEditor && (
                 <Section
                   actions={editorActions}
                   allEditors={allEditors}

@@ -8,9 +8,9 @@ module.exports = {
   'pubsweet-server': {
     db: {
       database: 'test',
+      user: 'test',
       password: 'pass',
       port: 5481,
-      user: 'test',
     },
     host: 'http://localhost',
     pool: {

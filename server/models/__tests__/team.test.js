@@ -342,4 +342,74 @@ describe('Team Model', () => {
     expect(membersOfManuscriptTwo.length).toEqual(1)
     expect(membersOfManuscriptTwo[0].userId).toEqual(users[1].id)
   })
+
+  /**
+   * A user is both an editor and a section editor
+   * If they are removed from the editor team, they should remain assigned
+   * to their manuscripts, since they are still a member of the section editor
+   * team.
+   */
+  test('does not remove assignments if a user is both editor and section editor', async () => {
+    // setup
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+
+    const globalSectionEditorTeam = await Team.query().insert({
+      role: 'globalSectionEditor',
+      global: true,
+    })
+
+    const globalEditorTeam = await Team.query().insert({
+      role: 'editors',
+      global: true,
+    })
+
+    const manuscriptEditorTeam = await Team.query().insert({
+      role: 'editor',
+      objectId: manuscript.id,
+      objectType: 'article',
+    })
+
+    await Team.addMember(globalEditorTeam.id, user.id)
+    await Team.addMember(globalSectionEditorTeam.id, user.id)
+    await Team.addMember(manuscriptEditorTeam.id, user.id)
+
+    const assignedEditor = () =>
+      TeamMember.query()
+        .leftJoin('teams', 'team_members.team_id', 'teams.id')
+        .findOne({
+          role: 'editor',
+          objectId: manuscript.id,
+          userId: user.id,
+        })
+
+    let manuscriptEditor = await assignedEditor()
+    expect(manuscriptEditor).toBeDefined()
+    expect(manuscriptEditor.userId).toEqual(user.id)
+
+    // removing from editors should not affect assignment, as they are stil
+    // a section editor
+    await Team.removeMember(globalEditorTeam.id, user.id)
+
+    manuscriptEditor = await assignedEditor()
+    expect(manuscriptEditor).toBeDefined()
+    expect(manuscriptEditor.userId).toEqual(user.id)
+
+    // removing from section editors should not affect assignment, as they are
+    // still an editor
+    await Team.addMember(globalEditorTeam.id, user.id)
+    await Team.removeMember(globalSectionEditorTeam.id, user.id)
+
+    manuscriptEditor = await assignedEditor()
+    expect(manuscriptEditor).toBeDefined()
+    expect(manuscriptEditor.userId).toEqual(user.id)
+
+    // removing from both global teams, should remove them from the manuscript
+    // as well
+    await Team.removeMember(globalSectionEditorTeam.id, user.id)
+    await Team.removeMember(globalEditorTeam.id, user.id)
+
+    manuscriptEditor = await assignedEditor()
+    expect(manuscriptEditor).not.toBeDefined()
+  })
 })

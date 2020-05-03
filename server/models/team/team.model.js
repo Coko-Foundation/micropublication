@@ -148,16 +148,53 @@ class Team extends PubsweetTeam {
           userId,
         })
 
-      // If a user is removed from a global team, they should also be unassigned
-      // from all objects that they have that role on.
-      // eg. you cannot be an editor of X if you are not an editor anymore
+      /**
+       * If a user is removed from a global team, they should also be unassigned
+       * from all objects that they have that role on.
+       * eg. you cannot be an editor of X if you are not an editor anymore
+       *
+       * There might be an exception with editors. See comments below.
+       */
       if (team.global) {
         // TO DO -- standardize
         const mapper = {
           editors: 'editor',
           scienceOfficers: 'scienceOfficer',
           globalCurator: 'curator',
-          globalSectionEditor: 'sectionEditor',
+          globalSectionEditor: 'editor',
+        }
+
+        /**
+         * If a user is removed from the global editor team, but they're still
+         * a section editor, they still have the right to be assigned.
+         *
+         * Same goes if the user is removed from the section editors team, but
+         * they are still in the editor team.
+         *
+         * Do not touch their assignments in these scenarios.
+         */
+        if (team.role === 'editors') {
+          const isSectionEditor = await TeamMember.query(trx)
+            .leftJoin('teams', 'team_members.team_id', 'teams.id')
+            .findOne({
+              global: true,
+              role: 'globalSectionEditor',
+              userId,
+            })
+
+          if (isSectionEditor) return
+        }
+
+        if (team.role === 'globalSectionEditor') {
+          const isEditor = await TeamMember.query(trx)
+            .leftJoin('teams', 'team_members.team_id', 'teams.id')
+            .findOne({
+              global: true,
+              role: 'editors',
+              userId,
+            })
+
+          if (isEditor) return
         }
 
         const membershipsToDelete = await TeamMember.query(trx)
