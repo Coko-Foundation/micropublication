@@ -97,6 +97,7 @@ module.exports = {
       title: 'microPublication',
       template: '../app/index.ejs', // Load a custom template
       inject: 'body', // Inject all scripts into the body
+      favicon: '../static/favicon.ico',
     }),
     // put dynamically required modules into the build
     new webpack.ContextReplacementPlugin(/./, __dirname, {

@@ -53,6 +53,7 @@ module.exports = [
         title: 'microPublication',
         template: '../app/index.ejs', // Load a custom template
         inject: 'body', // Inject all scripts into the body
+        favicon: '../static/favicon.ico',
       }),
       new webpack.DefinePlugin({
         'process.env.NODE_ENV': JSON.stringify('production'),
