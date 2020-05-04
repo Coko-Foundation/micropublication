@@ -889,8 +889,7 @@ const scienceOfficerApprovalStatusChange = async context => {
 
 const editorReport = async context => {
   const { accepted, rejected, submitted, inTheWorks } = context
-  // const editorEmails = await getEditorEmails()
-  const editorEmails = ['editors@micropublication.org']
+  const editorEmails = await getEditorEmails()
   const content = `
     <ul>
     <li>Accepted: ${accepted}</li>
