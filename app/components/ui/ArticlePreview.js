@@ -83,7 +83,7 @@ const ArticlePreview = props => {
   const showChat = isEditor || isAuthor
   const chatMessage =
     showChat && `chat with the ${isEditor ? 'author' : 'editors'}`
-  const showExport = isEditor && accepted
+  // const showExport = isEditor && accepted
 
   return (
     <Wrapper>
@@ -96,14 +96,12 @@ const ArticlePreview = props => {
 
       {showChat && (
         <ChatButtonWrapper>
-          {showExport && (
-            <DiscreetButton
-              onClick={() => exportManuscript(manuscriptId)}
-              primary
-            >
-              Export to HTML
-            </DiscreetButton>
-          )}
+          <DiscreetButton
+            onClick={() => exportManuscript(manuscriptId)}
+            primary
+          >
+            Print Preview
+          </DiscreetButton>
 
           <DiscreetButton onClick={() => setShowChatModal(true)}>
             {chatMessage}
