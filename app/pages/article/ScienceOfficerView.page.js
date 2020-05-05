@@ -18,7 +18,7 @@ import {
 } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
-import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -88,7 +88,7 @@ const ScienceOfficerView = props => {
       content: (
         <ArticlePreview
           article={version}
-          exportManuscript={exportManuscriptToPrint}
+          exportManuscript={exportManuscriptToPDF}
           manuscriptId={manuscriptId}
           previousVersion={filteredVersions[index - 1]}
           showAdditionalData

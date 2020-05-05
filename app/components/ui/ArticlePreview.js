@@ -100,7 +100,7 @@ const ArticlePreview = props => {
             onClick={() => exportManuscript(manuscriptId)}
             primary
           >
-            Print Preview
+            Export to PDF
           </DiscreetButton>
 
           <DiscreetButton onClick={() => setShowChatModal(true)}>
