@@ -21,7 +21,11 @@ import {
 import { transformChatMessages } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
+<<<<<<< HEAD
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
+=======
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+>>>>>>> be6d98b... feat(preview): add print preview button
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -89,7 +93,11 @@ const ReviewerView = props => {
       content: (
         <ArticlePreview
           article={version}
+<<<<<<< HEAD
           exportManuscript={exportManuscriptToPDF}
+=======
+          exportManuscript={exportManuscriptToPrint}
+>>>>>>> be6d98b... feat(preview): add print preview button
           manuscriptId={manuscriptId}
           previousVersion={previewData.manuscript.versions[index - 1]}
           showHeader={false}
