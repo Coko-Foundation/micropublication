@@ -25,10 +25,14 @@ import {
 import { ArticlePreview } from '../../components/ui'
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 =======
 import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 >>>>>>> be6d98b... feat(preview): add print preview button
+=======
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+>>>>>>> 0307771... feat(preview): add print preview button
 import transform from '../_helpers/transformEditorPanelData'
 import { transformChatMessages } from '../_helpers/common'
 
@@ -187,10 +191,14 @@ const EditorView = props => {
           article={version}
           authorChatMessages={authorChatMessages}
 <<<<<<< HEAD
+<<<<<<< HEAD
           exportManuscript={exportManuscriptToPDF}
 =======
           exportManuscript={exportManuscriptToPrint}
 >>>>>>> be6d98b... feat(preview): add print preview button
+=======
+          exportManuscript={exportManuscriptToPrint}
+>>>>>>> 0307771... feat(preview): add print preview button
           isEditor
           manuscriptId={manuscriptId}
           previousVersion={filteredVersions[index - 1]}

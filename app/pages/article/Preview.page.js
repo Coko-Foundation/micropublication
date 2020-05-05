@@ -8,10 +8,14 @@ import { Loader } from '../../../ui'
 import { ArticlePreview } from '../../components/ui'
 import { transformChatMessages } from '../_helpers/common'
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 =======
 import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 >>>>>>> be6d98b... feat(preview): add print preview button
+=======
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+>>>>>>> 0307771... feat(preview): add print preview button
 
 const PreviewPage = props => {
   const { isAuthor, isEditor, manuscriptId } = props
@@ -61,10 +65,14 @@ const PreviewPage = props => {
       article={previewData}
       authorChatMessages={authorChatMessages}
 <<<<<<< HEAD
+<<<<<<< HEAD
       exportManuscript={exportManuscriptToPDF}
 =======
       exportManuscript={exportManuscriptToPrint}
 >>>>>>> be6d98b... feat(preview): add print preview button
+=======
+      exportManuscript={exportManuscriptToPrint}
+>>>>>>> 0307771... feat(preview): add print preview button
       isAuthor={isAuthor}
       isEditor={isEditor}
       manuscriptId={manuscriptId}
