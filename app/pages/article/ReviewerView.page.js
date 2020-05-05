@@ -21,7 +21,7 @@ import {
 import { transformChatMessages } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
-import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -89,7 +89,7 @@ const ReviewerView = props => {
       content: (
         <ArticlePreview
           article={version}
-          exportManuscript={exportManuscriptToPrint}
+          exportManuscript={exportManuscriptToPDF}
           manuscriptId={manuscriptId}
           previousVersion={previewData.manuscript.versions[index - 1]}
           showHeader={false}
