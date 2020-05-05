@@ -24,7 +24,7 @@ import {
 
 import { ArticlePreview } from '../../components/ui'
 
-import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
 import { transformChatMessages } from '../_helpers/common'
 
@@ -169,7 +169,7 @@ const EditorView = props => {
         <ArticlePreview
           article={version}
           authorChatMessages={authorChatMessages}
-          exportManuscript={exportManuscriptToHTML}
+          exportManuscript={exportManuscriptToPrint}
           isEditor
           manuscriptId={manuscriptId}
           previousVersion={filteredVersions[index - 1]}
