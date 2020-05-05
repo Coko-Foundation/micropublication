@@ -18,11 +18,7 @@ import {
 } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
-<<<<<<< HEAD
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
-=======
-import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
->>>>>>> 0307771... feat(preview): add print preview button
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -92,11 +88,7 @@ const ScienceOfficerView = props => {
       content: (
         <ArticlePreview
           article={version}
-<<<<<<< HEAD
           exportManuscript={exportManuscriptToPDF}
-=======
-          exportManuscript={exportManuscriptToPrint}
->>>>>>> 0307771... feat(preview): add print preview button
           manuscriptId={manuscriptId}
           previousVersion={filteredVersions[index - 1]}
           showAdditionalData

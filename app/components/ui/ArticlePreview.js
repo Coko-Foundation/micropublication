@@ -100,11 +100,7 @@ const ArticlePreview = props => {
             onClick={() => exportManuscript(manuscriptId)}
             primary
           >
-<<<<<<< HEAD
             Export to PDF
-=======
-            Print Preview
->>>>>>> 0307771... feat(preview): add print preview button
           </DiscreetButton>
 
           <DiscreetButton onClick={() => setShowChatModal(true)}>
