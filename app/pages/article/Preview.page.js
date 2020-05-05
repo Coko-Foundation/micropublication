@@ -7,7 +7,11 @@ import { FULL_PREVIEW, SEND_CHAT } from '../../graphql'
 import { Loader } from '../../../ui'
 import { ArticlePreview } from '../../components/ui'
 import { transformChatMessages } from '../_helpers/common'
+<<<<<<< HEAD
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
+=======
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+>>>>>>> be6d98b... feat(preview): add print preview button
 
 const PreviewPage = props => {
   const { isAuthor, isEditor, manuscriptId } = props
@@ -56,7 +60,11 @@ const PreviewPage = props => {
     <ArticlePreview
       article={previewData}
       authorChatMessages={authorChatMessages}
+<<<<<<< HEAD
       exportManuscript={exportManuscriptToPDF}
+=======
+      exportManuscript={exportManuscriptToPrint}
+>>>>>>> be6d98b... feat(preview): add print preview button
       isAuthor={isAuthor}
       isEditor={isEditor}
       manuscriptId={manuscriptId}
