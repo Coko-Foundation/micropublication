@@ -7,6 +7,7 @@ import { FULL_PREVIEW, SEND_CHAT } from '../../graphql'
 import { Loader } from '../../../ui'
 import { ArticlePreview } from '../../components/ui'
 import { transformChatMessages } from '../_helpers/common'
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 
 const PreviewPage = props => {
   const { isAuthor, isEditor, manuscriptId } = props
@@ -55,6 +56,7 @@ const PreviewPage = props => {
     <ArticlePreview
       article={previewData}
       authorChatMessages={authorChatMessages}
+      exportManuscript={exportManuscriptToPrint}
       isAuthor={isAuthor}
       isEditor={isEditor}
       manuscriptId={manuscriptId}

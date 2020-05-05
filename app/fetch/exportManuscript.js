@@ -8,7 +8,7 @@ const exportManuscriptToHTML = articleId => {
 }
 
 const exportManuscriptToPrint = articleId => {
-  window.location.assign(`${apiUrl}/${articleId}/print`)
+  window.open(`${apiUrl}/${articleId}/print`)
 }
 
 /* eslint-disable import/prefer-default-export */
