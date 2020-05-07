@@ -41,17 +41,17 @@ const validations = yup.object().shape({
 const makeOptions = theme => [
   {
     color: theme.colorSuccess,
-    label: 'Accept',
+    label: 'Accept version',
     value: 'accept',
   },
   {
     color: theme.colorWarning,
-    label: 'Revise',
+    label: 'Needs revision',
     value: 'revise',
   },
   {
     color: theme.colorError,
-    label: 'Reject',
+    label: 'Reject article',
     value: 'reject',
   },
 ]
