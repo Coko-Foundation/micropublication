@@ -26,6 +26,8 @@ const GET_MANUSCRIPT_STATUS_FOR_NAVIGATION = gql`
   }
 `
 
+const isDevelopement = process.env.NODE_ENV === 'development'
+
 const Section = styled.div`
   align-items: center;
   display: flex;
@@ -37,13 +39,15 @@ const Item = styled.span`
   margin: calc(${th('gridUnit')} * 3) 1rem calc(${th('gridUnit')} * 3) 0;
 `
 
+const navColor = isDevelopement ? th('colorError') : th('colorPrimary')
+
 const StyledBar = styled(AppBar)`
   flex: initial;
   height: calc(${th('gridUnit')} * 9);
   min-height: unset;
 
   > div:first-child > span:first-child {
-    background: ${th('colorPrimary')};
+    background: ${navColor};
     height: calc(${th('gridUnit')} * 9);
     margin: 0 calc(${th('gridUnit')} * 3) 0 0;
     padding: calc(${th('gridUnit')} * 3) 1rem;
@@ -144,6 +148,8 @@ const RightComponent = ({ user, onLogoutClick, loginLink }) => (
   </Section>
 )
 
+const brand = isDevelopement ? 'DEV: microPublication' : 'microPublication'
+
 const NavigationBar = props => {
   const { history, location } = props
   const { currentUser, setCurrentUser } = useContext(CurrentUserContext)
@@ -164,7 +170,7 @@ const NavigationBar = props => {
 
   return (
     <StyledBar
-      brand="microPublication"
+      brand={brand}
       navLinkComponents={links}
       onLogoutClick={onLogoutClick}
       rightComponent={RightComponent}
