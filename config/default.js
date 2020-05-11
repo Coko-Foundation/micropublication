@@ -4,6 +4,7 @@ const winston = require('winston')
 const mailgun = require('nodemailer-mailgun-transport')
 
 const components = require('./components')
+const permissions = require('../server/services/auth/apiPermissions')
 
 const mailTransport = mailgun({
   auth: {
@@ -64,6 +65,7 @@ module.exports = {
       mailTransport,
     },
   },
+  permissions,
   publicKeys: [
     'pubsweet-client',
     // 'authsome',
