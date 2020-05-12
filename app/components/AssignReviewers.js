@@ -216,6 +216,10 @@ const ReviewerTable = props => {
       Header: 'Name',
     },
     {
+      accessor: 'email',
+      Header: 'Email',
+    },
+    {
       accessor: 'status',
       Header: 'Status',
     },
