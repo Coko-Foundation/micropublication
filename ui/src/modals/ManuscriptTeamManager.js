@@ -95,12 +95,15 @@ const Role = props => {
 
 const ManuscriptTeamManager = props => {
   const {
-    assignedCurator,
+    // assignedCurator,
     assignedEditor,
+    assignedSectionEditor,
     assignedScienceOfficer,
     // curators,
     editors,
+    sectionEditors,
     scienceOfficers,
+    showEditorAssignment,
     updateTeams,
     ...rest
   } = props
@@ -108,6 +111,7 @@ const ManuscriptTeamManager = props => {
   const initialValues = {
     // curator: assignedCurator || null,
     editor: assignedEditor || null,
+    sectionEditor: assignedSectionEditor || null,
     scienceOfficer: assignedScienceOfficer || null,
   }
 
@@ -138,12 +142,22 @@ const ManuscriptTeamManager = props => {
             <Ribbon message={warningMessage} status="warning" />
 
             <SelectWrapper>
+              {showEditorAssignment && (
+                <Role
+                  label="main editor"
+                  name="editor"
+                  options={editors}
+                  setFieldValue={setFieldValue}
+                  value={values.editor}
+                />
+              )}
+
               <Role
-                label="editor"
-                name="editor"
-                options={editors}
+                label="section editor"
+                name="sectionEditor"
+                options={sectionEditors}
                 setFieldValue={setFieldValue}
-                value={values.editor}
+                value={values.sectionEditor}
               />
 
               <Role

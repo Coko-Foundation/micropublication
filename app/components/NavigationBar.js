@@ -70,7 +70,7 @@ const navLinks = (location, currentUser) => {
   const isEditor =
     currentUser &&
     (currentUser.auth.isGlobalEditor ||
-      currentUser.auth.isAssignedEditor.includes(id))
+      currentUser.auth.isAssignedSectionEditor.includes(id))
 
   const dashboardLink = (
     <Action active={isDashboard} to="/dashboard">

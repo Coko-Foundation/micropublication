@@ -54,6 +54,12 @@ const createManuscript = async (_, variables, ctx) => {
           role: 'editor',
         },
         {
+          name: `section-editor-${manuscript.id}`,
+          objectId: manuscript.id,
+          objectType: 'article',
+          role: 'sectionEditor',
+        },
+        {
           name: `science-officer-${manuscript.id}`,
           objectId: manuscript.id,
           objectType: 'article',
@@ -278,26 +284,13 @@ const manuscripts = async (_, { role }, ctx) => {
     return sortResult(res)
   }
 
-  if (role === 'scienceOfficer') {
+  if (role === 'scienceOfficer' || role === 'sectionEditor') {
     const res = await Manuscript.query()
       .leftJoin('teams', 'manuscripts.id', 'teams.object_id')
       .leftJoin('team_members as members', 'members.team_id', 'teams.id')
       .leftJoin('users', 'users.id', 'members.user_id')
       .where({ role, userId })
     // .debug()
-
-    return sortResult(res)
-  }
-
-  if (role === 'sectionEditor') {
-    const res = await Manuscript.query()
-      .leftJoin('teams', 'manuscripts.id', 'teams.object_id')
-      .leftJoin('team_members as members', 'members.team_id', 'teams.id')
-      .leftJoin('users', 'users.id', 'members.user_id')
-      .where({
-        role: 'editor',
-        userId,
-      })
 
     return sortResult(res)
   }

@@ -25,11 +25,11 @@ const Article = props => {
   const isAdmin = currentUser.admin
 
   // const { isAcceptedReviewerForVersion, isGlobal } = currentUser.auth
-  const { isGlobalEditor, isAssignedEditor } = currentUser.auth
+  const { isGlobalEditor, isAssignedSectionEditor } = currentUser.auth
   const isAuthor = currentUser.auth.isAuthor.includes(manuscriptId)
 
   const isEditor =
-    isAdmin || isGlobalEditor || isAssignedEditor.includes(manuscriptId)
+    isAdmin || isGlobalEditor || isAssignedSectionEditor.includes(manuscriptId)
   const isReviewer = currentUser.auth.isAcceptedReviewerForManuscript.includes(
     manuscriptId,
   )
@@ -136,7 +136,12 @@ const Article = props => {
   }
 
   if (isEditor) {
-    return <EditorView manuscriptId={manuscriptId} />
+    return (
+      <EditorView
+        manuscriptId={manuscriptId}
+        showEditorAssignment={isGlobalEditor || isAdmin}
+      />
+    )
   }
 
   if (isReviewer) {
@@ -147,7 +152,7 @@ const Article = props => {
     return <ScienceOfficerView manuscriptId={manuscriptId} />
   }
 
-  return <div>articlez</div>
+  return null
 }
 
 export default Article

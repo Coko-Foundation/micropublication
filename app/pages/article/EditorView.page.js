@@ -42,7 +42,7 @@ const Label = ({ created, index }) => (
 )
 
 const EditorView = props => {
-  const { manuscriptId } = props
+  const { showEditorAssignment, manuscriptId } = props
 
   /**
    * Handle modals with state
@@ -186,8 +186,10 @@ const EditorView = props => {
    */
 
   let rightSections
-  let editors, scienceOfficers /* curators */
-  let assignedEditor, assignedScienceOfficer /* assignedCurator */
+  let editors, sectionEditors, scienceOfficers /* curators */
+  let assignedEditor,
+    assignedSectionEditor,
+    assignedScienceOfficer /* assignedCurator */
   let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
 
   if (!editorLoading && editorData) {
@@ -202,9 +204,11 @@ const EditorView = props => {
 
     ;({
       assignedEditor,
+      assignedSectionEditor,
       assignedScienceOfficer,
 
       editors,
+      sectionEditors,
       scienceOfficers,
       // curators,
 
@@ -254,6 +258,8 @@ const EditorView = props => {
       } = version
 
       const editorName = assignedEditor && assignedEditor.displayName
+      const sectionEditorName =
+        assignedSectionEditor && assignedSectionEditor.displayName
       const scienceOfficerName =
         assignedScienceOfficer && assignedScienceOfficer.displayName
 
@@ -287,6 +293,7 @@ const EditorView = props => {
             reviews={reviews}
             scienceOfficerChatMessages={scienceOfficerChatMessages}
             scienceOfficerName={scienceOfficerName}
+            sectionEditorName={sectionEditorName}
             sendScienceOfficerChatMessage={sendScienceOfficerChatMessage}
             showDataType={latest}
             showDataTypeSelection
@@ -296,7 +303,7 @@ const EditorView = props => {
             showMetadata={latest}
             showPreviousReviewers={latest && versions.length > 1}
             showReviewersChat
-            showReviews
+            showReviews={dataType}
             showScienceOfficerChat={latest}
             showTeamManager
             // startChatExpanded
@@ -333,12 +340,15 @@ const EditorView = props => {
         <ManuscriptTeamManager
           assignedEditor={assignedEditor}
           assignedScienceOfficer={assignedScienceOfficer}
+          assignedSectionEditor={assignedSectionEditor}
           // curators={curators}
           editors={editors}
           // isOpen
           isOpen={showTeamManager}
           onRequestClose={() => setShowTeamManager(false)}
           scienceOfficers={scienceOfficers}
+          sectionEditors={sectionEditors}
+          showEditorAssignment={showEditorAssignment}
           updateTeams={updateManuscriptTeams}
         />
       )}
@@ -370,6 +380,7 @@ const EditorView = props => {
 
 EditorView.propTypes = {
   manuscriptId: PropTypes.bool.isRequired,
+  showEditorAssignment: PropTypes.bool.isRequired,
 }
 
 export default EditorView

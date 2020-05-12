@@ -14,7 +14,7 @@ const StatusRowWrapper = styled.div`
   /* margin-bottom: calc(${th('gridUnit')}); */
 `
 
-const AuthorWrapper = styled.div`
+const NameWrapper = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
   margin-left: ${th('gridUnit')};
 `
@@ -25,8 +25,10 @@ const Label = styled.span`
   text-transform: capitalize;
 
   &:before {
-    content: '\\2014';
-    padding: 0 ${th('gridUnit')};
+    /* content: '\\2014'; */
+    content: '\\2022';
+    /* padding: 0 ${th('gridUnit')}; */
+    padding-right: ${th('gridUnit')};
   }
 
   &:after {
@@ -34,41 +36,57 @@ const Label = styled.span`
   }
 `
 
-const Author = props => {
-  const { author } = props
+const DashboardName = props => {
+  const { name, label } = props
 
   return (
-    author && (
-      <AuthorWrapper>
-        <Label>submitting author</Label>
-        {author}
-      </AuthorWrapper>
+    name && (
+      <NameWrapper>
+        <Label>{label}</Label>
+        {name}
+      </NameWrapper>
     )
   )
 }
 
 const StatusRow = props => {
-  const { author, displayStatus, updated } = props
+  const { author, displayStatus, editor, sectionEditor, updated } = props
 
   const authorValue = author ? `${author.firstName} ${author.lastName}` : ''
+  const editorValue = editor ? editor.displayName : ''
+  const sectionEditorValue = sectionEditor ? sectionEditor.displayName : ''
 
   return (
     <StatusRowWrapper>
       <StatusItem label={displayStatus} />
       {updated && <DashboardItemDate label="Last updated" value={updated} />}
-      {author && <Author author={authorValue} />}
+      {author && <DashboardName label="submitting author" name={authorValue} />}
+      {editor && <DashboardName label="main editor" name={editorValue} />}
+      {sectionEditor && (
+        <DashboardName label="section editor" name={sectionEditorValue} />
+      )}
     </StatusRowWrapper>
   )
 }
 
 const SectionItemWithStatus = props => {
-  const { actionsComponent, author, displayStatus, title, updated } = props
+  const {
+    actionsComponent,
+    author,
+    displayStatus,
+    editor,
+    sectionEditor,
+    title,
+    updated,
+  } = props
 
   return (
     <>
       <StatusRow
         author={author}
         displayStatus={displayStatus}
+        editor={editor}
+        sectionEditor={sectionEditor}
         updated={updated}
       />
       <SectionItem rightComponent={actionsComponent} title={title} />

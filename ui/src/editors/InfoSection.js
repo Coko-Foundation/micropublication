@@ -22,6 +22,7 @@ const InfoSection = props => {
     authorEmail,
     authorName,
     editorName,
+    sectionEditorName,
     scienceOfficerName,
     onClickTeamManager,
     showTeamManager,
@@ -29,9 +30,14 @@ const InfoSection = props => {
 
   const teamValues = [
     {
-      label: 'Editor',
+      label: 'Main Editor',
       status: 'primary',
       value: editorName,
+    },
+    {
+      label: 'Section Editor',
+      status: 'primary',
+      value: sectionEditorName,
     },
     {
       label: 'Science Officer',
@@ -64,6 +70,7 @@ InfoSection.propTypes = {
   authorEmail: PropTypes.string.isRequired,
   authorName: PropTypes.string.isRequired,
   editorName: PropTypes.string,
+  sectionEditorName: PropTypes.string,
   scienceOfficerName: PropTypes.string,
   onClickTeamManager: PropTypes.func,
   showTeamManager: PropTypes.bool,
@@ -71,6 +78,7 @@ InfoSection.propTypes = {
 
 InfoSection.defaultProps = {
   editorName: null,
+  sectionEditorName: null,
   scienceOfficerName: null,
   onClickTeamManager: null,
   showTeamManager: false,

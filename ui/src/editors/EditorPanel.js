@@ -53,6 +53,7 @@ const EditorPanel = props => {
     reviews,
     scienceOfficerChatMessages,
     scienceOfficerName,
+    sectionEditorName,
     sendScienceOfficerChatMessage,
     showDataType,
     showDataTypeSelection,
@@ -85,6 +86,7 @@ const EditorPanel = props => {
           editorName={editorName}
           onClickTeamManager={onClickTeamManager}
           scienceOfficerName={scienceOfficerName}
+          sectionEditorName={sectionEditorName}
           showTeamManager={showTeamManager}
         />
       )}
@@ -178,6 +180,8 @@ EditorPanel.propTypes = {
   authorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
+  /** Assigned section editor's display name */
+  sectionEditorName: PropTypes.string,
   /** Assigned science officer's display name */
   scienceOfficerName: PropTypes.string,
 
@@ -285,6 +289,7 @@ EditorPanel.defaultProps = {
   reviews: [],
   scienceOfficerName: null,
   scienceOfficerChatMessages: [],
+  sectionEditorName: null,
   sendScienceOfficerChatMessage: null,
   showDataType: false,
   showDataTypeSelection: false,

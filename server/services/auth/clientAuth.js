@@ -89,6 +89,19 @@ const createClientAuth = async userId => {
   )
 
   /*
+    Manuscripts that the user is assigned to as a section editor
+  */
+
+  const sectionEditorManuscripts = await manuscriptFromMemberQuery().where({
+    role: 'sectionEditor',
+    userId,
+  })
+
+  const isAssignedSectionEditor = sectionEditorManuscripts.map(
+    m => m.manuscriptId,
+  )
+
+  /*
     Manuscripts that the user is assigned to as an editor
   */
 
@@ -135,6 +148,7 @@ const createClientAuth = async userId => {
     isAcceptedReviewerForVersion,
     isAssignedCurator,
     isAssignedEditor,
+    isAssignedSectionEditor,
     isAssignedScienceOfficer,
     isAuthor,
     isGlobal,

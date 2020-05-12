@@ -13,11 +13,19 @@ const getManuscriptTeam = manuscriptTeams => {
   const manuscriptEditors = membersOfTeam(manuscriptTeams, 'editor')
   const manuscriptEditor = manuscriptEditors && manuscriptEditors[0]
 
+  const manuscriptSectionEditors = membersOfTeam(
+    manuscriptTeams,
+    'sectionEditor',
+  )
+  const manuscriptSectionEditor =
+    manuscriptSectionEditors && manuscriptSectionEditors[0]
+
   const manuscriptSOs = membersOfTeam(manuscriptTeams, 'scienceOfficer')
   const manuscriptSO = manuscriptSOs && manuscriptSOs[0]
 
   return {
     editor: manuscriptEditor,
+    sectionEditor: manuscriptSectionEditor,
     scienceOfficer: manuscriptSO,
   }
 }
