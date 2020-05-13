@@ -218,6 +218,12 @@ const ReviewerTable = props => {
     {
       accessor: 'email',
       Header: 'Email',
+      /* eslint-disable-next-line sort-keys */
+      Cell: context => (
+        <a href={`mailto:${context.original.email}`}>
+          {context.original.email}
+        </a>
+      ),
     },
     {
       accessor: 'status',
