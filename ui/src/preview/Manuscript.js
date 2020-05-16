@@ -55,6 +55,8 @@ const Manuscript = props => {
     title,
   } = version
 
+  const previousImage = get(previousVersion, 'image')
+
   const diffOn = showDiffFromProps && !!previousVersion
 
   const [showDiff, setShowDiff] = useState(false)
@@ -78,6 +80,13 @@ const Manuscript = props => {
     image &&
     image.url &&
     (image.url.match(/^blob/) ? image.url : `/uploads/${image.url}`)
+
+  const previousImageSource =
+    previousImage &&
+    previousImage.url &&
+    (previousImage.url.match(/^blob/)
+      ? previousImage.url
+      : `/uploads/${previousImage.url}`)
 
   return (
     <Wrapper>
@@ -138,7 +147,7 @@ const Manuscript = props => {
 
       <Image
         name={image.name}
-        previousSource={get(previousVersion, 'image.source')}
+        previousSource={previousImageSource}
         showDiff={showDiff}
         showRemoved={showRemoved}
         source={imageSource}
