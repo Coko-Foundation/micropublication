@@ -1,8 +1,9 @@
 const clone = require('lodash/clone')
 
 const email = require('./email')
+const slack = require('./slack')
 
-const validNotifications = ['email']
+const validNotifications = ['email', 'slack']
 
 const mapper = {
   articleAccepted: ['email'],
@@ -39,6 +40,7 @@ const runType = (type, context) => {
       throw new Error(`${notification} is not a valid notification`)
 
     if (notification === 'email') email(type, context)
+    if (notification === 'slack') slack(type, context)
   })
 }
 
