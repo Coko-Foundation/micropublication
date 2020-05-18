@@ -59,8 +59,11 @@ const login = async (_, { input }, ctx) => {
 
   try {
     user = await User.query().findOne({ username })
-    if (!user) throw new AuthorizationError('Wrong username or password.')
-    // throw new Error(`Login: No user with username ${username} exists`)
+    if (!user) {
+      const identity = await Identity.query().findOne({ email: username })
+      if (!identity) throw new AuthorizationError('Wrong username or password.')
+      else user = await User.query().findOne({ id: identity.userId })
+    }
 
     isValid = await user.validPassword(password)
     if (!isValid) {
