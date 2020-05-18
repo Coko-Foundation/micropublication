@@ -25,6 +25,7 @@ const GET_ARTICLE_REVIEWERS = gql`
               id
               agreedTc
               displayName
+              email
             }
           }
         }

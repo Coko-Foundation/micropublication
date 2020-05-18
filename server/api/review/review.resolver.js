@@ -1,6 +1,7 @@
 const clone = require('lodash/clone')
 
 const {
+  Identity,
   ManuscriptVersion,
   Review,
   Team,
@@ -93,7 +94,16 @@ const submitReview = async (_, { reviewId, input }, ctx) => {
 
 const reviewer = async (review, __, ctx) => {
   try {
-    return User.findById(review.reviewerId)
+    const user = await User.findById(review.reviewerId)
+
+    const identity = await Identity.query().findOne({
+      isDefault: true,
+      userId: user.id,
+    })
+
+    user.email = identity.email
+
+    return user
   } catch (e) {
     throw new Error(e)
   }

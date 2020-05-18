@@ -279,12 +279,12 @@ const InitialSubmission = props => {
 
                 <FieldWrapper>
                   <ReferenceField
-                    // handleBlur={handleBlur}
-                    // handleChange={handleChange}
+                    handleBlur={handleBlur}
+                    handleChange={handleChange}
                     label="Pubmed ID"
                     name={`references[${i}].pubmedId`}
                     placeholder={`Pubmed IDs are required unless they don't exist`}
-                    // touched={touched}
+                    touched={touched}
                     value={item.pubmedId}
                     // {...props}
                   />
@@ -310,6 +310,7 @@ const InitialSubmission = props => {
               </div>
             )
           })}
+
         {!props.readOnly && (
           <Button onClick={handleAddReference} primary>
             Add another reference

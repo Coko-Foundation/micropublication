@@ -15,6 +15,7 @@ const CURRENT_USER = gql`
         isAcceptedReviewerForVersion
         isAssignedCurator
         isAssignedEditor
+        isAssignedSectionEditor
         isAssignedScienceOfficer
         isAuthor
         isGlobal

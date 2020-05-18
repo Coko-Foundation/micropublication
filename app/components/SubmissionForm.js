@@ -520,11 +520,10 @@ const initialValidations = {
   }),
   imageCaption: yup
     .string()
-    .test(
-      'image-caption-not-empty',
-      'Image caption is required',
-      val => stripHTML(val).length > 0,
-    ),
+    .test('image-caption-not-empty', 'Image caption is required', val => {
+      if (!val) return false
+      return stripHTML(val).length > 0
+    }),
   laboratory: yup.object().shape({
     name: yup.string(),
     // .test(
@@ -542,11 +541,10 @@ const initialValidations = {
   // ),
   patternDescription: yup
     .string()
-    .test(
-      'pattern-description-not-empty',
-      'Text is required',
-      val => stripHTML(val).length > 0,
-    ),
+    .test('pattern-description-not-empty', 'Text is required', val => {
+      if (!val) return false
+      return stripHTML(val).length > 0
+    }),
   reagents: yup.string(),
   references: yup.array(
     yup
@@ -588,13 +586,10 @@ const initialValidations = {
     //   validateWBExists,
     // )
   }),
-  title: yup
-    .string()
-    .test(
-      'title-not-empty',
-      'Title is required',
-      val => stripHTML(val).length > 0,
-    ),
+  title: yup.string().test('title-not-empty', 'Title is required', val => {
+    if (!val) return false
+    return stripHTML(val).length > 0
+  }),
 }
 
 const geneExpression = {

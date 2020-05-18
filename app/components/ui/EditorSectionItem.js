@@ -49,7 +49,8 @@ const EditorSectionItem = props => {
     id: articleId,
     author,
     // authorIds,
-    // editor,
+    editor,
+    sectionEditor,
     // scienceOfficer,
     // updateAssignedEditor,
     // updateAssignedScienceOfficer,
@@ -62,6 +63,8 @@ const EditorSectionItem = props => {
       <SectionItemWithStatus
         actionsComponent={ActionsComponent}
         author={author}
+        editor={editor}
+        sectionEditor={sectionEditor}
         {...props}
       />
 

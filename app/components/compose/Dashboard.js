@@ -148,6 +148,13 @@ const mapProps = args => {
         const scienceOfficer =
           scienceOfficerTeam.members[0] && scienceOfficerTeam.members[0].user
         formattedData.scienceOfficer = scienceOfficer
+
+        const sectionEditorTeam = manuscript.teams.find(
+          t => t.role === 'sectionEditor',
+        )
+        const sectionEditor =
+          sectionEditorTeam.members[0] && sectionEditorTeam.members[0].user
+        formattedData.sectionEditor = sectionEditor
       }
 
       if (type === 'reviewer') {

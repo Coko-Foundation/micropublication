@@ -33,6 +33,7 @@ const makeReviews = amount =>
 const authorEmail = internet.exampleEmail()
 const authorName = name.findName()
 const editorName = name.findName()
+const sectionEditorName = name.findName()
 const scienceOfficerName = name.findName()
 
 export const Base = () => {
@@ -73,6 +74,7 @@ export const Base = () => {
       reviews={makeReviews(2)}
       scienceOfficerChatMessages={soMessages}
       scienceOfficerName={scienceOfficerName}
+      sectionEditorName={sectionEditorName}
       sendScienceOfficerChatMessage={sendSoMessage}
       showDataType
       showDataTypeSelection
@@ -132,6 +134,7 @@ export const ScenarioPreviousVersion = () => {
       reviews={makeReviews(2)}
       scienceOfficerChatMessages={soMessages}
       scienceOfficerName={scienceOfficerName}
+      sectionEditorName={sectionEditorName}
       sendScienceOfficerChatMessage={sendSoMessage}
       showDecision
       showReviewersChat

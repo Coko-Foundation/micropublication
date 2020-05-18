@@ -18,8 +18,10 @@ const Label = styled.span`
   text-transform: capitalize;
 
   &:before {
-    content: '\\2014';
+    /* content: '\\2014'; */
+    content: '\\2022';
     padding: 0 ${th('gridUnit')};
+    /* padding-right: ${th('gridUnit')}; */
   }
 
   &:after {

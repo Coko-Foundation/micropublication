@@ -1,5 +1,3 @@
-import { unionBy } from 'lodash'
-
 import {
   getInvitedReviewersTeam,
   getManuscriptTeam,
@@ -73,11 +71,8 @@ export default (data, mutations) => {
 
   const scienceOfficers = disableAuthors(globalScienceOfficers, authorIds)
   const curators = disableAuthors(globalCurators, authorIds)
-  // either a global or a section editor can be assigned as editor on a manuscript
-  const editors = disableAuthors(
-    unionBy(globalEditors, globalSectionEditors, 'id'),
-    authorIds,
-  )
+  const editors = disableAuthors(globalEditors, authorIds)
+  const sectionEditors = disableAuthors(globalSectionEditors, authorIds)
 
   /**
    * Manuscript-level teams
@@ -85,12 +80,16 @@ export default (data, mutations) => {
 
   // const manuscriptCuratorTeam = manuscript.teams.find(t => t.role === 'curator')
   const manuscriptEditorTeam = manuscript.teams.find(t => t.role === 'editor')
+  const manuscriptSectionEditorTeam = manuscript.teams.find(
+    t => t.role === 'sectionEditor',
+  )
   const manuscriptSOTeam = manuscript.teams.find(
     t => t.role === 'scienceOfficer',
   )
 
   const {
     editor: assignedEditor,
+    sectionEditor: assignedSectionEditor,
     scienceOfficer: assignedScienceOfficer,
   } = getManuscriptTeam(manuscript.teams)
 
@@ -231,11 +230,19 @@ export default (data, mutations) => {
     //   curatorMembers.push(values.curator.id)
 
     const editorMembers = []
-    if (values.editor && values.editor.id) editorMembers.push(values.editor.id)
+    if (values.editor && values.editor.id) {
+      editorMembers.push(values.editor.id)
+    }
+
+    const sectionEditorMembers = []
+    if (values.sectionEditor && values.sectionEditor.id) {
+      sectionEditorMembers.push(values.sectionEditor.id)
+    }
 
     const scienceOfficerMembers = []
-    if (values.scienceOfficer && values.scienceOfficer.id)
+    if (values.scienceOfficer && values.scienceOfficer.id) {
       scienceOfficerMembers.push(values.scienceOfficer.id)
+    }
 
     // console.log('ct', curatorTeamId, curatorMembers)
     // console.log('et', editorTeamId, editorMembers)
@@ -252,6 +259,10 @@ export default (data, mutations) => {
             {
               teamId: manuscriptEditorTeam.id,
               members: editorMembers,
+            },
+            {
+              teamId: manuscriptSectionEditorTeam.id,
+              members: sectionEditorMembers,
             },
             {
               teamId: manuscriptSOTeam.id,
@@ -275,10 +286,12 @@ export default (data, mutations) => {
 
   return {
     editors,
+    sectionEditors,
     scienceOfficers,
     curators,
 
     assignedEditor,
+    assignedSectionEditor,
     assignedScienceOfficer,
 
     doi,

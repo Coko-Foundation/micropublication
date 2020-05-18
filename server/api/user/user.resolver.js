@@ -45,6 +45,7 @@ const currentUser = async (_, { input }, ctx) => {
   })
 
   user.orcid = identity.orcid
+  user.email = identity.email
 
   return user
 }

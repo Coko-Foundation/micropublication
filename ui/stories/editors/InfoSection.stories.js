@@ -10,6 +10,7 @@ export const Base = () => (
     editorName={name.findName()}
     onClickTeamManager={() => console.log('clicked team manager')}
     scienceOfficerName={name.findName()}
+    sectionEditorName={name.findName()}
     showTeamManager
   />
 )

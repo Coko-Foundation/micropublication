@@ -15,4 +15,5 @@ module.exports = [
   './server/models/user',
   './app/wbApi',
   './server/export',
+  './app/pubMedApi',
 ]

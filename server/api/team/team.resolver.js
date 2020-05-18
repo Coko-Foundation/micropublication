@@ -341,8 +341,17 @@ const members = async (team, vars, ctx) =>
     teamId: team.id,
   })
 
-const teamMemberUser = async (teamMember, vars, ctx) =>
-  User.findById(teamMember.userId)
+const teamMemberUser = async (teamMember, vars, ctx) => {
+  const user = await User.findById(teamMember.userId)
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: teamMember.userId,
+  })
+
+  user.email = identity.email
+
+  return user
+}
 
 /* eslint-disable-next-line import/prefer-default-export */
 module.exports = {

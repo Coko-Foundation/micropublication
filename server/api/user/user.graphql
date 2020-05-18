@@ -27,6 +27,7 @@ type Auth {
   isAcceptedReviewerForVersion: [ID!]!
   isAssignedCurator: [ID!]!
   isAssignedEditor: [ID!]!
+  isAssignedSectionEditor: [ID!]!
   isAssignedScienceOfficer: [ID!]!
   isGlobal: Boolean!
   isGlobalCurator: Boolean!
