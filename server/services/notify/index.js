@@ -1,25 +1,26 @@
 const clone = require('lodash/clone')
 
 const email = require('./email')
+const slack = require('./slack')
 
-const validNotifications = ['email']
+const validNotifications = ['email', 'slack']
 
 const mapper = {
-  articleAccepted: ['email'],
-  articleRejected: ['email'],
-  articleRevision: ['email'],
-  chat: ['email'],
-  currentlyWith: ['email'],
-  dataTypeSelected: ['email'],
-  fullSubmission: ['email'],
-  identityVerification: ['email'],
-  initialSubmission: ['email'],
-  reinviteReviewer: ['email'],
-  reviewerInvitationResponse: ['email'],
-  reviewerInvited: ['email'],
-  reviewSubmitted: ['email'],
-  revisionSubmitted: ['email'],
-  scienceOfficerApprovalStatusChange: ['email'],
+  articleAccepted: ['email', 'slack'],
+  articleRejected: ['email', 'slack'],
+  articleRevision: ['email', 'slack'],
+  chat: ['email', 'slack'],
+  currentlyWith: ['email', 'slack'],
+  dataTypeSelected: ['email', 'slack'],
+  fullSubmission: ['email', 'slack'],
+  identityVerification: ['email', 'slack'],
+  initialSubmission: ['email', 'slack'],
+  reinviteReviewer: ['email', 'slack'],
+  reviewerInvitationResponse: ['email', 'slack'],
+  reviewerInvited: ['email', 'slack'],
+  reviewSubmitted: ['email', 'slack'],
+  revisionSubmitted: ['email', 'slack'],
+  scienceOfficerApprovalStatusChange: ['email', 'slack'],
 }
 
 const runType = (type, context) => {
@@ -31,6 +32,7 @@ const runType = (type, context) => {
       throw new Error(`${notification} is not a valid notification`)
 
     if (notification === 'email') email(type, context)
+    if (notification === 'slack') slack(type, context)
   })
 }
 
