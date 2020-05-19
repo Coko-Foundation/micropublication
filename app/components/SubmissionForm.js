@@ -579,7 +579,7 @@ const initialValidations = {
   //  val => stripHTML(val).length > 0,
   // ),
   suggestedReviewer: yup.object().shape({
-    name: yup.string(),
+    name: yup.string().required('Please suggest a reviewer'),
     // .test(
     //   'is suggested reviewer valid',
     //   'Must be a registered WormBase Person',

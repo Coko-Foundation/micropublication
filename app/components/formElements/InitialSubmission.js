@@ -374,14 +374,16 @@ const InitialSubmission = props => {
         onChange={e =>
           onAutocompleteChange(
             e,
-            'laboratory.name',
+            'suggestedReviewer.name',
             setFieldValue,
             handleChange,
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please suggest a reviewer (optional)"
+        placeholder="Please suggest a reviewer"
+        required
         setFieldValue={setFieldValue}
+        touched={touched}
         value={get(values, 'suggestedReviewer.name')}
       />
 
