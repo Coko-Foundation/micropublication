@@ -1840,10 +1840,10 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@coko/server@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@coko/server/-/server-1.0.0.tgz#9b0618c5d0ee6281e3b5c8f4ab836099dc8c6953"
-  integrity sha512-dxp8fqWCpn/o4UpjIqw4DlEzRde38QIMzqilqrxVpyAMSTVoASZ9IWPk6yc9AFOq9Vcyxjco1oh0GalqHjjrdA==
+"@coko/server@^1.1.0":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@coko/server/-/server-1.1.0.tgz#ac50e9394972432229f14cf1c80326503dba488b"
+  integrity sha512-6pxkvNpFtX2mAMil3EJN47IiUvyaOl2uK5fvjExdCaKDJpy4Y/Z6Fv8zGGRRCHN9DPOOQOGmOEGgDTPzKPxSXQ==
   dependencies:
     "@pubsweet/errors" "^2.0.32"
     "@pubsweet/logger" "^0.2.42"
