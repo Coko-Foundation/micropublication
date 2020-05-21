@@ -138,12 +138,12 @@ const fundingEl = funding =>
     name: 'funding',
   })
 
-const imageEl = (imageSrc, imageCaption) => /* html */ `
+const imageEl = (imageSrc, imageCaption, imageTitle) => /* html */ `
   <div data-id="image-section">
     <figure>
       <img data-id="image" src="${imageSrc}" />
       <figcaption>
-        Figure 1. ${imageCaption}
+        ${imageTitle} ${imageCaption}
       </figcaption>
     </figure>
   </div>
@@ -186,7 +186,7 @@ const titleEl = title => /* html */ `
 const createHTML = (manuscript, imageSrc) => `
   ${titleEl(manuscript.title)}
   ${authorsEl(manuscript.authors)}
-  ${imageEl(imageSrc, manuscript.imageCaption)}
+  ${imageEl(imageSrc, manuscript.imageCaption, manuscript.imageTitle)}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
   ${reagentsEl(manuscript.reagents)}
@@ -233,6 +233,7 @@ const schema = {
     authors,
     funding: stringNotEmpty,
     imageCaption: stringNotEmpty,
+    imageTitle: stringNotEmpty,
     patternDescription: stringNotEmpty,
     title: stringNotEmpty,
   },
@@ -240,6 +241,7 @@ const schema = {
     'authors',
     'funding',
     'imageCaption',
+    'imageTitle',
     'patternDescription',
     'title',
   ],

@@ -235,6 +235,7 @@ const permissions = {
           'geneExpression',
           'image',
           'imageCaption',
+          'imageTitle',
           'laboratory',
           'methods',
           'reagents',

@@ -177,6 +177,7 @@ const defaultFormValues = {
   },
   image: {},
   imageCaption: '<p></p>',
+  imageTitle: '',
   laboratory: {
     name: '',
     WBId: '',

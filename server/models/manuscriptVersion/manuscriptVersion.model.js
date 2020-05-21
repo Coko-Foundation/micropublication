@@ -47,6 +47,7 @@ class ManuscriptVersion extends BaseModel {
         funding: stringNullable,
         image: objectNullable,
         imageCaption: stringNullable,
+        imageTitle: stringNullable,
         laboratory: objectNullable,
         methods: stringNullable,
         reagents: stringNullable,

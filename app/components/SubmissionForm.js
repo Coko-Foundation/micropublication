@@ -297,6 +297,7 @@ const defaultValues = {
   },
   image: {},
   imageCaption: '<p></p>',
+  imageTitle: '',
   laboratory: {
     name: '',
     WBId: '',
@@ -524,6 +525,7 @@ const initialValidations = {
       if (!val) return false
       return stripHTML(val).length > 0
     }),
+  imageTitle: yup.string(),
   laboratory: yup.object().shape({
     name: yup.string(),
     // .test(

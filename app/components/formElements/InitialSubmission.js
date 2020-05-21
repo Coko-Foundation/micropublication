@@ -161,6 +161,18 @@ const InitialSubmission = props => {
         values={values}
       />
 
+      <TextField
+        data-test-id="image-title"
+        error={get(errors, 'imageTitle')}
+        handleBlur={handleBlur}
+        handleChange={handleChange}
+        label="Image title"
+        name="imageTitle"
+        placeholder="The 'Figure 1' label will be added automatically"
+        touched={touched}
+        value={get(values, 'imageTitle')}
+      />
+
       <TextEditor
         bold
         data-test-id="image-caption"
