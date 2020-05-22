@@ -21,6 +21,7 @@ type ManuscriptVersion {
   geneExpression: GeneExpression
   image: File
   imageCaption: String
+  imageTitle: String
   laboratory: WBItem
   methods: String
   reagents: String
@@ -51,6 +52,7 @@ input SubmissionFormInput {
   id: ID!
   image: FileInput
   imageCaption: String
+  imageTitle: String
   laboratory: WBItemInput
   methods: String
   reagents: String

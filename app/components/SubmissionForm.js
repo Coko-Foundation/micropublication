@@ -297,6 +297,7 @@ const defaultValues = {
   },
   image: {},
   imageCaption: '<p></p>',
+  imageTitle: '',
   laboratory: {
     name: '',
     WBId: '',
@@ -524,6 +525,7 @@ const initialValidations = {
       if (!val) return false
       return stripHTML(val).length > 0
     }),
+  imageTitle: yup.string(),
   laboratory: yup.object().shape({
     name: yup.string(),
     // .test(
@@ -579,7 +581,7 @@ const initialValidations = {
   //  val => stripHTML(val).length > 0,
   // ),
   suggestedReviewer: yup.object().shape({
-    name: yup.string(),
+    name: yup.string().required('Please suggest a reviewer'),
     // .test(
     //   'is suggested reviewer valid',
     //   'Must be a registered WormBase Person',
