@@ -24,6 +24,7 @@ const captionStyles = css`
 
   p {
     display: inline-block;
+    margin-left: calc(${th('gridUnit')} / 2);
     padding-top: calc(${th('gridUnit')} / 2);
     text-align: justify;
 
@@ -31,9 +32,9 @@ const captionStyles = css`
       padding-top: 0;
 
       &::before {
-        content: 'Figure 1:';
+        content: 'Figure 1.';
         font-weight: bold;
-        margin-right: ${th('gridUnit')};
+        margin-right: calc(${th('gridUnit')} / 2);
       }
     }
   }
@@ -120,6 +121,8 @@ const Editor = props => {
     previousValue,
     showDiff,
     showRemoved,
+    figureTitle,
+    previousFigureTitle,
     value,
     variant,
   } = props
@@ -129,6 +132,19 @@ const Editor = props => {
 
   if (value && showDiff) {
     output = diffIt(previousValue, value, { isAdded, isRemoved, showRemoved })
+  }
+
+  let figureTitleOutput = stripHTML(figureTitle)
+
+  if (figureTitle) {
+    if (showDiff) {
+      figureTitleOutput = diffIt(previousFigureTitle, figureTitle, {
+        isAdded,
+        isRemoved,
+        showRemoved,
+      })
+    }
+    output = `<b>${figureTitleOutput}:</b>  ${output}`
   }
 
   if (label)
@@ -149,6 +165,7 @@ const Editor = props => {
 
   return (
     <StyledEditor
+      figureTitle=""
       key={uniqueId()}
       onBlur={noop}
       onChange={noop}
@@ -172,6 +189,10 @@ Editor.propTypes = {
   showDiff: PropTypes.bool,
   /** Show diffs, but hide removed parts */
   showRemoved: PropTypes.bool,
+  /** Figure title */
+  figureTitle: PropTypes.string,
+  /** Old Figure title */
+  previousFigureTitle: PropTypes.string,
   /** Text that will be rendered. Not required as the preview could be partially complete. (eg. before submission) */
   value: PropTypes.string,
   /** Different style setups */
@@ -185,6 +206,8 @@ Editor.defaultProps = {
   previousValue: null,
   showDiff: true,
   showRemoved: true,
+  figureTitle: null,
+  previousFigureTitle: null,
   value: null,
   variant: null,
 }

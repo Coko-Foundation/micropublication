@@ -198,6 +198,7 @@ const DASHBOARD_MANUSCRIPTS = gql`
           url
         }
         imageCaption
+        imageTitle
         laboratory {
           name
         }

@@ -16,6 +16,13 @@ export const CaptionVariant = () => (
   <Editor value={`<p>${lorem.sentences(8)}</p>`} variant="caption" />
 )
 
+export const CaptionVariantWithTitle = () => (
+  <Editor
+    figureTitle={lorem.words(8)}
+    value={`<p>${lorem.sentences(8)}</p>`}
+    variant="caption"
+  />
+)
 export const MetadataVariant = () => (
   <Editor value={`<p>${lorem.sentence()}</p>`} variant="metadata" />
 )

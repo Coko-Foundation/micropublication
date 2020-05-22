@@ -47,6 +47,7 @@ const Manuscript = props => {
     laboratory,
     image,
     imageCaption,
+    imageTitle,
     methods,
     patternDescription,
     reagents,
@@ -154,6 +155,8 @@ const Manuscript = props => {
       />
 
       <Editor
+        figureTitle={imageTitle}
+        previousFigureTitle={get(previousVersion, 'imageTitle')}
         previousValue={get(previousVersion, 'imageCaption')}
         showDiff={showDiff}
         showRemoved={showRemoved}
@@ -357,6 +360,7 @@ Manuscript.propTypes = {
       name: PropTypes.string,
       url: PropTypes.string,
     }),
+    imageTitle: PropTypes.string,
     imageCaption: PropTypes.string,
     laboratory: PropTypes.shape({
       name: PropTypes.string,
@@ -492,6 +496,7 @@ Manuscript.propTypes = {
       url: PropTypes.string,
     }),
     imageCaption: PropTypes.string,
+    imageTitle: PropTypes.string,
     laboratory: PropTypes.shape({
       name: PropTypes.string,
     }),

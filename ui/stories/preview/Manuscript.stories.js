@@ -144,6 +144,7 @@ const version = {
   funding: lorem.words(3),
   image: imageData,
   imageCaption: lorem.sentences(8),
+  imageTitle: lorem.sentences(1),
   laboratory: {
     name: lorem.words(3),
   },

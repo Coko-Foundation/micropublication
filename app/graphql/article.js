@@ -27,6 +27,7 @@ const previewBaseFragment = gql`
       url
     }
     imageCaption
+    imageTitle
     laboratory {
       name
       WBId
@@ -348,6 +349,7 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
           url
         }
         imageCaption
+        imageTitle
         laboratory {
           name
           WBId

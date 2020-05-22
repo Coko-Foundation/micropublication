@@ -161,6 +161,18 @@ const InitialSubmission = props => {
         values={values}
       />
 
+      <TextField
+        data-test-id="image-title"
+        error={get(errors, 'imageTitle')}
+        handleBlur={handleBlur}
+        handleChange={handleChange}
+        label="Image title"
+        name="imageTitle"
+        placeholder="The 'Figure 1' label will be added automatically"
+        touched={touched}
+        value={get(values, 'imageTitle')}
+      />
+
       <TextEditor
         bold
         data-test-id="image-caption"
@@ -374,14 +386,16 @@ const InitialSubmission = props => {
         onChange={e =>
           onAutocompleteChange(
             e,
-            'laboratory.name',
+            'suggestedReviewer.name',
             setFieldValue,
             handleChange,
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please suggest a reviewer (optional)"
+        placeholder="Please suggest a reviewer"
+        required
         setFieldValue={setFieldValue}
+        touched={touched}
         value={get(values, 'suggestedReviewer.name')}
       />
 

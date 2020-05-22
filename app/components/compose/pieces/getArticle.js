@@ -50,6 +50,7 @@ const GET_MANUSCRIPT = gql`
           url
         }
         imageCaption
+        imageTitle
         laboratory {
           name
           WBId
