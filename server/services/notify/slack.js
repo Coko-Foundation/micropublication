@@ -1,6 +1,5 @@
 const config = require('config')
 const mrkdwn = require('html-to-mrkdwn')
-const diff = require('diff')
 
 const { WebClient } = require('@slack/web-api')
 
@@ -70,16 +69,6 @@ const getLastSubmittedVersion = async manuscriptId =>
       submitted: true,
     })
     .orderBy('created', 'desc')
-    .first()
-
-const getPreviousSubmittedVersion = async manuscriptId =>
-  ManuscriptVersion.query()
-    .where({
-      manuscriptId,
-      submitted: true,
-    })
-    .orderBy('created', 'desc')
-    .offset(1)
     .first()
 
 const getUserById = async userId => User.findById(userId)
@@ -495,25 +484,10 @@ const reviewSubmitted = async context => {
   Revision submitted
 */
 const revisionSubmitted = async context => {
-  const { version, manuscriptId } = context
-
-  const prevVersion = getPreviousSubmittedVersion(manuscriptId)
-
-  const verDiff = diff.diffChars(
-    stripHTML(prevVersion.patternDescription),
-    stripHTML(version.patternDescription),
-  )
-
-  const removed = verDiff
-    .map(part => (part.removed ? part.value : ''))
-    .join(', ')
-
-  const added = verDiff.map(part => (part.added ? part.value : '')).join(', ')
+  const { version } = context
 
   const content = `
     <p>Revision submitted</p>
-    <p>Parts removed from description: ${removed}</p>
-    <p>Parts added to description: ${added}</p>
   `
 
   sendMessage(version.id, content)
