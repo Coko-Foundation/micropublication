@@ -358,7 +358,7 @@ const reviewerInvitationResponse = async context => {
     `)
 
   const currentUser = await getUserById(userId)
-  const name = currentUser.displayName
+  const name = await currentUser.displayName
 
   const invitationText = action === 'accept' ? 'accepted' : 'rejected'
 
