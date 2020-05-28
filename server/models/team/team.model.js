@@ -1,3 +1,5 @@
+const { TEAMS, GLOBAL_TEAMS } = require('../../api/constants')
+
 const { ValidationError } = require('objection')
 const union = require('lodash/union')
 
@@ -8,22 +10,8 @@ const logger = require('@pubsweet/logger')
 const { booleanDefaultFalse } = require('../_helpers/types')
 const useTransaction = require('../_helpers/useTransaction')
 
-const globalTeams = [
-  'editors',
-  'scienceOfficers',
-  'globalSectionEditor',
-  'globalCurator',
-]
-
-const nonGlobalTeams = [
-  'author',
-  'reviewer',
-  'editor',
-  'scienceOfficer',
-  'sectionEditor',
-  'curator',
-]
-
+const globalTeams = Object.values(GLOBAL_TEAMS)
+const nonGlobalTeams = Object.values(TEAMS)
 const allTeams = union(globalTeams, nonGlobalTeams)
 
 class Team extends PubsweetTeam {

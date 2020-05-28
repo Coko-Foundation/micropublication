@@ -24,7 +24,7 @@ class User extends PubsweetUser {
     delete this.email
   }
 
-  /* 
+  /*
     Given names & surname are not required, as pre-migration users might not
     have them.
 
