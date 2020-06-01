@@ -280,6 +280,12 @@ h1 {
 p.references {
 	margin-block-end: .5em;
 }
+
+.figure p::before {
+  content: 'Figure 1. ';
+  font-weight: bold;
+}
+
 </style>
 </head>
 <body onLoad="window.print()">
@@ -295,7 +301,7 @@ const imageEl = (imageSrc, imageCaption) => /* html */ `
   <div data-id="image-section">
     <img data-id="image" src="${imageSrc}" />
   </div>
-  <div>
+  <div class="figure">
     ${imageCaption}
   </div>
 `
