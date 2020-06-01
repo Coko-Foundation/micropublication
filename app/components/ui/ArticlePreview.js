@@ -42,7 +42,7 @@ const StyledPageHeader = styled(PageHeader)`
 //   }
 // `
 
-const ChatButtonWrapper = styled.div`
+const ButtonWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
 `
@@ -94,28 +94,26 @@ const ArticlePreview = props => {
         </>
       )}
 
-      {showChat && (
-        <ChatButtonWrapper>
-          <DiscreetButton
-            onClick={() => exportManuscript(manuscriptId)}
-            primary
-          >
-            Export to PDF
-          </DiscreetButton>
+      <ButtonWrapper>
+        <DiscreetButton onClick={() => exportManuscript(manuscriptId)} primary>
+          Export to PDF
+        </DiscreetButton>
 
-          <DiscreetButton onClick={() => setShowChatModal(true)}>
-            {chatMessage}
-          </DiscreetButton>
-
-          <ChatModal
-            headerText="Chat with the editors"
-            isOpen={showChatModal}
-            messages={authorChatMessages}
-            onRequestClose={() => setShowChatModal(false)}
-            sendMessage={sendAuthorChatMessage}
-          />
-        </ChatButtonWrapper>
-      )}
+        <DiscreetButton onClick={() => setShowChatModal(true)}>
+          {chatMessage}
+        </DiscreetButton>
+        {showChat && (
+          <div>
+            <ChatModal
+              headerText="Chat with the editors"
+              isOpen={showChatModal}
+              messages={authorChatMessages}
+              onRequestClose={() => setShowChatModal(false)}
+              sendMessage={sendAuthorChatMessage}
+            />
+          </div>
+        )}
+      </ButtonWrapper>
 
       {/* {!livePreview && accepted && (
         <HeaderWrapper>
