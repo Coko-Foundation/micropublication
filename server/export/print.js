@@ -281,9 +281,9 @@ p.references {
 	margin-block-end: .5em;
 }
 
-.figure p::before {
-  content: 'Figure 1. ';
-  font-weight: bold;
+.figure p:first-child:before {
+    content: 'Figure 1. ';
+    font-weight: bold;
 }
 
 </style>
