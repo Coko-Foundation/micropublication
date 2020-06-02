@@ -6,8 +6,14 @@ import * as yup from 'yup'
 import { grid } from '../_helpers'
 import { Button, Form, TextField } from '../common'
 import ValueList from './ValueList'
+import { createDoi } from '../../../app/fetch/DataCiteApi'
 
 const Wrapper = styled.div``
+
+const DoiWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+`
 
 const MetadataValues = styled(ValueList)`
   margin-bottom: ${grid(2)};
@@ -63,21 +69,44 @@ const MetadataSection = props => {
       validationSchema={validations}
     >
       {formProps => {
-        const { errors, handleBlur, handleChange, touched, values } = formProps
+        const {
+          errors,
+          handleBlur,
+          handleChange,
+          setFieldError,
+          setFieldValue,
+          setFieldTouched,
+          touched,
+          values,
+        } = formProps
+
+        const generateDoi = async () => {
+          await createDoi()
+            .then(newDoi => setFieldValue('doi', newDoi))
+            .catch(error => {
+              console.log(error)
+              setFieldError('doi', 'Generate DOI Failed')
+              setFieldTouched('doi', true, false)
+            })
+        }
 
         return (
           <Wrapper>
-            <TextField
-              error={errors.doi}
-              handleBlur={handleBlur}
-              handleChange={handleChange}
-              label="DOI"
-              name="doi"
-              touched={touched}
-              value={values.doi}
-            />
+            <DoiWrapper>
+              <TextField
+                error={errors.doi}
+                handleBlur={handleBlur}
+                handleChange={handleChange}
+                label="DOI"
+                name="doi"
+                touched={touched}
+                value={values.doi}
+              />
+              <Button onClick={() => generateDoi(values)}>Generate DOI</Button>
+            </DoiWrapper>
 
             <Button onClick={() => setShowForm(false)}>Cancel</Button>
+
             <Button primary type="submit">
               Save
             </Button>
