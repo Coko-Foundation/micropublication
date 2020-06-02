@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# [0.23.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.22.0...v0.23.0) (2020-06-02)
+
+
+### Bug Fixes
+
+* **assign reviewers:** trim whitespace in form ([59c4805](https://gitlab.coko.foundation/micropubs/wormbase/commit/59c4805))
+* **dashboard:** filter the dashboard when there is stored status ([3258576](https://gitlab.coko.foundation/micropubs/wormbase/commit/3258576))
+* **dashboard:** fix duplicate editor section ([aa75f1c](https://gitlab.coko.foundation/micropubs/wormbase/commit/aa75f1c))
+* **editor panel:** fix duplicate entries in editor selection dropdown ([e5adb1c](https://gitlab.coko.foundation/micropubs/wormbase/commit/e5adb1c))
+* **editor panel:** so panel breaks when main editor is not assigned ([949f96c](https://gitlab.coko.foundation/micropubs/wormbase/commit/949f96c))
+* **preview:** show image changes in highlighting ([867629d](https://gitlab.coko.foundation/micropubs/wormbase/commit/867629d))
+
+
+### Features
+
+* add curator role ([05bedc5](https://gitlab.coko.foundation/micropubs/wormbase/commit/05bedc5))
+* add favicon ([3818a8b](https://gitlab.coko.foundation/micropubs/wormbase/commit/3818a8b))
+* separate main editors and section editors ([86d3eb1](https://gitlab.coko.foundation/micropubs/wormbase/commit/86d3eb1))
+* **api:** add email property to users ([7dcde0c](https://gitlab.coko.foundation/micropubs/wormbase/commit/7dcde0c))
+* **api:** add graphql authorization middleware ([967fa00](https://gitlab.coko.foundation/micropubs/wormbase/commit/967fa00))
+* **api:** add pubmed api lookup ([3e24778](https://gitlab.coko.foundation/micropubs/wormbase/commit/3e24778))
+* **assign reviewers:** include email in reviewer table ([161864e](https://gitlab.coko.foundation/micropubs/wormbase/commit/161864e))
+* **assign reviewers:** make email clickable ([f1081a0](https://gitlab.coko.foundation/micropubs/wormbase/commit/f1081a0))
+* **models:** migration for adding section editor teams to manuscripts ([839f62d](https://gitlab.coko.foundation/micropubs/wormbase/commit/839f62d))
+* **notifications:** email authors on new submission ([6aaed08](https://gitlab.coko.foundation/micropubs/wormbase/commit/6aaed08))
+* **reviewer panel:** change labels for reviewer recommendation ([8b43926](https://gitlab.coko.foundation/micropubs/wormbase/commit/8b43926))
+* **submission form:** add figure title ([5cf8c18](https://gitlab.coko.foundation/micropubs/wormbase/commit/5cf8c18))
+* **submission form:** clarify middle initial entry ([3645981](https://gitlab.coko.foundation/micropubs/wormbase/commit/3645981))
+* **submission form:** make suggested reviewer required ([457eb2d](https://gitlab.coko.foundation/micropubs/wormbase/commit/457eb2d))
+* **submission form:** note for comments to editor ([9089af1](https://gitlab.coko.foundation/micropubs/wormbase/commit/9089af1))
+* **user profile:** add orcid to user ([18d1dbb](https://gitlab.coko.foundation/micropubs/wormbase/commit/18d1dbb))
+
+
+
 # [0.22.0](https://gitlab.coko.foundation/micropubs/wormbase/compare/v0.21.0...v0.22.0) (2020-04-30)
 
 
