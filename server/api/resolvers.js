@@ -6,6 +6,14 @@ const {
 } = require('./chatMessage/chatMessage.resolver')
 const { manuscriptChatThreads } = require('./chatThread/chatThread.resolver')
 const {
+  curatorReview,
+  curatorReviews,
+  curator,
+  curatorReviewManuscriptVersion,
+  saveCuratorReview,
+  submitCuratorReview,
+} = require('./curatorReview/curatorReview.resolver')
+const {
   createManuscript,
   deleteManuscript,
   handleInvitation,
@@ -16,6 +24,7 @@ const {
 } = require('./manuscript/manuscript.resolver')
 const {
   manuscriptVersions,
+  manuscriptVersionCuratorReviews,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,
@@ -64,6 +73,8 @@ const {
 
 const resolvers = {
   Query: {
+    curatorReview,
+    curatorReviews,
     currentUser,
     getGlobalTeams,
     globalTeams,
@@ -86,6 +97,7 @@ const resolvers = {
     resendVerificationEmail,
     resendVerificationEmailFromLogin,
     resetPassword,
+    saveCuratorReview,
     saveReview,
     saveSubmissionForm,
     sendChatMessage,
@@ -93,6 +105,7 @@ const resolvers = {
     setDataType,
     setSOApproval,
     signUp,
+    submitCuratorReview,
     submitDecision,
     submitManuscript,
     submitReview,
@@ -112,6 +125,10 @@ const resolvers = {
   ChatThread: {
     messages: chatThreadMessages,
   },
+  CuratorReview: {
+    curator,
+    manuscriptVersion: curatorReviewManuscriptVersion,
+  },
   Manuscript: {
     chatThreads: manuscriptChatThreads,
     reviewerStatus,
@@ -119,6 +136,7 @@ const resolvers = {
     versions: manuscriptVersions,
   },
   ManuscriptVersion: {
+    curatorReviews: manuscriptVersionCuratorReviews,
     reviews: manuscriptVersionReviews,
     teams: teamsForObject,
   },

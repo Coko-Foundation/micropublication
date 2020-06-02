@@ -1,7 +1,12 @@
 const { transaction } = require('objection')
 const clone = require('lodash/clone')
 
-const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
+const {
+  CuratorReview,
+  Manuscript,
+  ManuscriptVersion,
+} = require('@pubsweet/models')
+
 const logger = require('@pubsweet/logger')
 
 const { REVIEWER_STATUSES } = require('../constants')
@@ -47,6 +52,20 @@ const manuscriptVersions = async (
   })
 
   return restructured
+}
+
+const manuscriptVersionCuratorReviews = async (
+  parent,
+  { currentUserOnly },
+  ctx,
+) => {
+  const { id: manuscriptVersionId } = parent
+  const { user } = ctx
+
+  const where = { manuscriptVersionId }
+  if (currentUserOnly) where.curatorId = user
+
+  return CuratorReview.query().where(where)
 }
 
 const saveSubmissionForm = async (_, { input }, ctx) => {
@@ -182,6 +201,7 @@ const submitManuscript = async (_, { input }, ctx) => {
 
 module.exports = {
   manuscriptVersions,
+  manuscriptVersionCuratorReviews,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,

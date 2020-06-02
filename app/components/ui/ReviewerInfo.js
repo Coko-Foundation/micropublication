@@ -46,7 +46,7 @@ const ReviewerInfo = props => {
     const reviewWithChat = clone(review)
 
     reviewWithChat.chatThread = reviewerChatThreads.find(
-      thread => thread.reviewerId === review.reviewer.id,
+      thread => thread.userId === review.reviewer.id,
     )
 
     return reviewWithChat

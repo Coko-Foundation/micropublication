@@ -1,5 +1,6 @@
 const omit = require('lodash/omit')
 
+const logger = require('@pubsweet/logger')
 const PubsweetTeamMember = require('@pubsweet/model-team/src/team_member')
 
 const { REVIEWER_STATUSES, TEAMS } = require('../../api/constants')
@@ -110,6 +111,43 @@ class TeamMember extends PubsweetTeamMember {
       status,
     )
     return manuscripts.map(m => m.manuscriptVersionId)
+  }
+
+  async $afterInsert(queryContext) {
+    await super.$afterInsert(queryContext)
+    const trx = queryContext.transaction
+
+    // eslint-disable-next-line global-require
+    const { ChatThread, CuratorReview, Team } = require('@pubsweet/models')
+
+    try {
+      const team = await Team.query(trx)
+        .findById(this.teamId)
+        .throwIfNotFound()
+
+      /**
+       * When assigning a curator, if they don't already exist:
+       *  - create a curator reviews for all versions of the manuscript
+       *  - create a curator chat
+       */
+      if (!team.global && team.role === 'curator') {
+        const manuscriptId = team.objectId
+        const curatorId = this.userId
+
+        await CuratorReview.createReviewsForManuscript(
+          manuscriptId,
+          curatorId,
+          { trx },
+        )
+
+        await ChatThread.createCuratorThread(manuscriptId, curatorId, { trx })
+      }
+    } catch (e) {
+      logger.error(
+        'Team Member: After insert: Transaction failed! Rolling back...',
+      )
+      throw new Error(e)
+    }
   }
 }
 

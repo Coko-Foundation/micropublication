@@ -1,6 +1,9 @@
 const BaseModel = require('@pubsweet/base-model')
+const logger = require('@pubsweet/logger')
 
 const { id } = require('../_helpers/types')
+
+const baseMessage = 'Chat Thread Model:'
 
 class ChatThread extends BaseModel {
   constructor(properties) {
@@ -19,10 +22,10 @@ class ChatThread extends BaseModel {
       properties: {
         chatType: {
           type: 'string',
-          enum: ['scienceOfficer', 'reviewer', 'author'],
+          enum: ['scienceOfficer', 'reviewer', 'author', 'curator'],
         },
         manuscriptId: id,
-        reviewerId: id,
+        userId: id,
       },
     }
   }
@@ -40,6 +43,29 @@ class ChatThread extends BaseModel {
           to: 'chatThreads.id',
         },
       },
+    }
+  }
+
+  static async createCuratorThread(manuscriptId, curatorId, options = {}) {
+    try {
+      const { trx } = options
+
+      const curatorThread = await this.query(trx).findOne({
+        manuscriptId,
+        userId: curatorId,
+        chatType: 'curator',
+      })
+
+      if (curatorThread) return null // thread already exists
+
+      return this.query(trx).insert({
+        manuscriptId,
+        userId: curatorId,
+        chatType: 'curator',
+      })
+    } catch (e) {
+      logger.error(`${baseMessage} Create curator thread failed!`)
+      throw new Error(e)
     }
   }
 }

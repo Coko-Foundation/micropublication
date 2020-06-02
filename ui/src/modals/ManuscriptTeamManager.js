@@ -95,11 +95,11 @@ const Role = props => {
 
 const ManuscriptTeamManager = props => {
   const {
-    // assignedCurator,
+    assignedCurator,
     assignedEditor,
     assignedSectionEditor,
     assignedScienceOfficer,
-    // curators,
+    curators,
     editors,
     sectionEditors,
     scienceOfficers,
@@ -109,7 +109,7 @@ const ManuscriptTeamManager = props => {
   } = props
 
   const initialValues = {
-    // curator: assignedCurator || null,
+    curator: assignedCurator || null,
     editor: assignedEditor || null,
     sectionEditor: assignedSectionEditor || null,
     scienceOfficer: assignedScienceOfficer || null,
@@ -168,12 +168,13 @@ const ManuscriptTeamManager = props => {
                 value={values.scienceOfficer}
               />
 
-              {/* <Role
+              <Role
                 label="curator"
                 name="curator"
                 options={curators}
                 setFieldValue={setFieldValue}
-              /> */}
+                value={values.curator}
+              />
             </SelectWrapper>
           </StyledModal>
         )

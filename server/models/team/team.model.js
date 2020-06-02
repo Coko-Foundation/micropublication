@@ -84,18 +84,14 @@ class Team extends PubsweetTeam {
 
       // add members that exist in the incoming array, but not in the db
       const toAdd = members.filter(id => !existingMemberUserIds.includes(id))
-      const toAddData = toAdd.map(userId => ({
-        teamId,
-        userId,
-      }))
-      await TeamMember.query(trx).insert(toAddData)
+      await Promise.all(
+        toAdd.map(userId => Team.addMember(teamId, userId, { trx })),
+      )
 
       // delete members that exist in the db, but not in the incoming array
       const toDelete = existingMemberUserIds.filter(id => !members.includes(id))
-
-      // use removeMember so that global team changes are cleaned up
       await Promise.all(
-        toDelete.map(userId => this.removeMember(teamId, userId, { trx })),
+        toDelete.map(userId => Team.removeMember(teamId, userId, { trx })),
       )
     }
 
@@ -114,7 +110,6 @@ class Team extends PubsweetTeam {
 
     const trxOptions = {
       trx: options.trx,
-      passedTrxOnly: true,
     }
 
     try {
@@ -140,49 +135,14 @@ class Team extends PubsweetTeam {
        * If a user is removed from a global team, they should also be unassigned
        * from all objects that they have that role on.
        * eg. you cannot be an editor of X if you are not an editor anymore
-       *
-       * There might be an exception with editors. See comments below.
        */
       if (team.global) {
-        // TO DO -- standardize
+        // TO DO -- standardize with 'global' prefix
         const mapper = {
           editors: 'editor',
           scienceOfficers: 'scienceOfficer',
           globalCurator: 'curator',
-          globalSectionEditor: 'editor',
-        }
-
-        /**
-         * If a user is removed from the global editor team, but they're still
-         * a section editor, they still have the right to be assigned.
-         *
-         * Same goes if the user is removed from the section editors team, but
-         * they are still in the editor team.
-         *
-         * Do not touch their assignments in these scenarios.
-         */
-        if (team.role === 'editors') {
-          const isSectionEditor = await TeamMember.query(trx)
-            .leftJoin('teams', 'team_members.team_id', 'teams.id')
-            .findOne({
-              global: true,
-              role: 'globalSectionEditor',
-              userId,
-            })
-
-          if (isSectionEditor) return
-        }
-
-        if (team.role === 'globalSectionEditor') {
-          const isEditor = await TeamMember.query(trx)
-            .leftJoin('teams', 'team_members.team_id', 'teams.id')
-            .findOne({
-              global: true,
-              role: 'editors',
-              userId,
-            })
-
-          if (isEditor) return
+          globalSectionEditor: 'sectionEditor',
         }
 
         const membershipsToDelete = await TeamMember.query(trx)

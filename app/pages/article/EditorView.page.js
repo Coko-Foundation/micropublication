@@ -51,6 +51,7 @@ const EditorView = props => {
   const [showDataTypeConfirm, setShowDataTypeConfirm] = useState(false)
 
   const [chatModalThreadId, setChatModalThreadId] = useState(null)
+  const [chatModalHeader, setChatModalHeader] = useState(null)
   const [showChatModal, setShowChatModal] = useState(false)
   const [showTeamManager, setShowTeamManager] = useState(false)
 
@@ -59,10 +60,22 @@ const EditorView = props => {
     setShowDataTypeConfirm(true)
   }
 
-  let chatData // will be populated further down
+  let chatData, assignedCurator // will be populated further down
   const onClickReviewerChat = reviewerId => {
     const selectedChat = chatData.find(item => item.reviewerId === reviewerId)
     setChatModalThreadId(selectedChat.id)
+    setShowChatModal(true)
+  }
+
+  const onClickCuratorChat = () => {
+    const selectedChat =
+      assignedCurator &&
+      chatData.find(
+        item =>
+          item.chatType === 'curator' && item.reviewerId === assignedCurator.id,
+      )
+    setChatModalThreadId(selectedChat.id)
+    setChatModalHeader('Chat with Curator')
     setShowChatModal(true)
   }
 
@@ -186,10 +199,8 @@ const EditorView = props => {
    */
 
   let rightSections
-  let editors, sectionEditors, scienceOfficers /* curators */
-  let assignedEditor,
-    assignedSectionEditor,
-    assignedScienceOfficer /* assignedCurator */
+  let editors, sectionEditors, scienceOfficers, curators
+  let assignedEditor, assignedSectionEditor, assignedScienceOfficer
   let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
 
   if (!editorLoading && editorData) {
@@ -203,6 +214,7 @@ const EditorView = props => {
     })
 
     ;({
+      assignedCurator,
       assignedEditor,
       assignedSectionEditor,
       assignedScienceOfficer,
@@ -210,7 +222,7 @@ const EditorView = props => {
       editors,
       sectionEditors,
       scienceOfficers,
-      // curators,
+      curators,
 
       chatData,
 
@@ -253,11 +265,14 @@ const EditorView = props => {
         acceptedReviewersCount,
         rejectedReviewersCount,
 
+        curatorReview,
         reviews,
         previousReviewers,
       } = version
 
       const editorName = assignedEditor && assignedEditor.displayName
+      const curatorId = assignedCurator && assignedCurator.id
+      const curatorName = assignedCurator && assignedCurator.displayName
       const sectionEditorName =
         assignedSectionEditor && assignedSectionEditor.displayName
       const scienceOfficerName =
@@ -275,6 +290,9 @@ const EditorView = props => {
             acceptedReviewersCount={acceptedReviewersCount}
             authorEmail={authorEmail}
             authorName={authorName}
+            curatorId={curatorId}
+            curatorName={curatorName}
+            curatorReview={curatorReview}
             dataType={dataType}
             decision={decision}
             decisionLetter={decisionLetter}
@@ -283,6 +301,7 @@ const EditorView = props => {
             editorName={editorName}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
+            onClickCuratorChat={onClickCuratorChat}
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}
             onClickSetDataType={onClickSetDataType}
@@ -295,6 +314,8 @@ const EditorView = props => {
             scienceOfficerName={scienceOfficerName}
             sectionEditorName={sectionEditorName}
             sendScienceOfficerChatMessage={sendScienceOfficerChatMessage}
+            showCuratorChat
+            showCurators
             showDataType={latest}
             showDataTypeSelection
             showDecision
@@ -307,6 +328,7 @@ const EditorView = props => {
             showScienceOfficerChat={latest}
             showTeamManager
             // startChatExpanded
+            // startCuratorsExpanded
             startDataTypeExpanded={!dataType}
             // startDecisionExpanded
             // startMetadataExpanded
@@ -338,10 +360,11 @@ const EditorView = props => {
 
       {!editorLoading && (
         <ManuscriptTeamManager
+          assignedCurator={assignedCurator}
           assignedEditor={assignedEditor}
           assignedScienceOfficer={assignedScienceOfficer}
           assignedSectionEditor={assignedSectionEditor}
-          // curators={curators}
+          curators={curators}
           editors={editors}
           // isOpen
           isOpen={showTeamManager}
@@ -366,11 +389,15 @@ const EditorView = props => {
 
       {chatModalThreadId && (
         <ChatModal
+          headerText={chatModalHeader}
           isOpen={showChatModal}
           messages={
             chatData.find(thread => thread.id === chatModalThreadId).messages
           }
-          onRequestClose={() => setShowChatModal(false)}
+          onRequestClose={() => {
+            setShowChatModal(false)
+            setChatModalHeader(null)
+          }}
           sendMessage={sendModalChatMessage}
         />
       )}

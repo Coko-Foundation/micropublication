@@ -88,10 +88,12 @@ class ManuscriptVersion extends BaseModel {
         active: null,
       })
 
+      // create new version
       const newVersion = await ManuscriptVersion.query(trxFinal).insert(
         newVersionData,
       )
 
+      // add author and reviewer teams to the new version
       const teamsToCreate = [
         {
           name: `author-${newVersion.id}`,
@@ -109,6 +111,7 @@ class ManuscriptVersion extends BaseModel {
 
       const newVersionTeams = await Team.query(trxFinal).insert(teamsToCreate)
 
+      // copy over authors from previous version to new one
       const authorTeam = await Team.query(trxFinal).findOne({
         objectId: this.id,
         role: 'author',
@@ -126,6 +129,27 @@ class ManuscriptVersion extends BaseModel {
       }))
 
       await TeamMember.query(trxFinal).insert(membersToCreate)
+
+      // if there is an assigned curator, create a new curator review for this version
+      const curatorMembers = await TeamMember.query(trxFinal)
+        .leftJoin('teams', 'team_members.teamId', 'teams.id')
+        .where({
+          'teams.role': 'curator',
+          'teams.objectId': newVersion.manuscriptId,
+        })
+
+      // Undefined in pubsweet/models when run with jest
+      // eslint-disable-next-line global-require
+      const { CuratorReview } = require('@pubsweet/models')
+
+      await Promise.all(
+        curatorMembers.map(async curatorMember => {
+          await CuratorReview.query(trxFinal).insert({
+            curatorId: curatorMember.userId,
+            manuscriptVersionId: newVersion.id,
+          })
+        }),
+      )
 
       return newVersion
     }

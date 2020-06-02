@@ -5,14 +5,14 @@ const baseMessage = 'Chat Thread:'
 
 const manuscriptChatThreads = async (
   manuscript,
-  { currentReviewerOnly, type },
+  { currentUserOnly, type },
   ctx,
 ) => {
   try {
     const userId = ctx.user
     const conditions = { manuscriptId: manuscript.id }
     if (type) conditions.chatType = type
-    if (currentReviewerOnly) conditions.reviewerId = userId
+    if (currentUserOnly) conditions.userId = userId
 
     const threads = await ChatThread.query().where(conditions)
     return threads

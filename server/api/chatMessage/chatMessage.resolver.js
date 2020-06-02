@@ -36,7 +36,7 @@ const sendChatMessage = async (_, { input }, ctx) => {
     notify('chat', {
       manuscriptId: thread.manuscriptId,
       messageContent: content,
-      reviewerId: thread.reviewerId,
+      reviewerId: thread.userId,
       type: thread.chatType,
       userId,
     })

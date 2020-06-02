@@ -207,6 +207,7 @@ const mapProps = args => {
     })
 
   const authorArticles = makeArticleData('author')
+  const curatorArticles = makeArticleData('curator')
   const reviewerArticles = makeArticleData('reviewer')
   const editorArticles = makeArticleData('editor')
   const scienceOfficerArticles = makeArticleData('scienceOfficer')
@@ -241,6 +242,7 @@ const mapProps = args => {
     allEditors,
     allScienceOfficers,
     authorArticles,
+    curatorArticles,
     createManuscript: args.createManuscript.createManuscript,
     deleteArticle: args.deleteArticle.deleteArticle,
     editorArticles,

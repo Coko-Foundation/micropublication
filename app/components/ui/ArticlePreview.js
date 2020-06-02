@@ -110,7 +110,7 @@ const ArticlePreview = props => {
           </DiscreetButton>
 
           <ChatModal
-            headerText="Chat with the editors"
+            headerText={`Chat with the ${isEditor ? 'authors' : 'editors'}`}
             isOpen={showChatModal}
             messages={authorChatMessages}
             onRequestClose={() => setShowChatModal(false)}

@@ -51,6 +51,13 @@ const userData = [
   },
 ]
 
+const roleToGlobalTeamMapper = {
+  editor: 'editors',
+  scienceOfficer: 'scienceOfficers',
+  sectionEditor: 'globalSectionEditor',
+  curator: 'globalCurator',
+}
+
 const assignGlobalUser = async (type, users) => {
   logger.info(`>>> Assigning global ${type}...`)
 
@@ -58,7 +65,7 @@ const assignGlobalUser = async (type, users) => {
 
   const team = await Team.query().findOne({
     global: true,
-    role: `${type}s`,
+    role: roleToGlobalTeamMapper[type],
   })
 
   if (!team) {
@@ -131,6 +138,8 @@ const seed = async () => {
 
   await assignGlobalUser('editor', newUsers)
   await assignGlobalUser('scienceOfficer', newUsers)
+  await assignGlobalUser('sectionEditor', newUsers)
+  await assignGlobalUser('curator', newUsers)
 }
 
 seed()

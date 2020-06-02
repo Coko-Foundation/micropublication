@@ -14,7 +14,7 @@ extend type Mutation {
 
 type Manuscript {
   currentlyWith: ID
-  chatThreads(currentReviewerOnly: Boolean, type: ChatType): [ChatThread!]!
+  chatThreads(currentUserOnly: Boolean, type: ChatType): [ChatThread!]!
   dataType: String
   doi: String
   id: ID!

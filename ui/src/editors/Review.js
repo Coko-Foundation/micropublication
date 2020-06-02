@@ -80,6 +80,7 @@ const Review = props => {
     reviewerId,
     reviewerName,
     showChat,
+    showRequestToSeeRevision,
   } = props
 
   const handleClickChat = () => onClickChat(reviewerId)
@@ -107,11 +108,13 @@ const Review = props => {
             </Recommendation>
           </InfoRow>
 
-          <InfoRow>
-            {askedToSeeRevision
-              ? 'Reviewer would like to see revision'
-              : 'Reviewer does not need to see revision'}
-          </InfoRow>
+          {showRequestToSeeRevision && (
+            <InfoRow>
+              {askedToSeeRevision
+                ? 'Reviewer would like to see revision'
+                : 'Reviewer does not need to see revision'}
+            </InfoRow>
+          )}
 
           <Editor readOnly value={content} />
         </>
@@ -147,6 +150,8 @@ Review.propTypes = {
   reviewerName: PropTypes.string,
   /** Controls whether to show the chat button */
   showChat: PropTypes.bool.isRequired,
+  /** Controls whether to show the "asked to see revision" row */
+  showRequestToSeeRevision: PropTypes.bool,
 }
 
 Review.defaultProps = {
@@ -156,6 +161,7 @@ Review.defaultProps = {
   openAcknowledgement: null,
   recommendation: null,
   reviewerName: null,
+  showRequestToSeeRevision: true,
 }
 
 export default Review

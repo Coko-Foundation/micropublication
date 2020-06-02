@@ -21,6 +21,7 @@ const InfoSection = props => {
   const {
     authorEmail,
     authorName,
+    curatorName,
     editorName,
     sectionEditorName,
     scienceOfficerName,
@@ -43,6 +44,11 @@ const InfoSection = props => {
       label: 'Science Officer',
       status: 'primary',
       value: scienceOfficerName,
+    },
+    {
+      label: 'Curator',
+      status: 'primary',
+      value: curatorName,
     },
     {
       label: 'Submitting Author',
@@ -69,6 +75,7 @@ const InfoSection = props => {
 InfoSection.propTypes = {
   authorEmail: PropTypes.string.isRequired,
   authorName: PropTypes.string.isRequired,
+  curatorName: PropTypes.string,
   editorName: PropTypes.string,
   sectionEditorName: PropTypes.string,
   scienceOfficerName: PropTypes.string,
@@ -77,6 +84,7 @@ InfoSection.propTypes = {
 }
 
 InfoSection.defaultProps = {
+  curatorName: null,
   editorName: null,
   sectionEditorName: null,
   scienceOfficerName: null,

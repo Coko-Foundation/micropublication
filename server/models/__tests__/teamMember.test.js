@@ -1,6 +1,8 @@
 const { TEAMS: ROLES, REVIEWER_STATUSES } = require('../../api/constants')
 
 const {
+  ChatThread,
+  CuratorReview,
   Manuscript,
   ManuscriptVersion,
   Team,
@@ -20,6 +22,9 @@ const expectManuscriptsToBeTiedToRole = async role => {
 const insertNewUserWithRole = async role => {
   const user = await User.query().insert({})
   const manuscript = await Manuscript.query().insert({})
+  await ManuscriptVersion.query().insert({
+    manuscriptId: manuscript.id,
+  })
   const manuscriptTeam = await Team.query().insert({
     role,
     objectId: manuscript.id,
@@ -34,7 +39,7 @@ describe('Team Member Model', () => {
   afterEach(() => clearDb())
 
   afterAll(() => {
-    const knex = User.knex()
+    const knex = TeamMember.knex()
     knex.destroy()
   })
 
@@ -108,5 +113,92 @@ describe('Team Member Model', () => {
     await expect(
       TeamMember.manuscriptIdsWithRole('invalid-role', 1),
     ).rejects.toThrow(new Error('No valid role provided'))
+  })
+
+  test('adds a curator review when a curator is added', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+    const version = await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+    const curatorTeam = await Team.query().insert({
+      role: 'curator',
+      objectId: manuscript.id,
+      objectType: 'article',
+    })
+
+    await Team.addMember(curatorTeam.id, user.id)
+
+    const curatorTeamMember = await TeamMember.query()
+      .leftJoin('teams', 'team_members.team_id', 'teams.id')
+      .findOne({
+        role: 'curator',
+        objectId: manuscript.id,
+        userId: user.id,
+      })
+
+    expect(curatorTeamMember.userId).toEqual(user.id)
+
+    const curatorReview = await CuratorReview.query().findOne({
+      curatorId: user.id,
+    })
+
+    expect(curatorReview.manuscriptVersionId).toEqual(version.id)
+  })
+
+  test('does not add a curator member if curator review addition fails', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+    // Not creating a version will make addMember's afterInsert fail
+
+    const curatorTeam = await Team.query().insert({
+      role: 'curator',
+      objectId: manuscript.id,
+      objectType: 'article',
+    })
+
+    const addCurator = () => Team.addMember(curatorTeam.id, user.id)
+    await expect(addCurator()).rejects.toThrow()
+
+    const curatorTeamMember = await TeamMember.query()
+      .leftJoin('teams', 'team_members.team_id', 'teams.id')
+      .findOne({
+        role: 'curator',
+        objectId: manuscript.id,
+        userId: user.id,
+      })
+
+    expect(curatorTeamMember).not.toBeDefined()
+
+    const curatorReview = await CuratorReview.query().findOne({
+      curatorId: user.id,
+    })
+
+    expect(curatorReview).not.toBeDefined()
+  })
+
+  test('adds a chat thread when a curator is assigned to a manuscript', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+    await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+    const team = await Team.query().insert({
+      objectId: manuscript.id,
+      objectType: 'article',
+      role: 'curator',
+    })
+
+    await Team.addMember(team.id, user.id)
+
+    const thread = await ChatThread.query().findOne({
+      manuscriptId: manuscript.id,
+      userId: user.id,
+      chatType: 'curator',
+    })
+
+    expect(thread.userId).toEqual(user.id)
+    expect(thread.chatType).toEqual('curator')
+    expect(thread.manuscriptId).toEqual(manuscript.id)
   })
 })

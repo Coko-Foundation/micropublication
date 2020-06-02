@@ -65,6 +65,12 @@ const createManuscript = async (_, variables, ctx) => {
           objectType: 'article',
           role: 'scienceOfficer',
         },
+        {
+          name: `curator-${manuscript.id}`,
+          objectId: manuscript.id,
+          objectType: 'article',
+          role: 'curator',
+        },
         // Teams on the version
         {
           name: `author-${version.id}`,
@@ -196,7 +202,7 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
         const queryData = {
           chatType: 'reviewer',
           manuscriptId,
-          reviewerId: userId,
+          userId,
         }
 
         let reviewerChat = await ChatThread.query(trx).findOne(queryData)
@@ -284,7 +290,11 @@ const manuscripts = async (_, { role }, ctx) => {
     return sortResult(res)
   }
 
-  if (role === 'scienceOfficer' || role === 'sectionEditor') {
+  if (
+    role === 'scienceOfficer' ||
+    role === 'sectionEditor' ||
+    role === 'curator'
+  ) {
     const res = await Manuscript.query()
       .leftJoin('teams', 'manuscripts.id', 'teams.object_id')
       .leftJoin('team_members as members', 'members.team_id', 'teams.id')
@@ -349,7 +359,7 @@ module.exports = {
   deleteManuscript,
   handleInvitation,
   manuscript,
-  updateManuscriptMetadata,
   manuscripts,
   setDataType,
+  updateManuscriptMetadata,
 }

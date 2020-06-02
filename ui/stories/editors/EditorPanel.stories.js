@@ -36,6 +36,13 @@ const editorName = name.findName()
 const sectionEditorName = name.findName()
 const scienceOfficerName = name.findName()
 
+const curatorReview = {
+  content: lorem.sentences(10),
+  openAcknowledgement: true,
+  pending: false,
+  recommendation: 'accept',
+}
+
 export const Base = () => {
   const initialMessages = makeMessages()
 
@@ -57,6 +64,9 @@ export const Base = () => {
       acceptedReviewersCount={2}
       authorEmail={authorEmail}
       authorName={authorName}
+      curatorId={random.uuid()}
+      curatorName={name.findName()}
+      curatorReview={curatorReview}
       // dataType="noDatatype"
       decision={null}
       decisionLetter={null}
@@ -64,6 +74,7 @@ export const Base = () => {
       doi="5734057289703"
       editorName={editorName}
       invitedReviewersCount={2}
+      onClickCuratorChat={id => console.log('curator chat', id)}
       onClickReviewerChat={id => console.log('chat', id)}
       onClickReviewerReinvite={id => console.log('reinvite', id)}
       onClickSetDataType={value => console.log('set datatype', value)}
@@ -76,6 +87,8 @@ export const Base = () => {
       scienceOfficerName={scienceOfficerName}
       sectionEditorName={sectionEditorName}
       sendScienceOfficerChatMessage={sendSoMessage}
+      showCuratorChat
+      showCurators
       showDataType
       showDataTypeSelection
       showDecision
@@ -88,6 +101,7 @@ export const Base = () => {
       showScienceOfficerChat
       showTeamManager
       // startChatExpanded
+      // startCuratorsExpanded
       startDataTypeExpanded
       // startDecisionExpanded
       // startMetadataExpanded

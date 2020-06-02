@@ -263,6 +263,23 @@ const DASHBOARD_MANUSCRIPTS = gql`
         }
       }
     }
+    curator: manuscripts(role: "curator") {
+      ...ManuscriptFields
+      teams {
+        ...TeamFields
+      }
+      versions {
+        ...VersionFields
+        reviews {
+          status {
+            submitted
+          }
+        }
+        teams {
+          ...TeamFields
+        }
+      }
+    }
   }
 `
 

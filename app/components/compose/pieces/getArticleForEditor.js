@@ -17,7 +17,7 @@ const GET_ARTICLE_FOR_EDITOR = gql`
             displayName
           }
         }
-        reviewerId
+        userId
       }
       currentlyWith
       doi

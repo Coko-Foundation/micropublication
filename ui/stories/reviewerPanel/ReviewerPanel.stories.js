@@ -49,6 +49,18 @@ export const Base = () => {
   )
 }
 
+export const CuratorPanel = () => (
+  <ReviewerPanel
+    onClickChat={() => console.log('open chat')}
+    review={review}
+    reviewTextAreaLabel="Curator review text"
+    reviewTextAreaPlaceholder="Enter your curator feedback here"
+    save={vals => console.log('save!', vals)}
+    showRequestToSeeRevision={false}
+    submit={vals => console.log('submit!', vals)}
+  />
+)
+
 const validRecommendations = ['accept', 'reject', 'revise']
 
 const review = {
@@ -70,5 +82,5 @@ export const TooLateToSubmit = () => (
 
 export default {
   component: ReviewerPanel,
-  title: 'Reviewer Panel/Reviewer Panel',
+  title: 'Reviewer & Curator Panel/Reviewer Panel',
 }

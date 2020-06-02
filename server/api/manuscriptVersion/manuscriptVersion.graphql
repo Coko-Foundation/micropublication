@@ -34,6 +34,7 @@ type ManuscriptVersion {
   decisionLetter: String
 
   reviews(currentUserOnly: Boolean): [Review!]
+  curatorReviews(currentUserOnly: Boolean): [CuratorReview!]!
   teams: [Team!]
 }
 

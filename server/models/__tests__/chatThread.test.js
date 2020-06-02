@@ -140,7 +140,7 @@ describe('ChatThread Model', () => {
       ChatThread.query().insert({
         chatType: 'reviewer',
         manuscriptId: manuscript.id,
-        reviewerId,
+        userId: reviewerId,
       })
 
     // Different reviewer ids for the same manuscript should be fine
@@ -154,12 +154,47 @@ describe('ChatThread Model', () => {
     await expect(createThread(userOne.id)).rejects.toThrow()
   })
 
-  test('reviewer id must not be null for reviewer chats', async () => {
+  test('can only have one curator chat per manuscript per curator', async () => {
+    const manuscript = await Manuscript.query().insert({})
+    const userOne = await User.query().insert({})
+    const userTwo = await User.query().insert({})
+
+    const createThread = async curatorId =>
+      ChatThread.query().insert({
+        chatType: 'curator',
+        manuscriptId: manuscript.id,
+        userId: curatorId,
+      })
+
+    // Different curator ids for the same manuscript should be fine
+    await createThread(userOne.id)
+    await createThread(userTwo.id)
+
+    const threads = await ChatThread.query()
+    expect(threads).toHaveLength(2)
+
+    // But the same curator id on the same manuscript should make the constraint throw
+    await expect(createThread(userOne.id)).rejects.toThrow()
+  })
+
+  test('user id must not be null for reviewer chats', async () => {
     const manuscript = await Manuscript.query().insert({})
 
     const createThread = async () =>
       ChatThread.query().insert({
         chatType: 'reviewer',
+        manuscriptId: manuscript.id,
+      })
+
+    await expect(createThread()).rejects.toThrow()
+  })
+
+  test('user id must not be null for curator chats', async () => {
+    const manuscript = await Manuscript.query().insert({})
+
+    const createThread = async () =>
+      ChatThread.query().insert({
+        chatType: 'curator',
         manuscriptId: manuscript.id,
       })
 
@@ -179,7 +214,7 @@ describe('ChatThread Model', () => {
 
     const createSOThread = async () =>
       ChatThread.query().insert({
-        chatType: 'author',
+        chatType: 'scienceOfficer',
         manuscriptId: manuscript.id,
         reviewerId: user.id,
       })
@@ -188,7 +223,6 @@ describe('ChatThread Model', () => {
     await expect(createSOThread()).rejects.toThrow()
   })
 
-  // does not create a new reviewer thread with an invalid reviewer id
   test('does not create a new reviewer thread with an invalid reviewer id', async () => {
     const manuscript = await Manuscript.query().insert({})
     const userId = uuid()
@@ -201,5 +235,29 @@ describe('ChatThread Model', () => {
       })
 
     await expect(createThread()).rejects.toThrow()
+  })
+
+  test('creates curator thread', async () => {
+    const curator = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+    let threads
+
+    const findThreads = async () =>
+      ChatThread.query().where({
+        manuscriptId: manuscript.id,
+        userId: curator.id,
+        chatType: 'curator',
+      })
+
+    await ChatThread.createCuratorThread(manuscript.id, curator.id)
+
+    threads = await findThreads()
+    expect(threads).toHaveLength(1)
+
+    // this time it already exists, so call should be ignored
+    await ChatThread.createCuratorThread(manuscript.id, curator.id)
+
+    threads = await findThreads()
+    expect(threads).toHaveLength(1) // still 1
   })
 })

@@ -5,6 +5,7 @@ import {
   getSubmittingAuthor,
   membersOfTeam,
   transformChatMessages,
+  transformCuratorReviews,
   transformReviews,
 } from './common'
 
@@ -78,7 +79,7 @@ export default (data, mutations) => {
    * Manuscript-level teams
    */
 
-  // const manuscriptCuratorTeam = manuscript.teams.find(t => t.role === 'curator')
+  const manuscriptCuratorTeam = manuscript.teams.find(t => t.role === 'curator')
   const manuscriptEditorTeam = manuscript.teams.find(t => t.role === 'editor')
   const manuscriptSectionEditorTeam = manuscript.teams.find(
     t => t.role === 'sectionEditor',
@@ -88,6 +89,7 @@ export default (data, mutations) => {
   )
 
   const {
+    curator: assignedCurator,
     editor: assignedEditor,
     sectionEditor: assignedSectionEditor,
     scienceOfficer: assignedScienceOfficer,
@@ -100,7 +102,7 @@ export default (data, mutations) => {
   const chatData = chatThreads.map(thread => ({
     id: thread.id,
     chatType: thread.chatType,
-    reviewerId: thread.reviewerId,
+    reviewerId: thread.userId,
     messages: transformChatMessages(thread.messages),
   }))
 
@@ -118,6 +120,7 @@ export default (data, mutations) => {
     const {
       authors,
       created,
+      curatorReviews,
       decision,
       decisionLetter,
       id,
@@ -132,6 +135,11 @@ export default (data, mutations) => {
     const invitedReviewers = getInvitedReviewersTeam(teams)
     const reviewerCounts = getReviewerCounts(teams)
     const versionReviews = transformReviews(reviews)
+    const curatorReview =
+      assignedCurator &&
+      transformCuratorReviews(curatorReviews).find(
+        item => item.curatorId === assignedCurator.id,
+      )
 
     const previousReviewers = []
     if (latest && filteredVersions.length > 1) {
@@ -178,6 +186,7 @@ export default (data, mutations) => {
       acceptedReviewersCount: reviewerCounts.accepted,
       rejectedReviewersCount: reviewerCounts.rejected,
 
+      curatorReview,
       reviews: versionReviews,
       previousReviewers,
       submitted,
@@ -225,9 +234,9 @@ export default (data, mutations) => {
     })
 
   const updateManuscriptTeams = values => {
-    // const curatorMembers = []
-    // if (values.curator && values.curator.id)
-    //   curatorMembers.push(values.curator.id)
+    const curatorMembers = []
+    if (values.curator && values.curator.id)
+      curatorMembers.push(values.curator.id)
 
     const editorMembers = []
     if (values.editor && values.editor.id) {
@@ -244,18 +253,14 @@ export default (data, mutations) => {
       scienceOfficerMembers.push(values.scienceOfficer.id)
     }
 
-    // console.log('ct', curatorTeamId, curatorMembers)
-    // console.log('et', editorTeamId, editorMembers)
-    // console.log('st', scienceOfficerTeamId, scienceOfficerMembers)
-
     return updateManuscriptTeamsMutation({
       variables: {
         input: {
           teams: [
-            // {
-            //   teamId: curatorTeamId,
-            //   members: curatorMembers,
-            // },
+            {
+              teamId: manuscriptCuratorTeam.id,
+              members: curatorMembers,
+            },
             {
               teamId: manuscriptEditorTeam.id,
               members: editorMembers,
@@ -290,6 +295,7 @@ export default (data, mutations) => {
     scienceOfficers,
     curators,
 
+    assignedCurator,
     assignedEditor,
     assignedSectionEditor,
     assignedScienceOfficer,

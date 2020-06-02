@@ -1,3 +1,5 @@
+import { get } from 'lodash'
+
 const getInvitedReviewersTeam = versionTeams => {
   const reviewerTeam = versionTeams.find(t => t.role === 'reviewer')
   const invitedReviewers = reviewerTeam.members.filter(member =>
@@ -23,7 +25,11 @@ const getManuscriptTeam = manuscriptTeams => {
   const manuscriptSOs = membersOfTeam(manuscriptTeams, 'scienceOfficer')
   const manuscriptSO = manuscriptSOs && manuscriptSOs[0]
 
+  const manuscriptCurators = membersOfTeam(manuscriptTeams, 'curator')
+  const manuscriptCurator = manuscriptCurators && manuscriptCurators[0]
+
   return {
+    curator: manuscriptCurator,
     editor: manuscriptEditor,
     sectionEditor: manuscriptSectionEditor,
     scienceOfficer: manuscriptSO,
@@ -79,6 +85,15 @@ const transformChatMessages = messages =>
     displayName: message.user.displayName,
   }))
 
+const transformCuratorReviews = reviews =>
+  reviews.map(review => ({
+    content: review.content,
+    curatorId: get(review, 'curator.id'),
+    openAcknowledgement: review.openAcknowledgement,
+    recommendation: review.recommendation,
+    submitted: review.submitted,
+  }))
+
 const transformReviews = reviews =>
   reviews.map(review => ({
     askedToSeeRevision: review.askedToSeeRevision,
@@ -98,5 +113,6 @@ export {
   getSubmittingAuthor,
   membersOfTeam,
   transformChatMessages,
+  transformCuratorReviews,
   transformReviews,
 }

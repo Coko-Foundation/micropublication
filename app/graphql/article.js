@@ -125,187 +125,7 @@ const SCIENCE_OFFICER_PREVIEW = gql`
   }
 `
 
-// const GET_MANUSCRIPT = gql`
-//   query manuscript($id: ID!) {
-//     manuscript(id: $id) {
-//       id
-//       chatThreads(type: author) {
-//         id
-//         chatType
-//         messages {
-//           content
-//           timestamp
-//           user {
-//             displayName
-//           }
-//         }
-//       }
-//       dataType
-//       isDataTypeSelected
-//       isInitiallySubmitted
-//       versions {
-//         id
-//         created
-//         active
-//         submitted
-//         isApprovedByScienceOfficer
-//         acknowledgements
-//         authors {
-//           affiliations
-//           credit
-//           email
-//           firstName
-//           lastName
-//           submittingAuthor
-//           correspondingAuthor
-//           equalContribution
-//           WBId
-//           orcid
-//         }
-//         comments
-//         decision
-//         disclaimer
-//         funding
-//         image {
-//           name
-//           url
-//         }
-//         imageCaption
-//         laboratory {
-//           name
-//           WBId
-//         }
-//         methods
-//         reagents
-//         patternDescription
-//         references {
-//           reference
-//           pubmedId
-//           doi
-//         }
-//         suggestedReviewer {
-//           name
-//           WBId
-//         }
-//         title
-//         geneExpression {
-//           antibodyUsed
-//           backboneVector {
-//             name
-//             WBId
-//           }
-//           coinjected
-//           constructComments
-//           constructionDetails
-//           detectionMethod
-//           dnaSequence {
-//             name
-//             WBId
-//           }
-//           expressionPattern {
-//             name
-//             WBId
-//           }
-//           fusionType {
-//             name
-//             WBId
-//           }
-//           genotype
-//           injectionConcentration
-//           inSituDetails
-//           integratedBy {
-//             name
-//             WBId
-//           }
-//           observeExpression {
-//             certainly {
-//               certainly {
-//                 name
-//                 WBId
-//               }
-//               during {
-//                 name
-//                 WBId
-//               }
-//               id
-//               subcellularLocalization {
-//                 name
-//                 WBId
-//               }
-//             }
-//             partially {
-//               partially {
-//                 name
-//                 WBId
-//               }
-//               during {
-//                 name
-//                 WBId
-//               }
-//               id
-//               subcellularLocalization {
-//                 name
-//                 WBId
-//               }
-//             }
-//             possibly {
-//               possibly {
-//                 name
-//                 WBId
-//               }
-//               during {
-//                 name
-//                 WBId
-//               }
-//               id
-//               subcellularLocalization {
-//                 name
-//                 WBId
-//               }
-//             }
-//             not {
-//               not {
-//                 name
-//                 WBId
-//               }
-//               during {
-//                 name
-//                 WBId
-//               }
-//               id
-//               subcellularLocalization {
-//                 name
-//                 WBId
-//               }
-//             }
-//           }
-//           reporter {
-//             name
-//             WBId
-//           }
-//           species {
-//             name
-//             WBId
-//           }
-//           strain
-//           transgeneName
-//           transgeneUsed {
-//             name
-//             WBId
-//           }
-//           utr {
-//             name
-//             WBId
-//           }
-//           variation {
-//             name
-//             WBId
-//           }
-//         }
-//       }
-//     }
-//   }
-// `
+const CURATOR_PREVIEW = SCIENCE_OFFICER_PREVIEW
 
 const MANUSCRIPT_STATUS = gql`
   query ManuscriptStatus($id: ID!) {
@@ -512,7 +332,7 @@ const EDITOR_PANEL = gql`
             displayName
           }
         }
-        reviewerId
+        userId
       }
       # currentlyWith
       dataType
@@ -542,6 +362,17 @@ const EDITOR_PANEL = gql`
           firstName
           lastName
           submittingAuthor
+        }
+        curatorReviews {
+          id
+          content
+          curator {
+            id
+            displayName
+          }
+          recommendation
+          openAcknowledgement
+          submitted
         }
         decision
         decisionLetter
@@ -658,7 +489,7 @@ const REVIEWER_PANEL = gql`
   query ReviewerPanel($id: ID!) {
     manuscript(id: $id) {
       id
-      chatThreads(currentReviewerOnly: true, type: reviewer) {
+      chatThreads(currentUserOnly: true, type: reviewer) {
         id
         messages {
           id
@@ -690,9 +521,64 @@ const REVIEWER_PANEL = gql`
   }
 `
 
+const CURATOR_PANEL = gql`
+  query ReviewerPanel($id: ID!) {
+    manuscript(id: $id) {
+      id
+      chatThreads(currentUserOnly: true, type: curator) {
+        id
+        messages {
+          id
+          content
+          timestamp
+          user {
+            id
+            displayName
+          }
+        }
+      }
+      versions {
+        id
+        created
+        decision
+        curatorReviews(currentUserOnly: true) {
+          id
+          content
+          recommendation
+          openAcknowledgement
+          submitted
+        }
+      }
+    }
+  }
+`
+
 const REINVITE_REVIEWER = gql`
   mutation ReinviteReviewer($input: ReinviteReviewerInput!) {
     reinviteReviewer(input: $input)
+  }
+`
+
+const SAVE_CURATOR_REVIEW = gql`
+  mutation SaveCuratorReview($id: ID!, $input: CuratorReviewInput!) {
+    saveCuratorReview(id: $id, input: $input) {
+      id
+      content
+      recommendation
+      openAcknowledgement
+    }
+  }
+`
+
+const SUBMIT_CURATOR_REVIEW = gql`
+  mutation SubmitCuratorReview($id: ID!, $input: CuratorReviewInput!) {
+    submitCuratorReview(id: $id, input: $input) {
+      id
+      content
+      recommendation
+      openAcknowledgement
+      submitted
+    }
   }
 `
 
@@ -762,6 +648,8 @@ const UPLOAD_FILE = gql`
 `
 
 export {
+  CURATOR_PANEL,
+  CURATOR_PREVIEW,
   EDITOR_PANEL,
   MANUSCRIPT_SUBMISSION_FORM,
   MANUSCRIPT_STATUS,
@@ -770,12 +658,14 @@ export {
   REVIEWER_PREVIEW,
   FULL_PREVIEW,
   REINVITE_REVIEWER,
+  SAVE_CURATOR_REVIEW,
   SAVE_FORM,
   SAVE_REVIEW,
   SCIENCE_OFFICER_PANEL,
   SCIENCE_OFFICER_PREVIEW,
   SEND_CHAT,
   SET_DATA_TYPE,
+  SUBMIT_CURATOR_REVIEW,
   SUBMIT_DECISION,
   SUBMIT_MANUSCRIPT,
   SUBMIT_REVIEW,

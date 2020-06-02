@@ -7,6 +7,7 @@ import { MANUSCRIPT_STATUS } from '../graphql'
 import CurrentUserContext from '../userContext'
 
 import {
+  CuratorView,
   EditorView,
   Preview,
   ReviewerView,
@@ -36,6 +37,7 @@ const Article = props => {
   const isScienceOfficer = currentUser.auth.isAssignedScienceOfficer.includes(
     manuscriptId,
   )
+  const isCurator = currentUser.auth.isAssignedCurator.includes(manuscriptId)
 
   // const showSplitScreen = isEditor
 
@@ -150,6 +152,10 @@ const Article = props => {
 
   if (isScienceOfficer) {
     return <ScienceOfficerView manuscriptId={manuscriptId} />
+  }
+
+  if (isCurator) {
+    return <CuratorView manuscriptId={manuscriptId} />
   }
 
   return null

@@ -69,6 +69,7 @@ const Dashboard = props => {
     authorArticles,
     client,
     createManuscript,
+    curatorArticles,
     currentUser,
     deleteArticle,
     editorArticles,
@@ -88,6 +89,7 @@ const Dashboard = props => {
   const isEditor = currentUser.auth.isGlobalEditor
   const isScienceOfficer = currentUser.auth.isGlobalScienceOfficer
   const isSectionEditor = currentUser.auth.isGlobalSectionEditor
+  const isCurator = currentUser.auth.isGlobalCurator
 
   const options = [
     {
@@ -269,6 +271,14 @@ const Dashboard = props => {
                   itemComponent={EditorSectionItem}
                   items={scienceOfficerArticles}
                   label="Science Officer Section"
+                />
+              )}
+
+              {isCurator && (
+                <Section
+                  itemComponent={EditorSectionItem}
+                  items={curatorArticles}
+                  label="Curator Section"
                 />
               )}
             </DashboardWrapper>

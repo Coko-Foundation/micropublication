@@ -1,6 +1,12 @@
 const { v4: uuid } = require('uuid')
 
-const { Manuscript, Team, TeamMember, User } = require('@pubsweet/models')
+const {
+  Manuscript,
+  ManuscriptVersion,
+  Team,
+  TeamMember,
+  User,
+} = require('@pubsweet/models')
 
 const clearDb = require('./helpers/clearDb')
 
@@ -143,24 +149,6 @@ describe('Team Model', () => {
     await expect(createInvalid()).rejects.toThrow()
   })
 
-  test('adds member to team', async () => {
-    const team = await Team.query().insert({
-      role: 'globalCurator',
-      global: true,
-    })
-
-    const user = await User.query().insert({})
-
-    await Team.addMember(team.id, user.id)
-
-    const member = await TeamMember.query().findOne({
-      teamId: team.id,
-      userId: user.id,
-    })
-
-    expect(member).toBeDefined()
-  })
-
   test('finds all global teams', async () => {
     await Team.query().insert([
       {
@@ -230,6 +218,89 @@ describe('Team Model', () => {
     expect(reviewerTeam.global).toBeFalsy()
   })
 
+  test('adds member to team', async () => {
+    const team = await Team.query().insert({
+      role: 'globalCurator',
+      global: true,
+    })
+
+    const user = await User.query().insert({})
+
+    await Team.addMember(team.id, user.id)
+
+    const member = await TeamMember.query().findOne({
+      teamId: team.id,
+      userId: user.id,
+    })
+
+    expect(member).toBeDefined()
+  })
+
+  /**
+   * Logic here is as follows:
+   * - create two users
+   * - make them both global curators
+   * - make them each a curator on a different manuscript
+   * - remove the first user from the global team
+   * - first user should automatically be removed from the non-global team as well
+   */
+  test('removes member from team', async () => {
+    const users = await User.query().insert([{}, {}])
+
+    const globalCurators = await Team.query().insert({
+      role: 'globalCurator',
+      global: true,
+    })
+
+    await TeamMember.query().insert(
+      users.map(user => ({
+        teamId: globalCurators.id,
+        userId: user.id,
+      })),
+    )
+
+    const manuscriptTeams = []
+
+    await Promise.all(
+      [0, 1].map(async index => {
+        const manuscript = await Manuscript.query().insert({})
+        await ManuscriptVersion.query().insert({ manuscriptId: manuscript.id })
+
+        const team = await Team.query().insert({
+          role: 'curator',
+          objectId: manuscript.id,
+          objectType: 'article',
+        })
+
+        manuscriptTeams.push(team)
+
+        await TeamMember.query().insert({
+          teamId: team.id,
+          userId: users[index].id,
+        })
+      }),
+    )
+
+    await Team.removeMember(globalCurators.id, users[0].id)
+
+    const globalCuratorMembers = await TeamMember.query().where({
+      teamId: globalCurators.id,
+    })
+    expect(globalCuratorMembers.length).toEqual(1)
+    expect(globalCuratorMembers[0].userId).toEqual(users[1].id)
+
+    const membersOfManuscriptOne = await TeamMember.query().where({
+      teamId: manuscriptTeams[0].id,
+    })
+    expect(membersOfManuscriptOne.length).toEqual(0)
+
+    const membersOfManuscriptTwo = await TeamMember.query().where({
+      teamId: manuscriptTeams[1].id,
+    })
+    expect(membersOfManuscriptTwo.length).toEqual(1)
+    expect(membersOfManuscriptTwo[0].userId).toEqual(users[1].id)
+  })
+
   test('updates team membership given an array of user ids', async () => {
     const userOne = await User.query().insert({})
     const userTwo = await User.query().insert({})
@@ -277,139 +348,5 @@ describe('Team Model', () => {
       teamId: sectionEditorTeam.id,
     })
     expect(sectionEditors.length).toEqual(0)
-  })
-
-  /**
-   * Logic here is as follows:
-   * - create two users
-   * - make them both global curators
-   * - make them each a curator on a different manuscript
-   * - remove the first user from the global team
-   * - first user should automatically be removed from the non-global team as well
-   */
-  test('removes member from team', async () => {
-    const users = await User.query().insert([{}, {}])
-
-    const globalCurators = await Team.query().insert({
-      role: 'globalCurator',
-      global: true,
-    })
-
-    await TeamMember.query().insert(
-      users.map(user => ({
-        teamId: globalCurators.id,
-        userId: user.id,
-      })),
-    )
-
-    const manuscriptTeams = []
-
-    await Promise.all(
-      [0, 1].map(async index => {
-        const manuscript = await Manuscript.query().insert({})
-
-        const team = await Team.query().insert({
-          role: 'curator',
-          objectId: manuscript.id,
-          objectType: 'article',
-        })
-
-        manuscriptTeams.push(team)
-
-        await TeamMember.query().insert({
-          teamId: team.id,
-          userId: users[index].id,
-        })
-      }),
-    )
-
-    await Team.removeMember(globalCurators.id, users[0].id)
-
-    const globalCuratorMembers = await TeamMember.query().where({
-      teamId: globalCurators.id,
-    })
-    expect(globalCuratorMembers.length).toEqual(1)
-    expect(globalCuratorMembers[0].userId).toEqual(users[1].id)
-
-    const membersOfManuscriptOne = await TeamMember.query().where({
-      teamId: manuscriptTeams[0].id,
-    })
-    expect(membersOfManuscriptOne.length).toEqual(0)
-
-    const membersOfManuscriptTwo = await TeamMember.query().where({
-      teamId: manuscriptTeams[1].id,
-    })
-    expect(membersOfManuscriptTwo.length).toEqual(1)
-    expect(membersOfManuscriptTwo[0].userId).toEqual(users[1].id)
-  })
-
-  /**
-   * A user is both an editor and a section editor
-   * If they are removed from the editor team, they should remain assigned
-   * to their manuscripts, since they are still a member of the section editor
-   * team.
-   */
-  test('does not remove assignments if a user is both editor and section editor', async () => {
-    // setup
-    const user = await User.query().insert({})
-    const manuscript = await Manuscript.query().insert({})
-
-    const globalSectionEditorTeam = await Team.query().insert({
-      role: 'globalSectionEditor',
-      global: true,
-    })
-
-    const globalEditorTeam = await Team.query().insert({
-      role: 'editors',
-      global: true,
-    })
-
-    const manuscriptEditorTeam = await Team.query().insert({
-      role: 'editor',
-      objectId: manuscript.id,
-      objectType: 'article',
-    })
-
-    await Team.addMember(globalEditorTeam.id, user.id)
-    await Team.addMember(globalSectionEditorTeam.id, user.id)
-    await Team.addMember(manuscriptEditorTeam.id, user.id)
-
-    const assignedEditor = () =>
-      TeamMember.query()
-        .leftJoin('teams', 'team_members.team_id', 'teams.id')
-        .findOne({
-          role: 'editor',
-          objectId: manuscript.id,
-          userId: user.id,
-        })
-
-    let manuscriptEditor = await assignedEditor()
-    expect(manuscriptEditor).toBeDefined()
-    expect(manuscriptEditor.userId).toEqual(user.id)
-
-    // removing from editors should not affect assignment, as they are stil
-    // a section editor
-    await Team.removeMember(globalEditorTeam.id, user.id)
-
-    manuscriptEditor = await assignedEditor()
-    expect(manuscriptEditor).toBeDefined()
-    expect(manuscriptEditor.userId).toEqual(user.id)
-
-    // removing from section editors should not affect assignment, as they are
-    // still an editor
-    await Team.addMember(globalEditorTeam.id, user.id)
-    await Team.removeMember(globalSectionEditorTeam.id, user.id)
-
-    manuscriptEditor = await assignedEditor()
-    expect(manuscriptEditor).toBeDefined()
-    expect(manuscriptEditor.userId).toEqual(user.id)
-
-    // removing from both global teams, should remove them from the manuscript
-    // as well
-    await Team.removeMember(globalSectionEditorTeam.id, user.id)
-    await Team.removeMember(globalEditorTeam.id, user.id)
-
-    manuscriptEditor = await assignedEditor()
-    expect(manuscriptEditor).not.toBeDefined()
   })
 })

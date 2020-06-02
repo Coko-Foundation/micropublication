@@ -25,7 +25,7 @@ describe('ChatMessage model', () => {
     const thread = await ChatThread.query().insert({
       chatType: 'reviewer',
       manuscriptId: manuscript.id,
-      reviewerId: user.id,
+      userId: user.id,
     })
 
     const message = await ChatMessage.query().insert({
@@ -133,7 +133,7 @@ describe('ChatMessage model', () => {
     const thread = await ChatThread.query().insert({
       chatType: 'reviewer',
       manuscriptId: manuscript.id,
-      reviewerId: user.id,
+      userId: user.id,
     })
 
     const message = await ChatMessage.query().insert({

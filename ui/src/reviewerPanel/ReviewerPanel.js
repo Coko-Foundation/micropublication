@@ -79,8 +79,12 @@ const ReviewerPanel = props => {
   const {
     decision,
     onClickChat,
+    openAcknowledgementLabel,
     review,
+    reviewTextAreaLabel,
+    reviewTextAreaPlaceholder,
     save,
+    showRequestToSeeRevision,
     submit,
     submitted,
     theme,
@@ -100,7 +104,11 @@ const ReviewerPanel = props => {
     content: get(review, 'content') || '',
     recommendation: get(review, 'recommendation') || '',
     openAcknowledgement: get(review, 'openAcknowledgement') || false,
-    askedToSeeRevision: get(review, 'askedToSeeRevision') || false,
+  }
+
+  if (showRequestToSeeRevision) {
+    initialValues.askedToSeeRevision =
+      get(review, 'askedToSeeRevision') || false
   }
 
   const handleSubmit = values => submit(values)
@@ -148,9 +156,9 @@ const ReviewerPanel = props => {
                 error={errors.content}
                 italic
                 key={submitted}
-                label="Review text"
+                label={reviewTextAreaLabel}
                 name="content"
-                placeholder="Write your review"
+                placeholder={reviewTextAreaPlaceholder}
                 readOnly={submitted}
                 required
                 setFieldTouched={setFieldTouched}
@@ -176,7 +184,7 @@ const ReviewerPanel = props => {
               />
 
               <Checkbox
-                checkBoxText="I would like to be openly acknowledged as the reviewer"
+                checkBoxText={openAcknowledgementLabel}
                 checked={values.openAcknowledgement}
                 name="openAcknowledgement"
                 onChange={handleChange}
@@ -185,15 +193,17 @@ const ReviewerPanel = props => {
                 touched={touched}
               />
 
-              <Checkbox
-                checkBoxText="I would like to see the revised article"
-                checked={values.askedToSeeRevision}
-                name="askedToSeeRevision"
-                onChange={handleChange}
-                readOnly={submitted}
-                setFieldTouched={setFieldTouched}
-                touched={touched}
-              />
+              {showRequestToSeeRevision && (
+                <Checkbox
+                  checkBoxText="I would like to see the revised article"
+                  checked={values.askedToSeeRevision}
+                  name="askedToSeeRevision"
+                  onChange={handleChange}
+                  readOnly={submitted}
+                  setFieldTouched={setFieldTouched}
+                  touched={touched}
+                />
+              )}
 
               {!submitted && (
                 <Button primary type="submit">
@@ -215,21 +225,30 @@ const validDecisions = ['accept', 'reject', 'revise']
 ReviewerPanel.propTypes = {
   decision: PropTypes.oneOf(validDecisions),
   onClickChat: PropTypes.func.isRequired,
+  openAcknowledgementLabel: PropTypes.string,
   review: PropTypes.shape({
     content: PropTypes.string,
     recommendation: PropTypes.oneOf(validDecisions),
     openAcknowledgement: PropTypes.bool,
     askedToSeeRevision: PropTypes.bool,
   }),
+  reviewTextAreaLabel: PropTypes.string,
+  reviewTextAreaPlaceholder: PropTypes.string,
   save: PropTypes.func,
+  showRequestToSeeRevision: PropTypes.bool,
   submit: PropTypes.func,
   submitted: PropTypes.bool,
 }
 
 ReviewerPanel.defaultProps = {
   decision: null,
+  openAcknowledgementLabel:
+    'I would like to be openly acknowledged as the reviewer',
   review: null,
+  reviewTextAreaLabel: 'Review text',
+  reviewTextAreaPlaceholder: 'Write your review',
   save: null,
+  showRequestToSeeRevision: true,
   submit: null,
   submitted: false,
 }

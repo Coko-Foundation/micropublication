@@ -37,6 +37,17 @@ export const ShowChat = () => (
   />
 )
 
+export const HideRequestToSeeRevision = () => (
+  <Review
+    content={lorem.sentences(20)}
+    pending={false}
+    recommendation="revise"
+    reviewerName={name.findName()}
+    showChat
+    showRequestToSeeRevision={false}
+  />
+)
+
 export default {
   component: Review,
   title: 'Editors/Review',

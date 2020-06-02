@@ -1,10 +1,12 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
+import { get } from 'lodash'
 
 import { grid } from '../_helpers'
 import { Accordion as AccordionBase, Chat } from '../common'
 
+import CuratorSection from './CuratorSection'
 import DataType from './DataType'
 import DecisionSection from './DecisionSection'
 import EditorPanelRibbon from './EditorPanelRibbon'
@@ -38,12 +40,16 @@ const EditorPanel = props => {
     rejectedReviewersCount,
     authorEmail,
     authorName,
+    curatorId,
+    curatorName,
+    curatorReview,
     dataType,
     decision,
     decisionLetter,
     decisionSubmitted,
     doi,
     editorName,
+    onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
     onClickSetDataType,
@@ -55,6 +61,8 @@ const EditorPanel = props => {
     scienceOfficerName,
     sectionEditorName,
     sendScienceOfficerChatMessage,
+    showCuratorChat,
+    showCurators,
     showDataType,
     showDataTypeSelection,
     showDecision,
@@ -67,6 +75,7 @@ const EditorPanel = props => {
     showScienceOfficerChat,
     showTeamManager,
     startChatExpanded,
+    startCuratorsExpanded,
     startDataTypeExpanded,
     startDecisionExpanded,
     startMetadataExpanded,
@@ -83,6 +92,7 @@ const EditorPanel = props => {
         <InfoSection
           authorEmail={authorEmail}
           authorName={authorName}
+          curatorName={curatorName}
           editorName={editorName}
           onClickTeamManager={onClickTeamManager}
           scienceOfficerName={scienceOfficerName}
@@ -109,6 +119,21 @@ const EditorPanel = props => {
           <Chat
             messages={scienceOfficerChatMessages}
             sendMessage={sendScienceOfficerChatMessage}
+          />
+        </Accordion>
+      )}
+
+      {showCurators && (
+        <Accordion label="Curator" startExpanded={startCuratorsExpanded}>
+          <CuratorSection
+            content={get(curatorReview, 'content')}
+            curatorId={curatorId}
+            curatorName={curatorName}
+            onClickChat={onClickCuratorChat}
+            openAcknowledgement={get(curatorReview, 'openAcknowledgement')}
+            pending={!get(curatorReview, 'submitted')}
+            recommendation={get(curatorReview, 'recommendation')}
+            showChat={showCuratorChat}
           />
         </Accordion>
       )}
@@ -178,6 +203,8 @@ EditorPanel.propTypes = {
   authorEmail: PropTypes.string,
   /** Submitting author's display name */
   authorName: PropTypes.string,
+  /** Assigned curator's display name */
+  curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
   /** Assigned section editor's display name */
@@ -185,6 +212,8 @@ EditorPanel.propTypes = {
   /** Assigned science officer's display name */
   scienceOfficerName: PropTypes.string,
 
+  /** Function to run on clicking 'chat with curator' */
+  onClickCuratorChat: PropTypes.func,
   /** Function to run on clicking 'chat with reviewer' */
   onClickReviewerChat: PropTypes.func,
   /** Function to run on clicking 'reinvite reviewer' */
@@ -223,6 +252,17 @@ EditorPanel.propTypes = {
     }),
   ),
 
+  /** Curator's user id */
+  curatorId: PropTypes.string,
+
+  /** Curator's review */
+  curatorReview: PropTypes.shape({
+    content: PropTypes.string,
+    openAcknowledgement: PropTypes.bool,
+    submitted: PropTypes.string,
+    recommendation: PropTypes.oneOf(validDecisions),
+  }),
+
   /** Science officer chat messages */
   scienceOfficerChatMessages: PropTypes.arrayOf(
     PropTypes.shape({
@@ -240,6 +280,8 @@ EditorPanel.propTypes = {
   showDataType: PropTypes.bool,
   /** Control whether the science officer chat is shown or not */
   showScienceOfficerChat: PropTypes.bool,
+  /** Control whether the curator section is show or not */
+  showCurators: PropTypes.bool,
   /** Control whether the reviews section is shown or not */
   showReviews: PropTypes.bool,
   /** Control whether the decision section is shown or not */
@@ -250,6 +292,8 @@ EditorPanel.propTypes = {
   /** Control whether to show the datatype dropdown when there is no value */
   showDataTypeSelection: PropTypes.bool,
 
+  /** Control whether the curator chat is shown or not */
+  showCuratorChat: PropTypes.bool,
   /** Control whether to show the previous reviewers list in the reviewers section */
   showPreviousReviewers: PropTypes.bool,
   /** Control whether the 'chat with reviewer' buttons in the reviews section are shown or not */
@@ -261,6 +305,8 @@ EditorPanel.propTypes = {
 
   /** Control whether the science officer chat should start expanded */
   startChatExpanded: PropTypes.bool,
+  /** Control whether the curator section should start expanded */
+  startCuratorsExpanded: PropTypes.bool,
   /** Control whether the datatype section should start expanded */
   startDataTypeExpanded: PropTypes.bool,
   /** Control whether the reviews section should start expanded */
@@ -274,12 +320,16 @@ EditorPanel.propTypes = {
 EditorPanel.defaultProps = {
   authorEmail: null,
   authorName: null,
+  curatorId: null,
+  curatorName: null,
+  curatorReview: null,
   dataType: null,
   decision: null,
   decisionLetter: null,
   decisionSubmitted: false,
   doi: null,
   editorName: null,
+  onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
   onClickSetDataType: null,
@@ -291,6 +341,8 @@ EditorPanel.defaultProps = {
   scienceOfficerChatMessages: [],
   sectionEditorName: null,
   sendScienceOfficerChatMessage: null,
+  showCuratorChat: false,
+  showCurators: false,
   showDataType: false,
   showDataTypeSelection: false,
   showDecision: false,
@@ -303,6 +355,7 @@ EditorPanel.defaultProps = {
   showScienceOfficerChat: false,
   showTeamManager: false,
   startChatExpanded: false,
+  startCuratorsExpanded: false,
   startDataTypeExpanded: false,
   startDecisionExpanded: false,
   startMetadataExpanded: false,

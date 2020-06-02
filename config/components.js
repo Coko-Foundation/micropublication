@@ -1,3 +1,5 @@
+// order of models matters
+
 module.exports = [
   '@pubsweet/model-team',
   '@pubsweet/model-user',
@@ -6,12 +8,13 @@ module.exports = [
   './server/api',
   './server/models/chatMessage',
   './server/models/chatThread',
+  './server/models/curatorReview',
   './server/models/identity',
   './server/models/manuscript',
   './server/models/manuscriptVersion',
   './server/models/review',
-  './server/models/team',
   './server/models/teamMember',
+  './server/models/team',
   './server/models/user',
   './app/wbApi',
   './server/export',

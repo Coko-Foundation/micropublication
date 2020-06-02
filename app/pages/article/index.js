@@ -1,3 +1,4 @@
+export { default as CuratorView } from './CuratorView.page'
 export { default as EditorView } from './EditorView.page'
 export { default as ReviewerView } from './ReviewerView.page'
 export { default as Preview } from './Preview.page'
