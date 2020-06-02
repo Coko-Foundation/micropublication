@@ -6,8 +6,14 @@ import * as yup from 'yup'
 import { grid, th } from '../_helpers'
 import { Button, Form, Select, TextField } from '../common'
 import ValueList from './ValueList'
+import { createDoi } from '../../../app/fetch/DataCiteApi'
 
 const Wrapper = styled.div``
+
+const DoiWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+`
 
 const MetadataValues = styled(ValueList)`
   margin-bottom: ${grid(2)};
@@ -235,7 +241,9 @@ const MetadataSection = props => {
           errors,
           handleBlur,
           handleChange,
+          setFieldError,
           setFieldValue,
+          setFieldTouched,
           touched,
           values,
         } = formProps
@@ -271,6 +279,16 @@ const MetadataSection = props => {
         const handleSubmissionTypes = newValues =>
           handleSelect('submissionTypes', newValues)
 
+        const generateDoi = async () => {
+          await createDoi()
+            .then(newDoi => setFieldValue('doi', newDoi))
+            .catch(error => {
+              console.log(error)
+              setFieldError('doi', 'Generate DOI Failed')
+              setFieldTouched('doi', true, false)
+            })
+        }
+
         return (
           <Wrapper>
             <Label>Categories</Label>
@@ -285,15 +303,18 @@ const MetadataSection = props => {
               value={currentCategoriesValues}
             />
 
-            <TextField
-              error={errors.doi}
-              handleBlur={handleBlur}
-              handleChange={handleChange}
-              label="DOI"
-              name="doi"
-              touched={touched}
-              value={values.doi}
-            />
+            <DoiWrapper>
+              <TextField
+                error={errors.doi}
+                handleBlur={handleBlur}
+                handleChange={handleChange}
+                label="DOI"
+                name="doi"
+                touched={touched}
+                value={values.doi}
+              />
+              <Button onClick={() => generateDoi(values)}>Generate DOI</Button>
+            </DoiWrapper>
 
             <TextField
               error={errors.pmcId}
@@ -340,6 +361,7 @@ const MetadataSection = props => {
             />
 
             <Button onClick={() => setShowForm(false)}>Cancel</Button>
+
             <Button primary type="submit">
               Save
             </Button>
