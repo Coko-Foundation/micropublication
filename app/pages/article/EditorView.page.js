@@ -31,6 +31,7 @@ import {
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
+import { publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -144,6 +145,8 @@ const EditorView = props => {
     UPDATE_MANUSCRIPT_METADATA,
     queryRefetch,
   )
+
+  const finalizeDoi = async () => publishDoi(manuscriptId)
 
   /**
    * Left side: preview
@@ -326,6 +329,7 @@ const EditorView = props => {
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}

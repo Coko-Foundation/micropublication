@@ -1,6 +1,8 @@
 const axios = require('axios')
 const config = require('config')
 
+const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
+
 const baseUrl =
   process.env.NODE_ENV === 'production'
     ? 'https://api.datacite.org/dois'
@@ -9,10 +11,13 @@ const baseUrl =
 const username = config.get('datacite.username')
 const password = config.get('datacite.password')
 
-const auth = Buffer.from(`${username} : ${password}`).toString('base64')
+const auth = {
+  username,
+  password,
+}
 
 const headers = {
-  authorization: `Basic ${auth}`,
+  'content-type': 'application/vnd.api+json',
 }
 
 const makeFetchRequest = async (req, res) => {
@@ -20,29 +25,23 @@ const makeFetchRequest = async (req, res) => {
     url: `${baseUrl}/${req.query.doi}`,
     method: 'get',
     headers,
+    auth,
   })
     .then(response => res.send(response.data))
     .catch(error => {
-      console.log(error)
-      return res.end()
+      const { status, title: message } = error
+      return res.status(status).send(message)
     })
 }
 
 const makeNewRequest = async (req, res) => {
-  const { doi } = res.query
-  const baseDoi = doi.split('/')[1].replace('.', '-')
-  const url = `https://www.micropublication.org/journals/biology/${baseDoi}`
+  const { doi } = req.query
 
   const data = {
     data: {
       type: 'dois',
-      id: doi,
       attributes: {
         doi,
-        event: 'register',
-        publisher: 'microPublication Biology',
-        types: { resourceTypeGeneral: 'DataPaper' },
-        url,
       },
     },
   }
@@ -52,11 +51,12 @@ const makeNewRequest = async (req, res) => {
     method: 'post',
     headers,
     data,
+    auth,
   })
-    .then(response => res.send(response))
+    .then(response => res.send(response.data))
     .catch(error => {
-      console.log(error)
-      return res.end()
+      const { status, title: message } = error.response
+      return res.status(status).send(message)
     })
 }
 
@@ -65,36 +65,57 @@ const makeFetchLastRequest = async (req, res) => {
     url: `${baseUrl}/?client-id=caltech.micropub&page[size]=1&sort=-created`,
     method: 'get',
     headers,
+    auth,
   })
     .then(response => res.send(response.data))
     .catch(error => {
-      console.log(error.response.data)
-      return res.end()
+      const { status, title: message } = error.response
+      return res.status(status).send(message)
     })
 }
 
 const makePublishRequest = async (req, res) => {
-  const { doi, authors, title, year, abstract } = req.query
+  const { id: manuscriptId } = req.query
+
+  const version = await ManuscriptVersion.query()
+    .where({ manuscriptId })
+    .orderBy('created', 'desc')
+    .first()
+
+  const manuscript = await Manuscript.query().findById(manuscriptId)
+
+  const { title, patternDescription, updated, authors } = version
+  const { doi } = manuscript
 
   const creators = authors.map(author => {
-    const { givenName, familyName } = author
+    const { firstName, lastName } = author
     const creator = {
-      givenName,
-      familyName,
+      givenName: firstName,
+      familyName: lastName,
     }
     return creator
   })
+
+  const updatedDate = new Date(Number(updated))
+
+  // Strip the HTML
+  const abstract = patternDescription.replace(/(<([^>]+)>)/gi, '')
+  const strippedTitle = title.replace(/(<([^>]+)>)/gi, '')
+
+  const baseDoi = doi.split('/')[1].replace(/\./g, '-')
+  const url = `https://www.micropublication.org/journals/biology/${baseDoi}`
 
   const data = {
     data: {
       attributes: {
         event: 'publish',
-        titles: [{ title }],
-
-        publicationYear: year,
-
-        descriptions: [{ desription: abstract, descriptionType: 'Abstract' }],
+        titles: { title: strippedTitle },
+        publicationYear: updatedDate.getFullYear(),
+        descriptions: { description: abstract, descriptionType: 'Abstract' },
         creators,
+        types: { resourceTypeGeneral: 'DataPaper' },
+        publisher: 'microPublication Biology',
+        url,
       },
     },
   }
@@ -104,11 +125,12 @@ const makePublishRequest = async (req, res) => {
     method: 'put',
     headers,
     data,
+    auth,
   })
-    .then(response => res.end())
+    .then(response => res.send(response.data))
     .catch(error => {
-      console.log(error)
-      res.end()
+      const { status, title: message } = error.response
+      res.status(status).send(message)
     })
 }
 
@@ -128,7 +150,7 @@ const DataCiteApi = app => {
     await makeFetchLastRequest(req, res)
   })
 
-  app.get('/aoi/datacite/publish', async (req, res) => {
+  app.get('/api/datacite/publish', async (req, res) => {
     await makePublishRequest(req, res)
   })
 }

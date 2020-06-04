@@ -42,12 +42,14 @@ const MetadataSection = props => {
   const {
     categories,
     doi,
+    finalizeDoi,
     pmcId,
     pmId,
     species,
     submissionTypes,
     updateMetadata,
   } = props
+
   const [showForm, setShowForm] = useState(false)
 
   /**
@@ -283,11 +285,18 @@ const MetadataSection = props => {
           await createDoi()
             .then(newDoi => setFieldValue('doi', newDoi))
             .catch(error => {
-              console.log(error)
-              setFieldError('doi', 'Generate DOI Failed')
+              setFieldError('doi', `Generate DOI Failed: ${error}`)
               setFieldTouched('doi', true, false)
             })
         }
+
+        const publishDoi = async () =>
+          finalizeDoi()
+            .then(() => setShowForm(false))
+            .catch(error => {
+              setFieldError('doi', `Publish DOI Failed: ${error}`)
+              setFieldTouched('doi', true, false)
+            })
 
         return (
           <Wrapper>
@@ -313,7 +322,8 @@ const MetadataSection = props => {
                 touched={touched}
                 value={values.doi}
               />
-              <Button onClick={() => generateDoi(values)}>Generate DOI</Button>
+              <Button onClick={() => generateDoi()}>Generate DOI</Button>
+              <Button onClick={() => publishDoi()}>Publish DOI</Button>
             </DoiWrapper>
 
             <TextField
@@ -379,6 +389,7 @@ MetadataSection.propTypes = {
   pmId: PropTypes.string,
   species: PropTypes.arrayOf(PropTypes.string),
   submissionTypes: PropTypes.arrayOf(PropTypes.string),
+  finalizeDoi: PropTypes.func.isRequired,
   updateMetadata: PropTypes.func.isRequired,
 }
 
