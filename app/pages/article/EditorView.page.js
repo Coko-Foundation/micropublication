@@ -27,6 +27,7 @@ import { ArticlePreview } from '../../components/ui'
 import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
 import { transformChatMessages } from '../_helpers/common'
+import { publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -140,6 +141,8 @@ const EditorView = props => {
     UPDATE_MANUSCRIPT_METADATA,
     queryRefetch,
   )
+
+  const finalizeDoi = async () => publishDoi(manuscriptId)
 
   /**
    * Left side: preview
@@ -299,6 +302,7 @@ const EditorView = props => {
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            finalizeDoi={finalizeDoi}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
             onClickCuratorChat={onClickCuratorChat}
