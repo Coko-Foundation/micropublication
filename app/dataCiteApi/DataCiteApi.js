@@ -1,5 +1,6 @@
 const axios = require('axios')
 const config = require('config')
+const cheerio = require('cheerio')
 
 const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
 
@@ -55,8 +56,8 @@ const makeNewRequest = async (req, res) => {
   })
     .then(response => res.send(response.data))
     .catch(error => {
-      const { status, title: message } = error.response
-      return res.status(status).send(message)
+      const { status, data: errorMessages } = error.response
+      return res.status(status).send(errorMessages.errors)
     })
 }
 
@@ -66,12 +67,7 @@ const makeFetchLastRequest = async (req, res) => {
     method: 'get',
     headers,
     auth,
-  })
-    .then(response => res.send(response.data))
-    .catch(error => {
-      const { status, title: message } = error.response
-      return res.status(status).send(message)
-    })
+  }).then(response => res.send(response.data))
 }
 
 const makePublishRequest = async (req, res) => {
@@ -98,8 +94,13 @@ const makePublishRequest = async (req, res) => {
 
   const updatedDate = new Date(Number(updated))
 
+  // Grab the first paragraph for the abstract
+  const $ = cheerio.load(patternDescription)
+  const abstract = $('p')
+    .first()
+    .text()
+
   // Strip the HTML
-  const abstract = patternDescription.replace(/(<([^>]+)>)/gi, '')
   const strippedTitle = title.replace(/(<([^>]+)>)/gi, '')
 
   const baseDoi = doi.split('/')[1].replace(/\./g, '-')
@@ -127,10 +128,13 @@ const makePublishRequest = async (req, res) => {
     data,
     auth,
   })
-    .then(response => res.send(response.data))
+    .then(response => {
+      console.log(response)
+      return res.send(response.data)
+    })
     .catch(error => {
-      const { status, title: message } = error.response
-      res.status(status).send(message)
+      const { status, data: errorMessages } = error.response
+      return res.status(status).send(errorMessages.errors)
     })
 }
 
