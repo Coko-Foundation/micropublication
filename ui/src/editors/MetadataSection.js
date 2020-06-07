@@ -283,7 +283,11 @@ const MetadataSection = props => {
 
         const generateDoi = async () => {
           await createDoi()
-            .then(newDoi => setFieldValue('doi', newDoi))
+            .then(newDoi => {
+              setFieldValue('doi', newDoi)
+              values.doi = newDoi
+              updateMetadata(values)
+            })
             .catch(error => {
               setFieldError('doi', `Generate DOI Failed: ${error}`)
               setFieldTouched('doi', true, false)

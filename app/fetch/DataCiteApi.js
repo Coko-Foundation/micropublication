@@ -11,20 +11,21 @@ const getDoi = doi => {
 const createDoi = async values => {
   // Retrieve the last DOI and increment
   const lastSubmission = await fetch(`${apiUrl}/fetchLast`)
-  const result = await lastSubmission.json()
 
   let errorMessage = ''
-  if (result.status === 200) {
+
+  const result = await lastSubmission.json()
+  if (result.data.length > 0) {
     const doi = result.data[0].id
     const newDoi = incrementDoi(doi)
-
     const createResult = await fetch(`${apiUrl}/new?doi=${newDoi}`)
-    if (createResult && createResult.status === 200) {
+    if (createResult.status === 200) {
       return newDoi
     }
-    errorMessage = createResult.data
+    const error = await createResult.text()
+    errorMessage = error
   } else {
-    errorMessage = result.data
+    errorMessage = 'No DOI returned'
   }
 
   throw Error(errorMessage)
@@ -36,7 +37,8 @@ const publishDoi = async manuscriptId => {
   if (result.status === 200) {
     return result
   }
-  throw Error('Failed to update at DataCite')
+  const error = await result.text()
+  throw Error(error)
 }
 
 const incrementDoi = doi => {
