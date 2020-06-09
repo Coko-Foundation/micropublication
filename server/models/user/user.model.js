@@ -2,7 +2,7 @@ const merge = require('lodash/merge')
 const { Model } = require('objection')
 
 const { model: PubsweetUser } = require('@pubsweet/model-user/src')
-const logger = require('@coko/server')
+const { logger } = require('@coko/server')
 const { ValidationError } = require('@pubsweet/errors')
 
 const {

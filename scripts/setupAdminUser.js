@@ -1,6 +1,6 @@
 #! /bin/node
 
-const logger = require('@coko/server')
+const { logger } = require('@coko/server')
 const { Identity, User } = require('@pubsweet/models')
 
 const {

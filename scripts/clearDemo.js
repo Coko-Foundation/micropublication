@@ -5,7 +5,7 @@
  */
 
 const { transaction } = require('objection')
-const logger = require('@coko/server')
+const { logger } = require('@coko/server')
 
 const {
   Manuscript,

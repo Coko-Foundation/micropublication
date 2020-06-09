@@ -1,4 +1,4 @@
-const logger = require('@coko/server')
+const { logger } = require('@coko/server')
 
 exports.up = knex => {
   try {
