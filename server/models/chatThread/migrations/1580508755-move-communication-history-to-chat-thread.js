@@ -7,7 +7,7 @@ const {
   Manuscript,
   TeamMember,
 } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const logger = require('@coko/server')
 
 /*
   All communicationHistory columns on existing manuscripts are equivalent

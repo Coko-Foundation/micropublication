@@ -3,7 +3,7 @@ const beautify = require('js-beautify').html
 const uniq = require('lodash/uniq')
 const flatten = require('lodash/flatten')
 
-const logger = require('@pubsweet/logger')
+const logger = require('@coko/server')
 
 const errorMessage = 'HTML file creation:'
 
