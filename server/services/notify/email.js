@@ -450,28 +450,26 @@ const dataTypeSelected = async context => {
   const authorEmails = await getAuthorEmails(version.id)
   const noDatatype = manuscript.dataType === 'noDatatype'
 
-  const nextStepText = noDatatype
+  const content = noDatatype
     ? `
         <p>
-          Your article is now with the editorial team for review.
+          Your article "${formatManuscriptTitle(version.title)}" 
+          is now with the editorial team for review.
         </p>
+        ${getArticleLink(manuscript.id)}
       `
     : `
         <p>
           You can now complete your full submission! Scroll down to the bottom 
           of the submission and fill out the relevant fields.
         </p>
+        <p>
+          The microPublication editors assigned your article 
+          "${formatManuscriptTitle(version.title)}"
+          the "${toRegularText(manuscript.dataType)}" data type.
+        </p>
+        ${getArticleLink(manuscript.id)}
       `
-
-  const content = `
-    <p>
-      The microPublication editors assigned your article 
-      "${formatManuscriptTitle(version.title)}"
-      the "${toRegularText(manuscript.dataType)}" data type.
-    </p>
-    ${nextStepText}    
-    ${getArticleLink(manuscript.id)}
-  `
 
   const data = {
     content,
