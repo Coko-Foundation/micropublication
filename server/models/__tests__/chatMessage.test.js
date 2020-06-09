@@ -7,6 +7,8 @@ const {
   User,
 } = require('@pubsweet/models')
 
+// const ChatMessage = require('../chatMessage/chatMessage.model')
+
 const clearDb = require('./helpers/clearDb')
 
 describe('ChatMessage model', () => {
@@ -142,9 +144,7 @@ describe('ChatMessage model', () => {
       content: '<p>this is a test</p>',
     })
 
-    const result = await ChatMessage.query()
-      .findById(message.id)
-      .eager('user')
+    const result = await ChatMessage.findById(message.id).eager('user')
 
     expect(result.user.id).toEqual(user.id)
   })
@@ -164,7 +164,7 @@ describe('ChatMessage model', () => {
       content: '<p>this is a test</p>',
     })
 
-    const result = await ChatMessage.query().findById(message.id)
+    const result = await ChatMessage.findById(message.id)
     expect(result.timestamp).toBeInstanceOf(Date)
   })
 })

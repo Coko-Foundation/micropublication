@@ -1,4 +1,4 @@
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel } = require('@coko/server')
 const { Team } = require('@pubsweet/models')
 
 const { boolean, id, object, string } = require('../_helpers/types')

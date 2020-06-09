@@ -2,7 +2,7 @@ const clone = require('lodash/clone')
 const omit = require('lodash/omit')
 const { transaction } = require('objection')
 
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel } = require('@coko/server')
 const { Team, TeamMember } = require('@pubsweet/models')
 const logger = require('@pubsweet/logger')
 

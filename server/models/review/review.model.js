@@ -1,4 +1,4 @@
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel } = require('@coko/server')
 const { Team } = require('@pubsweet/models')
 
 class Review extends BaseModel {
