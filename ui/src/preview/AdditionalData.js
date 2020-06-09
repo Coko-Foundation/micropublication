@@ -30,7 +30,6 @@ const AdditionalDataHeader = styled(H4)`
 const AdditionalData = props => {
   const {
     comments,
-    previousComments,
     dataType,
     previousDataType,
     geneExpression,
@@ -47,14 +46,7 @@ const AdditionalData = props => {
     <AdditionalDataWrapper>
       <AdditionalDataHeader>Additional Data</AdditionalDataHeader>
 
-      <Editor
-        label="author comments"
-        previousValue={previousComments}
-        showDiff={showDiff}
-        showRemoved={showRemoved}
-        value={comments}
-        variant="metadata"
-      />
+      <Editor label="author comments" value={comments} variant="metadata" />
 
       <TextBlock
         label="laboratory"
@@ -101,8 +93,6 @@ const AdditionalData = props => {
 AdditionalData.propTypes = {
   /** Comments by the author to the editors */
   comments: PropTypes.string,
-  /** Same as comments, but previous version. For diffs. */
-  previousComments: PropTypes.string,
   /** Datatype chosen by the editors */
   dataType: PropTypes.string,
   /** Same as datatype, but previous version. For diffs. */
@@ -323,7 +313,6 @@ AdditionalData.propTypes = {
 
 AdditionalData.defaultProps = {
   comments: null,
-  previousComments: null,
   dataType: null,
   previousDataType: null,
   laboratory: null,

@@ -221,7 +221,6 @@ const Manuscript = props => {
           dataType={dataType}
           geneExpression={geneExpression}
           laboratory={get(laboratory, 'name')}
-          previousComments={get(previousVersion, 'comments')}
           previousDataType={get(previousVersion, 'dataType')}
           previousGeneExpression={get(previousVersion, 'geneExpression')}
           previousLaboratory={get(previousVersion, 'laboratory.name')}

@@ -28,7 +28,6 @@ export const WithGeneExpression = () => (
 )
 
 const fakeDataPrevious = {
-  previousComments: lorem.sentences(7),
   previousDataType: 'geneExpression',
   previousGeneExpression: {
     antibodyUsed: lorem.words(3),
@@ -39,10 +38,7 @@ const fakeDataPrevious = {
 }
 
 const fakeDataCurrent = {
-  comments: `${fakeDataPrevious.previousComments
-    .split('.')
-    .slice(0, -2)
-    .join('.')}.`,
+  comments: lorem.sentences(7),
   dataType: 'geneExpression',
   laboratory: lorem.words(3),
   suggestedReviewer: `${name.firstName()} ${name.lastName()}`,
