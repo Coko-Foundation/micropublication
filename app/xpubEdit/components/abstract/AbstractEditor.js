@@ -6,6 +6,7 @@ const AbstractEditor = props => (
     bold
     heading
     italic
+    link
     smallcaps
     subscript
     superscript
