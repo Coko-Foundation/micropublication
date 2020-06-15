@@ -49,7 +49,7 @@ const PersonalInformation = props => {
 
   const validations = yup.object().shape({
     givenNames: yup.string().required('Given names are required'),
-    orcid: yup.string(),
+    orcid: yup.string().nullable(),
     surname: yup.string().required('Surname is required'),
   })
 
