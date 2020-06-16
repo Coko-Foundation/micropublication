@@ -5,6 +5,7 @@ const mailgun = require('nodemailer-mailgun-transport')
 
 const components = require('./components')
 const permissions = require('../server/services/auth/apiPermissions')
+const emailService = require('../server/services/notify/emailMiddleware')
 
 const mailTransport = mailgun({
   auth: {
@@ -64,6 +65,9 @@ module.exports = {
     transport: {
       mailTransport,
     },
+  },
+  emailMiddleware: {
+    service: emailService,
   },
   permissions,
   publicKeys: [
