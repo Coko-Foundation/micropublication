@@ -13,6 +13,8 @@ import marks from './marks'
 export default features => {
   features.added = true
   features.removed = true
+  features.ins = true
+  features.del = true
   const featureNames = Object.keys(features).filter(key => features[key])
 
   const schema = new Schema({

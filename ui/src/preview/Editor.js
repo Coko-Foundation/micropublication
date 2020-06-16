@@ -2,7 +2,8 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { css } from 'styled-components'
 import { uniqueId } from 'lodash'
-import { diffWords } from 'diff'
+// import { diffWords } from 'diff'
+import htmldiff from 'htmldiff'
 
 import { th } from '@pubsweet/ui-toolkit'
 
@@ -59,6 +60,16 @@ const StyledEditor = styled(AbstractEditor)`
     background: ${th('colorAddition')};
   }
 
+  ins {
+    background: ${th('colorAddition')};
+    text-decoration: none;
+  }
+
+  del {
+    background: ${th('colorRemoval')};
+    text-decoration: none;
+  }
+
   span[data-diff-removed='true'] {
     background: ${th('colorRemoval')};
   }
@@ -85,9 +96,17 @@ const diffIt = (oldValues, newValues, options = {}) => {
     return newValues
   }
 
-  const value = stripHTML(newValues)
-  const previousValue = stripHTML(oldValues)
-  const difference = diffWords(previousValue, value)
+  // const value = stripHTML(newValues)
+  // const previousValue = stripHTML(oldValues)
+  // const difference = diffWords(previousValue, value)
+
+  let differences = htmldiff(oldValues, newValues)
+
+  if (!showRemoved) {
+    differences = differences.replace(/<del .+<\/del>/g, '')
+  }
+
+  return differences
 
   /*
     TO DO -- do not use this because tokenizing html strings might break words
@@ -96,7 +115,7 @@ const diffIt = (oldValues, newValues, options = {}) => {
              algorithm / library
   */
   // const difference = diffWords(oldValues, newValues)
-
+  /*
   const sections = difference.map(item => {
     if (item.added) return `<span data-diff-added="true">${item.value}</span>`
 
@@ -111,6 +130,7 @@ const diffIt = (oldValues, newValues, options = {}) => {
   })
 
   return sections.join('')
+  */
 }
 
 const Editor = props => {

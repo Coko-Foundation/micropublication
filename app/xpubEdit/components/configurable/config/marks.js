@@ -55,6 +55,16 @@ const removed = {
   toDOM: node => ['span', node.attrs],
 }
 
+const ins = {
+  parseDOM: [{ tag: 'ins' }],
+  toDOM: () => ['ins'],
+}
+
+const del = {
+  parseDOM: [{ tag: 'del' }],
+  toDOM: () => ['del'],
+}
+
 const link = {
   attrs: {
     href: {},
@@ -98,4 +108,6 @@ export default {
   smallcaps,
   added,
   removed,
+  ins,
+  del,
 }
