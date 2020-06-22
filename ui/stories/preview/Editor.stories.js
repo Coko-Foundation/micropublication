@@ -23,6 +23,14 @@ export const CaptionVariantWithTitle = () => (
     variant="caption"
   />
 )
+
+export const EqualContributionVariant = () => (
+  <Editor
+    value={`<sup>*</sup>These authors contributed equally`}
+    variant="equalContribution"
+  />
+)
+
 export const MetadataVariant = () => (
   <Editor value={`<p>${lorem.sentence()}</p>`} variant="metadata" />
 )

@@ -8,7 +8,7 @@ import htmldiff from 'htmldiff'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { AbstractEditor } from '../../../app/xpubEdit'
-import { diff } from './_cssFragments'
+import { diff, smallFontReading } from './_cssFragments'
 import { isHTMLEmpty, stripHTML } from '../_helpers'
 import Label from './Label'
 
@@ -81,6 +81,7 @@ const StyledEditor = styled(AbstractEditor)`
       if (variant === 'title') return titleStyles
       if (variant === 'caption') return captionStyles
       if (variant === 'metadata') return metadataStyles
+      if (variant === 'equalContribution') return smallFontReading
     }
 
     return null

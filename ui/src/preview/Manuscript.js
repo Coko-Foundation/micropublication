@@ -67,12 +67,14 @@ const Manuscript = props => {
     affiliationData,
     authorData,
     correspondingAuthorData,
+    hasEqualContributionAuthor,
   } = transformAuthorData(authors)
 
   const {
     affiliationData: previousAffiliationData,
     authorData: previousAuthorData,
     correspondingAuthorData: previousCorrespondingAuthorData,
+    hasEqualContributionAuthor: previousHasEqualContributionAuthor,
   } = transformAuthorData(get(previousVersion, 'authors'))
 
   // console.log(methods, previousVersion.methods)
@@ -88,6 +90,13 @@ const Manuscript = props => {
     (previousImage.url.match(/^blob/)
       ? previousImage.url
       : `/uploads/${previousImage.url}`)
+
+  const equalContributionValue = hasEqualContributionAuthor
+    ? '<sup>*</sup>These authors contributed equally'
+    : ''
+  const previousEqualContributionValue = previousHasEqualContributionAuthor
+    ? '<sup>*</sup>These authors contributed equally'
+    : ''
 
   return (
     <Wrapper>
@@ -144,6 +153,14 @@ const Manuscript = props => {
         previousData={previousCorrespondingAuthorData}
         showDiff={showDiff}
         showRemoved={showRemoved}
+      />
+
+      <Editor
+        previousValue={previousEqualContributionValue}
+        showDiff={showDiff}
+        showRemoved={showRemoved}
+        value={equalContributionValue}
+        variant="equalContribution"
       />
 
       <Image

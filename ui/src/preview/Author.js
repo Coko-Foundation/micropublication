@@ -12,6 +12,7 @@ const StyledAuthor = styled.span`
 const Author = props => {
   const {
     affiliations,
+    hasEqualContribution,
     isAdded,
     isCorresponding,
     isLast,
@@ -24,8 +25,9 @@ const Author = props => {
 
   return (
     <StyledAuthor isAdded={isAdded} isRemoved={isRemoved} showDiff={showDiff}>
-      {name} {isCorresponding && <sup>&sect;</sup>}
-      <sup>{sortedAffiliations}</sup>
+      {name} <sup>{sortedAffiliations}</sup>{' '}
+      {isCorresponding && <sup>&sect;</sup>}{' '}
+      {hasEqualContribution && <sup>*</sup>}
       {!isLast && ', '}
     </StyledAuthor>
   )
@@ -34,6 +36,8 @@ const Author = props => {
 Author.propTypes = {
   /** A list of numbers that correspond to the separate list of affiliations. */
   affiliations: PropTypes.arrayOf(PropTypes.number).isRequired,
+  /** Whether this author shares equal contribution with other authors */
+  hasEqualContribution: PropTypes.bool,
   /** Whether this was an addition for this version. For diffs. */
   isAdded: PropTypes.bool,
   /** Whether the author is the corresponding author. */
@@ -49,6 +53,7 @@ Author.propTypes = {
 }
 
 Author.defaultProps = {
+  hasEqualContribution: false,
   isAdded: false,
   isCorresponding: false,
   isLast: false,

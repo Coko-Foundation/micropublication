@@ -97,8 +97,10 @@ const DiffArray = props => {
 
           const { id, ...rest } = item
 
-          // isLast = item.id === last(last(sections).value).id
           isLast = isEqual(item, last(last(sections).value))
+          // isLast = item.id === last(last(sections).value).id
+          // id wasn't assigned, so using name instead for comparison
+          // isLast = isEqual(item.name, last(last(sections).value).name)
 
           return (
             <Component

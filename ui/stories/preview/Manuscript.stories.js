@@ -16,6 +16,7 @@ const makeAuthors = amount =>
     affiliations: ['University of Chicago', 'University of Michigan'],
     correspondingAuthor: random.boolean(),
     id: uuid(),
+    equalContribution: random.boolean(),
     email: internet.email(),
     firstName: name.firstName(),
     lastName: name.lastName(),

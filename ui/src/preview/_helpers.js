@@ -89,6 +89,7 @@ const transformAuthorData = authors => {
       affiliation => uniqueAffiliations.indexOf(affiliation) + 1,
     ),
     // id: author.id || uniqueId('author-'),
+    hasEqualContribution: author.equalContribution || false,
     isCorresponding: author.correspondingAuthor || false,
     name: `${author.firstName} ${author.lastName}`,
   }))
@@ -102,10 +103,13 @@ const transformAuthorData = authors => {
       lastName: a.lastName,
     }))
 
+  const hasEqualContributionAuthor = authors.some(a => a.equalContribution)
+
   return {
     affiliationData,
     authorData,
     correspondingAuthorData,
+    hasEqualContributionAuthor,
   }
 }
 
