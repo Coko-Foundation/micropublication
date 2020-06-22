@@ -58,8 +58,6 @@ const Tab = props => {
     version,
   } = props
 
-  console.log(version)
-
   const {
     authors,
     decision,
@@ -80,6 +78,7 @@ const Tab = props => {
     if (decision === 'accept') return 'accepted'
     if (decision === 'reject') return 'rejected'
     if (decision === 'revise') return 'revise'
+    if (decision === 'publish') return 'published'
     if (approved) return 'scienceOfficerApproved'
     if (notApproved) return 'scienceOfficerDeclined'
     if (!scienceOfficerHasDecision) return 'scienceOfficerPending'

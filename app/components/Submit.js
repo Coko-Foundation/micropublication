@@ -265,7 +265,7 @@ const Submit = props => {
   let underRevision
   if (versions.length > 1) {
     const previousVersion = versions[versions.length - 2]
-    underRevision = previousVersion.decision === 'revise' && !full
+    underRevision = previousVersion.decision === ('revise' || 'accept') && !full
   }
 
   const dataTypeSelected = article.isDataTypeSelected

@@ -35,7 +35,7 @@ const validations = yup.object().shape({
 const makeOptions = theme => [
   {
     color: theme.colorSuccess,
-    label: 'Accept',
+    label: 'Accept and send proofs',
     value: 'accept',
   },
   {
@@ -47,6 +47,11 @@ const makeOptions = theme => [
     color: theme.colorError,
     label: 'Reject',
     value: 'reject',
+  },
+  {
+    color: theme.colorPrimary,
+    label: 'Publish',
+    value: 'publish',
   },
 ]
 
@@ -84,12 +89,15 @@ const DecisionSection = props => {
             values,
           } = formProps
 
+          const decisionStatus =
+            decision === 'accept' ? 'accept and send proofs' : decision
+
           return (
             <>
               {submitted && (
                 <>
                   <Status status="primary">decision submitted</Status>: &nbsp;
-                  <Status status={decision}>{decision}</Status>
+                  <Status status={decision}>{decisionStatus}</Status>
                 </>
               )}
 

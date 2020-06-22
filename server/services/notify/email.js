@@ -6,7 +6,7 @@ const isEmpty = require('lodash/isEmpty')
 const mailer = require('@pubsweet/component-send-email')
 const {
   Identity,
-  // Manuscript,
+  Manuscript,
   ManuscriptVersion,
   Review,
   Team,
@@ -241,6 +241,105 @@ const articleAccepted = async context => {
   const data = {
     content,
     subject: 'Article accepted',
+    to: authorEmails,
+  }
+
+  sendEmail(data)
+}
+
+const articleProof = async context => {
+  const { version } = context
+  const authorIds = await getAuthorIds(version.id)
+  const authors = await Promise.all(
+    authorIds.map(async authorId => User.findById(authorId)),
+  )
+
+  const authorNames = await Promise.all(authors.map(async a => a.displayName))
+
+  const authorEmails = await getAuthorEmails(version.id)
+
+  const pdfUrl = config.get('pdfUrl')
+  const proofLink = `${pdfUrl}${version.manuscriptId}`
+
+  const content = `
+    <p>
+    Dear ${authorNames.join('. ')},
+    </p>
+    <p>
+    We are happy to let you know that your article has been accepted for publication. Congratulations!
+    </p>
+    <p>
+    Please take a careful look at the pre-production proofs of your article: <a href="${proofLink}">proof download</a>.
+    </p>
+    <p>
+    Please make sure there are no typos, errors or omissions in your article, including your title, author names, affiliations, 
+    reagents, etc. in addition to your reported results. These are little things that if wrong will still require a separate 
+    corrigendum article if they need correction after publication.
+    </p>
+    <p>
+    Please make any change or approve the current version by following this <a href="${getArticleUrl(
+      version.manuscriptId,
+    )}">link</a>.
+    </p>
+    <p>
+    You will still get a chance to see the final version before publication.<br />
+    Do not hesitate to contact us if you have any questions.
+    </p>
+    <p>
+    We look forward to publishing your work.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editors
+    </p>
+  `
+
+  const data = {
+    content,
+    subject: 'Article Proofs',
+    to: authorEmails,
+  }
+
+  sendEmail(data)
+}
+
+const articlePublish = async context => {
+  const { version } = context
+  const authorIds = await getAuthorIds(version.id)
+  const authors = await Promise.all(
+    authorIds.map(async authorId => User.findById(authorId)),
+  )
+
+  const authorNames = await Promise.all(authors.map(async a => a.displayName))
+
+  const authorEmails = await getAuthorEmails(version.id)
+
+  const manuscript = await Manuscript.query().findById(version.manuscriptId)
+
+  // DOI looks like 10.17912/micropub.biology.000118 but we need it to be micropub-biology-000118
+  const doiForUrl = manuscript.doi.replace('.', '-').split('/')
+
+  const url = `https://micropublicarion.org/journals/biology/${doiForUrl[1]}`
+
+  const content = `
+    <p>Dear ${authorNames.join('. ')},</p>
+
+    <p>Congratulations on your new publication!
+    We are pleased to let you know that your microPublication is now available online.
+    You can access it here: <a href="${url}">${url}</a></p>
+
+    <p>Thank you for submitting your data to us. We look forward to working with you again in the future.</p>
+
+    <p>Best wishes,</p>
+
+    <p>The microPublication Team</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Article ready to publish',
     to: authorEmails,
   }
 
@@ -907,6 +1006,8 @@ const scienceOfficerApprovalStatusChange = async context => {
 
 const mapper = {
   articleAccepted,
+  articleProof,
+  articlePublish,
   articleRejected,
   articleRevision,
   chat,

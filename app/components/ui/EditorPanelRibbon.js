@@ -14,7 +14,11 @@ const StyledRibbon = styled(Ribbon)`
 
 const options = {
   accepted: {
-    message: 'This article has been accepted',
+    message: 'This version has been accepted to proofs',
+    status: 'success',
+  },
+  published: {
+    message: 'This article has been published',
     status: 'success',
   },
   rejected: {

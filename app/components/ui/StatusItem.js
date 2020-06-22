@@ -7,7 +7,7 @@ import { th } from '@pubsweet/ui-toolkit'
 const StatusLabel = styled.span`
   align-self: center;
   color: ${({ label }) => {
-    if (label === 'accepted') return th('colorSuccess')
+    if (label === 'accepted to proofs') return th('colorSuccess')
     if (label === 'rejected') return th('colorError')
     if (label === 'under revision') return th('colorWarning')
 

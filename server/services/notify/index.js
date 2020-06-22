@@ -8,6 +8,8 @@ const mapper = {
   articleAccepted: ['email'],
   articleRejected: ['email'],
   articleRevision: ['email'],
+  articleProof: ['email'],
+  articlePublish: ['email'],
   chat: ['email'],
   currentlyWith: ['email'],
   dataTypeSelected: ['email'],

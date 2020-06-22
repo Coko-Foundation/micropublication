@@ -8,7 +8,7 @@ const statuses = {
   success: ['success', 'accept'],
   error: ['error', 'reject'],
   warning: ['warning', 'revise'],
-  primary: ['primary'],
+  primary: ['primary', 'publish'],
 }
 
 const StyledStatus = styled.span`
@@ -40,6 +40,7 @@ Status.propTypes = {
     'reject',
     'revise',
     'primary',
+    'publish',
   ]),
 }
 

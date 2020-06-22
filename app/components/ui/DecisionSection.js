@@ -14,7 +14,7 @@ const makeOptions = (theme, approved) => [
   {
     color: approved ? theme.colorSuccess : theme.colorTextPlaceholder,
     disabled: !approved,
-    label: 'Accept',
+    label: 'Accept and send proofs',
     value: 'accept',
   },
   {
@@ -26,6 +26,11 @@ const makeOptions = (theme, approved) => [
     color: theme.colorError,
     label: 'Reject',
     value: 'reject',
+  },
+  {
+    color: theme.colorPrimary,
+    label: 'Publish',
+    value: 'publish',
   },
 ]
 

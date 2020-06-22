@@ -40,13 +40,22 @@ const getCurrentStatus = manuscript => {
   const versionCount = versions.length
   const lastVersion = last(versions)
 
-  if (lastVersion.decision === 'accept') return 'accepted'
   if (lastVersion.decision === 'reject') return 'rejected'
+  if (lastVersion.decision === 'publish') return 'published'
 
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
       return 'under revision'
+    }
+    if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      return 'revision submitted'
+    }
+    if (!lastVersion.submitted && beforeLastVersion.decision === 'accept') {
+      return 'accepted to proofs'
+    }
+    if (lastVersion.submitted && beforeLastVersion.decision === 'accept') {
+      return 'proofs submitted'
     }
   }
 

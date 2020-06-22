@@ -13,7 +13,11 @@ const options = {
     status: null,
   },
   accept: {
-    message: 'This article has been accepted',
+    message: 'This version has been accepted to proofs',
+    status: 'success',
+  },
+  publish: {
+    message: 'This article has been published',
     status: 'success',
   },
   reject: {
@@ -37,7 +41,7 @@ const EditorPanelRibbon = props => {
 
 EditorPanelRibbon.propTypes = {
   dataType: PropTypes.string,
-  decision: PropTypes.oneOf(['accept', 'reject', 'revise']),
+  decision: PropTypes.oneOf(['accept', 'reject', 'revise', 'publish']),
 }
 
 EditorPanelRibbon.defaultProps = {

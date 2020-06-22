@@ -60,7 +60,8 @@ const Article = props => {
     initiallySubmitted = isInitiallySubmitted
     underRevision =
       previousVersion &&
-      previousVersion.decision === 'revise' &&
+      (previousVersion.decision === 'revise' ||
+        previousVersion.decision === 'accept') &&
       !currentVersion.submitted
   }
 

@@ -129,12 +129,24 @@ const Dashboard = props => {
       value: 'under revision',
     },
     {
-      label: 'Accepted',
-      value: 'accepted',
+      label: 'Accepted To Proofs',
+      value: 'accepted to proofs',
     },
     {
       label: 'Rejected',
       value: 'rejected',
+    },
+    {
+      label: 'Published',
+      value: 'published',
+    },
+    {
+      label: 'Revision Submitted',
+      value: 'revision submitted',
+    },
+    {
+      label: 'Proofs Submitted',
+      value: 'proofs submitted',
     },
   ]
 

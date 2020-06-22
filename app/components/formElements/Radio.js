@@ -50,7 +50,7 @@ const RadioGroup = styled(UIRadioGroup)`
 
 const Wrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
-  width: 400px;
+  width: 500px;
 `
 
 const Error = styled.span`

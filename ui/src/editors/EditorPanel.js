@@ -176,7 +176,7 @@ const EditorPanel = props => {
   )
 }
 
-const validDecisions = ['accept', 'reject', 'revise']
+const validDecisions = ['accept', 'reject', 'revise', 'publish']
 
 EditorPanel.propTypes = {
   /** Datatype selected for this submission */
