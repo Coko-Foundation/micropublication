@@ -15,6 +15,7 @@ const StatusLabel = styled.span`
   }};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
+  padding-right: calc(${th('gridUnit')} * 2);
   text-transform: uppercase;
 `
 

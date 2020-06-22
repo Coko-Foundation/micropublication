@@ -10,19 +10,19 @@ const Wrapper = styled.span`
   font-family: ${th('fontInterface')};
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeighBaseSmall')};
+
+  &:after {
+    color: ${th('colorBorder')};
+    content: '\\2022';
+    padding: 0 ${th('gridUnit')};
+  }
 `
 
 const Label = styled.span`
   color: ${th('colorBorder')};
   margin-right: calc(${th('gridUnit')} / 2);
+  padding-left: calc(${th('gridUnit') * 2});
   text-transform: capitalize;
-
-  &:before {
-    /* content: '\\2014'; */
-    content: '\\2022';
-    padding: 0 ${th('gridUnit')};
-    /* padding-right: ${th('gridUnit')}; */
-  }
 
   &:after {
     content: ':';

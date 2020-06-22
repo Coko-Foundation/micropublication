@@ -138,6 +138,10 @@ const mapProps = args => {
         const submittingAuthor = version.authors.find(a => a.submittingAuthor)
         formattedData.author = submittingAuthor
 
+        const curatorTeam = manuscript.teams.find(t => t.role === 'curator')
+        const curator = curatorTeam.members[0] && curatorTeam.members[0].user
+        formattedData.curator = curator
+
         const editorTeam = manuscript.teams.find(t => t.role === 'editor')
         const editor = editorTeam.members[0] && editorTeam.members[0].user
         formattedData.editor = editor
