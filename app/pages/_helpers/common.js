@@ -79,11 +79,16 @@ const membersOfTeam = (teams, role) => {
 
 const transformChatMessages = messages =>
   messages &&
-  messages.map(message => ({
-    id: message.id,
-    content: message.content,
-    displayName: message.user.displayName,
-  }))
+  messages.map(message => {
+    const { content, id, timestamp, user } = message
+    const chatTime = new Date(Number(timestamp))
+
+    return {
+      id,
+      content,
+      displayName: `${user.displayName} ( ${chatTime.toLocaleString()} )`,
+    }
+  })
 
 const transformCuratorReviews = reviews =>
   reviews.map(review => ({
