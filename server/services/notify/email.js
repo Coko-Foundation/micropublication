@@ -50,7 +50,17 @@ const getAssignedEditorIds = async manuscriptId => {
     })
     .eager('users')
 
-  return editorTeam.users.map(u => u.id)
+  const sectionEditorTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptId,
+      role: 'sectionEditor',
+    })
+    .eager('users')
+
+  const editorIds = editorTeam.users.map(u => u.id)
+  const sectionEditorIds = sectionEditorTeam.users.map(u => u.id)
+
+  return [...editorIds, ...sectionEditorIds]
 }
 
 // Try to get assigned editors. If not found, return all editors.
@@ -468,7 +478,7 @@ const chat = async context => {
   if (type === 'author') {
     otherIds = await getAuthorIds(version.id)
   }
-  if (type === 'reviewer' && reviewerId) {
+  if ((type === 'reviewer' || type === 'curator') && reviewerId) {
     otherIds = [reviewerId]
   }
 
