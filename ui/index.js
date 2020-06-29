@@ -23,6 +23,10 @@ export {
 } from './src/modals/ReviewSubmissionConfirmation'
 
 export {
+  default as CuratorSubmissionConfirmation,
+} from './src/modals/CuratorSubmissionConfirmation'
+
+export {
   default as ManuscriptTeamManager,
 } from './src/modals/ManuscriptTeamManager'
 

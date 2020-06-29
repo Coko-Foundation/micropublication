@@ -22,6 +22,24 @@ import { transformChatMessages } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
 
+const makeOptions = theme => [
+  {
+    color: theme.colorSuccess,
+    label: 'Accept version',
+    value: 'accept',
+  },
+  {
+    color: theme.colorWarning,
+    label: 'Needs revision',
+    value: 'revise',
+  },
+  {
+    color: theme.colorError,
+    label: 'Reject ',
+    value: 'reject',
+  },
+]
+
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
   <DateParser dateFormat="MM.DD.YY HH:mm" timestamp={new Date(Number(created))}>
@@ -172,6 +190,7 @@ const ReviewerView = props => {
           <ReviewerPanel
             decision={decision}
             key={version.id}
+            makeOptions={makeOptions}
             onClickChat={() => setShowChatModal(true)}
             review={review}
             save={save}
