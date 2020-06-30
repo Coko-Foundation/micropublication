@@ -145,6 +145,53 @@ const articleAccepted = async context => {
   sendMessage(version.id, content)
 }
 
+const articleProof = async context => {
+  const { version } = context
+  const authors = await getAuthors(version.id)
+
+  const authorNames = await Promise.all(authors.map(async a => a.displayName))
+
+  const pdfUrl = config.get('pdfUrl')
+  const proofLink = `${pdfUrl}${version.manuscriptId}`
+
+  const content = `
+    <p>
+    Dear ${authorNames.join('. ')},
+    </p>
+    <p>
+    We are happy to let you know that your article has been accepted for publication. Congratulations!
+    </p>
+    <p>
+    Please take a careful look at the pre-production proofs of your article: <a href="${proofLink}">proof download</a>.
+    </p>
+    <p>
+    Please make sure there are no typos, errors or omissions in your article, including your title, author names, affiliations, 
+    reagents, etc. in addition to your reported results. These are little things that if wrong will still require a separate 
+    corrigendum article if they need correction after publication.
+    </p>
+    <p>
+    Please make any change or approve the current version by following this <a href="${getArticleUrl(
+      version.manuscriptId,
+    )}">link</a>.
+    </p>
+    <p>
+    You will still get a chance to see the final version before publication.<br />
+    Do not hesitate to contact us if you have any questions.
+    </p>
+    <p>
+    We look forward to publishing your work.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editors
+    </p>
+  `
+
+  sendMessage(version.id, content)
+}
+
 /* 
   Indicate article was rejected
 */
@@ -508,6 +555,7 @@ const scienceOfficerApprovalStatusChange = async context => {
 
 const mapper = {
   articleAccepted,
+  articleProof,
   articleRejected,
   articleRevision,
   chat,
