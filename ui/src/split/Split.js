@@ -15,19 +15,23 @@ const SplitScreen = styled.div`
     border-radius: ${th('borderRadius')};
     overflow-y: auto;
     padding: ${th('gridUnit')};
-    width: 50%;
+  }
+
+  > div:first-child {
+    width: ${props => props.splitOn}%;
   }
 
   > div:last-child {
     margin-left: ${th('gridUnit')};
+    width: calc(100% - ${props => props.splitOn}%);
   }
 `
 
 const Split = props => {
-  const { className, left, right } = props
+  const { className, left, right, splitOn } = props
 
   return (
-    <SplitScreen className={className}>
+    <SplitScreen className={className} splitOn={splitOn}>
       <div>{left}</div>
       <div>{right}</div>
     </SplitScreen>
@@ -39,6 +43,12 @@ Split.propTypes = {
   left: PropTypes.node.isRequired,
   /** Component to render on the right side */
   right: PropTypes.node.isRequired,
+  /** Percentage of width to split on */
+  splitOn: PropTypes.number,
+}
+
+Split.defaultProps = {
+  splitOn: 50,
 }
 
 export default Split

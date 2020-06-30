@@ -31,6 +31,10 @@ const StyledSplit = styled(Split)`
 
 export const Base = () => <StyledSplit left={Left} right={Right} />
 
+export const SplitAtThreeQuarters = () => (
+  <StyledSplit left={Left} right={Right} splitOn={75} />
+)
+
 export default {
   component: Split,
   title: 'Article/Split',

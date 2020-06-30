@@ -146,8 +146,10 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
     manuscript(id: $id) {
       id
       dataType
-      versions(activeOnly: true) {
+      versions {
         id
+        decisionLetter
+        submitted
         acknowledgements
         authors {
           affiliations

@@ -3,6 +3,10 @@ export { DateParser } from './src/common'
 export { default as ReviewerPanel } from './src/reviewerPanel/ReviewerPanel'
 export { default as EditorPanel } from './src/editors/EditorPanel'
 export { default as Loader } from './src/common/Loader'
+export { default as Split } from './src/split/Split'
+export {
+  default as SubmissionFormFeedback,
+} from './src/submissionForm/Feedback'
 export { default as SyncedTabs } from './src/split/SyncedTabs'
 export { default as TeamManager } from './src/teamManager/TeamManager'
 

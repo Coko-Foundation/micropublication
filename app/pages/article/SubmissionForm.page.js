@@ -6,10 +6,12 @@ import {
   isEmpty,
   isEqual,
   keys,
+  last,
   omit,
   values as lodashValues,
   union,
 } from 'lodash'
+import styled from 'styled-components'
 import { v4 as uuid } from 'uuid'
 
 import {
@@ -20,8 +22,12 @@ import {
   UPLOAD_FILE,
 } from '../../graphql'
 
-import { Loader } from '../../../ui'
+import { Loader, Split, SubmissionFormFeedback } from '../../../ui'
 import SubmissionForm from '../../components/SubmissionForm'
+
+const FullHeightSplit = styled(Split)`
+  height: 100%;
+`
 
 const dataToFormValues = data => {
   const vals = cloneDeep(data)
@@ -214,6 +220,7 @@ const formValuesToData = values => {
   delete data.submitted
   delete data.created
   delete data.isApprovedByScienceOfficer
+  delete data.decisionLetter
 
   return data
 }
@@ -231,9 +238,16 @@ const SubmissionFormPage = props => {
     },
   })
 
-  let formData
+  let formData, feedbackData
   if (data && data.manuscript) {
-    formData = dataToFormValues(data.manuscript.versions[0])
+    formData = dataToFormValues(last(data.manuscript.versions))
+
+    feedbackData = data.manuscript.versions
+      .filter(v => v.submitted)
+      .map((v, index) => ({
+        decisionLetter: v.decisionLetter,
+        label: index === 0 ? `Original` : `Revision ${index}`,
+      }))
   }
 
   /**
@@ -291,7 +305,7 @@ const SubmissionFormPage = props => {
    */
   if (loading) return <Loader />
 
-  return (
+  const form = (
     <SubmissionForm
       data={formData}
       saveForm={saveFormFn}
@@ -300,6 +314,13 @@ const SubmissionFormPage = props => {
       upload={upload}
     />
   )
+
+  if (submissionType !== 'original') {
+    const feedback = <SubmissionFormFeedback data={feedbackData} />
+    return <FullHeightSplit left={form} right={feedback} splitOn={70} />
+  }
+
+  return form
 }
 
 SubmissionFormPage.propTypes = {
