@@ -9,6 +9,7 @@ export {
 } from './src/submissionForm/Feedback'
 export { default as SyncedTabs } from './src/split/SyncedTabs'
 export { default as TeamManager } from './src/teamManager/TeamManager'
+export { default as UserManager } from './src/userManager/UserManager'
 
 // Modals
 export { default as ChatModal } from './src/modals/ChatModal'

@@ -364,7 +364,14 @@ const updateUsername = async (_, { input }, ctx) => {
 
 const users = async (_, __, ctx) => {
   const all = await User.query()
-  const withIdentity = all.map(u => User.findById(u.id))
+  const withIdentity = all.map(async u => {
+    const user = await User.findById(u.id)
+    const identity = await Identity.query().findOne({ userId: u.id })
+    delete identity.id
+    delete identity.userId
+    return { ...user, ...identity }
+  })
+
   return withIdentity
 }
 

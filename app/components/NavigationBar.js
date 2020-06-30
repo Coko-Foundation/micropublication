@@ -60,6 +60,7 @@ const navLinks = (location, currentUser) => {
   const isArticle = location.pathname.match(/article/g)
   const isReviewers = location.pathname.match(/assign-reviewers/g)
   const isTeamManager = location.pathname.match(/teams/g)
+  const isUserManager = location.pathname.match(/users/g)
 
   const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
   const match = matchPath(location.pathname, { path })
@@ -111,6 +112,12 @@ const navLinks = (location, currentUser) => {
     </Action>
   )
 
+  const usersLink = (
+    <Action active={isUserManager} to="/users">
+      User Manager
+    </Action>
+  )
+
   const links = [dashboardLink]
 
   if (isArticle || isReviewers) {
@@ -118,7 +125,10 @@ const navLinks = (location, currentUser) => {
     if (reviewersLink !== null) links.push(reviewersLink)
   }
 
-  if (isAdmin) links.push(teamsLink)
+  if (isAdmin) {
+    links.push(teamsLink)
+    links.push(usersLink)
+  }
 
   return links
 }
