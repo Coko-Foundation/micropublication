@@ -20,9 +20,13 @@ const notify = require('../notify')
 // })
 
 cron.schedule('0 0 * * 2', async () => {
-  //  const now = Date.now()
-  // const week = 24 * 60 * 60 * 1000 * 7
-  const counts = { accepted: 0, rejected: 0, submitted: 0, inTheWorks: 0 }
+  const counts = {
+    accepted: 0,
+    rejected: 0,
+    submitted: 0,
+    published: 0,
+    inTheWorks: 0,
+  }
 
   const manuscripts = await Manuscript.query().where({
     isInitiallySubmitted: true,
@@ -30,13 +34,11 @@ cron.schedule('0 0 * * 2', async () => {
 
   const versions = await Promise.all(
     manuscripts.map(async manuscript => {
-      // const created = new Date(Number(manuscript.created))
       if (
         moment()
           .subtract(7, 'days')
           .isBefore(manuscript.created)
       ) {
-        // if (now - created < week) {
         counts.submitted += 1
       }
 
@@ -51,17 +53,18 @@ cron.schedule('0 0 * * 2', async () => {
   )
 
   versions.forEach(version => {
-    // const updated = new Date(Number(version.updated))
+    const { decision, updated } = version
     if (
       moment()
         .subtract(7, 'days')
-        .isBefore(version.updated)
+        .isBefore(updated)
     ) {
-      // if (now - updated < week) {
-      if (version.decision === 'accept') {
+      if (decision === 'accept') {
         counts.accepted += 1
-      } else if (version.decision === 'reject') {
+      } else if (decision === 'reject') {
         counts.rejected += 1
+      } else if (decision === 'publish') {
+        counts.published += 1
       } else {
         counts.inTheWorks += 1
       }
