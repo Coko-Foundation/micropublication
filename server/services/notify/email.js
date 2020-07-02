@@ -1007,6 +1007,7 @@ const editorReport = async context => {
   const { accepted, rejected, submitted, inTheWorks } = context
   const editorEmails = await getEditorEmails()
   const content = `
+    <p>The report counts the number of active articles over the past week.</p>
     <ul>
     <li>Accepted: ${accepted}</li>
     <li>Rejected: ${rejected}</li>
