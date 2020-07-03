@@ -31,6 +31,7 @@ const Wrapper = styled.div`
 
 const Manuscript = props => {
   const {
+    isModal,
     showAdditionalData,
     showDiff: showDiffFromProps,
     version,
@@ -164,6 +165,7 @@ const Manuscript = props => {
       />
 
       <Image
+        isModal={isModal}
         name={image.name}
         previousSource={previousImageSource}
         showDiff={showDiff}
@@ -255,6 +257,8 @@ const Manuscript = props => {
 }
 
 Manuscript.propTypes = {
+  /** Indicate if the manuscript is displayed in a modal */
+  isModal: PropTypes.bool,
   /** Control showing of "additional data" section */
   showAdditionalData: PropTypes.bool,
   /** You can hardcode showing / not showing diffs with this */
@@ -532,6 +536,7 @@ Manuscript.propTypes = {
 }
 
 Manuscript.defaultProps = {
+  isModal: false,
   previousVersion: null,
   showAdditionalData: false,
   showDiff: true,

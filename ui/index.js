@@ -25,3 +25,5 @@ export {
 export {
   default as ManuscriptTeamManager,
 } from './src/modals/ManuscriptTeamManager'
+
+export { default as ImageModal } from './src/modals/ImageModal'

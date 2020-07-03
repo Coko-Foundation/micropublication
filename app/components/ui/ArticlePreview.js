@@ -54,6 +54,7 @@ const ArticlePreview = props => {
     exportManuscript,
     isAuthor,
     isEditor,
+    isModal,
     showAdditionalData,
     // livePreview,
     manuscriptId,
@@ -136,6 +137,7 @@ const ArticlePreview = props => {
       {article && (
         <Manuscript
           // livePreview={livePreview}
+          isModal={isModal}
           previousVersion={previousVersion}
           showAdditionalData={showAdditionalData}
           version={article}
