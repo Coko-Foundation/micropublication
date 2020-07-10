@@ -249,6 +249,7 @@ const signUp = async (_, { input }, ctx) => {
 
     // If not agreed to tc, user's been invited but is now signing up
     delete userInput.email
+    delete userInput.orcid
 
     try {
       let updatedUser, confirmationToken
@@ -268,6 +269,7 @@ const signUp = async (_, { input }, ctx) => {
         await existingIdentity.$query(trx).patch({
           confirmationToken,
           confirmationTokenTimestamp,
+          orcid,
         })
       })
 
