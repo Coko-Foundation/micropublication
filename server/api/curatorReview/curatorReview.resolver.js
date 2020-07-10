@@ -1,3 +1,5 @@
+const notify = require('../../services/notify')
+
 const logger = require('@pubsweet/logger')
 const { CuratorReview, ManuscriptVersion, User } = require('@pubsweet/models')
 
@@ -52,8 +54,13 @@ const curatorReviewManuscriptVersion = async parent => {
 const saveCuratorReview = async (_, { id, input }) =>
   CuratorReview.save(id, input)
 
-const submitCuratorReview = async (_, { id, input }) =>
-  CuratorReview.submit(id, input)
+const submitCuratorReview = async (_, { id, input }) => {
+  notify('curationSubmitted', {
+    reviewId: id,
+  })
+
+  return CuratorReview.submit(id, input)
+}
 
 module.exports = {
   curator,

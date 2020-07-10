@@ -5,6 +5,7 @@ const isEmpty = require('lodash/isEmpty')
 
 const mailer = require('@pubsweet/component-send-email')
 const {
+  CuratorReview,
   Identity,
   Manuscript,
   ManuscriptVersion,
@@ -509,6 +510,63 @@ const chat = async context => {
   sendEmail(data)
 }
 
+/* 
+  Send email to editors when a curator assessment is submitted
+*/
+const curationSubmitted = async context => {
+  const { reviewId } = context
+
+  const review = await CuratorReview.query()
+    .findById(reviewId)
+    .throwIfNotFound()
+
+  const { manuscriptVersionId, curatorId } = review
+
+  const version = await getVersionById(manuscriptVersionId)
+  const reviewer = await getUserById(curatorId)
+  const reviewerEmail = await getEmailsByUserIds([curatorId])
+  const reviewerName = await reviewer.displayName
+
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
+
+  const content = `
+    <p>
+      User ${reviewer.username} just submitted an assessment for article 
+      "${formatManuscriptTitle(version.title)}"!
+    </p>
+    ${getArticleLink(version.manuscriptId)}
+  `
+
+  const data = {
+    content,
+    subject: 'Curator assessment submitted',
+    to: editorEmails,
+  }
+
+  sendEmail(data)
+
+  const reviewerContent = `
+    <p>
+      Dear ${reviewerName},
+    </p>
+    <p>
+      Thank you for assessing. We appreciate your time and effort.
+    </p>
+    <p>
+      microPublication Editorial Team
+    </p>
+  `
+
+  const reviewerData = {
+    content: reviewerContent,
+    subject: 'Curator assessment submitted',
+    to: reviewerEmail,
+  }
+
+  sendEmail(reviewerData)
+}
+
 /*
   Sends email to user when the "Send to science officer / editor" is clicked
 */
@@ -1011,6 +1069,7 @@ const mapper = {
   articleRejected,
   articleRevision,
   chat,
+  curationSubmitted,
   currentlyWith,
   dataTypeSelected,
   fullSubmission,

@@ -11,6 +11,7 @@ const mapper = {
   articleProof: ['email'],
   articlePublish: ['email'],
   chat: ['email'],
+  curationSubmitted: ['email'],
   currentlyWith: ['email'],
   dataTypeSelected: ['email'],
   fullSubmission: ['email'],
