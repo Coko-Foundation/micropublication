@@ -180,7 +180,7 @@ const ScienceOfficerView = props => {
             reviews={versionReviews}
             scienceOfficerChatMessages={scienceOfficerChatMessages}
             scienceOfficerName={scienceOfficerName}
-            sectionEditorNam={sectionEditorName}
+            sectionEditorName={sectionEditorName}
             sendScienceOfficerChatMessage={sendChat}
             showDataType={latest}
             showDecision={!!decision}
