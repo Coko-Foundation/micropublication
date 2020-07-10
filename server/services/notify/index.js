@@ -12,6 +12,7 @@ const mapper = {
   articleProof: ['email', 'slack'],
   articlePublish: ['email', 'slack'],
   chat: ['email', 'slack'],
+  curationSubmitted: ['email', 'slack'],
   currentlyWith: ['email', 'slack'],
   dataTypeSelected: ['email', 'slack'],
   fullSubmission: ['email', 'slack'],

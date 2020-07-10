@@ -6,6 +6,7 @@ const { WebClient } = require('@slack/web-api')
 const logger = require('@pubsweet/logger')
 
 const {
+  CuratorReview,
   Identity,
   ManuscriptVersion,
   Review,
@@ -267,6 +268,20 @@ const chat = async context => {
     </p>
   `
   sendMessage(version.id, content)
+}
+
+const curationSubmitted = async context => {
+  const { reviewId } = context
+
+  const review = await CuratorReview.query().findById(reviewId)
+
+  const { curatorId, manuscriptVersionId, content } = review
+  const curator = await getUserById(curatorId)
+  const curatorName = await curator.displayName
+
+  const message = `<p>Curator ${curatorName} submitted assessment:</p> ${content}`
+
+  sendMessage(manuscriptVersionId, message)
 }
 
 /*
@@ -566,6 +581,7 @@ const mapper = {
   articleRejected,
   articleRevision,
   chat,
+  curationSubmitted,
   currentlyWith,
   dataTypeSelected,
   fullSubmission,
