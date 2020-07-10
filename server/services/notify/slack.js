@@ -192,6 +192,12 @@ const articleProof = async context => {
   sendMessage(version.id, content)
 }
 
+const articlePublish = async context => {
+  const { version } = context
+
+  sendMessage(version.id, 'Published')
+}
+
 /* 
   Indicate article was rejected
 */
@@ -556,6 +562,7 @@ const scienceOfficerApprovalStatusChange = async context => {
 const mapper = {
   articleAccepted,
   articleProof,
+  articlePublish,
   articleRejected,
   articleRevision,
   chat,
