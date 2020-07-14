@@ -45,7 +45,7 @@ const getAuthors = async versionId => {
     })
     .eager('users')
 
-  return authorTeam.users // .map(u => await u.displayName)
+  return authorTeam.users // .map(u => u.id)
 }
 
 const getCurrentUser = async context => {
@@ -150,10 +150,12 @@ const articleProof = async context => {
   const { version } = context
   const authors = await getAuthors(version.id)
 
-  const authorNames = await Promise.all(authors.map(async a => a.displayName))
+  const authorNames = await Promise.all(
+    authors.map(a => `${a.givenNames} ${a.surname}`),
+  )
 
   const pdfUrl = config.get('pdfUrl')
-  const proofLink = `${pdfUrl}${version.manuscriptId}`
+  const proofLink = `${pdfUrl}https://portal.micropublication.org/api/export/${version.manuscriptId}/print`
 
   const content = `
     <p>
