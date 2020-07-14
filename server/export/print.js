@@ -297,11 +297,12 @@ p.references {
 <div class="content">
 `
 
-const imageEl = (imageSrc, imageCaption) => /* html */ `
+const imageEl = (imageSrc, imageTitle, imageCaption) => /* html */ `
   <div data-id="image-section">
     <img data-id="image" src="${imageSrc}" />
   </div>
   <div class="figure">
+    <p><b>${imageTitle}</b></p>
     ${imageCaption}
   </div>
 `
@@ -349,7 +350,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${header}
   ${titleEl(manuscript.title)}
   ${authorsEl(manuscript.authors)}
-  ${imageEl(imageSrc, manuscript.imageCaption)}
+  ${imageEl(imageSrc, manuscript.imageTitle, manuscript.imageCaption)}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
   ${reagentsEl(manuscript.reagents)}
