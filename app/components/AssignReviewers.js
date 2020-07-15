@@ -201,11 +201,6 @@ const ReviewerTable = props => {
       item.action = 'Re-invite'
     }
 
-    if (isMember(uninvitedTeam, item.id)) {
-      item.status = 'Uninvited'
-      item.action = '-'
-    }
-
     if (isMember(rejectedTeam, item.id)) {
       item.status = 'Rejected'
       item.action = 'Uninvite'
@@ -280,15 +275,11 @@ const ReviewerTable = props => {
               Uninvite
             </Invite>
           )
+
         return (
-          <ActionGroup>
-            <Invite onClick={() => sendInvitation(articleId, original)}>
-              {value}
-            </Invite>
-            <Invite onClick={() => recindInvitation(articleId, original)}>
-              Uninvite
-            </Invite>
-          </ActionGroup>
+          <Invite onClick={() => sendInvitation(articleId, original)}>
+            {value}
+          </Invite>
         )
       },
     },
