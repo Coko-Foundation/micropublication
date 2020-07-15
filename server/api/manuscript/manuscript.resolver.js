@@ -270,6 +270,9 @@ const manuscripts = async (_, { role }, ctx) => {
         // Reviewers should only see manuscripts when they're invited
         'members.status': REVIEWER_STATUSES.added,
       })
+      .whereNot({
+        'members.status': REVIEWER_STATUSES.uninvited,
+      })
 
     return sortResult(res)
   }
