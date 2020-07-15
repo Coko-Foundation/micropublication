@@ -120,6 +120,47 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
   return result
 }
 
+const uninviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
+  const { reviewerId } = input
+  let result
+
+  const reviewer = await TeamMember.query()
+    .leftJoin('teams', 'team_members.team_id', 'teams.id')
+    .findOne({
+      objectId: manuscriptVersionId,
+      role: 'reviewer',
+      userId: reviewerId,
+    })
+
+  if (!reviewer)
+    throw new Error(
+      'Invite reviewer: User was never added to the reviewer pool',
+    )
+
+  let alreadyUninvited = false
+  if (reviewer.status === REVIEWER_STATUSES.uninvited) alreadyUninvited = true
+
+  if (!alreadyUninvited) {
+    try {
+      result = await reviewer.$query().patchAndFetch({
+        status: REVIEWER_STATUSES.uninvited,
+      })
+    } catch (e) {
+      throw new Error(e)
+    }
+  } else {
+    result = reviewer
+  }
+
+  notify('reviewerUninvited', {
+    reviewerId,
+    userId: context.user,
+    versionId: manuscriptVersionId,
+  })
+
+  return result
+}
+
 const reviewerStatus = async (manuscript, __, ctx) => {
   const { id: manuscriptId } = manuscript
   const { user: userId } = ctx
@@ -364,6 +405,7 @@ module.exports = {
   teamMemberUser,
   teams,
   teamsForObject,
+  uninviteReviewer,
   updateAssignedEditor,
   updateAssignedScienceOfficer,
   updateGlobalTeamMembership,
