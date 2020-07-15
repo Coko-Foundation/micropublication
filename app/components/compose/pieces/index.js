@@ -8,6 +8,7 @@ export { default as getGlobalTeams } from './getGlobalTeams'
 export { default as getUsers } from './getUsers'
 export { default as handleInvitation } from './handleInvitation'
 export { default as inviteReviewer } from './inviteReviewer'
+export { default as uninviteReviewer } from './uninviteReviewer'
 export { default as updateAssignedEditor } from './updateAssignedEditor'
 export {
   default as updateAssignedScienceOfficer,

@@ -14,6 +14,7 @@ import {
   // mutations
   addExternalReviewer,
   inviteReviewer,
+  uninviteReviewer,
   updateReviewerPool,
 } from './pieces'
 
@@ -29,6 +30,7 @@ const mapper = {
   // mutations
   addExternalReviewer,
   inviteReviewer,
+  uninviteReviewer,
   updateReviewerPool,
 }
 /* eslint-enable sort-keys */
@@ -61,6 +63,14 @@ const mapProps = args => {
       },
     })
 
+  const uninviteReviewerFn = reviewerId =>
+    args.uninviteReviewer.uninviteReviewer({
+      variables: {
+        input: { reviewerId },
+        manuscriptVersionId: version.id,
+      },
+    })
+
   const updateReviewerPoolFn = input =>
     args.updateReviewerPool.updateReviewerPool({
       variables: {
@@ -72,6 +82,7 @@ const mapProps = args => {
   return {
     addExternalReviewer: addExternalReviewerFn,
     inviteReviewer: inviteReviewerFn,
+    uninviteReviewer: uninviteReviewerFn,
     loading:
       args.getArticleReviewers.loading ||
       args.getUsers.loading ||
