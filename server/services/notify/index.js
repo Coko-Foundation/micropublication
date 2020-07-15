@@ -23,6 +23,7 @@ const mapper = {
   requestResetPasswordEmailNotFound: ['email'],
   reviewerInvitationResponse: ['email'],
   reviewerInvited: ['email'],
+  reviewerUninvited: ['email'],
   reviewSubmitted: ['email'],
   revisionSubmitted: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
