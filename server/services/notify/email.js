@@ -1063,8 +1063,8 @@ const reviewerUninvited = async context => {
     <p>
       We have invited another reviewer for the article "${formatManuscriptTitle(
         version.title,
-      )}. Your link to 
-      this article will not show up on your dashboard in the microPublication portal. Please let us know if you have any 
+      )}". Your link to 
+      this article will no longer show up on your dashboard in the microPublication portal. Please let us know if you have any 
       questions or concerns.
     </p>
   `
