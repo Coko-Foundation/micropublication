@@ -1068,6 +1068,7 @@ const reviewerUninvited = async context => {
       this article will no longer show up on your dashboard in the microPublication portal. Please let us know if you have any 
       questions or concerns.
     </p>
+    <p>The microPublication Team</p>
   `
 
   const data = {
