@@ -311,7 +311,9 @@ const manuscripts = async (_, { role }, ctx) => {
 const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   try {
     const { doi } = data
-    await Manuscript.query().patch({ doi })
+    await Manuscript.query()
+      .patch({ doi })
+      .where({ id: manuscriptId })
     return manuscriptId
   } catch (e) {
     logger.error('Update metadata: Update failed!')
