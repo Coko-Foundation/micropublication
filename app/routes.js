@@ -17,7 +17,7 @@ import Page from './components/Page'
 import PageLayout from './components/PageLayout'
 import Private from './components/Private'
 
-import { Article, TeamManager, UserManager } from './pages'
+import { Article, CurationTool, TeamManager, UserManager } from './pages'
 
 const routes = (
   <PageLayout>
@@ -42,6 +42,7 @@ const routes = (
               path="/assign-reviewers/:id"
             />
             <Route component={Article} exact path="/article/:id" />
+            <Route component={CurationTool} exact path="/curation/:id" />
             <Route component={UserProfile} exact path="/profile" />
             <AdminRoute component={TeamManager} exact path="/teams" />
             <AdminRoute component={UserManager} exact path="/users" />

@@ -10,6 +10,7 @@ export {
 export { default as SyncedTabs } from './src/split/SyncedTabs'
 export { default as TeamManager } from './src/teamManager/TeamManager'
 export { default as UserManager } from './src/userManager/UserManager'
+export { default as CurationTool } from './src/curationTool/CurationTool'
 
 // Modals
 export { default as ChatModal } from './src/modals/ChatModal'
