@@ -79,6 +79,7 @@ const FULL_PREVIEW = gql`
   query FullPreview($id: ID!) {
     manuscript(id: $id) {
       id
+      doi
       isDataTypeSelected
       isInitiallySubmitted
       chatThreads(type: author) {

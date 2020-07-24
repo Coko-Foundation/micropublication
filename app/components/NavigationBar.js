@@ -62,6 +62,7 @@ const navLinks = (location, currentUser) => {
   const isReviewers = location.pathname.match(/assign-reviewers/g)
   const isTeamManager = location.pathname.match(/teams/g)
   const isUserManager = location.pathname.match(/users/g)
+  const isCurationTool = location.pathname.match(/curation/g)
 
   const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
   const match = matchPath(location.pathname, { path })
@@ -107,6 +108,13 @@ const navLinks = (location, currentUser) => {
       </Query>
     ) : null
 
+  const curationLink =
+    isEditor || isAdmin ? (
+      <Action active={isCurationTool} to={`/curation/${id}`}>
+        Curation Tool
+      </Action>
+    ) : null
+
   const teamsLink = (
     <Action active={isTeamManager} to="/teams">
       Team Manager
@@ -121,9 +129,10 @@ const navLinks = (location, currentUser) => {
 
   const links = [dashboardLink]
 
-  if (isArticle || isReviewers) {
+  if (isArticle || isReviewers || isCurationTool) {
     links.push(submitLink)
     if (reviewersLink !== null) links.push(reviewersLink)
+    if (curationLink !== null) links.push(curationLink)
   }
 
   if (isAdmin) {

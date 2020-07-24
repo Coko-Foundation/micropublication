@@ -14,7 +14,11 @@ export {
 export { default as ResetPassword } from './src/authentication/ResetPassword'
 export { default as TeamManager } from './src/teamManager/TeamManager'
 export { default as UserManager } from './src/userManager/UserManager'
+<<<<<<< HEAD
 export { default as UserProfile } from './src/userProfile/UserProfile'
+=======
+export { default as CurationTool } from './src/curationTool/CurationTool'
+>>>>>>> a7952b8... feat(*): page for curation tool
 
 // Modals
 export { default as ChatModal } from './src/modals/ChatModal'

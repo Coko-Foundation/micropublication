@@ -17,6 +17,7 @@ import Private from './components/Private'
 
 import {
   Article,
+  CurationTool,
   RequestPasswordReset,
   ResetPassword,
   TeamManager,
@@ -52,6 +53,7 @@ const routes = (
               path="/assign-reviewers/:id"
             />
             <Route component={Article} exact path="/article/:id" />
+            <Route component={CurationTool} exact path="/curation/:id" />
             <Route component={UserProfile} exact path="/profile" />
             <AdminRoute component={TeamManager} exact path="/teams" />
             <AdminRoute component={UserManager} exact path="/users" />
