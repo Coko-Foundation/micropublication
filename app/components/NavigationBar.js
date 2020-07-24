@@ -63,7 +63,14 @@ const navLinks = (location, currentUser) => {
   const isUserManager = location.pathname.match(/users/g)
   const isCurationTool = location.pathname.match(/curation/g)
 
-  const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
+  let path = '/article/:id' // `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
+  if (isReviewers) {
+    path = '/assign-reviews/:id'
+  }
+  if (isCurationTool) {
+    path = '/curation/:id'
+  }
+
   const match = matchPath(location.pathname, { path })
   let id
   if (match) ({ id } = match.params)
