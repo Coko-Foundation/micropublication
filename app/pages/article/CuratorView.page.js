@@ -19,6 +19,7 @@ import {
 } from '../../../ui'
 
 import { ArticlePreview } from '../../components/ui'
+import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 import { transformChatMessages } from '../_helpers/common'
 
 /* eslint-disable-next-line react/prop-types */
@@ -88,6 +89,7 @@ const CuratorView = props => {
       content: (
         <ArticlePreview
           article={version}
+          exportManuscript={exportManuscriptToPDF}
           manuscriptId={manuscriptId}
           previousVersion={previewData.manuscript.versions[index - 1]}
           showAdditionalData
