@@ -8,6 +8,7 @@ module.exports = [
   './server/api',
   './server/models/chatMessage',
   './server/models/chatThread',
+  './server/models/curationAnnotation',
   './server/models/curatorReview',
   './server/models/identity',
   './server/models/manuscript',

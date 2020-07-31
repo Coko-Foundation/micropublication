@@ -66,7 +66,7 @@ const entities = {
 
 const exprAnnotations = [
   {
-    annotationId: 1,
+    annotationId: uuid(),
     gene: { value: 'unc-61', modId: 'WBGene00006795' },
     whenExpressed: [{ value: 'L3', modId: 'WBls:0000035' }],
     assay: { value: 'In situ Hybridization' },
@@ -79,7 +79,7 @@ const exprAnnotations = [
 
 const anatomyFuncAnnotations = [
   {
-    annotationId: 1,
+    annotationId: uuid(),
     phenotype: {
       value: 'high_sodium_chloride_concentration_osmotic_avoidance_defective',
       modId: 'WBPhenotype:0001677',
@@ -98,6 +98,21 @@ const anatomyFuncAnnotations = [
     remark: '',
     noctuamodel: '',
     genotype: '',
+    dateAssigned: Date.now(),
+  },
+]
+
+const phenoAnnotations = [
+  {
+    annotationId: uuid(),
+    object: { value: 'ttTi5605', modId: 'WBVar00254893' },
+    phenotypeTerms: [
+      { value: 'L1-specific epitope', modId: 'WBPhenotype:0001677' },
+    ],
+    anatomyTerms: [{ value: 'pharynx', modId: 'WBbt:0003681' }],
+    lifeStages: [{ value: 'L3', modId: 'WBls:0000035' }],
+    evidence: 'WBPaper00001254',
+    phenotypeStatement: 'test',
     dateAssigned: Date.now(),
   },
 ]
@@ -144,11 +159,15 @@ const version = {
   title: lorem.words(6),
 }
 
+const saveAnnotations = ann => console.log(ann)
+
 export const Base = () => (
   <CurationTool
     anatomyFuncAnnotations={anatomyFuncAnnotations}
+    annotationsSaved={saveAnnotations}
     entities={entities}
     exprAnnotations={exprAnnotations}
+    phenoAnnotations={phenoAnnotations}
     version={version}
   />
 )

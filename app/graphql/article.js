@@ -556,6 +556,65 @@ const CURATOR_PANEL = gql`
   }
 `
 
+const CURATION_ANNOTATIONS = gql`
+  query CurationAnnotations($manuscriptId: ID!) {
+    curationAnnotations(manuscriptId: $manuscriptId) {
+      id
+      anatomyTerms {
+        value
+        modId
+        options {
+          Insufficient
+          Unnecessary
+        }
+      }
+      assay {
+        value
+      }
+      cellularComponent {
+        value
+        modId
+      }
+      dateAssigned
+      evidence
+      gene {
+        value
+        modId
+      }
+      genotype
+      involved
+      lifeStages {
+        value
+        modId
+      }
+      noctuamodel
+      object {
+        value
+        modId
+      }
+      phenotype {
+        value
+        modId
+      }
+      phenotypeStatement
+      phenotypeTerms {
+        value
+        modId
+      }
+      remark
+      whenExpressed {
+        value
+        modId
+      }
+      whereExpressed {
+        value
+        modId
+      }
+      type
+    }
+  }
+`
+
 const REINVITE_REVIEWER = gql`
   mutation ReinviteReviewer($input: ReinviteReviewerInput!) {
     reinviteReviewer(input: $input)
@@ -582,6 +641,16 @@ const SUBMIT_CURATOR_REVIEW = gql`
       openAcknowledgement
       submitted
     }
+  }
+`
+
+const SAVE_ANNOTATION = gql`
+  mutation SaveAnnotation(
+    $manuscriptId: ID!
+    $type: String!
+    $input: AnnotationInput!
+  ) {
+    saveAnnotation(manuscriptId: $manuscriptId, type: $type, input: $input)
   }
 `
 
@@ -653,6 +722,7 @@ const UPLOAD_FILE = gql`
 export {
   CURATOR_PANEL,
   CURATOR_PREVIEW,
+  CURATION_ANNOTATIONS,
   EDITOR_PANEL,
   MANUSCRIPT_SUBMISSION_FORM,
   MANUSCRIPT_STATUS,
@@ -661,6 +731,7 @@ export {
   REVIEWER_PREVIEW,
   FULL_PREVIEW,
   REINVITE_REVIEWER,
+  SAVE_ANNOTATION,
   SAVE_CURATOR_REVIEW,
   SAVE_FORM,
   SAVE_REVIEW,

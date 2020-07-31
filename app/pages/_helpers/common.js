@@ -110,6 +110,47 @@ const transformReviews = reviews =>
     reviewerName: review.reviewer.displayName,
   }))
 
+const transformAnnotations = annotations => {
+  const newAnnotations = { phenotype: [], expression: [], anatomyFunction: [] }
+
+  annotations.forEach(annotation => {
+    const { id, dateAssigned, evidence } = annotation
+    const newAnnotation = {
+      annotationId: id,
+      dateAssigned: new Date(dateAssigned * 1000),
+      evidence,
+    }
+
+    if (annotation.type === 'phenotype') {
+      newAnnotation.object = annotation.object
+      newAnnotation.phenotypeTerms = annotation.phenotypeTerms
+      newAnnotation.anatomyTerms = annotation.anatomyTerms
+      newAnnotation.lifeStages = annotation.lifeStages
+      newAnnotation.phenotypeStatement = annotation.phenotypeStatement
+      newAnnotations.phenotype.push(newAnnotation)
+    } else if (annotation.type === 'expression') {
+      newAnnotation.gene = annotation.gene
+      newAnnotation.whenExpressed = annotation.whenExpressed
+      newAnnotation.assay = annotation.assay
+      newAnnotation.whereExpressed = annotation.whereExpressed
+      newAnnotation.cellularComponent = annotation.cellularComponent
+      newAnnotations.expression.push(newAnnotation)
+    } else if (annotation.type === 'anatomyFunction') {
+      newAnnotation.phenotype = annotation.phenotype
+      newAnnotation.gene = annotation.gene
+      newAnnotation.anatomyTerms = annotation.anatomyTerms
+      newAnnotation.involved = annotation.involved
+      newAnnotation.assay = annotation.assay
+      newAnnotation.remark = annotation.remark
+      newAnnotation.noctuamodel = annotation.noctuamodel
+      newAnnotation.genotype = annotation.genotype
+      newAnnotations.anatomyFunction.push(newAnnotation)
+    }
+  })
+
+  return newAnnotations
+}
+
 export {
   getInvitedReviewersTeam,
   getManuscriptTeam,
@@ -117,6 +158,7 @@ export {
   getReviewerTeam,
   getSubmittingAuthor,
   membersOfTeam,
+  transformAnnotations,
   transformChatMessages,
   transformCuratorReviews,
   transformReviews,

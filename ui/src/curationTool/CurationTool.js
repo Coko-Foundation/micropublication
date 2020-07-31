@@ -1,15 +1,18 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
-import GraphicalCuration from '@wormbase/graphical-curation'
+import { WBAutocomplete } from '@wormbase/graphical-curation/lib/autocomplete'
 
 import { th } from '@pubsweet/ui-toolkit'
+import GraphicalCuration from '../../../../graphical-curation'
 
 import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
 
 import { Loader, PageHeader as DefaultPageHeader } from '../common'
 import HorizontalSplit from '../split/HorizontalSplit'
 import Manuscript from '../preview/Manuscript'
+
+// import { v4 as uuid } from 'uuid'
 
 const PageWrapper = styled.div`
   margin: 0 auto;
@@ -20,35 +23,88 @@ const PageHeader = styled(DefaultPageHeader)`
   margin-block-end: ${th('gridUnit')};
 `
 
+const autocompleteObj = new WBAutocomplete(
+  'http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=',
+)
+
+/*
+const exprAnnotations = [
+  {
+    annotationId: uuid(),
+    gene: { value: 'unc-61', modId: 'WBGene00006795' },
+    whenExpressed: [{ value: 'L3', modId: 'WBls:0000035' }],
+    assay: { value: 'In situ Hybridization' },
+    evidence: '',
+    whereExpressed: [{ value: 'pharynx', modId: 'WBbt:0003681' }],
+    cellularComponent: [{ value: 'cell', modId: 'GO:0005623' }],
+    dateAssigned: Date.now(),
+  },
+]
+
+const anatomyFuncAnnotations = [
+  {
+    annotationId: uuid(),
+    phenotype: {
+      value: 'high_sodium_chloride_concentration_osmotic_avoidance_defective',
+      modId: 'WBPhenotype:0001677',
+    },
+    gene: { value: 'unc-61', modId: 'WBGene00006795' },
+    anatomyTerms: [
+      {
+        value: 'pharynx',
+        modId: 'WBbt:0003681',
+        options: { Insufficient: true, Unnecessary: false },
+      },
+    ],
+    involved: 'not_involved',
+    assay: { value: 'Blastomere Isolation' },
+    evidence: 'WBPaper00045678',
+    remark: '',
+    noctuamodel: '',
+    genotype: '',
+    dateAssigned: Date.now(),
+  },
+]
+
+const phenoAnnotations = [
+  {
+    annotationId: uuid(),
+    object: { value: 'ttTi5605', modId: 'WBVar00254893' },
+    phenotypeTerms: [
+      { value: 'L1-specific epitope', modId: 'WBPhenotype:0001677' },
+    ],
+    anatomyTerms: [{ value: 'pharynx', modId: 'WBbt:0003681' }],
+    lifeStages: [{ value: 'L3', modId: 'WBls:0000035' }],
+    evidence: 'WBPaper00001254',
+    phenotypeStatement: '',
+    dateAssigned: Date.now(),
+  },
+] */
+
 const CurationTool = props => {
   const {
     loading,
     entities,
     exprAnnotations,
     anatomyFuncAnnotations,
+    phenoAnnotations,
+    saveAnnotations,
     version,
   } = props
 
   if (loading) return <Loader />
 
-  const saveAnnotations = ann => console.log(ann)
-
   const top = <Manuscript version={version} />
-
   const bottom = (
     <GraphicalCuration
       anatomyFunctionAnnotations={anatomyFuncAnnotations}
-      autocompleteEndpointAnatomyTerms="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=wbbt&userValue="
-      autocompleteEndpointCellularComponents="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=gocc&userValue="
-      autocompleteEndpointGenes="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=gene&userValue="
-      autocompleteEndpointLifeStages="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=wbls&userValue="
-      autocompleteEndpointPhenotypes="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=phenotype&userValue="
-      autocompleteEndpointVariants="http://tazendra.caltech.edu/~azurebrd/cgi-bin/forms/datatype_objects.cgi?action=autocompleteXHR&objectType=variation&userValue="
+      annotationsSaved={saveAnnotations}
+      autocompleteObj={autocompleteObj}
       entities={entities}
       error={false}
       expressionAnnotations={exprAnnotations}
-      expressionAnnotationsSaved={saveAnnotations}
       loading={loading}
+      phenotypeAnnotations={phenoAnnotations}
     />
   )
 
@@ -63,6 +119,7 @@ const CurationTool = props => {
 CurationTool.propTypes = {
   /** Whether the data is still being fetched */
   loading: PropTypes.bool,
+  /** Entities that appear in the manuscript, */
   entities: PropTypes.shape({
     PROTEIN: PropTypes.arrayOf(
       PropTypes.shape({ value: PropTypes.string, nodId: PropTypes.string }),
@@ -143,6 +200,37 @@ CurationTool.propTypes = {
       dateAssigned: PropTypes.number,
     }),
   ),
+  /** Phenotype annotations */
+  phenoAnnotations: PropTypes.arrayOf(
+    PropTypes.shape({
+      annotationId: PropTypes.uuid,
+      object: PropTypes.shape({
+        value: PropTypes.string,
+        modId: PropTypes.string,
+      }),
+      phenotypeTerms: PropTypes.arrayOf(
+        PropTypes.shape({
+          value: PropTypes.string,
+          modId: PropTypes.string,
+        }),
+      ),
+      anatomyTerms: PropTypes.arrayOf(
+        PropTypes.shape({
+          value: PropTypes.string,
+          modId: PropTypes.string,
+        }),
+      ),
+      lifeStages: PropTypes.arrayOf(
+        PropTypes.shape({
+          value: PropTypes.string,
+          modId: PropTypes.string,
+        }),
+      ),
+      evidence: PropTypes.string,
+      dateAssigned: PropTypes.nummber,
+    }),
+  ),
+  saveAnnotations: PropTypes.func,
   /** Manuscript version */
   version: PropTypes.shape({
     acknowledgements: PropTypes.string,
@@ -185,6 +273,8 @@ CurationTool.defaultProps = {
   loading: false,
   exprAnnotations: [],
   anatomyFuncAnnotations: [],
+  phenoAnnotations: [],
+  saveAnnotations: null,
 }
 
 export default CurationTool
