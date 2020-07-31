@@ -1,0 +1,23 @@
+create table curation_annotations (
+  id uuid primary key,
+  anatomy_terms jsonb,
+  assay jsonb,
+  cellular_component jsonb,
+  created timestamp with time zone not null default current_timestamp,
+  updated timestamp with time zone,
+  evidence text,
+  gene jsonb,
+  genotype text,
+  involved text,
+  life_stages jsonb,
+  noctuamodel text,
+  object jsonb,
+  phenotype jsonb,
+  phenotype_statement text,
+  phenotype_terms jsonb,
+  remark text,
+  when_expressed jsonb,
+  where_expressed jsonb,
+  manuscript_id uuid not null,
+  type text not null
+);

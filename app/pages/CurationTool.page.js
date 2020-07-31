@@ -1,21 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
-import { useQuery } from '@apollo/react-hooks'
-import { last } from 'lodash'
+import { useQuery, useMutation } from '@apollo/react-hooks'
+import { clone, get, last } from 'lodash'
 
 import { CurationTool } from '../../ui'
-import { FULL_PREVIEW } from '../graphql'
+import { CURATION_ANNOTATIONS, SAVE_ANNOTATION, FULL_PREVIEW } from '../graphql'
+import { transformAnnotations } from './_helpers/common'
 
-const getEntities = async doi =>
-  fetch(`https://bioentity.link/dmc/publication/lexica/${doi}`)
+const getEntities = async doi => {
+  if (!doi || doi === 'Undefined') return null
+  return fetch(`https://bioentity.link/dmc/publication/lexica/${doi}`)
     .then(res => res.json())
-    .then(
-      result => result,
-      error => {
-        console.log(error)
-      },
-    )
+    .then(result => result)
+    .catch(error => {
+      throw Error(error)
+    })
+}
 
 const CurationToolPage = props => {
   const { id: manuscriptId } = useParams()
@@ -24,22 +25,85 @@ const CurationToolPage = props => {
   const [version, setVersion] = useState({})
   const [isLoading, setLoading] = useState(true)
 
-  const { data, loading } = useQuery(FULL_PREVIEW, {
-    variables: { id: manuscriptId },
+  const { data: manuscript, loading: manuscriptLoading } = useQuery(
+    FULL_PREVIEW,
+    {
+      variables: { id: manuscriptId },
+    },
+  )
+
+  const { data } = useQuery(CURATION_ANNOTATIONS, {
+    variables: { manuscriptId },
   })
 
-  useEffect(() => {
-    if (loading) return
-    if (entities) return
-    setVersion(last(data.manuscript.versions))
-    getEntities(data.manuscript.doi).then(result => {
-      setEntities(result.entities)
-      setLoading(false)
+  const oldAnnotations = data && transformAnnotations(data.curationAnnotations)
+
+  const [saveAnnotation] = useMutation(SAVE_ANNOTATION)
+
+  const saveAnnotations = annotations => {
+    annotations.expression.forEach(annotation => {
+      const input = clone(annotation)
+      delete input.dateAssigned
+      saveAnnotation({
+        variables: {
+          manuscriptId,
+          type: 'expression',
+          input,
+        },
+      })
     })
+
+    annotations.phenotype.forEach(annotation => {
+      const input = clone(annotation)
+      delete input.dateAssigned
+      saveAnnotation({
+        variables: {
+          manuscriptId,
+          type: 'phenotype',
+          input,
+        },
+      })
+    })
+
+    annotations.anatomyFunction.forEach(annotation => {
+      const input = clone(annotation)
+      delete input.dateAssigned
+      saveAnnotation({
+        variables: {
+          manuscriptId,
+          type: 'anatomyFunction',
+          input,
+        },
+      })
+    })
+  }
+
+  useEffect(() => {
+    if (manuscriptLoading) return
+    if (entities) return
+    setVersion(last(manuscript.manuscript.versions))
+    try {
+      getEntities(manuscript.manuscript.doi).then(result => {
+        const fetchedEntities = get(result, 'entities')
+        setEntities(fetchedEntities)
+        setLoading(false)
+      })
+    } catch (e) {
+      setEntities(null)
+      setLoading(false)
+    }
   })
 
   return (
-    <CurationTool entities={entities} loading={isLoading} version={version} />
+    <CurationTool
+      anatomyFuncAnnotations={get(oldAnnotations, 'anatomyFunction', {})}
+      entities={entities}
+      exprAnnotations={get(oldAnnotations, 'expression', {})}
+      loading={isLoading}
+      phenoAnnotations={get(oldAnnotations, 'phenotype', {})}
+      saveAnnotations={saveAnnotations}
+      version={version}
+    />
   )
 }
 

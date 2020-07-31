@@ -1,0 +1,89 @@
+extend type Query {
+  curationAnnotations(manuscriptId: ID!): [Annotation]
+}
+
+extend type Mutation {
+  saveAnnotation(manuscriptId: ID!, type: String!, input: AnnotationInput!): ID!
+}
+
+type AnnotationValue {
+  value: String
+  modId: String
+}
+
+type Assay {
+  value: String
+}
+
+type AnatomyTerms {
+  value: String
+  modId: String
+  options: Options
+}
+
+type Options {
+  Insufficient: Boolean
+  Unnecessary: Boolean
+}
+
+type Annotation {
+  anatomyTerms: [AnatomyTerms]
+  id: ID!
+  assay: Assay
+  cellularComponent: [AnnotationValue]
+  dateAssigned: String
+  evidence: String
+  gene: AnnotationValue
+  genotype: String
+  involved: String
+  lifeStages: [AnnotationValue]
+  noctuamodel: String
+  object: AnnotationValue
+  phenotype: AnnotationValue
+  phenotypeStatement: String
+  phenotypeTerms: [AnnotationValue]
+  remark: String
+  whenExpressed: [AnnotationValue]
+  whereExpressed: [AnnotationValue]
+  type: String!
+}
+
+input AnnotationInput {
+  anatomyTerms: [AnatomyTermsInput]
+  assay: AssayInput
+  cellularComponent: [AnnotationValueInput]
+  evidence: String
+  gene: AnnotationValueInput
+  genotype: String
+  annotationId: ID
+  involved: String
+  lifeStages: [AnnotationValueInput]
+  noctuamodel: String
+  object: [AnnotationValueInput]
+  phenotype: AnnotationValueInput
+  phenotypeTerms: [AnnotationValueInput]
+  phenotypeStatement: String
+  remark: String
+  whenExpressed: [AnnotationValueInput]
+  whereExpressed: [AnnotationValueInput]
+}
+
+input AssayInput {
+  value: String!
+}
+
+input AnatomyTermsInput {
+  value: String!
+  modId: String!
+  options: OptionsInput
+}
+
+input AnnotationValueInput {
+  value: String!
+  modId: String!
+}
+
+input OptionsInput {
+  Insufficient: Boolean
+  Unnecessary: Boolean
+}

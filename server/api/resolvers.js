@@ -6,6 +6,10 @@ const {
 } = require('./chatMessage/chatMessage.resolver')
 const { manuscriptChatThreads } = require('./chatThread/chatThread.resolver')
 const {
+  curationAnnotations,
+  saveAnnotation,
+} = require('./curationAnnotation/curationAnnotation.resolver')
+const {
   curatorReview,
   curatorReviews,
   curator,
@@ -74,6 +78,7 @@ const {
 
 const resolvers = {
   Query: {
+    curationAnnotations,
     curatorReview,
     curatorReviews,
     currentUser,
@@ -99,6 +104,7 @@ const resolvers = {
     resendVerificationEmail,
     resendVerificationEmailFromLogin,
     resetPassword,
+    saveAnnotation,
     saveCuratorReview,
     saveReview,
     saveSubmissionForm,
