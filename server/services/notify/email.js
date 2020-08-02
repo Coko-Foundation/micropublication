@@ -811,6 +811,27 @@ const initialSubmission = async context => {
   sendEmail(coAuthorData)
 }
 
+const passwordUpdate = async context => {
+  const { userId } = context
+  const email = await getEmailsByUserIds([userId])
+
+  const content = `
+    <p>
+      Your password has been successfully updated.
+      <br/>
+      If you did not initiate this change, please contact us at contact@micropublication.org.
+    </p>
+  `
+
+  const data = {
+    subject: 'Password changed',
+    content,
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
 /* 
   Sends an email to the reviewer. The editor triggers this manually to
   draw the reviewer's attention to a specific manuscript (most likely because
@@ -841,6 +862,67 @@ const reinviteReviewer = async context => {
     content,
     subject: 'Attention requested',
     to: userToNotifyIdentity.email,
+  }
+
+  sendEmail(data)
+}
+
+const requestResetPassword = async context => {
+  const { email, link } = context
+
+  const content = `
+    <p>
+      Follow the link below to reset your password in the microPublication
+      platform.
+
+      <br/>
+
+      This link will be valid for 24 hours.
+    </p>
+
+    <p>
+      <a href="${link}">Reset your password</a>
+    </p>
+  `
+
+  const data = {
+    subject: 'Password reset',
+    content,
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
+const requestResetPasswordEmailNotFound = async context => {
+  const { email } = context
+
+  const content = `
+    <p>
+      You or someone else tried to change the password of an account using this 
+      email address.
+
+      <br/>
+
+      The requested change failed, as this email does not exist in our database.
+
+      <br/>
+
+      If this action was performed by you, please use the email address that
+      you have connected with your microPublication account.
+    </p>
+
+    <p>
+      You can find out more about microPublication 
+      <a href="https://micropublication.org">here</a> or contact us at 
+      contact@micropublication.org.
+    </p>
+  `
+
+  const data = {
+    content,
+    subject: 'Account access attempted',
+    to: email,
   }
 
   sendEmail(data)
@@ -1085,7 +1167,10 @@ const mapper = {
   fullSubmission,
   identityVerification,
   initialSubmission,
+  passwordUpdate,
   reinviteReviewer,
+  requestResetPassword,
+  requestResetPasswordEmailNotFound,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,

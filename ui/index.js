@@ -8,6 +8,10 @@ export {
   default as SubmissionFormFeedback,
 } from './src/submissionForm/Feedback'
 export { default as SyncedTabs } from './src/split/SyncedTabs'
+export {
+  default as RequestPasswordReset,
+} from './src/authentication/RequestPasswordReset'
+export { default as ResetPassword } from './src/authentication/ResetPassword'
 export { default as TeamManager } from './src/teamManager/TeamManager'
 export { default as UserManager } from './src/userManager/UserManager'
 

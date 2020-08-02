@@ -1,9 +1,7 @@
 const clone = require('lodash/clone')
 const config = require('config')
 const crypto = require('crypto')
-const querystring = require('querystring')
 const moment = require('moment')
-const nodemailer = require('nodemailer')
 const { transaction } = require('objection')
 
 const logger = require('@pubsweet/logger')
@@ -16,9 +14,6 @@ const { Identity, User } = require('@pubsweet/models')
 const { createJWT } = require('@coko/server')
 
 const { auth, notify } = require('../../services')
-
-/* eslint-disable import/no-dynamic-require */
-const mailerOptions = require(config.get('mailer.path'))
 
 const chatMessageUser = async chatMessage => {
   try {
@@ -78,10 +73,9 @@ const login = async (_, { input }, ctx) => {
   }
 }
 
-const sendPasswordResetEmail = async (_, { username }, ctx) => {
+const sendPasswordResetEmail = async (_, { email }, ctx) => {
   // // fail early if these configs are missing
   const baseUrl = config.get('pubsweet-server.baseUrl')
-  const configSender = config.get('mailer.from')
 
   const pathToPage = config.has('password-reset.pathToPage')
     ? config.get('password-reset.pathToPage')
@@ -90,11 +84,17 @@ const sendPasswordResetEmail = async (_, { username }, ctx) => {
     ? config.get('password-reset.token-length')
     : 32
 
-  const user = await User.query().findOne({ username })
   const identity = await Identity.query().findOne({
     isDefault: true,
-    userId: user.id,
+    email,
   })
+
+  if (!identity) {
+    notify('requestResetPasswordEmailNotFound', { email })
+    return true
+  }
+
+  const user = await User.query().findById(identity.userId)
 
   const resetToken = crypto.randomBytes(tokenLength).toString('hex')
 
@@ -103,35 +103,14 @@ const sendPasswordResetEmail = async (_, { username }, ctx) => {
     passwordResetToken: resetToken,
   })
 
-  const token = querystring.encode({
-    token: resetToken,
-    username,
+  const passwordResetURL = `${baseUrl}${pathToPage}/${resetToken}`
+
+  logger.info(`Sending password reset email to ${identity.email}`)
+
+  notify('requestResetPassword', {
+    email: identity.email,
+    link: passwordResetURL,
   })
-
-  const passwordResetURL = `${baseUrl}${pathToPage}?${token}`
-
-  logger.info(`Sending password reset email to ${user.email}`)
-
-  const options = mailerOptions
-  const transport = nodemailer.createTransport(options.transport)
-
-  const content = `
-    <p>
-      Follow the link below to reset your password in the microPublication
-      platform.
-    </p>
-    <p><a href="${passwordResetURL}">Reset your password</a></p>
-  `
-
-  const mailData = {
-    from: configSender,
-    html: content,
-    subject: 'microPublication | Password reset',
-    text: `Reset your password: ${passwordResetURL}`,
-    to: identity.email,
-  }
-
-  await transport.sendMail(mailData)
 
   return true
 }
@@ -205,9 +184,36 @@ const resendVerificationEmailFromLogin = async (_, { username, password }) => {
   }
 }
 
+const validatePasswordTokenExpiry = async (_, { token }) => {
+  try {
+    const user = await User.query().findOne({ passwordResetToken: token })
+    if (!user) {
+      logger.error(`Validate password token: No user found with token ${token}`)
+      throw new Error('Something went wrong!')
+    }
+
+    if (
+      moment()
+        .subtract(24, 'hours')
+        .isAfter(user.passwordResetTimestamp)
+    ) {
+      // throw new ValidationError('Your token has expired')
+      return false
+    }
+
+    return true
+  } catch (e) {
+    logger.error('User: Validate password token expiry: Something went wrong')
+    throw new Error(e)
+  }
+}
+
 const resetPassword = async (_, { token, password }, ctx) => {
   const user = await User.query().findOne({ passwordResetToken: token })
-  if (!user) throw new Error('Reset password: Token not found')
+  if (!user) {
+    logger.error(`Validate password token: No user found with token ${token}`)
+    throw new Error('Something went wrong!')
+  }
 
   if (
     moment()
@@ -223,7 +229,9 @@ const resetPassword = async (_, { token, password }, ctx) => {
     passwordResetToken: null,
   })
 
-  return user.id
+  notify('passwordUpdate', { userId: user.id })
+
+  return true
 }
 
 /* eslint-disable-next-line consistent-return */
@@ -332,6 +340,7 @@ const updatePassword = async (_, { input }, ctx) => {
 
   try {
     const u = await User.updatePassword(userId, currentPassword, newPassword)
+    notify('passwordUpdate', { userId })
     return u.id
   } catch (e) {
     throw new Error(e)
@@ -428,5 +437,6 @@ module.exports = {
   updatePersonalInformation,
   updateUsername,
   users,
+  validatePasswordTokenExpiry,
   verifyEmail,
 }
