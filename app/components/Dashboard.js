@@ -220,6 +220,15 @@ const Dashboard = props => {
           }
         }
 
+        const deleteFilterArticle = articleId => {
+          deleteArticle({ variables: { id: articleId } }).then(() => {
+            const filteredArticles = state.filteredArticles.filter(
+              article => article.id !== articleId,
+            )
+            setState({ filteredArticles })
+          })
+        }
+
         const editorActions = [
           <Select
             closeMenuOnSelect={false}
@@ -255,6 +264,8 @@ const Dashboard = props => {
                   actions={editorActions}
                   allEditors={allEditors}
                   allScienceOfficers={allScienceOfficers}
+                  deleteArticle={deleteFilterArticle}
+                  isAdmin={isAdmin}
                   itemComponent={EditorSectionItem}
                   items={state.filteredArticles}
                   label="Editor Section"

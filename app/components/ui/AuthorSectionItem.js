@@ -2,12 +2,14 @@
 
 import React from 'react'
 import styled from 'styled-components'
+import { Toggle } from 'react-powerplug'
 
 import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { isEditableByAuthor } from '../../helpers/status'
 import SectionItemWithStatus from './SectionItemWithStatus'
+import ConfirmManuscriptDelete from '../../../ui/src/modals/ConfirmManuscriptDelete'
 
 const Wrapper = styled.div`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')}
@@ -21,8 +23,11 @@ const ActionsWrapper = styled.div`
 `
 
 const Actions = props => {
-  const { articleId, deleteArticle, status } = props
+  const { articleId, deleteArticle, status, title } = props
   const isEditable = isEditableByAuthor(status)
+  const confirmDelete = () => {
+    deleteArticle({ variables: { id: articleId } })
+  }
 
   return (
     <ActionsWrapper>
@@ -35,11 +40,22 @@ const Actions = props => {
         </Action>
 
         {isEditable && (
-          <Action
-            onClick={() => deleteArticle({ variables: { id: articleId } })}
-          >
-            Delete
-          </Action>
+          <Toggle intial={false}>
+            {({ on, toggle }) => (
+              <React.Fragment>
+                <Action onClick={toggle} primary>
+                  Delete
+                </Action>
+
+                <ConfirmManuscriptDelete
+                  isOpen={on}
+                  onConfirm={confirmDelete}
+                  onRequestClose={toggle}
+                  title={title}
+                />
+              </React.Fragment>
+            )}
+          </Toggle>
         )}
       </ActionGroup>
     </ActionsWrapper>
@@ -47,10 +63,15 @@ const Actions = props => {
 }
 
 const AuthorSectionItem = props => {
-  const { deleteArticle, id, status } = props
+  const { deleteArticle, id, status, title } = props
 
   const ActionsComponent = (
-    <Actions articleId={id} deleteArticle={deleteArticle} status={status} />
+    <Actions
+      articleId={id}
+      deleteArticle={deleteArticle}
+      status={status}
+      title={title}
+    />
   )
 
   return (
