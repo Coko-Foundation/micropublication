@@ -294,6 +294,7 @@ const articleProof = async context => {
     </p>
     <p>
     You will still get a chance to see the final version before publication.<br />
+    Please return your corrections within 72 hours. If you are unable to return your corrections within 72 hours, let us know.<br />
     Do not hesitate to contact us if you have any questions.
     </p>
     <p>
