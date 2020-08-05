@@ -161,7 +161,7 @@ const copyRight = /* html */ `
     </span>
 
     <span data-id="copyright-content"> 
-      © 2019 by the authors. This is an open-access article distributed 
+      © 2020 by the authors. This is an open-access article distributed 
       under the terms of the Creative Commons Attribution 4.0 International 
       (CC BY 4.0) License, which permits unrestricted use, distribution, and 
       reproduction in any medium, provided the original author and source are 
