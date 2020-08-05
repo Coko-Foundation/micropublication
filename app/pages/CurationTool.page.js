@@ -37,6 +37,8 @@ const CurationToolPage = props => {
   })
 
   const oldAnnotations = data && transformAnnotations(data.curationAnnotations)
+  const doi =
+    manuscript && manuscript.manuscript && get(manuscript.manuscript, 'doi')
 
   const [saveAnnotation] = useMutation(SAVE_ANNOTATION)
 
@@ -85,6 +87,26 @@ const CurationToolPage = props => {
     try {
       getEntities(manuscript.manuscript.doi).then(result => {
         const fetchedEntities = get(result, 'entities')
+        if (!fetchedEntities.ANATOMY_FUNCTION_ASSAY) {
+          fetchedEntities.ANATOMY_FUNCTION_ASSAYS = [
+            { value: 'Expression_mosaic' },
+            { value: 'Genetic_mosaic' },
+            { value: 'Laser_ablation' },
+            { value: 'Optogenetic' },
+            { value: 'Blastomere_isolation' },
+            { value: 'Genetic_ablation' },
+          ]
+        }
+        if (!fetchedEntities.ASSAYS) {
+          fetchedEntities.ASSAYS = [
+            { value: 'In situ Hybridization' },
+            { value: 'Immunohistochemistry' },
+            { value: 'Reporter gene' },
+            { value: 'Western Blot' },
+            { value: 'Northern blot' },
+            { value: 'RT-PCR' },
+          ]
+        }
         setEntities(fetchedEntities)
         setLoading(false)
       })
@@ -98,6 +120,7 @@ const CurationToolPage = props => {
     <CurationTool
       anatomyFuncAnnotations={get(oldAnnotations, 'anatomyFunction', {})}
       entities={entities}
+      evidence={doi}
       exprAnnotations={get(oldAnnotations, 'expression', {})}
       loading={isLoading}
       phenoAnnotations={get(oldAnnotations, 'phenotype', {})}

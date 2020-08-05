@@ -4,7 +4,7 @@ import styled from 'styled-components'
 import { WBAutocomplete } from '@wormbase/graphical-curation/lib/autocomplete'
 
 import { th } from '@pubsweet/ui-toolkit'
-import GraphicalCuration from '../../../../graphical-curation'
+import GraphicalCuration from '@wormbase/graphical-curation'
 
 import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
 
@@ -86,6 +86,7 @@ const CurationTool = props => {
     loading,
     entities,
     exprAnnotations,
+    evidence,
     anatomyFuncAnnotations,
     phenoAnnotations,
     saveAnnotations,
@@ -102,6 +103,7 @@ const CurationTool = props => {
       autocompleteObj={autocompleteObj}
       entities={entities}
       error={false}
+      evidence={evidence}
       expressionAnnotations={exprAnnotations}
       loading={loading}
       phenotypeAnnotations={phenoAnnotations}
@@ -152,6 +154,7 @@ CurationTool.propTypes = {
       PropTypes.shape({ value: PropTypes.string }),
     ),
   }).isRequired,
+  evidence: PropTypes.string,
   /** Expression annotations */
   exprAnnotations: PropTypes.arrayOf(
     PropTypes.shape({
@@ -272,6 +275,7 @@ CurationTool.propTypes = {
 CurationTool.defaultProps = {
   loading: false,
   exprAnnotations: [],
+  evidence: '',
   anatomyFuncAnnotations: [],
   phenoAnnotations: [],
   saveAnnotations: null,
