@@ -4943,10 +4943,10 @@
     "@webassemblyjs/wast-parser" "1.9.0"
     "@xtuc/long" "4.2.2"
 
-"@wormbase/graphical-curation@^1.2.17":
-  version "1.2.17"
-  resolved "https://registry.yarnpkg.com/@wormbase/graphical-curation/-/graphical-curation-1.2.17.tgz#99360f5df6c83135d5d1997932991726811a6e18"
-  integrity sha512-pP5RLQaEwsrY0D2caVQ3RpbHLvaSbUIttR09p8k05s9ocS/s4ZLxnAbrj4SfuYkzYChJfpdJiAAIDQbm69CYVA==
+"@wormbase/graphical-curation@^1.2.23":
+  version "1.2.23"
+  resolved "https://registry.yarnpkg.com/@wormbase/graphical-curation/-/graphical-curation-1.2.23.tgz#bb3ff8e47581a6853468a75723b6f73f772d43a6"
+  integrity sha512-5LiewL0ZDFpc2Znf3Kh6yX5PQW7woM5wX53B5ZKKJRxoozF4R7+S4Z53YZ8JPEfpIpzGCD0Rd/bPVngAneZc/w==
   dependencies:
     "@reduxjs/toolkit" "^1.2.5"
     "@testing-library/jest-dom" "^4.2.4"
