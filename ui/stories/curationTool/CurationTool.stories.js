@@ -160,12 +160,14 @@ const version = {
 }
 
 const saveAnnotations = ann => console.log(ann)
+const evidence = 'WBPaper00000000'
 
 export const Base = () => (
   <CurationTool
     anatomyFuncAnnotations={anatomyFuncAnnotations}
     annotationsSaved={saveAnnotations}
     entities={entities}
+    evidence={evidence}
     exprAnnotations={exprAnnotations}
     phenoAnnotations={phenoAnnotations}
     version={version}
