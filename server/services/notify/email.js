@@ -1154,11 +1154,12 @@ const scienceOfficerApprovalStatusChange = async context => {
 }
 
 const editorReport = async context => {
-  const { accepted, rejected, submitted, inTheWorks } = context
+  const { accepted, published, rejected, submitted, inTheWorks } = context
   const editorEmails = await getEditorEmails()
   const content = `
     <p>The report counts the number of active articles over the past week.</p>
     <ul>
+    <li>Published: ${published}</li>
     <li>Accepted: ${accepted}</li>
     <li>Rejected: ${rejected}</li>
     <li>Submitted: ${submitted}</li>

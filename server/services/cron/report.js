@@ -34,11 +34,8 @@ cron.schedule('0 0 * * 2', async () => {
 
   const versions = await Promise.all(
     manuscripts.map(async manuscript => {
-      if (
-        moment()
-          .subtract(7, 'days')
-          .isBefore(manuscript.created)
-      ) {
+      const { created } = manuscript
+      if (moment(created).isAfter(moment().subtract(7, 'days'))) {
         counts.submitted += 1
       }
 
@@ -54,11 +51,7 @@ cron.schedule('0 0 * * 2', async () => {
 
   versions.forEach(version => {
     const { decision, updated } = version
-    if (
-      moment()
-        .subtract(7, 'days')
-        .isBefore(updated)
-    ) {
+    if (moment(updated).isAfter(moment().subtract(7, 'days'))) {
       if (decision === 'accept') {
         counts.accepted += 1
       } else if (decision === 'reject') {
