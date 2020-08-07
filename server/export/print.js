@@ -323,7 +323,10 @@ const reagentsEl = reagents =>
 
 const referencesEl = references => {
   const referencesString = references
-    .map(reference => reference.reference)
+    .map(ref => {
+      const { doi, pubmedId, reference } = ref
+      return `${reference} ${doi} ${pubmedId}`
+    })
     .join('</p><p>')
 
   return textSectionWithHeader({
