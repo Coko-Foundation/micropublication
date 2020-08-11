@@ -52,7 +52,6 @@ const EditorPanel = props => {
     editorName,
     getSavedDecision,
     getSavedSOChat,
-    finalizeDoi,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -186,7 +185,6 @@ const EditorPanel = props => {
           <MetadataSection
             categories={categories}
             doi={doi}
-            finalizeDoi={finalizeDoi}
             pmcId={pmcId}
             pmId={pmId}
             species={species}
@@ -240,9 +238,6 @@ EditorPanel.propTypes = {
   curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
-
-  /** Function to set the DOI as published on DataCite */
-  finalizeDoi: PropTypes.func,
 
   /** Assigned section editor's display name */
   sectionEditorName: PropTypes.string,
@@ -378,7 +373,6 @@ EditorPanel.defaultProps = {
   editorName: null,
   getSavedDecision: null,
   getSavedSOChat: null,
-  finalizeDoi: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,

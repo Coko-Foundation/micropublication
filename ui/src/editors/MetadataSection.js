@@ -42,7 +42,6 @@ const MetadataSection = props => {
   const {
     categories,
     doi,
-    finalizeDoi,
     pmcId,
     pmId,
     species,
@@ -294,14 +293,6 @@ const MetadataSection = props => {
             })
         }
 
-        const publishDoi = async () =>
-          finalizeDoi()
-            .then(() => setShowForm(false))
-            .catch(error => {
-              setFieldError('doi', `Publish DOI Failed: ${error}`)
-              setFieldTouched('doi', true, false)
-            })
-
         return (
           <Wrapper>
             <Label>Categories</Label>
@@ -327,7 +318,6 @@ const MetadataSection = props => {
                 value={values.doi}
               />
               <Button onClick={() => generateDoi()}>Generate DOI</Button>
-              <Button onClick={() => publishDoi()}>Publish DOI</Button>
             </DoiWrapper>
 
             <TextField
@@ -393,7 +383,6 @@ MetadataSection.propTypes = {
   pmId: PropTypes.string,
   species: PropTypes.arrayOf(PropTypes.string),
   submissionTypes: PropTypes.arrayOf(PropTypes.string),
-  finalizeDoi: PropTypes.func.isRequired,
   updateMetadata: PropTypes.func.isRequired,
 }
 
