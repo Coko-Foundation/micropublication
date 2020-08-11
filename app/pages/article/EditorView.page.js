@@ -142,8 +142,6 @@ const EditorView = props => {
     queryRefetch,
   )
 
-  const finalizeDoi = async () => publishDoi(manuscriptId)
-
   /**
    * Left side: preview
    */
@@ -206,8 +204,11 @@ const EditorView = props => {
   let assignedEditor, assignedSectionEditor, assignedScienceOfficer
   let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
 
+  const finalizeDoi = () => publishDoi(manuscriptId)
+
   if (!editorLoading && editorData) {
     const transformed = transform(editorData, {
+      finalizeDoi,
       reinviteReviewerMutation,
       sendChatMutation,
       setDataTypeMutation,

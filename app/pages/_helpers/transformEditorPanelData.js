@@ -49,6 +49,7 @@ export default (data, mutations) => {
   } = manuscript
 
   const {
+    finalizeDoi,
     reinviteReviewerMutation,
     sendChatMutation,
     setDataTypeMutation,
@@ -225,13 +226,15 @@ export default (data, mutations) => {
       },
     })
 
-  const submitDecision = (versionId, input) =>
+  const submitDecision = (versionId, input) => {
     submitDecisionMutation({
       variables: {
         manuscriptVersionId: versionId,
         input,
       },
     })
+    if (input.decision === 'publish') finalizeDoi()
+  }
 
   const updateManuscriptTeams = values => {
     const curatorMembers = []

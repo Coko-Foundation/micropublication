@@ -24,7 +24,7 @@ const validations = yup.object().shape({
 })
 
 const MetadataSection = props => {
-  const { doi, finalizeDoi, updateMetadata } = props
+  const { doi, updateMetadata } = props
   const [showForm, setShowForm] = useState(false)
 
   /**
@@ -93,14 +93,6 @@ const MetadataSection = props => {
             })
         }
 
-        const publishDoi = async () =>
-          finalizeDoi()
-            .then(() => setShowForm(false))
-            .catch(error => {
-              setFieldError('doi', `Publish DOI Failed: ${error}`)
-              setFieldTouched('doi', true, false)
-            })
-
         return (
           <Wrapper>
             <DoiWrapper>
@@ -114,7 +106,6 @@ const MetadataSection = props => {
                 value={values.doi}
               />
               <Button onClick={() => generateDoi()}>Generate DOI</Button>
-              <Button onClick={() => publishDoi()}>Publish DOI</Button>
             </DoiWrapper>
 
             <Button onClick={() => setShowForm(false)}>Cancel</Button>
@@ -131,7 +122,6 @@ const MetadataSection = props => {
 
 MetadataSection.propTypes = {
   doi: PropTypes.string,
-  finalizeDoi: PropTypes.func.isRequired,
   updateMetadata: PropTypes.func.isRequired,
 }
 

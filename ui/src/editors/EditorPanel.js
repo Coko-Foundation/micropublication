@@ -49,7 +49,6 @@ const EditorPanel = props => {
     decisionSubmitted,
     doi,
     editorName,
-    finalizeDoi,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -170,11 +169,7 @@ const EditorPanel = props => {
 
       {showMetadata && (
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
-          <MetadataSection
-            doi={doi}
-            finalizeDoi={finalizeDoi}
-            updateMetadata={updateMetadata}
-          />
+          <MetadataSection doi={doi} updateMetadata={updateMetadata} />
         </Accordion>
       )}
     </Wrapper>
@@ -212,9 +207,6 @@ EditorPanel.propTypes = {
   curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
-
-  /** Function to set the DOI as published on DataCite */
-  finalizeDoi: PropTypes.func,
 
   /** Assigned section editor's display name */
   sectionEditorName: PropTypes.string,
@@ -338,7 +330,6 @@ EditorPanel.defaultProps = {
   decisionSubmitted: false,
   doi: null,
   editorName: null,
-  finalizeDoi: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,

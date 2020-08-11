@@ -128,10 +128,7 @@ const makePublishRequest = async (req, res) => {
     data,
     auth,
   })
-    .then(response => {
-      console.log(response)
-      return res.send(response.data)
-    })
+    .then(response => res.send(response.data))
     .catch(error => {
       const { status, data: errorMessages } = error.response
       return res.status(status).send(errorMessages.errors)
