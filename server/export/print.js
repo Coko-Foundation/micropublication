@@ -286,6 +286,14 @@ p.references {
     font-weight: bold;
 }
 
+.pmid p:first-child:before {
+  content: 'PMID: ';
+}
+
+.doi p:first-child:before {
+  content: 'DOI: ';
+}
+
 </style>
 </head>
 <body onLoad="window.print()">
@@ -325,7 +333,7 @@ const referencesEl = references => {
   const referencesString = references
     .map(ref => {
       const { doi, pubmedId, reference } = ref
-      return `${reference} ${doi} ${pubmedId}`
+      return `${reference} <span class="doi">${doi}</span> <span class="pmid">${pubmedId}</span>`
     })
     .join('</p><p>')
 
