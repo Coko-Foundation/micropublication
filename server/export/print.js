@@ -286,14 +286,6 @@ p.references {
     font-weight: bold;
 }
 
-.pmid p:first-child:before {
-  content: 'PMID: ';
-}
-
-.doi p:first-child:before {
-  content: 'DOI: ';
-}
-
 </style>
 </head>
 <body onLoad="window.print()">
@@ -332,8 +324,10 @@ const reagentsEl = reagents =>
 const referencesEl = references => {
   const referencesString = references
     .map(ref => {
-      const { doi, pubmedId, reference } = ref
-      return `${reference} <span class="doi">${doi}</span> <span class="pmid">${pubmedId}</span>`
+      const { reference } = ref
+      const doi = ref.doi === '' ? 'Not set' : ref.doi
+      const pubmedId = ref.pubmedId === '' ? 'Not set' : ref.pubmedId
+      return `${reference} DOI: ${doi} PMID: ${pubmedId}`
     })
     .join('</p><p>')
 
