@@ -26,7 +26,11 @@ import { ArticlePreview } from '../../components/ui'
 
 import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
-import { transformChatMessages } from '../_helpers/common'
+import {
+  getFromStorage,
+  transformChatMessages,
+  saveToStorage,
+} from '../_helpers/common'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -167,6 +171,10 @@ const EditorView = props => {
         },
       })
 
+    const saveAuthorChat = message =>
+      saveToStorage(message, `chat_${authorChat.id}`)
+    const getSavedAuthorChat = () => getFromStorage(`chat_${authorChat.id}`)
+
     const filteredVersions = previewData.manuscript.versions.filter(
       v =>
         (!v.submitted &&
@@ -183,9 +191,11 @@ const EditorView = props => {
           article={version}
           authorChatMessages={authorChatMessages}
           exportManuscript={exportManuscriptToHTML}
+          getSavedAuthorChat={getSavedAuthorChat}
           isEditor
           manuscriptId={manuscriptId}
           previousVersion={filteredVersions[index - 1]}
+          saveAuthorChat={saveAuthorChat}
           sendAuthorChatMessage={sendAuthorChatMessage}
           showAdditionalData
           showHeader={false}
@@ -202,6 +212,10 @@ const EditorView = props => {
   let editors, sectionEditors, scienceOfficers, curators
   let assignedEditor, assignedSectionEditor, assignedScienceOfficer
   let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
+
+  const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
+  const saveChat = content =>
+    saveToStorage(content, `chat_${chatModalThreadId}`)
 
   if (!editorLoading && editorData) {
     const transformed = transform(editorData, {
@@ -252,6 +266,10 @@ const EditorView = props => {
     const sendScienceOfficerChatMessage = content =>
       sendChatMessage(content, scienceOfficerChat.id)
 
+    const getSavedSOChat = () => getFromStorage(`chat_${scienceOfficerChat.id}`)
+    const saveSOChat = message =>
+      saveToStorage(message, `chat_${scienceOfficerChat.id}`)
+
     sendModalChatMessage = content =>
       sendChatMessage(content, chatModalThreadId)
 
@@ -274,6 +292,9 @@ const EditorView = props => {
         reviews,
         previousReviewers,
       } = version
+
+      const getSavedDecision = () => getFromStorage(`decision_${id}`)
+      const saveDecision = message => saveToStorage(message, `decision_${id}`)
 
       const editorName = assignedEditor && assignedEditor.displayName
       const curatorId = assignedCurator && assignedCurator.id
@@ -305,6 +326,8 @@ const EditorView = props => {
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            getSavedDecision={getSavedDecision}
+            getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
             onClickCuratorChat={onClickCuratorChat}
@@ -318,6 +341,8 @@ const EditorView = props => {
             reviewersFromPreviousVersions={previousReviewers}
             reviewersPageUrl={`/assign-reviewers/${manuscriptId}`}
             reviews={reviews}
+            saveDecision={saveDecision}
+            saveSOChat={saveSOChat}
             scienceOfficerChatMessages={scienceOfficerChatMessages}
             scienceOfficerName={scienceOfficerName}
             sectionEditorName={sectionEditorName}
@@ -399,6 +424,7 @@ const EditorView = props => {
 
       {chatModalThreadId && (
         <ChatModal
+          getSavedChat={getSavedChat}
           headerText={chatModalHeader}
           isOpen={showChatModal}
           messages={
@@ -408,6 +434,7 @@ const EditorView = props => {
             setShowChatModal(false)
             setChatModalHeader(null)
           }}
+          saveChat={saveChat}
           sendMessage={sendModalChatMessage}
         />
       )}

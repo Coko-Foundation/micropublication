@@ -12,6 +12,7 @@ import { Action, AppBar, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import CurrentUserContext from '../userContext'
+import { clearLocalStorage } from '../auth'
 import { shouldShowAssignReviewersLink } from '../helpers/status'
 
 const GET_MANUSCRIPT_STATUS_FOR_NAVIGATION = gql`
@@ -167,7 +168,7 @@ const NavigationBar = props => {
     onLogoutClick = () => {
       setCurrentUser(null) // clear user context
       props.client.cache.reset() // clear apollo
-      localStorage.removeItem('token') // clear localstorage
+      clearLocalStorage()
       history.push('/login')
     }
   }

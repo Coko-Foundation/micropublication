@@ -52,6 +52,7 @@ const ArticlePreview = props => {
     article, // rename
     authorChatMessages,
     exportManuscript,
+    getSavedAuthorChat,
     isAuthor,
     isEditor,
     isModal,
@@ -59,6 +60,7 @@ const ArticlePreview = props => {
     // livePreview,
     manuscriptId,
     previousVersion,
+    saveAuthorChat,
     sendAuthorChatMessage,
     showHeader = true,
   } = props
@@ -111,10 +113,12 @@ const ArticlePreview = props => {
           </DiscreetButton>
 
           <ChatModal
+            getSavedChat={getSavedAuthorChat}
             headerText={`Chat with the ${isEditor ? 'authors' : 'editors'}`}
             isOpen={showChatModal}
             messages={authorChatMessages}
             onRequestClose={() => setShowChatModal(false)}
+            saveChat={saveAuthorChat}
             sendMessage={sendAuthorChatMessage}
           />
         </ChatButtonWrapper>

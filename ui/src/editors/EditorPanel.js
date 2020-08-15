@@ -50,6 +50,8 @@ const EditorPanel = props => {
     decisionSubmitted,
     doi,
     editorName,
+    getSavedDecision,
+    getSavedSOChat,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -60,6 +62,8 @@ const EditorPanel = props => {
     reviewersFromPreviousVersions,
     reviewersPageUrl,
     reviews,
+    saveDecision,
+    saveSOChat,
     scienceOfficerChatMessages,
     scienceOfficerName,
     sectionEditorName,
@@ -122,7 +126,9 @@ const EditorPanel = props => {
           startExpanded={startChatExpanded}
         >
           <Chat
+            getSavedChat={getSavedSOChat}
             messages={scienceOfficerChatMessages}
+            saveChat={saveSOChat}
             sendMessage={sendScienceOfficerChatMessage}
           />
         </Accordion>
@@ -166,6 +172,8 @@ const EditorPanel = props => {
           <DecisionSection
             decision={decision}
             decisionLetter={decisionLetter}
+            getSavedDecision={getSavedDecision}
+            saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
           />
@@ -286,6 +294,15 @@ EditorPanel.propTypes = {
     recommendation: PropTypes.oneOf(validDecisions),
   }),
 
+  /** Fetch saved (but not submitted) decision */
+  getSavedDecision: PropTypes.func,
+  /** Save decision without submitting */
+  saveDecision: PropTypes.func,
+  /** Save science officer chat without sending */
+  saveSOChat: PropTypes.func,
+  /** Fetch saved but not sent science officer chat */
+  getSavedSOChat: PropTypes.func,
+
   /** Science officer chat messages */
   scienceOfficerChatMessages: PropTypes.arrayOf(
     PropTypes.shape({
@@ -353,6 +370,8 @@ EditorPanel.defaultProps = {
   decisionSubmitted: false,
   doi: null,
   editorName: null,
+  getSavedDecision: null,
+  getSavedSOChat: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
@@ -363,6 +382,8 @@ EditorPanel.defaultProps = {
   reviewersFromPreviousVersions: [],
   reviewersPageUrl: null,
   reviews: [],
+  saveDecision: null,
+  saveSOChat: null,
   scienceOfficerName: null,
   scienceOfficerChatMessages: [],
   sectionEditorName: null,
