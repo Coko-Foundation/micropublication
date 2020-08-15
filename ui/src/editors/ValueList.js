@@ -2,6 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import { v4 as uuid } from 'uuid'
+import { capitalize } from 'lodash'
 
 import { grid, th } from '../_helpers'
 
@@ -66,9 +67,11 @@ const ValueList = props => {
 
       <Side>
         {data.map(item =>
-          item.value ? (
+          item.value && item.value.length !== 0 ? (
             <Value key={uuid()} status={item.status}>
-              {item.value}
+              {Array.isArray(item.value)
+                ? item.value.map(v => capitalize(v)).join(', ')
+                : item.value}
             </Value>
           ) : (
             <MissingValue key={uuid()}>{missingValueText}</MissingValue>
@@ -84,7 +87,10 @@ ValueList.propTypes = {
     PropTypes.shape({
       label: PropTypes.string.isRequired,
       status: PropTypes.oneOf(['primary', 'success', 'warning', 'error']),
-      value: PropTypes.string,
+      value: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.arrayOf(PropTypes.string),
+      ]),
     }),
   ),
   missingValueText: PropTypes.string,

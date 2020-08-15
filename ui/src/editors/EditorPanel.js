@@ -40,6 +40,7 @@ const EditorPanel = props => {
     rejectedReviewersCount,
     authorEmail,
     authorName,
+    categories,
     curatorId,
     curatorName,
     curatorReview,
@@ -54,6 +55,8 @@ const EditorPanel = props => {
     onClickReviewerReinvite,
     onClickSetDataType,
     onClickTeamManager,
+    pmcId,
+    pmId,
     reviewersFromPreviousVersions,
     reviewersPageUrl,
     reviews,
@@ -74,12 +77,14 @@ const EditorPanel = props => {
     showReviews,
     showScienceOfficerChat,
     showTeamManager,
+    species,
     startChatExpanded,
     startCuratorsExpanded,
     startDataTypeExpanded,
     startDecisionExpanded,
     startMetadataExpanded,
     startReviewsExpanded,
+    submissionTypes,
     submitDecision,
     updateMetadata,
   } = props
@@ -169,7 +174,15 @@ const EditorPanel = props => {
 
       {showMetadata && (
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
-          <MetadataSection doi={doi} updateMetadata={updateMetadata} />
+          <MetadataSection
+            categories={categories}
+            doi={doi}
+            pmcId={pmcId}
+            pmId={pmId}
+            species={species}
+            submissionTypes={submissionTypes}
+            updateMetadata={updateMetadata}
+          />
         </Accordion>
       )}
     </Wrapper>
@@ -198,6 +211,16 @@ EditorPanel.propTypes = {
 
   /** DOI given to the manuscript */
   doi: PropTypes.string,
+  /** Categories for the manuscript */
+  categories: PropTypes.arrayOf(PropTypes.string),
+  /** PubMed ID for the manuscript */
+  pmId: PropTypes.string,
+  /** PMC ID for the manuscript */
+  pmcId: PropTypes.string,
+  /** Species for the manuscript */
+  species: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.string)),
+  /** Submission Type */
+  submissionTypes: PropTypes.arrayOf(PropTypes.string),
 
   /** Submitting author's email */
   authorEmail: PropTypes.string,
@@ -320,6 +343,7 @@ EditorPanel.propTypes = {
 EditorPanel.defaultProps = {
   authorEmail: null,
   authorName: null,
+  categories: null,
   curatorId: null,
   curatorName: null,
   curatorReview: null,
@@ -334,6 +358,8 @@ EditorPanel.defaultProps = {
   onClickReviewerReinvite: null,
   onClickSetDataType: null,
   onClickTeamManager: null,
+  pmId: null,
+  pmcId: null,
   reviewersFromPreviousVersions: [],
   reviewersPageUrl: null,
   reviews: [],
@@ -354,12 +380,14 @@ EditorPanel.defaultProps = {
   showReviews: false,
   showScienceOfficerChat: false,
   showTeamManager: false,
+  species: null,
   startChatExpanded: false,
   startCuratorsExpanded: false,
   startDataTypeExpanded: false,
   startDecisionExpanded: false,
   startMetadataExpanded: false,
   startReviewsExpanded: false,
+  submissionTypes: null,
   submitDecision: null,
   updateMetadata: null,
 }

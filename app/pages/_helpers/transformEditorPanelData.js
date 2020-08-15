@@ -40,11 +40,16 @@ const disableAuthors = (userList, authorIds) =>
 export default (data, mutations) => {
   const { manuscript, getGlobalTeams: globalTeams } = data
   const {
+    categories,
     chatThreads,
     dataType,
     doi,
     isInitiallySubmitted,
     isDataTypeSelected,
+    pmId,
+    pmcId,
+    species,
+    submissionTypes,
     versions: dataVersions,
   } = manuscript
 
@@ -284,7 +289,12 @@ export default (data, mutations) => {
       variables: {
         manuscriptId: manuscript.id,
         data: {
+          categories: metadata.categories,
           doi: metadata.doi,
+          pmId: metadata.pmId,
+          pmcId: metadata.pmcId,
+          species: metadata.species,
+          submissionTypes: metadata.submissionTypes,
         },
       },
     })
@@ -300,7 +310,12 @@ export default (data, mutations) => {
     assignedSectionEditor,
     assignedScienceOfficer,
 
+    categories,
     doi,
+    pmId,
+    pmcId,
+    species,
+    submissionTypes,
     // isInitiallySubmitted,
     // isDataTypeSelected,
 

@@ -232,9 +232,14 @@ const EditorView = props => {
     } = transformed)
 
     const {
+      categories,
       doi,
+      pmId,
+      pmcId,
       reinviteReviewer: reinviteReviewerFn,
       sendChatMessage,
+      species,
+      submissionTypes,
       submitDecision: submitDecisionFn,
       versions,
     } = transformed
@@ -290,6 +295,7 @@ const EditorView = props => {
             acceptedReviewersCount={acceptedReviewersCount}
             authorEmail={authorEmail}
             authorName={authorName}
+            categories={categories}
             curatorId={curatorId}
             curatorName={curatorName}
             curatorReview={curatorReview}
@@ -306,6 +312,8 @@ const EditorView = props => {
             onClickReviewerReinvite={reinviteReviewer}
             onClickSetDataType={onClickSetDataType}
             onClickTeamManager={() => setShowTeamManager(true)}
+            pmcId={pmcId}
+            pmId={pmId}
             rejectedReviewersCount={rejectedReviewersCount}
             reviewersFromPreviousVersions={previousReviewers}
             reviewersPageUrl={`/assign-reviewers/${manuscriptId}`}
@@ -327,12 +335,14 @@ const EditorView = props => {
             showReviews={dataType}
             showScienceOfficerChat={latest}
             showTeamManager
+            species={species}
             // startChatExpanded
             // startCuratorsExpanded
             startDataTypeExpanded={!dataType}
             // startDecisionExpanded
             // startMetadataExpanded
             // startReviewsExpanded
+            submissionTypes={submissionTypes}
             submitDecision={submitDecision}
             updateMetadata={updateMetadata}
           />
