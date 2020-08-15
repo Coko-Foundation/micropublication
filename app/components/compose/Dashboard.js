@@ -43,6 +43,13 @@ const getCurrentStatus = manuscript => {
   if (lastVersion.decision === 'reject') return 'rejected'
   if (lastVersion.decision === 'publish') return 'published'
 
+  if (lastVersion.reviews) {
+    const hasSubmittedReview = !!lastVersion.reviews.find(
+      r => r.status.submitted,
+    )
+    if (hasSubmittedReview) return 'review submitted'
+  }
+
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
@@ -57,13 +64,6 @@ const getCurrentStatus = manuscript => {
     if (lastVersion.submitted && beforeLastVersion.decision === 'accept') {
       return 'proofs submitted'
     }
-  }
-
-  if (lastVersion.reviews) {
-    const hasSubmittedReview = !!lastVersion.reviews.find(
-      r => r.status.submitted,
-    )
-    if (hasSubmittedReview) return 'review submitted'
   }
 
   if (lastVersion.teams) {
