@@ -1,16 +1,7 @@
-export {
-  Action,
-  Button,
-  DateParser,
-  H4,
-  H6,
-  Icon,
-  Link,
-  List,
-  Tab,
-} from '@pubsweet/ui'
+export { Action, DateParser, H4, H6, Icon, Link, List, Tab } from '@pubsweet/ui'
 
 export { default as Accordion } from './Accordion'
+export { default as Button } from './Button'
 export { default as Chat } from './Chat'
 export { default as Checkbox } from './Checkbox'
 export { default as DiscreetButton } from './DiscreetButton'

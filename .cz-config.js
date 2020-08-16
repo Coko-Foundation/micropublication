@@ -31,6 +31,7 @@ module.exports = {
     'models',
     'notifications',
     'client',
+    'ui',
     'server',
     'config',
     '*',

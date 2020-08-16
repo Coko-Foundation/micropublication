@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { keyframes } from 'styled-components'
 
-import { th } from '@pubsweet/ui-toolkit'
+import { grid, th } from '../_helpers'
 
 // From https://tobiasahlin.com/spinkit/
 const animation = keyframes`
@@ -18,8 +18,8 @@ const animation = keyframes`
 const Spinner = styled.div`
   animation: ${animation} 1.2s infinite ease-in-out;
   background-color: ${th('colorPrimary')};
-  height: calc(${th('gridUnit')} * 6);
-  width: calc(${th('gridUnit')} * 6);
+  height: ${grid(6)};
+  width: ${grid(6)};
 `
 
 const Wrapper = styled.div`
