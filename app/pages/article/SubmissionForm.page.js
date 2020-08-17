@@ -315,7 +315,7 @@ const SubmissionFormPage = props => {
     />
   )
 
-  if (submissionType !== 'original') {
+  if (submissionType !== 'initial') {
     const feedback = <SubmissionFormFeedback data={feedbackData} />
     return <FullHeightSplit left={form} right={feedback} splitOn={70} />
   }
