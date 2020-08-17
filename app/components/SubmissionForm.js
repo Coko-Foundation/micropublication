@@ -527,11 +527,10 @@ const initialValidations = {
     }),
   imageTitle: yup
     .string()
-    .test(
-      'image-title-figure1',
-      'Image title cannot contain Figure 1',
-      val => !val.includes('Figure 1'),
-    ),
+    .test('image-title-figure1', 'Image title cannot contain Figure 1', val => {
+      if (!val) return true
+      return !val.includes('Figure 1')
+    }),
   laboratory: yup.object().shape({
     name: yup.string(),
     // .test(
