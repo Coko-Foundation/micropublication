@@ -1,4 +1,14 @@
-export { Action, DateParser, H4, H6, Icon, Link, List, Tab } from '@pubsweet/ui'
+export {
+  Action,
+  DateParser,
+  H4,
+  H5,
+  H6,
+  Icon,
+  Link,
+  List,
+  Tab,
+} from '@pubsweet/ui'
 
 export { default as Accordion } from './Accordion'
 export { default as Button } from './Button'

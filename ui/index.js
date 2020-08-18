@@ -14,6 +14,7 @@ export {
 export { default as ResetPassword } from './src/authentication/ResetPassword'
 export { default as TeamManager } from './src/teamManager/TeamManager'
 export { default as UserManager } from './src/userManager/UserManager'
+export { default as UserProfile } from './src/userProfile/UserProfile'
 
 // Modals
 export { default as ChatModal } from './src/modals/ChatModal'

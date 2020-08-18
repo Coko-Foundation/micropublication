@@ -9,7 +9,7 @@ import { get } from 'lodash'
 
 import { CURRENT_USER } from '../Private'
 import { withCurrentUser } from '../../userContext'
-import UserProfile from '../../components/ui/UserProfile'
+import { UserProfile } from '../../../ui'
 
 const GET_CURRENT_USER_PROFILE = gql`
   query CurrentUser {
@@ -110,12 +110,18 @@ const mapper = {
 }
 
 const mapProps = args => {
-  const updatePassword = input =>
-    args.UpdatePasswordMutation.updatePassword({
+  const updatePassword = input => {
+    const { currentPassword, newPassword } = input
+
+    return args.UpdatePasswordMutation.updatePassword({
       variables: {
-        input,
+        input: {
+          currentPassword,
+          newPassword,
+        },
       },
     })
+  }
 
   const updatePersonalInformation = input =>
     args.UpdatePersonalInformationMutation.updatePersonalInformation({
@@ -132,7 +138,13 @@ const mapProps = args => {
     })
 
   return {
-    data: get(args.GetCurrentUserProfileQuery, 'data.currentUser'),
+    givenNames: get(
+      args.GetCurrentUserProfileQuery,
+      'data.currentUser.givenNames',
+    ),
+    surname: get(args.GetCurrentUserProfileQuery, 'data.currentUser.surname'),
+    username: get(args.GetCurrentUserProfileQuery, 'data.currentUser.username'),
+    orcid: get(args.GetCurrentUserProfileQuery, 'data.currentUser.orcid'),
     loading: args.GetCurrentUserProfileQuery.loading,
     updatePassword,
     updatePersonalInformation,
