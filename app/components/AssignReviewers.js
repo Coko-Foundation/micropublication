@@ -176,6 +176,7 @@ const ReviewerTable = props => {
     inviteReviewer,
     invitedTeam,
     rejectedTeam,
+    submittedReviewers,
     uninvitedTeam,
     uninviteReviewer,
   } = props
@@ -205,8 +206,13 @@ const ReviewerTable = props => {
       item.status = 'Rejected'
       item.action = 'Uninvite'
     } else if (isMember(acceptedTeam, item.id)) {
-      item.status = 'Accepted'
-      item.action = 'Uninvite'
+      if (isMember(submittedReviewers, item.id)) {
+        item.status = 'Reviewed'
+        item.action = '-'
+      } else {
+        item.status = 'Accepted'
+        item.action = 'Uninvite'
+      }
     }
 
     return item
@@ -311,6 +317,7 @@ const AssignReviewers = props => {
     articleId,
     inviteReviewer,
     loading,
+    submittedReviewers,
     suggested,
     reviewersTeam,
     uninviteReviewer,
@@ -364,6 +371,7 @@ const AssignReviewers = props => {
           invitedTeam={invitedTeam}
           inviteReviewer={inviteReviewer}
           rejectedTeam={rejectedTeam}
+          submittedReviewers={submittedReviewers}
           uninvitedTeam={uninvitedTeam}
           uninviteReviewer={uninviteReviewer}
         />
