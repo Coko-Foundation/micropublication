@@ -578,6 +578,9 @@ const initialValidations = {
           }
           return true
         },
+      )
+      .test('pubmedid is number', 'Enter number only', val =>
+        /^\d+$/.test(val.pubmedId),
       ),
   ),
   // .test(
@@ -1039,6 +1042,7 @@ const SubmissionForm = props => {
             handleBlur,
             handleChange,
             isValid,
+            setErrors,
             setFieldTouched,
             setFieldValue,
             touched,
@@ -1059,6 +1063,7 @@ const SubmissionForm = props => {
                 errors={errors}
                 handleBlur={handleBlur}
                 handleChange={handleChange}
+                setErrors={setErrors}
                 setFieldTouched={setFieldTouched}
                 setFieldValue={setFieldValue}
                 touched={touched}
