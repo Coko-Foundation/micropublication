@@ -31,7 +31,7 @@ const StyledSplit = styled(Split)`
 const SideWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100%;
+  ${props => props.loading && `height: 100%;`}
 `
 
 const Header = styled(PageHeader)`
@@ -47,7 +47,7 @@ const Side = ({
   onChange,
   sections,
 }) => (
-  <SideWrapper>
+  <SideWrapper loading={loading}>
     <Header>{headerText}</Header>
 
     {loading && <Loader />}
