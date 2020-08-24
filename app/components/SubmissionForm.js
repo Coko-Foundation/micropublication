@@ -579,9 +579,10 @@ const initialValidations = {
           return true
         },
       )
-      .test('pubmedid is number', 'Enter number only', val =>
-        /^\d+$/.test(val.pubmedId),
-      ),
+      .test('pubmedid is number', 'Enter number only', val => {
+        if (!val.pubmedId) return true
+        return /^\d+$/.test(val.pubmedId)
+      }),
   ),
   // .test(
   //  'references-not-empty',

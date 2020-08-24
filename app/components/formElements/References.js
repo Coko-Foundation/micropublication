@@ -72,13 +72,6 @@ const Reference = props => {
   const [loadingPubMed, setLoadingPubMed] = useState(false)
 
   const pubMedLookup = async event => {
-    // if (typingTimeout) {
-    //   clearTimeout(typingTimeout)
-    // }
-    // handleChange(event)
-
-    // const { value, name: fieldName } = event.target
-    // clipboardData will be present onPaste
     const trimmedValue = event.clipboardData
       ? event.clipboardData.getData('Text')
       : reference.pubmedId.trim()
@@ -90,12 +83,6 @@ const Reference = props => {
     setLoadingPubMed(true)
     await fetchReference(trimmedValue, name)
     setLoadingPubMed(false)
-    // const newTimeout = setTimeout(
-    //   () => fetchReference(trimmedValue, fieldName),
-    //  500,
-    // )
-
-    // setTypingTimeout(newTimeout)
   }
 
   return (
@@ -104,9 +91,8 @@ const Reference = props => {
       <FieldWrapper>
         <ReferenceField
           handleBlur={handleBlur}
-          // handleChange={pubMedLookUp}
           handleChange={handleChange}
-          label="Pubmed ID"
+          label="PubMed ID"
           name={`${name}.pubmedId`}
           onPaste={pubMedLookup}
           placeholder={`PubMed IDs are required unless they don't exist`}
