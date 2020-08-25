@@ -50,6 +50,7 @@ const MetadataSection = props => {
   } = props
 
   const [showForm, setShowForm] = useState(false)
+  const [fetchDoi, setFetchDoi] = useState(false)
 
   /**
    * Either value list
@@ -281,6 +282,7 @@ const MetadataSection = props => {
           handleSelect('submissionTypes', newValues)
 
         const generateDoi = async () => {
+          setFetchDoi(true)
           await createDoi()
             .then(newDoi => {
               setFieldValue('doi', newDoi)
@@ -290,6 +292,9 @@ const MetadataSection = props => {
             .catch(error => {
               setFieldError('doi', `Generate DOI Failed: ${error}`)
               setFieldTouched('doi', true, false)
+            })
+            .finally(() => {
+              setFetchDoi(false)
             })
         }
 
@@ -317,7 +322,9 @@ const MetadataSection = props => {
                 touched={touched}
                 value={values.doi}
               />
-              <Button onClick={() => generateDoi()}>Generate DOI</Button>
+              <Button loading={fetchDoi} onClick={() => generateDoi()}>
+                Generate DOI
+              </Button>
             </DoiWrapper>
 
             <TextField
