@@ -70,6 +70,7 @@ const ArticlePreview = props => {
   const { decision } = article
   const accepted = decision === 'accept'
   const rejected = decision === 'reject'
+  const declined = decision === 'decline'
 
   let ribbonMessage = `
     Your submission is with the editorial team. 
@@ -77,10 +78,12 @@ const ArticlePreview = props => {
   `
   if (accepted) ribbonMessage = 'This article has been accepted'
   if (rejected) ribbonMessage = 'This article has been rejected'
+  if (declined) ribbonMessage = 'This article has been declined'
 
   let ribbonStatus
   if (accepted) ribbonStatus = 'success'
   if (rejected) ribbonStatus = 'error'
+  if (declined) ribbonStatus = 'error'
 
   // const showAdditionalData = isEditor || isAuthor
   const showChat = isEditor || isAuthor

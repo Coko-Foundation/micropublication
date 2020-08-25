@@ -6,6 +6,7 @@ import { clone, get, last, set } from 'lodash'
 
 const cleanDecision = {
   accepted: false,
+  declined: false,
   rejected: false,
   revise: false,
 }

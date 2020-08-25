@@ -6,9 +6,10 @@ const validNotifications = ['email']
 
 const mapper = {
   articleAccepted: ['email'],
+  articleDeclined: ['email'],
   articleRejected: ['email'],
   articleRevision: ['email'],
-  articleProof: ['email'],
+  articleProof: [],
   articlePublish: ['email'],
   chat: ['email'],
   curationSubmitted: ['email'],

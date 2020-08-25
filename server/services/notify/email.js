@@ -258,6 +258,36 @@ const articleAccepted = async context => {
   sendEmail(data)
 }
 
+/* 
+  Sends article declined email to author
+*/
+const articleDeclined = async context => {
+  const { version } = context
+  const authorEmails = await getAuthorEmails(version.id)
+
+  const content = `
+    <p>
+      Your article "${formatManuscriptTitle(version.title)}" 
+      has been declined by the editors.
+    </p>
+    <h4>
+      Decision letter:
+    </h4>
+    <p>
+      ${version.decisionLetter}
+    </p>
+    ${dashboardLink}
+  `
+
+  const data = {
+    content,
+    subject: 'Article declined',
+    to: authorEmails,
+  }
+
+  sendEmail(data)
+}
+
 const articleProof = async context => {
   const { version } = context
   const authorIds = await getAuthorIds(version.id)
@@ -1157,6 +1187,7 @@ const scienceOfficerApprovalStatusChange = async context => {
 
 const mapper = {
   articleAccepted,
+  articleDeclined,
   articleProof,
   articlePublish,
   articleRejected,

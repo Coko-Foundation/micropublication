@@ -39,6 +39,11 @@ const makeOptions = theme => [
     value: 'accept',
   },
   {
+    color: theme.colorError,
+    label: 'Decline',
+    value: 'decline',
+  },
+  {
     color: theme.colorWarning,
     label: 'Revise',
     value: 'revise',
@@ -155,7 +160,7 @@ const DecisionSection = props => {
 
 DecisionSection.propTypes = {
   /** Decision made by the editors */
-  decision: PropTypes.oneOf(['accept', 'reject', 'revise']),
+  decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
   decisionLetter: PropTypes.string,
   /** Fetch saved (but not submitted) decision */
