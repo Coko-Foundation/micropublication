@@ -19,6 +19,7 @@ const mapper = {
   initialSubmission: ['email'],
   passwordUpdate: ['email'],
   reinviteReviewer: ['email'],
+  remindReviewer: ['email'],
   requestResetPassword: ['email'],
   requestResetPasswordEmailNotFound: ['email'],
   reviewerInvitationResponse: ['email'],
@@ -27,6 +28,7 @@ const mapper = {
   reviewSubmitted: ['email'],
   revisionSubmitted: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
+  uninviteReviewer: ['email'],
 }
 
 const runType = (type, context) => {
