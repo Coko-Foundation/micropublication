@@ -3,7 +3,7 @@
 import React from 'react'
 import { adopt } from 'react-adopt'
 import { withRouter } from 'react-router-dom'
-import { get, last } from 'lodash'
+import { flatten, get, last } from 'lodash'
 
 import {
   // queries
@@ -14,6 +14,7 @@ import {
   // mutations
   addExternalReviewer,
   inviteReviewer,
+  uninviteReviewer,
   updateReviewerPool,
 } from './pieces'
 
@@ -29,6 +30,7 @@ const mapper = {
   // mutations
   addExternalReviewer,
   inviteReviewer,
+  uninviteReviewer,
   updateReviewerPool,
 }
 /* eslint-enable sort-keys */
@@ -37,12 +39,20 @@ const mapper = {
 const mapProps = args => {
   const data = get(args.getArticleReviewers, 'data.manuscript')
 
-  let reviewersTeam, suggested, version
+  let reviewersTeam, submittedReviewers, suggested, version
 
   if (data) {
     version = last(data.versions.filter(v => v.submitted))
     reviewersTeam = version.teams.find(t => t.role === 'reviewer')
     suggested = version.suggestedReviewer
+    submittedReviewers = flatten(
+      data.versions.map(ver => {
+        const reviewers = ver.reviews
+          .filter(review => review.status.submitted)
+          .map(review => ({ user: review.reviewer }))
+        return reviewers
+      }),
+    )
   }
 
   const addExternalReviewerFn = input =>
@@ -61,6 +71,14 @@ const mapProps = args => {
       },
     })
 
+  const uninviteReviewerFn = reviewerId =>
+    args.uninviteReviewer.uninviteReviewer({
+      variables: {
+        input: { reviewerId },
+        manuscriptVersionId: version.id,
+      },
+    })
+
   const updateReviewerPoolFn = input =>
     args.updateReviewerPool.updateReviewerPool({
       variables: {
@@ -72,11 +90,13 @@ const mapProps = args => {
   return {
     addExternalReviewer: addExternalReviewerFn,
     inviteReviewer: inviteReviewerFn,
+    uninviteReviewer: uninviteReviewerFn,
     loading:
       args.getArticleReviewers.loading ||
       args.getUsers.loading ||
       args.getGlobalTeams.loading,
     reviewersTeam,
+    submittedReviewers,
     suggested,
     updateReviewerPool: updateReviewerPoolFn,
     users: getRegularUsers(

@@ -29,6 +29,14 @@ const GET_ARTICLE_REVIEWERS = gql`
             }
           }
         }
+        reviews {
+          reviewer {
+            id
+          }
+          status {
+            submitted
+          }
+        }
       }
     }
   }

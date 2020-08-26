@@ -1051,6 +1051,35 @@ const reviewerInvited = async context => {
   sendEmail(data)
 }
 
+const reviewerUninvited = async context => {
+  const { reviewerId, versionId } = context
+  const version = await getVersionById(versionId)
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: reviewerId,
+  })
+  const sendTo = identity.email
+
+  const content = `
+    <p>
+      We have invited another reviewer for the article "${formatManuscriptTitle(
+        version.title,
+      )}". Your link to 
+      this article will no longer show up on your dashboard in the microPublication portal. Please let us know if you have any 
+      questions or concerns.
+    </p>
+    <p>The microPublication Team</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Invitation rescinded',
+    to: sendTo,
+  }
+
+  sendEmail(data)
+}
+
 /* 
   Send email to editors when a review is submitted
 */
@@ -1174,6 +1203,7 @@ const mapper = {
   requestResetPasswordEmailNotFound,
   reviewerInvitationResponse,
   reviewerInvited,
+  reviewerUninvited,
   reviewSubmitted,
   revisionSubmitted,
   scienceOfficerApprovalStatusChange,

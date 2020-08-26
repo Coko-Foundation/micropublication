@@ -6,7 +6,7 @@ import { clone } from 'lodash'
 import ReactTable from 'react-table'
 import 'react-table/react-table.css'
 
-import { Accordion, Action, Button, List } from '@pubsweet/ui'
+import { Accordion, Action, ActionGroup, Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
 import ComposedAssignReviewers from './compose/AssignReviewers'
@@ -176,6 +176,9 @@ const ReviewerTable = props => {
     inviteReviewer,
     invitedTeam,
     rejectedTeam,
+    submittedReviewers,
+    uninvitedTeam,
+    uninviteReviewer,
   } = props
 
   const modifiedData = data.map(i => {
@@ -191,23 +194,38 @@ const ReviewerTable = props => {
 
     if (isMember(invitedTeam, item.id)) {
       item.status = 'Invited'
-      item.action = 'Re-send invitation'
+      item.action = 'Re-send'
+    }
+
+    if (isMember(uninvitedTeam, item.id)) {
+      item.status = 'Uninvited'
+      item.action = 'Re-invite'
     }
 
     if (isMember(rejectedTeam, item.id)) {
       item.status = 'Rejected'
-      item.action = '-'
+      item.action = 'Uninvite'
     } else if (isMember(acceptedTeam, item.id)) {
-      item.status = 'Accepted'
-      item.action = '-'
+      if (isMember(submittedReviewers, item.id)) {
+        item.status = 'Reviewed'
+        item.action = '-'
+      } else {
+        item.status = 'Accepted'
+        item.action = 'Uninvite'
+      }
     }
 
     return item
   })
 
-  const sendInvitation = (aritcleId, reviewer) => {
+  const sendInvitation = (_, reviewer) => {
     const { id: reviewerId } = reviewer
     inviteReviewer(reviewerId)
+  }
+
+  const recindInvitation = (_, reviewer) => {
+    const { id: reviewerId } = reviewer
+    uninviteReviewer(reviewerId)
   }
 
   const columns = [
@@ -245,7 +263,25 @@ const ReviewerTable = props => {
       Cell: context => {
         const { original, value } = context
 
-        if (value === '-') return value
+        if (value === 'Re-send')
+          return (
+            <ActionGroup>
+              <Invite onClick={() => sendInvitation(articleId, original)}>
+                Re-send
+              </Invite>
+              <Invite onClick={() => recindInvitation(articleId, original)}>
+                Uninvite
+              </Invite>
+            </ActionGroup>
+          )
+
+        if (value === 'Uninvite')
+          return (
+            <Invite onClick={() => recindInvitation(articleId, original)}>
+              Uninvite
+            </Invite>
+          )
+
         return (
           <Invite onClick={() => sendInvitation(articleId, original)}>
             {value}
@@ -281,8 +317,10 @@ const AssignReviewers = props => {
     articleId,
     inviteReviewer,
     loading,
+    submittedReviewers,
     suggested,
     reviewersTeam,
+    uninviteReviewer,
     users,
     updateReviewerPool,
     ...otherProps
@@ -302,6 +340,10 @@ const AssignReviewers = props => {
 
   const rejectedTeam = reviewersTeam.members.filter(
     t => t.status === 'rejectedInvitation',
+  )
+
+  const uninvitedTeam = reviewersTeam.members.filter(
+    t => t.status === 'uninvited',
   )
 
   const userOptions = users
@@ -329,6 +371,9 @@ const AssignReviewers = props => {
           invitedTeam={invitedTeam}
           inviteReviewer={inviteReviewer}
           rejectedTeam={rejectedTeam}
+          submittedReviewers={submittedReviewers}
+          uninvitedTeam={uninvitedTeam}
+          uninviteReviewer={uninviteReviewer}
         />
       </Section>
 

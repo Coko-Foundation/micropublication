@@ -3,6 +3,7 @@ const REVIEWER_STATUSES = {
   added: 'notInvited',
   invited: 'invited',
   rejected: 'rejectedInvitation',
+  uninvited: 'uninvited',
 }
 
 const TEAMS = Object.freeze({

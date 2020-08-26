@@ -12,6 +12,10 @@ extend type Mutation {
     manuscriptVersionId: ID!
     input: InviteReviewerInput!
   ): TeamMember!
+  uninviteReviewer(
+    manuscriptVersionId: ID!
+    input: InviteReviewerInput!
+  ): TeamMember!
   updateAssignedEditor(input: UpdateAssignedInput): ID!
   updateAssignedScienceOfficer(input: UpdateAssignedInput): ID!
   updateGlobalTeamMembership(input: UpdateTeamMembershipInput!): Boolean!
