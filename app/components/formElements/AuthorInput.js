@@ -66,7 +66,7 @@ const AffiliationLine = styled.div`
 
 const QuestionMark = () => (
   <a
-    href="https://casrai.org/credit/"
+    href="http://credit.niso.org"
     rel="noopener noreferrer"
     target="_blank"
     title="See CRediT for definition of roles."

@@ -18,6 +18,7 @@ const ArticlePreviewModal = props => {
       <ArticlePreview
         article={article || formValuesToData(values)}
         // livePreview
+        isModal
         showHeader={false}
       />
     </Modal>

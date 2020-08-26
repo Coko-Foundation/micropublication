@@ -525,7 +525,12 @@ const initialValidations = {
       if (!val) return false
       return stripHTML(val).length > 0
     }),
-  imageTitle: yup.string(),
+  imageTitle: yup
+    .string()
+    .test('image-title-figure1', 'Image title cannot contain Figure 1', val => {
+      if (!val) return true
+      return !val.includes('Figure 1')
+    }),
   laboratory: yup.object().shape({
     name: yup.string(),
     // .test(
@@ -573,6 +578,9 @@ const initialValidations = {
           }
           return true
         },
+      )
+      .test('pubmedid is number', 'Enter number only', val =>
+        /^\d+$/.test(val.pubmedId),
       ),
   ),
   // .test(
@@ -1034,6 +1042,7 @@ const SubmissionForm = props => {
             handleBlur,
             handleChange,
             isValid,
+            setErrors,
             setFieldTouched,
             setFieldValue,
             touched,
@@ -1054,6 +1063,7 @@ const SubmissionForm = props => {
                 errors={errors}
                 handleBlur={handleBlur}
                 handleChange={handleChange}
+                setErrors={setErrors}
                 setFieldTouched={setFieldTouched}
                 setFieldValue={setFieldValue}
                 touched={touched}

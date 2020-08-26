@@ -56,14 +56,22 @@ const makeOptions = theme => [
 ]
 
 const DecisionSection = props => {
-  const { decision, decisionLetter, submitDecision, submitted } = props
+  const {
+    getSavedDecision,
+    decision,
+    decisionLetter,
+    saveDecision,
+    submitDecision,
+    submitted,
+  } = props
 
   const theme = useContext(ThemeContext)
   const radioOptions = makeOptions(theme)
 
   const initialValues = {
     decision: decision || '',
-    decisionLetter: decisionLetter || '',
+    decisionLetter:
+      decisionLetter || (getSavedDecision && getSavedDecision()) || '',
   }
 
   const handleSubmit = (values, formikBag) => {
@@ -88,6 +96,8 @@ const DecisionSection = props => {
             touched,
             values,
           } = formProps
+
+          saveDecision && saveDecision(values.decisionLetter)
 
           const decisionStatus =
             decision === 'accept' ? 'accept and send proofs' : decision
@@ -144,15 +154,25 @@ const DecisionSection = props => {
 }
 
 DecisionSection.propTypes = {
+  /** Decision made by the editors */
   decision: PropTypes.oneOf(['accept', 'reject', 'revise']),
+  /** Decision letter text content */
   decisionLetter: PropTypes.string,
+  /** Fetch saved (but not submitted) decision */
+  getSavedDecision: PropTypes.func,
+  /** Save decision without submitting */
+  saveDecision: PropTypes.func,
+  /** Submit decision */
   submitDecision: PropTypes.func,
+  /** Whether this decision is submitted or not */
   submitted: PropTypes.bool,
 }
 
 DecisionSection.defaultProps = {
   decision: null,
   decisionLetter: null,
+  getSavedDecision: null,
+  saveDecision: null,
   submitDecision: null,
   submitted: false,
 }

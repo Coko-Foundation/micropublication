@@ -21,8 +21,6 @@
     "@coko/server": "^1.3.0",
     "@pubsweet/base-model": "^3.4.3",
     "@pubsweet/coko-theme": "^5.1.13",
-    "@pubsweet/component-password-reset-client": "3.1.22",
-    "@pubsweet/component-password-reset-server": "2.1.12",
     "@pubsweet/component-send-email": "^0.2.27",
     "@pubsweet/errors": "^2.0.21",
     "@pubsweet/logger": "^0.2.31",

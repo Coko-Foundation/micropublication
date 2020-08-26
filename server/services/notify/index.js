@@ -18,12 +18,17 @@ const mapper = {
   fullSubmission: ['email', 'slack'],
   identityVerification: ['email', 'slack'],
   initialSubmission: ['email', 'slack'],
+  passwordUpdate: ['email'],
   reinviteReviewer: ['email', 'slack'],
+  remindReviewer: ['email', 'slack'],
+  requestResetPassword: ['email'],
+  requestResetPasswordEmailNotFound: ['email'],
   reviewerInvitationResponse: ['email', 'slack'],
   reviewerInvited: ['email', 'slack'],
   reviewSubmitted: ['email', 'slack'],
   revisionSubmitted: ['email', 'slack'],
   scienceOfficerApprovalStatusChange: ['email', 'slack'],
+  uninviteReviewer: ['email', 'slack'],
 }
 
 const runType = (type, context) => {

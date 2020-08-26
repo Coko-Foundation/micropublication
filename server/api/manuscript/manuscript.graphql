@@ -13,6 +13,7 @@ extend type Mutation {
 }
 
 type Manuscript {
+  categories: [String]
   currentlyWith: ID
   chatThreads(currentUserOnly: Boolean, type: ChatType): [ChatThread!]!
   dataType: String
@@ -20,7 +21,11 @@ type Manuscript {
   id: ID!
   isDataTypeSelected: Boolean
   isInitiallySubmitted: Boolean
+  pmcId: String
+  pmId: String
   reviewerStatus: String
+  species: [String]
+  submissionTypes: [String]
   teams: [Team!]
   versions(
     activeOnly: Boolean
@@ -54,7 +59,12 @@ type SubmissionStatus {
 }
 
 input MetadataInput {
+  categories: [String!]
   doi: String!
+  pmId: String!
+  pmcId: String!
+  species: [String!]
+  submissionTypes: [String!]  
 }
 
 input SetDataTypeInput {

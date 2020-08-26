@@ -1,8 +1,6 @@
 import React from 'react'
 import { Redirect, Route, Switch } from 'react-router-dom'
 
-import PasswordReset from '@pubsweet/component-password-reset-client/src/PasswordReset'
-
 import Dashboard from './components/Dashboard'
 import AssignReviewers from './components/AssignReviewers'
 import NavigationBar from './components/NavigationBar'
@@ -17,7 +15,13 @@ import Page from './components/Page'
 import PageLayout from './components/PageLayout'
 import Private from './components/Private'
 
-import { Article, TeamManager } from './pages'
+import {
+  Article,
+  RequestPasswordReset,
+  ResetPassword,
+  TeamManager,
+  UserManager,
+} from './pages'
 
 const routes = (
   <PageLayout>
@@ -26,7 +30,13 @@ const routes = (
       <Switch>
         <Route component={Login} exact path="/login" />
         <Route component={Signup} exact path="/signup" />
-        <Route component={PasswordReset} exact path="/password-reset" />
+        {/* <Route component={PasswordReset} exact path="/password-reset" /> */}
+        <Route
+          component={RequestPasswordReset}
+          exact
+          path="/request-password-reset"
+        />
+        <Route component={ResetPassword} exact path="/password-reset/:token" />
         <Route
           component={Verification}
           exact
@@ -44,6 +54,7 @@ const routes = (
             <Route component={Article} exact path="/article/:id" />
             <Route component={UserProfile} exact path="/profile" />
             <AdminRoute component={TeamManager} exact path="/teams" />
+            <AdminRoute component={UserManager} exact path="/users" />
             <Redirect from="/" to="/dashboard" />
           </Switch>
         </Private>

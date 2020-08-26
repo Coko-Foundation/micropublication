@@ -174,7 +174,7 @@ const Login = props => {
         {passwordReset && (
           <>
             <span>Forgot your password? </span>
-            <Link to="/password-reset">Reset password</Link>
+            <Link to="/request-password-reset">Reset password</Link>
           </>
         )}
       </FormContainer>

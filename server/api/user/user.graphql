@@ -1,3 +1,7 @@
+extend type Query {
+  validatePasswordTokenExpiry(token: String!): Boolean!
+}
+
 extend type Mutation {
   login(input: LoginUserInput): LoginResult
   resendVerificationEmail(token: String!): Boolean!
@@ -10,6 +14,9 @@ extend type Mutation {
   updatePersonalInformation(input: UpdatePersonalInformationInput!): User!
   updateUsername(input: UpdateUsernameInput!): User!
   verifyEmail(token: String!): Boolean!
+
+  sendPasswordResetEmail(email: String!): Boolean!
+  resetPassword(token: String!, password: String!): Boolean!
 }
 
 extend type User {

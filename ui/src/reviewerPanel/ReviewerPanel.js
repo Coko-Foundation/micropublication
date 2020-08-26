@@ -38,24 +38,6 @@ const validations = yup.object().shape({
   askedToSeeRevision: yup.boolean(),
 })
 
-const makeOptions = theme => [
-  {
-    color: theme.colorSuccess,
-    label: 'Accept version',
-    value: 'accept',
-  },
-  {
-    color: theme.colorWarning,
-    label: 'Needs revision',
-    value: 'revise',
-  },
-  {
-    color: theme.colorError,
-    label: 'Reject article',
-    value: 'reject',
-  },
-]
-
 /* eslint-disable react/prop-types */
 class AutoSave extends React.Component {
   componentWillReceiveProps(nextProps, nextContext) {
@@ -78,6 +60,7 @@ class AutoSave extends React.Component {
 const ReviewerPanel = props => {
   const {
     decision,
+    makeOptions,
     onClickChat,
     openAcknowledgementLabel,
     review,
@@ -226,6 +209,7 @@ ReviewerPanel.propTypes = {
   decision: PropTypes.oneOf(validDecisions),
   onClickChat: PropTypes.func.isRequired,
   openAcknowledgementLabel: PropTypes.string,
+  makeOptions: PropTypes.func,
   review: PropTypes.shape({
     content: PropTypes.string,
     recommendation: PropTypes.oneOf(validDecisions),
@@ -244,6 +228,7 @@ ReviewerPanel.defaultProps = {
   decision: null,
   openAcknowledgementLabel:
     'I would like to be openly acknowledged as the reviewer',
+  makeOptions: null,
   review: null,
   reviewTextAreaLabel: 'Review text',
   reviewTextAreaPlaceholder: 'Write your review',

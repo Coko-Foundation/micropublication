@@ -31,6 +31,13 @@ export const WithCustomMissingValue = () => {
   return <ValueList data={data} missingValueText="not assigned" />
 }
 
+export const ValueCanBeAListOfStrings = () => {
+  const data = makeValues(2)
+  data[1].value = [lorem.words(2), lorem.words(2)]
+
+  return <ValueList data={data} />
+}
+
 export default {
   component: ValueList,
   title: 'Editors/Value List',

@@ -14,12 +14,34 @@ import {
   ChatModal,
   DateParser,
   ReviewerPanel,
-  ReviewSubmissionConfirmation,
+  CuratorSubmissionConfirmation,
   SyncedTabs,
 } from '../../../ui'
 
 import { ArticlePreview } from '../../components/ui'
-import { transformChatMessages } from '../_helpers/common'
+import {
+  transformChatMessages,
+  getFromStorage,
+  saveToStorage,
+} from '../_helpers/common'
+
+const makeOptions = theme => [
+  {
+    color: theme.colorSuccess,
+    label: 'Meets DB standards',
+    value: 'accept',
+  },
+  {
+    color: theme.colorWarning,
+    label: 'Needs modification to meet DB standards',
+    value: 'revise',
+  },
+  {
+    color: theme.colorError,
+    label: 'I have major concerns with this article',
+    value: 'reject',
+  },
+]
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -100,7 +122,7 @@ const CuratorView = props => {
    * Right side: Curator panel
    */
 
-  let chatMessages, sendChatMessage
+  let chatMessages, sendChatMessage, saveChat, getSavedChat
   let rightSections
   let submitReview
 
@@ -121,6 +143,9 @@ const CuratorView = props => {
           },
         },
       })
+
+    saveChat = message => saveToStorage(message, `chat_${chatThread.id}`)
+    getSavedChat = () => getFromStorage(`chat_${chatThread.id}`)
 
     rightSections = versions.map((version, index) => {
       const { decision, curatorReviews } = version
@@ -172,10 +197,11 @@ const CuratorView = props => {
           <ReviewerPanel
             decision={decision}
             key={version.id}
+            makeOptions={makeOptions}
             onClickChat={() => setShowChatModal(true)}
             openAcknowledgementLabel="I would like to be openly acknowledged as the curator"
             review={review}
-            reviewTextAreaLabel="Curator review text"
+            reviewTextAreaLabel="Curator assesssment"
             reviewTextAreaPlaceholder="Enter your curator feedback here"
             save={save}
             showRequestToSeeRevision={false}
@@ -201,13 +227,15 @@ const CuratorView = props => {
       {/* Modals */}
 
       <ChatModal
+        getSavedChat={getSavedChat}
         isOpen={showChatModal}
         messages={chatMessages}
         onRequestClose={() => setShowChatModal(false)}
+        saveChat={saveChat}
         sendMessage={sendChatMessage}
       />
 
-      <ReviewSubmissionConfirmation
+      <CuratorSubmissionConfirmation
         isOpen={showConfirmSubmission}
         onConfirm={() => submitReview(submissionData)}
         onRequestClose={() => {

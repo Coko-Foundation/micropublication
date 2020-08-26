@@ -146,8 +146,10 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
     manuscript(id: $id) {
       id
       dataType
-      versions(activeOnly: true) {
+      versions {
         id
+        decisionLetter
+        submitted
         acknowledgements
         authors {
           affiliations
@@ -335,11 +337,16 @@ const EDITOR_PANEL = gql`
         userId
       }
       # currentlyWith
+      categories
       dataType
       doi
       id
       isDataTypeSelected
       isInitiallySubmitted
+      pmId
+      pmcId
+      species
+      submissionTypes
       teams {
         id
         role

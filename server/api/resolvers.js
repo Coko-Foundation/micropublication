@@ -68,6 +68,7 @@ const {
   updatePersonalInformation,
   updateUsername,
   users,
+  validatePasswordTokenExpiry,
   verifyEmail,
 } = require('./user/user.resolver')
 
@@ -83,6 +84,7 @@ const resolvers = {
     reviews,
     teams,
     users,
+    validatePasswordTokenExpiry,
   },
   Mutation: {
     addExternalReviewer,

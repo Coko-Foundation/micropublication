@@ -1,7 +1,13 @@
 const BaseModel = require('@pubsweet/base-model')
 const { Team } = require('@pubsweet/models')
 
-const { boolean, id, object, string } = require('../_helpers/types')
+const {
+  arrayOfStrings,
+  boolean,
+  id,
+  object,
+  string,
+} = require('../_helpers/types')
 
 class Manuscript extends BaseModel {
   static get tableName() {
@@ -16,12 +22,17 @@ class Manuscript extends BaseModel {
   static get schema() {
     return {
       properties: {
+        categories: arrayOfStrings,
         currentlyWith: id,
         data: object,
         dataType: string,
         doi: string,
         isDataTypeSelected: boolean,
         isInitiallySubmitted: boolean,
+        pmcId: string,
+        pmId: string,
+        species: arrayOfStrings,
+        submissionTypes: arrayOfStrings,
       },
     }
   }
