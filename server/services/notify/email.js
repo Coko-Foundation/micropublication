@@ -1159,33 +1159,48 @@ const scienceOfficerApprovalStatusChange = async context => {
   Sends email to remindreviewer that accepted invitation but didn't leave review
 */
 const remindReviewer = async context => {
-  const { userId, versionId } = context
+  const { userId, isAccepted, versionId } = context
 
   const user = await getUserById(userId)
   const name = await user.displayName
   const version = await getVersionById(versionId)
-  const email = await getEmailsByUserIds([versionId])
+  let content, emails, subject
 
-  const content = `
-    <p>Dear ${name},</p>
-    <p>Thank you for agreeing to review the manuscript '${formatManuscriptTitle(
+  if (isAccepted) {
+    const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+    emails = await getEmailsByUserIds(editorIds)
+
+    subject = 'Reviewer re-invited'
+    content = `
+      <p>Reviewer ${name} has not accepted the review invitation for '${formatManuscriptTitle(
       version.title,
-    )}'. This is a friendly reminder that your review is due. We look forward to receiving your review soon.</p>
-    <p>Best wishes,<br />
-    The microPublication Editorial Team</p>
-  `
+    )}' after 5 days. The invite notification was resent.</p>
+    `
+  } else {
+    emails = await getEmailsByUserIds([userId])
+
+    subject = 'Reminder- review due'
+    content = `
+      <p>Dear ${name},</p>
+      <p>Thank you for agreeing to review the manuscript '${formatManuscriptTitle(
+        version.title,
+      )}'. This is a friendly reminder that your review is due. We look forward to receiving your review soon.</p>
+      <p>Best wishes,<br />
+      The microPublication Editorial Team</p>
+    `
+  }
 
   const data = {
     content,
-    subject: 'Reminder- review due',
-    to: email,
+    subject,
+    to: emails,
   }
 
   sendEmail(data)
 }
 
 const uninviteReviewer = async context => {
-  const { userId, versionId } = context
+  const { userId, isAccepted, versionId } = context
 
   const user = await getUserById(userId)
   const name = await user.displayName
@@ -1193,15 +1208,19 @@ const uninviteReviewer = async context => {
   const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
   const emails = getEmailsByUserIds(editorIds)
 
+  const acceptedMessage = isAccepted
+    ? 'accepted the invitation to review but did not submit a review for 7 days'
+    : 'did not accept the invitation to review for 7 days'
+
   const content = `
-    <p>Reviewer ${name} has not submitted a review for '${formatManuscriptTitle(
+    <p>Reviewer ${name} ${acceptedMessage}. They should be un-invited from '${formatManuscriptTitle(
     version.title,
-  )}'. They should be un-invited.</p>
+  )}'.</p>
   `
 
   const data = {
     content,
-    subject: 'Un-invite reviewer ',
+    subject: 'Un-invite reviewer',
     to: emails,
   }
 
