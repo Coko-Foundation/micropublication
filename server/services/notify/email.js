@@ -1155,6 +1155,59 @@ const scienceOfficerApprovalStatusChange = async context => {
   sendEmail(data)
 }
 
+/*
+  Sends email to remindreviewer that accepted invitation but didn't leave review
+*/
+const remindReviewer = async context => {
+  const { userId, versionId } = context
+
+  const user = await getUserById(userId)
+  const name = await user.displayName
+  const version = await getVersionById(versionId)
+  const email = await getEmailsByUserIds([versionId])
+
+  const content = `
+    <p>Dear ${name},</p>
+    <p>Thank you for agreeing to review the manuscript '${formatManuscriptTitle(
+      version.title,
+    )}'. This is a friendly reminder that your review is due. We look forward to receiving your review soon.</p>
+    <p>Best wishes,<br />
+    The microPublication Editorial Team</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Reminder- review due',
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
+const uninviteReviewer = async context => {
+  const { userId, versionId } = context
+
+  const user = await getUserById(userId)
+  const name = await user.displayName
+  const version = await getVersionById(versionId)
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const emails = getEmailsByUserIds(editorIds)
+
+  const content = `
+    <p>Reviewer ${name} has not submitted a review for '${formatManuscriptTitle(
+    version.title,
+  )}'. They should be un-invited.</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Un-invite reviewer ',
+    to: emails,
+  }
+
+  sendEmail(data)
+}
+
 const mapper = {
   articleAccepted,
   articleProof,
@@ -1170,6 +1223,7 @@ const mapper = {
   initialSubmission,
   passwordUpdate,
   reinviteReviewer,
+  remindReviewer,
   requestResetPassword,
   requestResetPasswordEmailNotFound,
   reviewerInvitationResponse,
@@ -1177,6 +1231,7 @@ const mapper = {
   reviewSubmitted,
   revisionSubmitted,
   scienceOfficerApprovalStatusChange,
+  uninviteReviewer,
 }
 
 const email = async (type, context) => {
