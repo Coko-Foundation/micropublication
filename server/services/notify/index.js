@@ -20,7 +20,7 @@ const mapper = {
   initialSubmission: ['email', 'slack'],
   passwordUpdate: ['email'],
   reinviteReviewer: ['email', 'slack'],
-  remindReviewer: ['email', 'slack'],
+  remindReviewer: ['slack'],
   requestResetPassword: ['email'],
   requestResetPasswordEmailNotFound: ['email'],
   reviewerInvitationResponse: ['email', 'slack'],
@@ -28,7 +28,7 @@ const mapper = {
   reviewSubmitted: ['email', 'slack'],
   revisionSubmitted: ['email', 'slack'],
   scienceOfficerApprovalStatusChange: ['email', 'slack'],
-  uninviteReviewer: ['email', 'slack'],
+  uninviteReviewer: ['slack'],
 }
 
 const runType = (type, context) => {

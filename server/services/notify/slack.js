@@ -576,6 +576,36 @@ const scienceOfficerApprovalStatusChange = async context => {
   sendMessage(versionId, content)
 }
 
+const remindReviewer = async context => {
+  const { userId, isAccepted, versionId } = context
+
+  const user = await getUserById(userId)
+  const name = await user.displayName
+
+  const content = isAccepted
+    ? `Reviewer ${name} did not write a review 3 days after accepting the invitation. A reminder email was sent.`
+    : `Reviewer ${name} has not accepted the invitation after 5 days. The invitation email was resent.`
+
+  sendMessage(versionId, content)
+}
+
+const uninviteReviewer = async context => {
+  const { userId, isAccepted, versionId } = context
+
+  const user = await getUserById(userId)
+  const name = await user.displayName
+
+  const acceptedMessage = isAccepted
+    ? 'did not write a review 7 days after accepting the invitation'
+    : 'has not accepted the invitation after 7 days'
+
+  const content = `
+    Reviewer ${name} ${acceptedMessage}. They should be uninvited.
+  `
+
+  sendMessage(versionId, content)
+}
+
 const mapper = {
   articleAccepted,
   articleProof,
@@ -589,11 +619,13 @@ const mapper = {
   fullSubmission,
   initialSubmission,
   reinviteReviewer,
+  remindReviewer,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,
   revisionSubmitted,
   scienceOfficerApprovalStatusChange,
+  uninviteReviewer,
 }
 
 const slack = async (type, context) => {
