@@ -5,27 +5,13 @@ const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
 
 const notify = require('../notify')
 
-// Log this every second
-// cron.schedule('* * * * * *', () => {
-//   console.log('this is the simplest thing')
-// })
-
-// Send an email every minute
-// cron.schedule('*/1 * * * *', () => {
-//   notify('articleAccepted', {
-//     version: {
-//       id: '1',
-//     },
-//   })
-// })
-
 cron.schedule('0 0 * * 2', async () => {
-  const counts = {
-    accepted: 0,
-    rejected: 0,
-    submitted: 0,
-    published: 0,
-    inTheWorks: 0,
+  const articles = {
+    accepted: [],
+    rejected: [],
+    submitted: [],
+    published: [],
+    inTheWorks: [],
   }
 
   const manuscripts = await Manuscript.query().where({
@@ -35,17 +21,19 @@ cron.schedule('0 0 * * 2', async () => {
   const versions = await Promise.all(
     manuscripts.map(async manuscript => {
       const { created } = manuscript
-      if (moment(created).isAfter(moment().subtract(7, 'days'))) {
-        counts.submitted += 1
-      }
 
-      return ManuscriptVersion.query()
+      const version = ManuscriptVersion.query()
         .where({
           manuscriptId: manuscript.id,
           submitted: true,
         })
         .orderBy('created', 'desc')
         .first()
+
+      if (moment(created).isAfter(moment().subtract(7, 'days'))) {
+        articles.submitted.push(version.title)
+      }
+      return version
     }),
   )
 
@@ -53,18 +41,18 @@ cron.schedule('0 0 * * 2', async () => {
     const { decision, updated } = version
     if (moment(updated).isAfter(moment().subtract(7, 'days'))) {
       if (decision === 'accept') {
-        counts.accepted += 1
+        articles.accepted.push(version.title)
       } else if (decision === 'reject') {
-        counts.rejected += 1
+        articles.rejected.push(version.title)
       } else if (decision === 'publish') {
-        counts.published += 1
+        articles.published.push(version.title)
       } else {
-        counts.inTheWorks += 1
+        articles.inTheWorks.push(version.title)
       }
     } else if (!version.decision) {
-      counts.inTheWorks += 1
+      articles.inTheWorks.push(version.title)
     }
   })
 
-  notify('editorReport', counts)
+  notify('editorReport', articles)
 })
