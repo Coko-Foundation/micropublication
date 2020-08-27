@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, ThemeContext, withTheme } from 'styled-components'
 import * as yup from 'yup'
+import config from 'config'
 
 import { stripHTML } from '../_helpers'
 import { Button, Form, PanelTextEditor, Radio, Status } from '../common'
@@ -65,6 +66,7 @@ const DecisionSection = props => {
     getSavedDecision,
     decision,
     decisionLetter,
+    manuscriptId,
     saveDecision,
     submitDecision,
     submitted,
@@ -77,6 +79,7 @@ const DecisionSection = props => {
     decision: decision || '',
     decisionLetter:
       decisionLetter || (getSavedDecision && getSavedDecision()) || '',
+    key: '',
   }
 
   const handleSubmit = (values, formikBag) => {
@@ -85,6 +88,48 @@ const DecisionSection = props => {
       decisionLetter: values.decisionLetter,
     })
   }
+
+  const { pdfUrl, baseUrl } = config['pubsweet-client']
+
+  const proofLink = `${pdfUrl}${manuscriptId}${baseUrl}/api/export/${manuscriptId}/print`
+  console.log(proofLink)
+
+  const articleUrl = `${baseUrl}/article/${manuscriptId}`
+  console.log(articleUrl)
+
+  const proofsLetter = `
+    <p>
+    Dear authors,
+    </p>
+    <p>
+    We are happy to let you know that your article has been accepted for publication. Congratulations!
+    </p>
+    <p>
+    Please take a careful look at the pre-production proofs of your article: <a href="${proofLink}">proof download</a>.
+    </p>
+    <p>
+    Please make sure there are no typos, errors or omissions in your article, including your title, author names, affiliations, 
+    reagents, etc. in addition to your reported results. These are little things that if wrong will still require a separate 
+    corrigendum article if they need correction after publication.
+    </p>
+    <p>
+    Please make any change or approve the current version by following this <a href="${articleUrl}">link</a>.
+    </p>
+    <p>
+    You will still get a chance to see the final version before publication.<br />
+    Please return your corrections within 72 hours. If you are unable to return your corrections within 72 hours, let us know.<br />
+    Do not hesitate to contact us if you have any questions.
+    </p>
+    <p>
+    We look forward to publishing your work.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editors
+    </p>
+  `
 
   return (
     <Wrapper>
@@ -107,6 +152,18 @@ const DecisionSection = props => {
           const decisionStatus =
             decision === 'accept' ? 'accept and send proofs' : decision
 
+          const defaultLetter = value => {
+            setFieldValue('key', value)
+            if (value === 'accept') {
+              setFieldValue('decisionLetter', proofsLetter)
+            } else if (value === 'publish') {
+              setFieldValue(
+                'decisionLetter',
+                'E-Mail is currently disabled when the publish decision is selected',
+              )
+            }
+          }
+
           return (
             <>
               {submitted && (
@@ -119,6 +176,7 @@ const DecisionSection = props => {
               {!submitted && (
                 <Radio
                   error={errors.decision}
+                  handleChange={defaultLetter}
                   inline
                   label="Decision"
                   name="decision"
@@ -133,8 +191,9 @@ const DecisionSection = props => {
 
               <Editor
                 error={errors.decisionLetter}
-                key={submitted}
+                key={values.key}
                 label="Decision letter"
+                link
                 name="decisionLetter"
                 placeholder="Make some comments to the author"
                 readOnly={submitted}
@@ -165,6 +224,8 @@ DecisionSection.propTypes = {
   decisionLetter: PropTypes.string,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
+  /** ID for manuscript */
+  manuscriptId: PropTypes.string,
   /** Save decision without submitting */
   saveDecision: PropTypes.func,
   /** Submit decision */
@@ -177,6 +238,7 @@ DecisionSection.defaultProps = {
   decision: null,
   decisionLetter: null,
   getSavedDecision: null,
+  manuscriptId: null,
   saveDecision: null,
   submitDecision: null,
   submitted: false,

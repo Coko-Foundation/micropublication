@@ -290,14 +290,15 @@ const articleDeclined = async context => {
 
 const articleProof = async context => {
   const { version } = context
+
+  const authorEmails = await getAuthorEmails(version.id)
+
+  /*
   const authorIds = await getAuthorIds(version.id)
   const authors = await Promise.all(
     authorIds.map(async authorId => User.findById(authorId)),
   )
-
   const authorNames = await Promise.all(authors.map(async a => a.displayName))
-
-  const authorEmails = await getAuthorEmails(version.id)
 
   const pdfUrl = config.get('pdfUrl')
   const proofLink = `${pdfUrl}${version.manuscriptId}`
@@ -337,9 +338,10 @@ const articleProof = async context => {
     The microPublication Editors
     </p>
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article Proofs',
     to: authorEmails,
   }
