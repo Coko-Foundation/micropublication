@@ -29,6 +29,7 @@ const mapper = {
   revisionSubmitted: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
   uninviteReviewer: ['email'],
+  editorReport: ['email'],
 }
 
 const runType = (type, context) => {
