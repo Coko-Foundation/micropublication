@@ -19,7 +19,11 @@ import {
 } from '../../../ui'
 
 import { ArticlePreview } from '../../components/ui'
-import { transformChatMessages } from '../_helpers/common'
+import {
+  transformChatMessages,
+  getFromStorage,
+  saveToStorage,
+} from '../_helpers/common'
 
 const makeOptions = theme => [
   {
@@ -118,7 +122,7 @@ const CuratorView = props => {
    * Right side: Curator panel
    */
 
-  let chatMessages, sendChatMessage
+  let chatMessages, sendChatMessage, saveChat, getSavedChat
   let rightSections
   let submitReview
 
@@ -139,6 +143,9 @@ const CuratorView = props => {
           },
         },
       })
+
+    saveChat = message => saveToStorage(message, `chat_${chatThread.id}`)
+    getSavedChat = () => getFromStorage(`chat_${chatThread.id}`)
 
     rightSections = versions.map((version, index) => {
       const { decision, curatorReviews } = version
@@ -220,9 +227,11 @@ const CuratorView = props => {
       {/* Modals */}
 
       <ChatModal
+        getSavedChat={getSavedChat}
         isOpen={showChatModal}
         messages={chatMessages}
         onRequestClose={() => setShowChatModal(false)}
+        saveChat={saveChat}
         sendMessage={sendChatMessage}
       />
 

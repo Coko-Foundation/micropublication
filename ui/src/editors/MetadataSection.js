@@ -3,8 +3,8 @@ import PropTypes from 'prop-types'
 import styled from 'styled-components'
 import * as yup from 'yup'
 
-import { grid } from '../_helpers'
-import { Button, Form, TextField } from '../common'
+import { grid, th } from '../_helpers'
+import { Button, Form, Select, TextField } from '../common'
 import ValueList from './ValueList'
 
 const Wrapper = styled.div``
@@ -13,12 +13,35 @@ const MetadataValues = styled(ValueList)`
   margin-bottom: ${grid(2)};
 `
 
+const StyledSelect = styled(Select)`
+  margin-bottom: ${grid(2)};
+`
+
+const Label = styled.label`
+  font-size: ${th('fontSizeBaseSmall')};
+  line-height: ${th('lineHeightBaseSmall')};
+  padding: 10px 10px 0 0;
+`
+
 const validations = yup.object().shape({
-  doi: yup.string().required('DOI cannot be empty'),
+  doi: yup.string(),
+  categories: yup.array().of(yup.string()),
+  pmcId: yup.string(),
+  pmId: yup.string(),
+  speciesOptions: yup.array().of(yup.string()),
+  submissionTypes: yup.array().of(yup.string()),
 })
 
 const MetadataSection = props => {
-  const { doi, updateMetadata } = props
+  const {
+    categories,
+    doi,
+    pmcId,
+    pmId,
+    species,
+    submissionTypes,
+    updateMetadata,
+  } = props
   const [showForm, setShowForm] = useState(false)
 
   /**
@@ -26,9 +49,22 @@ const MetadataSection = props => {
    */
   const data = [
     {
+      label: 'Categories',
+      status: 'primary',
+      value: categories,
+    },
+    {
       label: 'DOI',
       status: 'primary',
       value: doi,
+    },
+    { label: 'PMC ID', status: 'primary', value: pmcId },
+    { label: 'PubMed ID', status: 'primary', value: pmId },
+    { label: 'Species', status: 'primary', value: species },
+    {
+      label: 'Submission Types',
+      status: 'primary',
+      value: submissionTypes,
     },
   ]
 
@@ -48,12 +84,144 @@ const MetadataSection = props => {
   /**
    * Or form
    */
-  const initialValues = {
-    doi: doi || '',
-  }
 
   const handleSubmit = (values, formikBag) => {
     updateMetadata(values).then(() => setShowForm(false))
+  }
+
+  const categoryOptions = [
+    {
+      label: 'Pylogenetic Data',
+      value: 'pylogenetic data',
+    },
+    {
+      label: 'Database Updates',
+      value: 'database updates',
+    },
+    {
+      label: 'Expression Data',
+      value: 'expression data',
+    },
+    {
+      label: 'Genetic Screens',
+      value: 'genetic screens',
+    },
+    {
+      label: 'Genotype Data',
+      value: 'genotype data',
+    },
+    {
+      label: 'Integrations',
+      value: 'integrations',
+    },
+    {
+      label: 'New Methods',
+      value: 'new methods',
+    },
+    {
+      label: 'Phenotype Data',
+      value: 'phenotype data',
+    },
+    {
+      label: 'Science and Society',
+      value: 'science and society',
+    },
+    {
+      label: 'Software',
+      value: 'software',
+    },
+  ]
+
+  const speciesOptions = [
+    {
+      label: 'Arabidopsis',
+      value: 'arabidopsis',
+    },
+    { label: 'C. elegans', value: 'c. elegans' },
+    {
+      label: 'Drosophila',
+      value: 'drosophila',
+    },
+    {
+      label: 'S. cerevisiae',
+      value: 's. cerevisiae',
+    },
+    {
+      label: 'Universal',
+      value: 'universal',
+    },
+    {
+      label: 'Xenopus',
+      value: 'xenopus',
+    },
+    {
+      label: 'Zebrafish',
+      value: 'zebrafish',
+    },
+  ]
+
+  const submissionTypesOptions = [
+    {
+      label: 'Commodity Validation',
+      value: 'commodity validation',
+    },
+    {
+      label: 'Findings Previously Not Shown',
+      value: 'findings previously not shown',
+    },
+    {
+      label: 'Materials and Reagents',
+      value: 'materials and reagents',
+    },
+    {
+      label: 'Negative Result',
+      value: 'negative result',
+    },
+    {
+      label: 'New Finding',
+      value: 'new finding',
+    },
+    {
+      label: 'New Methods',
+      value: 'new methods',
+    },
+    {
+      label: 'Replication Successful',
+      value: 'replication successful',
+    },
+    {
+      label: 'Software',
+      value: 'software',
+    },
+    {
+      label: 'Data Updates',
+      value: 'data updates',
+    },
+    {
+      label: 'Corrigendum',
+      value: 'corrigendum',
+    },
+    {
+      label: 'Erratum',
+      value: 'erratum',
+    },
+    {
+      label: 'Retraction',
+      value: 'retraction',
+    },
+    {
+      label: 'Retracted',
+      value: 'retracted',
+    },
+  ]
+
+  const initialValues = {
+    doi: doi || '',
+    categories: categories || [],
+    pmId: pmId || '',
+    pmcId: pmcId || '',
+    species: species || [],
+    submissionTypes: submissionTypes || [],
   }
 
   return (
@@ -63,10 +231,60 @@ const MetadataSection = props => {
       validationSchema={validations}
     >
       {formProps => {
-        const { errors, handleBlur, handleChange, touched, values } = formProps
+        const {
+          errors,
+          handleBlur,
+          handleChange,
+          setFieldValue,
+          touched,
+          values,
+        } = formProps
+
+        const currentValues = (items, options) =>
+          items
+            ? items.map(value => options.find(option => option.value === value))
+            : []
+
+        const currentCategoriesValues = currentValues(
+          values.categories,
+          categoryOptions,
+        )
+
+        const currentSpeciesValues = currentValues(
+          values.species,
+          speciesOptions,
+        )
+
+        const currentSubmissionTypesValues = currentValues(
+          values.submissionTypes,
+          submissionTypesOptions,
+        )
+
+        const handleSelect = (type, newValues) => {
+          const selectValues = newValues.map(item => item.value)
+          setFieldValue(type, selectValues)
+        }
+
+        const handleCategories = newValues =>
+          handleSelect('categories', newValues)
+        const handleSpecies = newValues => handleSelect('species', newValues)
+        const handleSubmissionTypes = newValues =>
+          handleSelect('submissionTypes', newValues)
 
         return (
           <Wrapper>
+            <Label>Categories</Label>
+            <StyledSelect
+              closeMenuOnSelect={false}
+              isMulti
+              name="categories"
+              onBlur={handleBlur}
+              onChange={handleCategories}
+              options={categoryOptions}
+              placeholder="Select Categories"
+              value={currentCategoriesValues}
+            />
+
             <TextField
               error={errors.doi}
               handleBlur={handleBlur}
@@ -75,6 +293,50 @@ const MetadataSection = props => {
               name="doi"
               touched={touched}
               value={values.doi}
+            />
+
+            <TextField
+              error={errors.pmcId}
+              handleBlur={handleBlur}
+              handleChange={handleChange}
+              label="PMC ID"
+              name="pmcId"
+              touched={touched}
+              value={values.pmcId}
+            />
+
+            <TextField
+              error={errors.pmId}
+              handleBlur={handleBlur}
+              handleChange={handleChange}
+              label="PubMed ID"
+              name="pmId"
+              touched={touched}
+              value={values.pmId}
+            />
+
+            <Label>Species</Label>
+            <StyledSelect
+              closeMenuOnSelect={false}
+              isMulti
+              name="species"
+              onBlur={handleBlur}
+              onChange={handleSpecies}
+              options={speciesOptions}
+              placeholder="Select Species"
+              value={currentSpeciesValues}
+            />
+
+            <Label>Submission Types</Label>
+            <StyledSelect
+              closeMenuOnSelect={false}
+              isMulti
+              name="submissionTypes"
+              onBlur={handleBlur}
+              onChange={handleSubmissionTypes}
+              options={submissionTypesOptions}
+              placeholder="Select Submission Types"
+              value={currentSubmissionTypesValues}
             />
 
             <Button onClick={() => setShowForm(false)}>Cancel</Button>
@@ -89,12 +351,22 @@ const MetadataSection = props => {
 }
 
 MetadataSection.propTypes = {
+  categories: PropTypes.arrayOf(PropTypes.string),
   doi: PropTypes.string,
+  pmcId: PropTypes.string,
+  pmId: PropTypes.string,
+  species: PropTypes.arrayOf(PropTypes.string),
+  submissionTypes: PropTypes.arrayOf(PropTypes.string),
   updateMetadata: PropTypes.func.isRequired,
 }
 
 MetadataSection.defaultProps = {
+  categories: null,
   doi: null,
+  pmcId: null,
+  pmId: null,
+  species: null,
+  submissionTypes: null,
 }
 
 export default MetadataSection

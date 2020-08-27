@@ -18,7 +18,11 @@ import {
   SyncedTabs,
 } from '../../../ui'
 
-import { transformChatMessages } from '../_helpers/common'
+import {
+  transformChatMessages,
+  getFromStorage,
+  saveToStorage,
+} from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
 
@@ -117,7 +121,7 @@ const ReviewerView = props => {
    * Right side: reviewer panel
    */
 
-  let chatMessages, sendChatMessage
+  let chatMessages, sendChatMessage, saveChat, getSavedChat
   let rightSections
   let submitReview
 
@@ -138,6 +142,9 @@ const ReviewerView = props => {
           },
         },
       })
+
+    saveChat = message => saveToStorage(message, `chat_${chatThread.id}`)
+    getSavedChat = () => getFromStorage(`chat_${chatThread.id}`)
 
     rightSections = versions.map((version, index) => {
       const { decision, reviews } = version
@@ -220,9 +227,11 @@ const ReviewerView = props => {
       {/* Modals */}
 
       <ChatModal
+        getSavedChat={getSavedChat}
         isOpen={showChatModal}
         messages={chatMessages}
         onRequestClose={() => setShowChatModal(false)}
+        saveChat={saveChat}
         sendMessage={sendChatMessage}
       />
 

@@ -1,8 +1,8 @@
 export {
   Action,
-  Button,
   DateParser,
   H4,
+  H5,
   H6,
   Icon,
   Link,
@@ -11,6 +11,7 @@ export {
 } from '@pubsweet/ui'
 
 export { default as Accordion } from './Accordion'
+export { default as Button } from './Button'
 export { default as Chat } from './Chat'
 export { default as Checkbox } from './Checkbox'
 export { default as DiscreetButton } from './DiscreetButton'

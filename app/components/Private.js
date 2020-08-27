@@ -5,6 +5,7 @@ import { Redirect, withRouter } from 'react-router-dom'
 import gql from 'graphql-tag'
 
 import CurrentUserContext from '../userContext'
+import { clearLocalStorage } from '../auth'
 
 const CURRENT_USER = gql`
   query CurrentUser {
@@ -51,7 +52,7 @@ const Private = ({ children, location }) => {
           error
         ) {
           client.cache.reset()
-          localStorage.removeItem('token')
+          clearLocalStorage()
         }
 
         if (!localStorage.getItem('token')) {

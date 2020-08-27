@@ -337,11 +337,16 @@ const EDITOR_PANEL = gql`
         userId
       }
       # currentlyWith
+      categories
       dataType
       doi
       id
       isDataTypeSelected
       isInitiallySubmitted
+      pmId
+      pmcId
+      species
+      submissionTypes
       teams {
         id
         role
