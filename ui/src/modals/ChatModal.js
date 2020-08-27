@@ -6,13 +6,25 @@ import Modal from './Modal'
 import ModalHeader from './ModalHeader'
 
 const ChatModal = props => {
-  const { headerText, messages, sendMessage, ...rest } = props
+  const {
+    getSavedChat,
+    headerText,
+    messages,
+    saveChat,
+    sendMessage,
+    ...rest
+  } = props
 
   const Header = <ModalHeader text={headerText || 'Chat'} />
 
   return (
     <Modal headerComponent={Header} size="large" {...rest}>
-      <Chat messages={messages} sendMessage={sendMessage} />
+      <Chat
+        getSavedChat={getSavedChat}
+        messages={messages}
+        saveChat={saveChat}
+        sendMessage={sendMessage}
+      />
     </Modal>
   )
 }

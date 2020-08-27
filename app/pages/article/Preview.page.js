@@ -6,8 +6,12 @@ import { last } from 'lodash'
 import { FULL_PREVIEW, SEND_CHAT } from '../../graphql'
 import { Loader } from '../../../ui'
 import { ArticlePreview } from '../../components/ui'
-import { transformChatMessages } from '../_helpers/common'
 import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
+import {
+  getFromStorage,
+  transformChatMessages,
+  saveToStorage,
+} from '../_helpers/common'
 
 const PreviewPage = props => {
   const { isAuthor, isEditor, manuscriptId } = props
@@ -25,7 +29,12 @@ const PreviewPage = props => {
     ],
   })
 
-  let previewData, authorChatThread, authorChatMessages, sendChatMessageFn
+  let previewData,
+    authorChatThread,
+    authorChatMessages,
+    saveAuthorChat,
+    getSavedAuthorChat,
+    sendChatMessageFn
 
   if (data && data.manuscript) {
     previewData = last(data.manuscript.versions)
@@ -46,6 +55,10 @@ const PreviewPage = props => {
           },
         },
       })
+
+    saveAuthorChat = message =>
+      saveToStorage(message, `chat_${authorChatThread.id}`)
+    getSavedAuthorChat = () => getFromStorage(`chat_${authorChatThread.id}`)
   }
 
   if (loading) return <Loader />
@@ -57,10 +70,12 @@ const PreviewPage = props => {
       article={previewData}
       authorChatMessages={authorChatMessages}
       exportManuscript={exportManuscriptToPDF}
+      getSavedAuthorChat={getSavedAuthorChat}
       isAuthor={isAuthor}
       isEditor={isEditor}
       manuscriptId={manuscriptId}
       // previousVersion
+      saveAuthorChat={saveAuthorChat}
       sendAuthorChatMessage={sendChatMessageFn}
       showAdditionalData
       showHeader

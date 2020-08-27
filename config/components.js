@@ -3,7 +3,6 @@
 module.exports = [
   '@pubsweet/model-team',
   '@pubsweet/model-user',
-  '@pubsweet/component-password-reset-server',
   '@pubsweet/component-send-email',
   './server/api',
   './server/models/chatMessage',

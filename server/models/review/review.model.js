@@ -13,6 +13,8 @@ class Review extends BaseModel {
 
   static get schema() {
     return {
+      type: 'object',
+      required: ['articleVersionId', 'reviewerId'],
       properties: {
         articleVersionId: { type: 'string', format: 'uuid' },
         status: { type: 'object' },

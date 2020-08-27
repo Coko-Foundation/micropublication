@@ -32,8 +32,6 @@ const transformEntries = entries =>
 */
 let key = 0
 
-const initialValues = { content: '' }
-
 const validations = yup.object().shape({
   content: yup
     .string()
@@ -44,7 +42,7 @@ const validations = yup.object().shape({
     ),
 })
 
-const NewEntry = ({ sendMessage }) => {
+const NewEntry = ({ getSavedChat, saveChat, sendMessage }) => {
   const handleSubmit = (values, formikBag) => {
     const { content } = values
     const { resetForm, setStatus } = formikBag
@@ -55,9 +53,13 @@ const NewEntry = ({ sendMessage }) => {
     })
   }
 
+  const initialValues = { content: getSavedChat() || '' }
+  const isInitialValid = getSavedChat() !== ''
+
   return (
     <Form
       initialValues={initialValues}
+      isInitialValid={isInitialValid}
       onSubmit={handleSubmit}
       validationSchema={validations}
     >
@@ -68,7 +70,10 @@ const NewEntry = ({ sendMessage }) => {
         if (status && status.hasReset) {
           key += 1
           setStatus({ hasReset: false })
+          values.content = ''
         }
+
+        saveChat(values.content)
 
         return (
           <>
@@ -91,7 +96,7 @@ const NewEntry = ({ sendMessage }) => {
 }
 
 const Chat = props => {
-  const { messages, sendMessage } = props
+  const { getSavedChat, messages, saveChat, sendMessage } = props
 
   let entries = clone(messages)
   const hasEntries = isArray(entries) && entries.length > 0
@@ -100,7 +105,11 @@ const Chat = props => {
   return (
     <Wrapper>
       {hasEntries && <List component={Editor} items={entries} />}
-      <NewEntry sendMessage={sendMessage} />
+      <NewEntry
+        getSavedChat={getSavedChat}
+        saveChat={saveChat}
+        sendMessage={sendMessage}
+      />
     </Wrapper>
   )
 }

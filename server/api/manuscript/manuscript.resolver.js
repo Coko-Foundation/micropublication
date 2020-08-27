@@ -5,6 +5,7 @@ const sortBy = require('lodash/sortBy')
 const {
   ChatThread,
   ChatMessage,
+  CuratorReview,
   Manuscript,
   ManuscriptVersion,
   Review,
@@ -109,7 +110,6 @@ const deleteManuscript = async (_, { id }) => {
     await transaction(Manuscript.knex(), async trx => {
       // Delete chat thread and their messages
       const threads = await ChatThread.query(trx)
-        .delete()
         .where({ manuscriptId: id })
         .returning('id')
 
@@ -119,19 +119,29 @@ const deleteManuscript = async (_, { id }) => {
         .delete()
         .whereIn('chatThreadId', threadIds)
 
-      // Delete versions
-      const deletedVersions = await ManuscriptVersion.query(trx)
+      await ChatThread.query(trx)
         .delete()
         .where({ manuscriptId: id })
-        .returning('id')
 
-      const deletedVersionIds = deletedVersions.map(v => v.id)
+      const versions = await ManuscriptVersion.query(trx).where({
+        manuscriptId: id,
+      })
+
+      const versionIds = versions.map(v => v.id)
+
+      await CuratorReview.query(trx)
+        .delete()
+        .whereIn('manuscriptVersionId', versionIds)
+
+      await ManuscriptVersion.query(trx)
+        .delete()
+        .whereIn('id', versionIds)
 
       // Delete all teams and team members that belong to the manuscript,
       // its versions or its chat threads
       const deletedTeams = await Team.query(trx)
         .delete()
-        .whereIn('objectId', [...deletedVersionIds, id])
+        .whereIn('objectId', [...versionIds, id])
         .returning('id')
 
       const deletedTeamIds = deletedTeams.map(t => t.id)
@@ -310,8 +320,17 @@ const manuscripts = async (_, { role }, ctx) => {
 
 const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   try {
-    const { doi } = data
-    await Manuscript.query().patch({ doi })
+    const { doi, pmId, pmcId, submissionTypes, categories, species } = data
+    await Manuscript.query()
+      .patch({
+        doi,
+        pmId,
+        pmcId,
+        submissionTypes,
+        categories,
+        species,
+      })
+      .where({ id: manuscriptId })
     return manuscriptId
   } catch (e) {
     logger.error('Update metadata: Update failed!')

@@ -52,12 +52,15 @@ const ArticlePreview = props => {
     article, // rename
     authorChatMessages,
     exportManuscript,
+    getSavedAuthorChat,
     isAuthor,
     isEditor,
+    isModal,
     showAdditionalData,
     // livePreview,
     manuscriptId,
     previousVersion,
+    saveAuthorChat,
     sendAuthorChatMessage,
     showHeader = true,
   } = props
@@ -98,17 +101,20 @@ const ArticlePreview = props => {
         <DiscreetButton onClick={() => exportManuscript(manuscriptId)}>
           Export to PDF
         </DiscreetButton>
-
-        <DiscreetButton onClick={() => setShowChatModal(true)}>
-          {chatMessage}
-        </DiscreetButton>
+        {showChat && (
+          <DiscreetButton onClick={() => setShowChatModal(true)}>
+            {chatMessage}
+          </DiscreetButton>
+        )}
         {showChat && (
           <div>
             <ChatModal
+              getSavedChat={getSavedAuthorChat}
               headerText={chatMessage}
               isOpen={showChatModal}
               messages={authorChatMessages}
               onRequestClose={() => setShowChatModal(false)}
+              saveChat={saveAuthorChat}
               sendMessage={sendAuthorChatMessage}
             />
           </div>
@@ -132,6 +138,7 @@ const ArticlePreview = props => {
       {article && (
         <Manuscript
           // livePreview={livePreview}
+          isModal={isModal}
           previousVersion={previousVersion}
           showAdditionalData={showAdditionalData}
           version={article}

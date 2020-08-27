@@ -110,13 +110,25 @@ const transformReviews = reviews =>
     reviewerName: review.reviewer.displayName,
   }))
 
+const getFromStorage = item => localStorage.getItem(item)
+
+const saveToStorage = (item, key) => {
+  if (!item || item === '<p></p>') {
+    localStorage.removeItem(key)
+  } else {
+    localStorage.setItem(key, item)
+  }
+}
+
 export {
+  getFromStorage,
   getInvitedReviewersTeam,
   getManuscriptTeam,
   getReviewerCounts,
   getReviewerTeam,
   getSubmittingAuthor,
   membersOfTeam,
+  saveToStorage,
   transformChatMessages,
   transformCuratorReviews,
   transformReviews,

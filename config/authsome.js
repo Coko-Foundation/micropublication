@@ -204,11 +204,16 @@ const permissions = {
 
       if (isGlobal(user, context)) {
         const editorWhitelist = [
+          'categories',
           'currentlyWith',
           'dataType',
           'decisionLetter',
           'doi',
+          'pmId',
+          'pmcId',
+          'species',
           'status',
+          'submissionTypes',
         ]
 
         // Allow editors to change fields in their whitelist

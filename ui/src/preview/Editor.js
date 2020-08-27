@@ -104,7 +104,7 @@ const diffIt = (oldValues, newValues, options = {}) => {
   let differences = htmldiff(oldValues, newValues)
 
   if (!showRemoved) {
-    differences = differences.replace(/<del .+<\/del>/g, '')
+    differences = differences.replace(/<del .+?<\/del>/g, '')
   }
 
   return differences

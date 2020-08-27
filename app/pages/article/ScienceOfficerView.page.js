@@ -10,9 +10,11 @@ import {
 import { DateParser, EditorPanel, SyncedTabs } from '../../../ui'
 
 import {
+  getFromStorage,
   getManuscriptTeam,
   getReviewerCounts,
   getSubmittingAuthor,
+  saveToStorage,
   transformChatMessages,
   transformReviews,
 } from '../_helpers/common'
@@ -126,6 +128,10 @@ const ScienceOfficerView = props => {
         },
       })
 
+    const saveChat = message =>
+      saveToStorage(message, `chat_${scienceOfficerChat.id}`)
+    const getSavedChat = () => getFromStorage(`chat_${scienceOfficerChat.id}`)
+
     const filteredVersions = versions.filter(
       v =>
         (!v.submitted &&
@@ -176,13 +182,15 @@ const ScienceOfficerView = props => {
             decisionLetter={decisionLetter}
             decisionSubmitted={!!decision}
             editorName={editorName}
+            getSavedSOChat={getSavedChat}
             invitedReviewersCount={reviewerCounts.invited}
             key={version.id}
             rejectedReviewersCount={reviewerCounts.rejected}
             reviews={versionReviews}
+            saveSOChat={saveChat}
             scienceOfficerChatMessages={scienceOfficerChatMessages}
             scienceOfficerName={scienceOfficerName}
-            sectionEditorNam={sectionEditorName}
+            sectionEditorName={sectionEditorName}
             sendScienceOfficerChatMessage={sendChat}
             showDataType={latest}
             showDecision={!!decision}

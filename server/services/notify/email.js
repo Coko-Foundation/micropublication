@@ -5,6 +5,7 @@ const isEmpty = require('lodash/isEmpty')
 
 const mailer = require('@pubsweet/component-send-email')
 const {
+  CuratorReview,
   Identity,
   Manuscript,
   ManuscriptVersion,
@@ -49,7 +50,17 @@ const getAssignedEditorIds = async manuscriptId => {
     })
     .eager('users')
 
-  return editorTeam.users.map(u => u.id)
+  const sectionEditorTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptId,
+      role: 'sectionEditor',
+    })
+    .eager('users')
+
+  const editorIds = editorTeam.users.map(u => u.id)
+  const sectionEditorIds = sectionEditorTeam.users.map(u => u.id)
+
+  return [...editorIds, ...sectionEditorIds]
 }
 
 // Try to get assigned editors. If not found, return all editors.
@@ -283,6 +294,7 @@ const articleProof = async context => {
     </p>
     <p>
     You will still get a chance to see the final version before publication.<br />
+    Please return your corrections within 72 hours. If you are unable to return your corrections within 72 hours, let us know.<br />
     Do not hesitate to contact us if you have any questions.
     </p>
     <p>
@@ -467,7 +479,7 @@ const chat = async context => {
   if (type === 'author') {
     otherIds = await getAuthorIds(version.id)
   }
-  if (type === 'reviewer' && reviewerId) {
+  if ((type === 'reviewer' || type === 'curator') && reviewerId) {
     otherIds = [reviewerId]
   }
 
@@ -507,6 +519,63 @@ const chat = async context => {
   }
 
   sendEmail(data)
+}
+
+/* 
+  Send email to editors when a curator assessment is submitted
+*/
+const curationSubmitted = async context => {
+  const { reviewId } = context
+
+  const review = await CuratorReview.query()
+    .findById(reviewId)
+    .throwIfNotFound()
+
+  const { manuscriptVersionId, curatorId } = review
+
+  const version = await getVersionById(manuscriptVersionId)
+  const reviewer = await getUserById(curatorId)
+  const reviewerEmail = await getEmailsByUserIds([curatorId])
+  const reviewerName = await reviewer.displayName
+
+  const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
+  const editorEmails = await getEmailsByUserIds(editorIds)
+
+  const content = `
+    <p>
+      User ${reviewer.username} just submitted an assessment for article 
+      "${formatManuscriptTitle(version.title)}"!
+    </p>
+    ${getArticleLink(version.manuscriptId)}
+  `
+
+  const data = {
+    content,
+    subject: 'Curator assessment submitted',
+    to: editorEmails,
+  }
+
+  sendEmail(data)
+
+  const reviewerContent = `
+    <p>
+      Dear ${reviewerName},
+    </p>
+    <p>
+      Thank you for assessing. We appreciate your time and effort.
+    </p>
+    <p>
+      microPublication Editorial Team
+    </p>
+  `
+
+  const reviewerData = {
+    content: reviewerContent,
+    subject: 'Curator assessment submitted',
+    to: reviewerEmail,
+  }
+
+  sendEmail(reviewerData)
 }
 
 /*
@@ -743,6 +812,27 @@ const initialSubmission = async context => {
   sendEmail(coAuthorData)
 }
 
+const passwordUpdate = async context => {
+  const { userId } = context
+  const email = await getEmailsByUserIds([userId])
+
+  const content = `
+    <p>
+      Your password has been successfully updated.
+      <br/>
+      If you did not initiate this change, please contact us at contact@micropublication.org.
+    </p>
+  `
+
+  const data = {
+    subject: 'Password changed',
+    content,
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
 /* 
   Sends an email to the reviewer. The editor triggers this manually to
   draw the reviewer's attention to a specific manuscript (most likely because
@@ -773,6 +863,67 @@ const reinviteReviewer = async context => {
     content,
     subject: 'Attention requested',
     to: userToNotifyIdentity.email,
+  }
+
+  sendEmail(data)
+}
+
+const requestResetPassword = async context => {
+  const { email, link } = context
+
+  const content = `
+    <p>
+      Follow the link below to reset your password in the microPublication
+      platform.
+
+      <br/>
+
+      This link will be valid for 24 hours.
+    </p>
+
+    <p>
+      <a href="${link}">Reset your password</a>
+    </p>
+  `
+
+  const data = {
+    subject: 'Password reset',
+    content,
+    to: email,
+  }
+
+  sendEmail(data)
+}
+
+const requestResetPasswordEmailNotFound = async context => {
+  const { email } = context
+
+  const content = `
+    <p>
+      You or someone else tried to change the password of an account using this 
+      email address.
+
+      <br/>
+
+      The requested change failed, as this email does not exist in our database.
+
+      <br/>
+
+      If this action was performed by you, please use the email address that
+      you have connected with your microPublication account.
+    </p>
+
+    <p>
+      You can find out more about microPublication 
+      <a href="https://micropublication.org">here</a> or contact us at 
+      contact@micropublication.org.
+    </p>
+  `
+
+  const data = {
+    content,
+    subject: 'Account access attempted',
+    to: email,
   }
 
   sendEmail(data)
@@ -1011,12 +1162,16 @@ const mapper = {
   articleRejected,
   articleRevision,
   chat,
+  curationSubmitted,
   currentlyWith,
   dataTypeSelected,
   fullSubmission,
   identityVerification,
   initialSubmission,
+  passwordUpdate,
   reinviteReviewer,
+  requestResetPassword,
+  requestResetPasswordEmailNotFound,
   reviewerInvitationResponse,
   reviewerInvited,
   reviewSubmitted,
