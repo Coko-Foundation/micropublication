@@ -240,6 +240,7 @@ EditorPanel.propTypes = {
   curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
+
   /** Assigned section editor's display name */
   sectionEditorName: PropTypes.string,
   /** Assigned science officer's display name */

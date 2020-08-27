@@ -9,7 +9,7 @@ const mapper = {
   articleRejected: ['email'],
   articleRevision: ['email'],
   articleProof: ['email'],
-  articlePublish: ['email'],
+  articlePublish: [],
   chat: ['email'],
   curationSubmitted: ['email'],
   currentlyWith: ['email'],
