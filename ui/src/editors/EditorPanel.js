@@ -52,6 +52,7 @@ const EditorPanel = props => {
     editorName,
     getSavedDecision,
     getSavedSOChat,
+    manuscriptId,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -173,6 +174,7 @@ const EditorPanel = props => {
             decision={decision}
             decisionLetter={decisionLetter}
             getSavedDecision={getSavedDecision}
+            manuscriptId={manuscriptId}
             saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
@@ -294,6 +296,9 @@ EditorPanel.propTypes = {
     recommendation: PropTypes.oneOf(validDecisions),
   }),
 
+  /** ID for manuscript */
+  manuscriptId: PropTypes.string,
+
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
   /** Save decision without submitting */
@@ -372,6 +377,7 @@ EditorPanel.defaultProps = {
   editorName: null,
   getSavedDecision: null,
   getSavedSOChat: null,
+  manuscriptId: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
