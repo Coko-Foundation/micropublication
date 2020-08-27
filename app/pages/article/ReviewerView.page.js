@@ -25,6 +25,7 @@ import {
 } from '../_helpers/common'
 
 import { ArticlePreview } from '../../components/ui'
+import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 
 const makeOptions = theme => [
   {
@@ -110,6 +111,7 @@ const ReviewerView = props => {
       content: (
         <ArticlePreview
           article={version}
+          exportManuscript={exportManuscriptToPDF}
           manuscriptId={manuscriptId}
           previousVersion={previewData.manuscript.versions[index - 1]}
           showHeader={false}

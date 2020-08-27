@@ -42,7 +42,7 @@ const StyledPageHeader = styled(PageHeader)`
 //   }
 // `
 
-const ChatButtonWrapper = styled.div`
+const ButtonWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
 `
@@ -86,7 +86,7 @@ const ArticlePreview = props => {
   const showChat = isEditor || isAuthor
   const chatMessage =
     showChat && `chat with the ${isEditor ? 'author' : 'editors'}`
-  const showExport = isEditor && accepted
+  // const showExport = isEditor && accepted
 
   return (
     <Wrapper>
@@ -97,32 +97,29 @@ const ArticlePreview = props => {
         </>
       )}
 
-      {showChat && (
-        <ChatButtonWrapper>
-          {showExport && (
-            <DiscreetButton
-              onClick={() => exportManuscript(manuscriptId)}
-              primary
-            >
-              Export to HTML
-            </DiscreetButton>
-          )}
-
+      <ButtonWrapper>
+        <DiscreetButton onClick={() => exportManuscript(manuscriptId)}>
+          Export to PDF
+        </DiscreetButton>
+        {showChat && (
           <DiscreetButton onClick={() => setShowChatModal(true)}>
             {chatMessage}
           </DiscreetButton>
-
-          <ChatModal
-            getSavedChat={getSavedAuthorChat}
-            headerText={`Chat with the ${isEditor ? 'authors' : 'editors'}`}
-            isOpen={showChatModal}
-            messages={authorChatMessages}
-            onRequestClose={() => setShowChatModal(false)}
-            saveChat={saveAuthorChat}
-            sendMessage={sendAuthorChatMessage}
-          />
-        </ChatButtonWrapper>
-      )}
+        )}
+        {showChat && (
+          <div>
+            <ChatModal
+              getSavedChat={getSavedAuthorChat}
+              headerText={chatMessage}
+              isOpen={showChatModal}
+              messages={authorChatMessages}
+              onRequestClose={() => setShowChatModal(false)}
+              saveChat={saveAuthorChat}
+              sendMessage={sendAuthorChatMessage}
+            />
+          </div>
+        )}
+      </ButtonWrapper>
 
       {/* {!livePreview && accepted && (
         <HeaderWrapper>

@@ -6,6 +6,7 @@ import { last } from 'lodash'
 import { FULL_PREVIEW, SEND_CHAT } from '../../graphql'
 import { Loader } from '../../../ui'
 import { ArticlePreview } from '../../components/ui'
+import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 import {
   getFromStorage,
   transformChatMessages,
@@ -68,6 +69,7 @@ const PreviewPage = props => {
     <ArticlePreview
       article={previewData}
       authorChatMessages={authorChatMessages}
+      exportManuscript={exportManuscriptToPDF}
       getSavedAuthorChat={getSavedAuthorChat}
       isAuthor={isAuthor}
       isEditor={isEditor}
