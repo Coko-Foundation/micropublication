@@ -1160,11 +1160,21 @@ const editorReport = async context => {
   const content = `
     <p>The report counts the number of active articles over the past week.</p>
     <ul>
-    <li>Published: <ul><li>${published.join('</li><li>')}</li></ul></li>
-    <li>Accepted: <ul><li>${accepted.join('</li><li>')}</li></ul></li>
-    <li>Rejected: <ul><li>${rejected.join('</li><li>')}</li></ul></li>
-    <li>Submitted: <ul><li>${submitted.join('</li><li>')}</li></ul></li>
-    <li>In the works: <ul><li>${inTheWorks.join('</li><li>')}</li></ul></li>
+    <li>Published (${published.length}): <ul><li>${published.join(
+    '</li><li>',
+  )}</li></ul></li>
+    <li>Accepted (${accepted.length}): <ul><li>${accepted.join(
+    '</li><li>',
+  )}</li></ul></li>
+    <li>Rejected (${rejected.length}): <ul><li>${rejected.join(
+    '</li><li>',
+  )}</li></ul></li>
+    <li>Submitted (${submitted.length}): <ul><li>${submitted.join(
+    '</li><li>',
+  )}</li></ul></li>
+    <li>In the works (${inTheWorks.length}): <ul><li>${inTheWorks.join(
+    '</li><li>',
+  )}</li></ul></li>
     </ul>
   `
 

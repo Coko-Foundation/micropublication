@@ -22,7 +22,7 @@ cron.schedule('0 0 * * 2', async () => {
     manuscripts.map(async manuscript => {
       const { created } = manuscript
 
-      const version = ManuscriptVersion.query()
+      const version = await ManuscriptVersion.query()
         .where({
           manuscriptId: manuscript.id,
           submitted: true,
@@ -49,7 +49,7 @@ cron.schedule('0 0 * * 2', async () => {
       } else {
         articles.inTheWorks.push(version.title)
       }
-    } else if (!version.decision) {
+    } else if (version.decision === 'revise' || !version.decision) {
       articles.inTheWorks.push(version.title)
     }
   })
