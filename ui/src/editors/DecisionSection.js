@@ -94,7 +94,7 @@ const DecisionSection = props => {
   }
 
   const { pdfUrl, baseUrl } = config['pubsweet-client']
-  const proofLink = `${pdfUrl}${manuscriptId}${baseUrl}/api/export/${manuscriptId}/print`
+  const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
   const articleUrl = `${baseUrl}/article/${manuscriptId}`
 
   const proofsLetter = `
