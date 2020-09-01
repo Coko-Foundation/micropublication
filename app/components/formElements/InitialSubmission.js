@@ -262,7 +262,7 @@ const InitialSubmission = props => {
         error={get(errors, 'suggestedReviewer.name')}
         fetchData={getWBPerson}
         handleBlur={handleBlur}
-        label="Suggested Reviewer"
+        label="Suggested Reviewers"
         name="suggestedReviewer.name"
         onChange={e =>
           onAutocompleteChange(
@@ -273,7 +273,7 @@ const InitialSubmission = props => {
           )
         }
         onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please suggest a reviewer"
+        placeholder="Please suggest reviewers"
         required
         setFieldValue={setFieldValue}
         touched={touched}

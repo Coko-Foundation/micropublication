@@ -32,6 +32,7 @@ const makeRequest = (req, res) => {
       // eslint-disable-next-line no-console
       if (error) return console.error(error)
       const pubMedResult = JSON.parse(body)
+
       if (pubMedResult.error) {
         return res.status(429).send(pubMedResult.error)
       }

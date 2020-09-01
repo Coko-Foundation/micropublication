@@ -25,6 +25,7 @@ const mapper = {
   requestResetPasswordEmailNotFound: ['email'],
   reviewerInvitationResponse: ['email', 'slack'],
   reviewerInvited: ['email', 'slack'],
+  reviewerUninvited: ['email'],
   reviewSubmitted: ['email', 'slack'],
   revisionSubmitted: ['email', 'slack'],
   scienceOfficerApprovalStatusChange: ['email', 'slack'],

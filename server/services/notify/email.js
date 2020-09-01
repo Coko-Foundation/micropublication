@@ -1196,7 +1196,7 @@ const remindReviewer = async context => {
   const version = await getVersionById(versionId)
   let content, emails, subject
 
-  if (isAccepted) {
+  if (!isAccepted) {
     const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
     emails = await getEmailsByUserIds(editorIds)
 

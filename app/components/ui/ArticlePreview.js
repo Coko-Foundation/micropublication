@@ -98,9 +98,11 @@ const ArticlePreview = props => {
       )}
 
       <ButtonWrapper>
-        <DiscreetButton onClick={() => exportManuscript(manuscriptId)}>
+	{exportManuscript && (
+	  <DiscreetButton onClick={() => exportManuscript(manuscriptId)}>
           Export to PDF
         </DiscreetButton>
+	)}
         {showChat && (
           <DiscreetButton onClick={() => setShowChatModal(true)}>
             {chatMessage}
