@@ -4,7 +4,7 @@ import { range } from 'lodash'
 
 import EditorPanel from '../../src/editors/EditorPanel'
 
-const recommendations = ['accept', 'reject', 'revise']
+const recommendations = ['accept', 'decline', 'reject', 'revise']
 
 const makeMessages = () =>
   range(4).map(() => ({

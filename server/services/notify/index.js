@@ -7,6 +7,7 @@ const validNotifications = ['email', 'slack']
 
 const mapper = {
   articleAccepted: ['email', 'slack'],
+  articleDelined: ['email'],
   articleRejected: ['email', 'slack'],
   articleRevision: ['email', 'slack'],
   articleProof: ['email', 'slack'],
@@ -16,7 +17,7 @@ const mapper = {
   currentlyWith: ['email', 'slack'],
   dataTypeSelected: ['email', 'slack'],
   fullSubmission: ['email', 'slack'],
-  identityVerification: ['email', 'slack'],
+  identityVerification: ['email'],
   initialSubmission: ['email', 'slack'],
   passwordUpdate: ['email'],
   reinviteReviewer: ['email', 'slack'],

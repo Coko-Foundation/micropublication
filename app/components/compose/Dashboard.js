@@ -42,6 +42,7 @@ const getCurrentStatus = manuscript => {
 
   if (lastVersion.decision === 'reject') return 'rejected'
   if (lastVersion.decision === 'publish') return 'published'
+  if (lastVersion.decision === 'decline') return 'declined'
 
   if (lastVersion.reviews) {
     const hasSubmittedReview = !!lastVersion.reviews.find(
