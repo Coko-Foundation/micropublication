@@ -88,6 +88,7 @@ const DecisionSection = props => {
   const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
   const articleUrl = `${baseUrl}/article/${manuscriptId}`
 
+  // TODO: Add author names and article title
   const proofsLetter = `
     <p>
     Dear authors,
@@ -122,6 +123,44 @@ const DecisionSection = props => {
     </p>
   `
 
+  const rejectLetter = `
+    <p>
+    Dear authors,
+    </p>
+    <p>
+    We regret to inform you that your article has been rejected following the reviewer's comments, see below.
+    </p>
+    <p>
+    We are sorry not to have better news for you, however, we thank you for giving us the opportunity to consider your manuscript.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editorial Team
+  `
+
+  const reviseLetter = `
+    <p>
+    Dear authors,
+    </p>
+    <p>
+    We are pleased to let you know that your article has been accepted pending revisions.
+    </p>
+    <p>  
+    Please address all reviewer comments as provided below. Please use the "Comments to the Editor" section to detail your responses to the comments.
+    </p>
+    <p>
+    You can edit the document directly in the submission platform. Do not hesitate to contact us should you have questions.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editorial Team
+    </p>
+  `
+
   return (
     <Wrapper>
       <Form
@@ -152,6 +191,10 @@ const DecisionSection = props => {
                 'decisionLetter',
                 'E-Mail is currently disabled when the publish decision is selected',
               )
+            } else if (value === 'revise') {
+              setFieldValue('decisionLetter', reviseLetter)
+            } else if (value === 'reject') {
+              setFieldValue('decisionLetter', rejectLetter)
             }
           }
 
