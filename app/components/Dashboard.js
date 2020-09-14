@@ -93,8 +93,8 @@ const Dashboard = props => {
 
   const options = [
     {
-      label: 'Submitted- Needs Triage',
-      value: 'submitted- needs triage',
+      label: 'Submitted - Needs Triage',
+      value: 'submitted - needs triage',
     },
     {
       label: 'Datatype Selected',
