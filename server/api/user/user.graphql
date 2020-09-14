@@ -50,12 +50,14 @@ extend input UserInput {
 }
 
 input UpdatePersonalInformationInput {
+  userId: ID
   givenNames: String!
   surname: String!
   orcid: String
 }
 
 input UpdateUsernameInput {
+  userId: ID
   username: String!
 }
 

@@ -4,6 +4,8 @@ import { range } from 'lodash'
 
 import UserManager from '../../src/userManager/UserManager'
 
+const updateUserData = input => Promise.resolve(input)
+
 const users = range(10).map(() => ({
   admin: random.boolean(),
   displayName: name.findName(),
@@ -11,6 +13,7 @@ const users = range(10).map(() => ({
   givenNames: name.firstName(),
   surname: name.lastName(),
   username: internet.userName(),
+  updateUserData,
 }))
 
 export const Base = () => <UserManager users={users} />
