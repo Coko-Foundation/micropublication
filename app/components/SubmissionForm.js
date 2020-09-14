@@ -137,6 +137,7 @@ class AutoSave extends React.Component {
 }
 
 const defaultValues = {
+  abstract: '',
   acknowledgements: '',
   authors: [
     {
@@ -347,6 +348,7 @@ const validateWBExists = function(val) {
 }
 
 const initialValidations = {
+  abstract: yup.string().required('Abstract is required'),
   acknowledgements: yup.string(),
   // author: yup.object().shape({
   //   affiliations: yup

@@ -26,7 +26,7 @@ const makeHTMLData = () => `<p>${lorem.sentences(8)}</p>`
 
 const imageData = {
   name: 'sample',
-  source: Image,
+  url: Image,
 }
 
 const geneExpression = {
@@ -137,11 +137,12 @@ const geneExpression = {
 }
 
 const version = {
+  abstract: makeHTMLData(),
   acknowledgements: lorem.sentences(4),
   authors: makeAuthors(2),
   comments: makeHTMLData(),
   dataType: 'noDatatype',
-  description: makeHTMLData(),
+  patternDescription: makeHTMLData(),
   funding: lorem.words(3),
   image: imageData,
   imageCaption: lorem.sentences(8),
@@ -180,13 +181,13 @@ newAuthor.affiliations = ['UC Berkley']
 newVersion.authors.push(newAuthor)
 newVersion.image = {
   name: 'second sample',
-  source: NewImage,
+  url: NewImage,
 }
 newVersion.imageCaption = `${version.imageCaption
   .split('.')
   .slice(0, -2)
   .join('.')}.`
-newVersion.description = makeHTMLData()
+newVersion.patternDescription = makeHTMLData()
 newVersion.references = version.references.slice(0, -1)
 newVersion.acknowledgements = `${version.acknowledgements
   .split('. ')

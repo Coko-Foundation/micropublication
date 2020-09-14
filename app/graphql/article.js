@@ -6,6 +6,7 @@ const previewBaseFragment = gql`
     created
     active
     submitted
+    abstract
     acknowledgements
     authors {
       affiliations
@@ -150,6 +151,7 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
         id
         decisionLetter
         submitted
+        abstract
         acknowledgements
         authors {
           affiliations

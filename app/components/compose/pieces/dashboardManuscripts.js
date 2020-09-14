@@ -65,6 +65,7 @@ const DASHBOARD_MANUSCRIPTS = gql`
             submitted
           }
         }
+        abstract
         acknowledgements
         authors {
           affiliations

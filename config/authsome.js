@@ -231,6 +231,7 @@ const permissions = {
       if (isAuthor(user, object, context, operation)) {
         // WARNING: remove status
         const authorWhitelist = [
+          'abstract',
           'acknowledgements',
           'affiliations',
           'authors',

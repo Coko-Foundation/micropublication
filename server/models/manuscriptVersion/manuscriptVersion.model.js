@@ -40,6 +40,7 @@ class ManuscriptVersion extends BaseModel {
         submitted: boolean,
         isApprovedByScienceOfficer: booleanNullable,
 
+        abstract: stringNullable,
         acknowledgements: stringNullable,
         authors: arrayOfObjectsNullable,
         comments: stringNullable,

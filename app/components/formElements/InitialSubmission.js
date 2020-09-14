@@ -96,6 +96,23 @@ const InitialSubmission = props => {
         value={get(values, 'title')}
       />
 
+      <TextEditor
+        data-test-id="abstract"
+        error={get(errors, 'abstract')}
+        italic
+        key={`abstract-${props.readOnly}`}
+        label="Abstract"
+        name="abstract"
+        placeholder="Please enter an abstract with a suggested length of 100 words"
+        required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        subscript
+        superscript
+        touched={touched}
+        value={get(values, 'abstract')}
+      />
+
       <Image
         data-test-id="image"
         errors={errors}
