@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import config from 'config'
 
 import {
   EDITOR_PANEL,
@@ -287,6 +288,7 @@ const EditorView = props => {
         decisionLetter,
         id,
         latest,
+        title,
 
         invitedReviewersCount,
         acceptedReviewersCount,
@@ -312,12 +314,20 @@ const EditorView = props => {
         reinviteReviewerFn(version.id, reviewerId)
       const submitDecision = input => submitDecisionFn(version.id, input)
 
+      const { pdfUrl, baseUrl } = config['pubsweet-client']
+      const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
+      const articleUrl = `${baseUrl}/article/${manuscriptId}`
+
+      const reviewExists = reviews.some(review => !review.pending)
+
       return {
         key: id,
         label: <Label created={created} index={index} />,
         content: (
           <EditorPanel
             acceptedReviewersCount={acceptedReviewersCount}
+            articleTitle={title}
+            articleUrl={articleUrl}
             authorEmail={authorEmail}
             authorName={authorName}
             categories={categories}
@@ -345,9 +355,11 @@ const EditorView = props => {
             onClickTeamManager={() => setShowTeamManager(true)}
             pmcId={pmcId}
             pmId={pmId}
+            proofLink={proofLink}
             rejectedReviewersCount={rejectedReviewersCount}
             reviewersFromPreviousVersions={previousReviewers}
             reviewersPageUrl={`/assign-reviewers/${manuscriptId}`}
+            reviewExists={reviewExists}
             reviews={reviews}
             saveDecision={saveDecision}
             saveSOChat={saveSOChat}

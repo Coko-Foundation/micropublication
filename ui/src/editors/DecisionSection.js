@@ -2,7 +2,6 @@ import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, ThemeContext, withTheme } from 'styled-components'
 import * as yup from 'yup'
-import config from 'config'
 
 import { stripHTML } from '../_helpers'
 import { Button, Form, PanelTextEditor, Radio, Status } from '../common'
@@ -63,11 +62,15 @@ const makeOptions = theme => [
 
 const DecisionSection = props => {
   const {
+    articleTitle,
+    articleUrl,
+    authorName,
     getSavedDecision,
     decision,
     decisionLetter,
     finalizeDoi,
-    manuscriptId,
+    proofLink,
+    reviewExists,
     saveDecision,
     submitDecision,
     submitted,
@@ -93,14 +96,9 @@ const DecisionSection = props => {
     }
   }
 
-  const { pdfUrl, baseUrl } = config['pubsweet-client']
-  const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
-  const articleUrl = `${baseUrl}/article/${manuscriptId}`
-
-  // TODO: Add author names and article title
   const proofsLetter = `
     <p>
-    Dear authors,
+    Dear ${authorName},
     </p>
     <p>
     We are happy to let you know that your article has been accepted for publication. Congratulations!
@@ -128,16 +126,17 @@ const DecisionSection = props => {
     Best wishes,
     </p>
     <p>
-    The microPublication Editors
+    The microPublication Editorial Team
     </p>
   `
-
   const rejectLetter = `
     <p>
-    Dear authors,
+    Dear ${authorName},
     </p>
     <p>
-    We regret to inform you that your article has been rejected following the reviewer's comments, see below.
+    We regret to inform you that your article "${stripHTML(
+      articleTitle,
+    )}" has been rejected following the reviewer's comments, see below.
     </p>
     <p>
     We are sorry not to have better news for you, however, we thank you for giving us the opportunity to consider your manuscript.
@@ -149,24 +148,40 @@ const DecisionSection = props => {
     The microPublication Editorial Team
   `
 
-  const reviseLetter = `
+  const reviseLetter = reviewExists
+    ? `
     <p>
-    Dear authors,
+    Dear ${authorName},
     </p>
     <p>
-    We are pleased to let you know that your article has been accepted pending revisions.
+    We are pleased to let you know that your article "${stripHTML(
+      articleTitle,
+    )}" has been accepted pending revisions.
     </p>
     <p>  
     Please address all reviewer comments as provided below. Please use the "Comments to the Editor" section to detail your responses to the comments.
     </p>
     <p>
-    You can edit the document directly in the submission platform. Do not hesitate to contact us should you have questions.
+    You can edit the document directly in the <a href="${articleUrl}">submission platform</a>. Do not hesitate to contact us should you have questions.
     </p>
     <p>
     Best wishes,
     </p>
     <p>
     The microPublication Editorial Team
+    </p>
+  `
+    : `
+    <p>
+    Dear ${authorName},
+    </p>
+    <p>
+    Thank you for submitting your manuscript "${stripHTML(
+      articleTitle,
+    )}" to microPublication Biology.
+    </p>
+    <p>
+    Before sending the article out for peer-review we kindly ask you to address the following in the <a href="${articleUrl}">submission platform</a>:
     </p>
   `
 
@@ -261,6 +276,12 @@ const DecisionSection = props => {
 }
 
 DecisionSection.propTypes = {
+  /** Title of article */
+  articleTitle: PropTypes.string,
+  /** Url for the article */
+  articleUrl: PropTypes.string,
+  /** Name of submitting author */
+  authorName: PropTypes.string,
   /** Decision made by the editors */
   decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
@@ -269,8 +290,10 @@ DecisionSection.propTypes = {
   finalizeDoi: PropTypes.func,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
-  /** ID for manuscript */
-  manuscriptId: PropTypes.string,
+  /** Link to proof */
+  proofLink: PropTypes.string,
+  /** Whether a review has been submitted */
+  reviewExists: PropTypes.bool,
   /** Save decision without submitting */
   saveDecision: PropTypes.func,
   /** Submit decision */
@@ -280,11 +303,15 @@ DecisionSection.propTypes = {
 }
 
 DecisionSection.defaultProps = {
+  articleTitle: null,
+  articleUrl: null,
+  authorName: null,
   decision: null,
   decisionLetter: null,
   finalizeDoi: null,
   getSavedDecision: null,
-  manuscriptId: null,
+  proofLink: null,
+  reviewExists: false,
   saveDecision: null,
   submitDecision: null,
   submitted: false,

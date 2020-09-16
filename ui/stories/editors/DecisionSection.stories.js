@@ -1,10 +1,14 @@
 import React from 'react'
-import { lorem } from 'faker'
+import { lorem, name } from 'faker'
 
 import DecisionSection from '../../src/editors/DecisionSection'
 
 export const Base = () => (
-  <DecisionSection submitDecision={values => console.log(values)} />
+  <DecisionSection
+    articleTitle={lorem.sentence()}
+    authorName={name.findName()}
+    submitDecision={values => console.log(values)}
+  />
 )
 
 export const Submitted = () => (
