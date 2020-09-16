@@ -367,6 +367,7 @@ const articleRejected = async context => {
   const { version } = context
   const authorEmails = await getAuthorEmails(version.id)
 
+  /*
   const content = `
     <p>
       Your article "${formatManuscriptTitle(version.title)}" 
@@ -380,9 +381,10 @@ const articleRejected = async context => {
     </p>
     ${dashboardLink}
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article rejected',
     to: authorEmails,
   }
@@ -396,6 +398,8 @@ const articleRejected = async context => {
 const articleRevision = async context => {
   const { version } = context
   const authorEmails = await getAuthorEmails(version.id)
+
+  /*
   const authorTeam = await Team.query()
     .findOne({
       objectId: version.id,
@@ -428,9 +432,10 @@ const articleRevision = async context => {
     </p>
     ${getArticleLink(version.manuscriptId)}
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article revision requested',
     to: authorEmails,
   }
