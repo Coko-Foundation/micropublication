@@ -62,6 +62,7 @@ export const Base = () => {
   return (
     <EditorPanel
       acceptedReviewersCount={2}
+      articleTitle={lorem.words(6)}
       authorEmail={authorEmail}
       authorName={authorName}
       curatorId={random.uuid()}

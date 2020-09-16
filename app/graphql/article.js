@@ -360,6 +360,7 @@ const EDITOR_PANEL = gql`
       }
       versions {
         id
+        title
         created
         active
         isApprovedByScienceOfficer
