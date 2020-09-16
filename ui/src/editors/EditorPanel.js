@@ -36,8 +36,10 @@ const Accordion = props => {
 const EditorPanel = props => {
   const {
     acceptedReviewersCount,
+    articleTitle,
     invitedReviewersCount,
     rejectedReviewersCount,
+    articleUrl,
     authorEmail,
     authorName,
     categories,
@@ -55,7 +57,7 @@ const EditorPanel = props => {
     finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
-    manuscriptId,
+    // manuscriptId,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -63,9 +65,11 @@ const EditorPanel = props => {
     onClickTeamManager,
     pmcId,
     pmId,
+    proofLink,
     reviewersFromPreviousVersions,
     reviewersPageUrl,
     reviews,
+    reviewExists,
     saveDecision,
     saveSOChat,
     scienceOfficerChatMessages,
@@ -174,11 +178,15 @@ const EditorPanel = props => {
       {showDecision && (
         <Accordion label="Decision" startExpanded={startDecisionExpanded}>
           <DecisionSection
+            articleTitle={articleTitle}
+            articleUrl={articleUrl}
+            authorName={authorName}
             decision={decision}
             decisionLetter={decisionLetter}
             finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
-            manuscriptId={manuscriptId}
+            proofLink={proofLink}
+            reviewExists={reviewExists}
             saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
@@ -219,6 +227,10 @@ EditorPanel.propTypes = {
   /** How many reviewers have rejected their invitation so far */
   rejectedReviewersCount: PropTypes.number.isRequired,
 
+  /** Title of article */
+  articleTitle: PropTypes.string,
+  /** Url for the article */
+  articleUrl: PropTypes.string,
   /** Decision that has been taken on this version */
   decision: PropTypes.oneOf(validDecisions),
   /** The decision letter that was sent to the author */
@@ -227,6 +239,10 @@ EditorPanel.propTypes = {
   decisionSubmitted: PropTypes.bool,
   /** Function to publish the DOI metadata at DataCite */
   finalizeDoi: PropTypes.func,
+  /** Link for the proof */
+  proofLink: PropTypes.string,
+  /** Whether a review has been submitted yet */
+  reviewExists: PropTypes.bool,
 
   /** Reference ID from organism database */
   dbReferenceId: PropTypes.string,
@@ -310,9 +326,6 @@ EditorPanel.propTypes = {
     recommendation: PropTypes.oneOf(validDecisions),
   }),
 
-  /** ID for manuscript */
-  manuscriptId: PropTypes.string,
-
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
   /** Save decision without submitting */
@@ -377,6 +390,8 @@ EditorPanel.propTypes = {
 }
 
 EditorPanel.defaultProps = {
+  articleTitle: null,
+  articleUrl: null,
   authorEmail: null,
   authorName: null,
   categories: null,
@@ -394,7 +409,6 @@ EditorPanel.defaultProps = {
   finalizeDoi: null,
   getSavedDecision: null,
   getSavedSOChat: null,
-  manuscriptId: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
@@ -402,9 +416,11 @@ EditorPanel.defaultProps = {
   onClickTeamManager: null,
   pmId: null,
   pmcId: null,
+  proofLink: null,
   reviewersFromPreviousVersions: [],
   reviewersPageUrl: null,
   reviews: [],
+  reviewExists: false,
   saveDecision: null,
   saveSOChat: null,
   scienceOfficerName: null,
