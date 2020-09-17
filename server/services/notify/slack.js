@@ -198,6 +198,11 @@ const articleProof = async context => {
   sendMessage(version.id, version.decisionLetter)
 }
 
+const articlePublish = async context => {
+  const { version } = context
+  sendMessage(version.id, 'Published')
+}
+
 /* 
   Indicate article was rejected
 */
@@ -606,6 +611,7 @@ const uninviteReviewer = async context => {
 const mapper = {
   articleAccepted,
   articleProof,
+  articlePublish,
   articleRejected,
   articleRevision,
   chat,
