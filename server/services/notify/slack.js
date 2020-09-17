@@ -209,6 +209,7 @@ const articlePublish = async context => {
 const articleRejected = async context => {
   const { version } = context
 
+  /*
   const authors = await getAuthors(version.id)
   const authorNames = authors
     .map(a => `${a.givenNames} ${a.surname}`)
@@ -225,7 +226,8 @@ const articleRejected = async context => {
      ${version.decisionLetter}
    </p>
  `
-  sendMessage(version.id, content)
+ */
+  sendMessage(version.id, version.decisionLetter)
 }
 
 /* 
@@ -234,6 +236,7 @@ const articleRejected = async context => {
 const articleRevision = async context => {
   const { version } = context
 
+  /*
   const authors = await getAuthors(version.id)
   const authorNames = authors
     .map(a => `${a.givenNames} ${a.surname}`)
@@ -250,7 +253,9 @@ const articleRevision = async context => {
      ${version.decisionLetter}
    </p>
  `
-  sendMessage(version.id, content)
+ */
+
+  sendMessage(version.id, version.decisionLetter)
 }
 
 /* 
