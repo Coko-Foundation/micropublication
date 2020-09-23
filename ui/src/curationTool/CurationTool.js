@@ -6,7 +6,7 @@ import { WBAutocomplete } from '@wormbase/graphical-curation/lib/autocomplete'
 import { th } from '@pubsweet/ui-toolkit'
 import GraphicalCuration from '@wormbase/graphical-curation'
 
-import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
+// import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
 
 import { Loader, PageHeader as DefaultPageHeader } from '../common'
 import Split from '../split/Split'
