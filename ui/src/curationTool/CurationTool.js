@@ -9,7 +9,7 @@ import GraphicalCuration from '@wormbase/graphical-curation'
 import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
 
 import { Loader, PageHeader as DefaultPageHeader } from '../common'
-import HorizontalSplit from '../split/HorizontalSplit'
+import Split from '../split/Split'
 import Manuscript from '../preview/Manuscript'
 
 // import { v4 as uuid } from 'uuid'
@@ -113,7 +113,7 @@ const CurationTool = props => {
   return (
     <PageWrapper>
       <PageHeader>Curation Tool</PageHeader>
-      <HorizontalSplit bottom={top} top={bottom} />
+      <Split left={top} right={bottom} />
     </PageWrapper>
   )
 }
