@@ -133,6 +133,10 @@ const Dashboard = props => {
       value: 'accepted to proofs',
     },
     {
+      label: 'Declined',
+      value: 'declined',
+    },
+    {
       label: 'Rejected',
       value: 'rejected',
     },
