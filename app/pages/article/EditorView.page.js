@@ -247,6 +247,7 @@ const EditorView = props => {
 
     const {
       categories,
+      dbReferenceId,
       doi,
       pmId,
       pmcId,
@@ -321,6 +322,7 @@ const EditorView = props => {
             curatorName={curatorName}
             curatorReview={curatorReview}
             dataType={dataType}
+            dbReferenceId={dbReferenceId}
             decision={decision}
             decisionLetter={decisionLetter}
             decisionSubmitted={!!decision}

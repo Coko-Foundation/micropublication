@@ -45,6 +45,7 @@ const EditorPanel = props => {
     curatorName,
     curatorReview,
     dataType,
+    dbReferenceId,
     decision,
     decisionLetter,
     decisionSubmitted,
@@ -184,6 +185,7 @@ const EditorPanel = props => {
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
           <MetadataSection
             categories={categories}
+            dbReferenceId={dbReferenceId}
             doi={doi}
             pmcId={pmcId}
             pmId={pmId}
@@ -217,6 +219,8 @@ EditorPanel.propTypes = {
   /** Whether the decision has been sent (as opposed to simply saved) */
   decisionSubmitted: PropTypes.bool,
 
+  /** Reference ID from organism database */
+  dbReferenceId: PropTypes.string,
   /** DOI given to the manuscript */
   doi: PropTypes.string,
   /** Categories for the manuscript */
@@ -365,6 +369,7 @@ EditorPanel.defaultProps = {
   curatorName: null,
   curatorReview: null,
   dataType: null,
+  dbReferenceId: null,
   decision: null,
   decisionLetter: null,
   decisionSubmitted: false,

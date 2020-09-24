@@ -130,7 +130,7 @@ const CuratorView = props => {
 
   if (panelData && panelData.manuscript && panelData.manuscript.versions) {
     const { manuscript } = panelData
-    const { chatThreads, versions } = manuscript
+    const { chatThreads, dbReferenceId, doi, versions } = manuscript
 
     // there can only be one chat per curator per manuscript
     const chatThread = chatThreads[0]
@@ -197,7 +197,9 @@ const CuratorView = props => {
         label: <Label created={version.created} index={index} />,
         content: (
           <ReviewerPanel
+            dbReferenceId={dbReferenceId}
             decision={decision}
+            doi={doi}
             key={version.id}
             makeOptions={makeOptions}
             onClickChat={() => setShowChatModal(true)}

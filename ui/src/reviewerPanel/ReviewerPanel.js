@@ -59,7 +59,9 @@ class AutoSave extends React.Component {
 
 const ReviewerPanel = props => {
   const {
+    dbReferenceId,
     decision,
+    doi,
     makeOptions,
     onClickChat,
     openAcknowledgementLabel,
@@ -108,6 +110,22 @@ const ReviewerPanel = props => {
       {submitted && (
         <div>
           <Status status="primary">Submitted</Status>
+        </div>
+      )}
+
+      {dbReferenceId && (
+        <div>
+          <Status>
+            db reference id: <Status status="primary">{dbReferenceId}</Status>
+          </Status>
+        </div>
+      )}
+
+      {doi && (
+        <div>
+          <Status>
+            doi: <Status status="primary">{doi}</Status>
+          </Status>
         </div>
       )}
 
@@ -206,7 +224,9 @@ const ReviewerPanel = props => {
 const validDecisions = ['accept', 'reject', 'revise']
 
 ReviewerPanel.propTypes = {
+  dbReferenceId: PropTypes.string,
   decision: PropTypes.oneOf(validDecisions),
+  doi: PropTypes.string,
   onClickChat: PropTypes.func.isRequired,
   openAcknowledgementLabel: PropTypes.string,
   makeOptions: PropTypes.func,
@@ -225,7 +245,9 @@ ReviewerPanel.propTypes = {
 }
 
 ReviewerPanel.defaultProps = {
+  dbReferenceId: null,
   decision: null,
+  doi: null,
   openAcknowledgementLabel:
     'I would like to be openly acknowledged as the reviewer',
   makeOptions: null,
