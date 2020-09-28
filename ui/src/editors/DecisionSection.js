@@ -181,6 +181,21 @@ const DecisionSection = props => {
     </p>
   `
 
+  const declineLetter = `
+      <p>
+      Dear ${authorName},
+      </p>
+      <p>
+      We regret to inform you we need to decline your manuscript.
+      </p>
+      <p>
+      Sincerely,
+      </p>
+      <p>
+      The microPublication  Editorial Team
+      </p>
+  `
+
   return (
     <Wrapper>
       <Form
@@ -215,6 +230,8 @@ const DecisionSection = props => {
               setFieldValue('decisionLetter', reviseLetter)
             } else if (value === 'reject') {
               setFieldValue('decisionLetter', rejectLetter)
+            } else if (value === 'decline') {
+              setFieldValue('decisionLetter', declineLetter)
             }
           }
 
