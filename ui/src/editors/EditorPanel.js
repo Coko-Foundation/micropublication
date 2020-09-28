@@ -57,7 +57,6 @@ const EditorPanel = props => {
     finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
-    // manuscriptId,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
