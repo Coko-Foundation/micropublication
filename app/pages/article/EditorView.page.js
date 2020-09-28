@@ -312,7 +312,7 @@ const EditorView = props => {
       const submitDecision = input => submitDecisionFn(version.id, input)
 
       const { pdfUrl, baseUrl } = config['pubsweet-client']
-      const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
+      const proofLink = `${pdfUrl}${baseUrl}/api/export/${version.id}/print`
       const articleUrl = `${baseUrl}/article/${manuscriptId}`
 
       const reviewExists = reviews.some(review => !review.pending)
@@ -342,7 +342,6 @@ const EditorView = props => {
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
-            manuscriptId={manuscriptId}
             onClickCuratorChat={onClickCuratorChat}
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}

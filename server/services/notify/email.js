@@ -265,6 +265,7 @@ const articleDeclined = async context => {
   const { version } = context
   const authorEmails = await getAuthorEmails(version.id)
 
+  /*
   const content = `
     <p>
       Your article "${formatManuscriptTitle(version.title)}" 
@@ -278,9 +279,10 @@ const articleDeclined = async context => {
     </p>
     ${dashboardLink}
   `
+*/
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article declined',
     to: authorEmails,
   }

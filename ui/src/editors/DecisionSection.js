@@ -142,6 +142,7 @@ const DecisionSection = props => {
     </p>
     <p>
     The microPublication Editorial Team
+    </p>
   `
 
   const reviseLetter = reviewExists
@@ -186,7 +187,9 @@ const DecisionSection = props => {
       Dear ${authorName},
       </p>
       <p>
-      We regret to inform you we need to decline your manuscript.
+      We regret to inform you we need to decline your manuscript "${stripHTML(
+        articleTitle,
+      )}".
       </p>
       <p>
       Sincerely,
