@@ -347,7 +347,6 @@ const EditorView = props => {
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
-            manuscriptId={manuscriptId}
             onClickCuratorChat={onClickCuratorChat}
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}
