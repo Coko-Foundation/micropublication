@@ -156,8 +156,8 @@ const MetadataSection = props => {
       value: 'models of human disease',
     },
     {
-      label: 'Pylogenetic Data',
-      value: 'pylogenetic data',
+      label: 'Phylogenetic Data',
+      value: 'phylogenetic data',
     },
 
     {
