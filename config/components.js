@@ -19,4 +19,5 @@ module.exports = [
   './server/export',
   './app/pubMedApi',
   './app/dataCiteApi',
+  './app/bioentityApi',
 ]
