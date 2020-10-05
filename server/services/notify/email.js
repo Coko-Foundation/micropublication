@@ -825,7 +825,7 @@ const initialSubmission = async context => {
     </p>
     
     <p>
-      If you have have any further concerns you are welcome to contact us 
+      If you have any further concerns you are welcome to contact us 
       directly at 
       <a href="mailto:contact@micropublication.org">
         contact@micropublication.org
