@@ -150,26 +150,6 @@ const Editor = props => {
 
   if (isHTMLEmpty(value)) return null
 
-  /*
-  const dom = document.createElement('DIV')
-  dom.innerHTML = value
-
-  const link = document.createElement('a')
-  link.setAttribute('href', 'test')
-  const text = document.createTextNode('test')
-  link.appendChild(text)
-  dom.childNodes.forEach(node => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const linked = node.nodeValue.replace(' qui ', ' <a href="qui">qui</a> ')
-      node.parentNode.innerHTML = linked
-    } else if (node.nodeName === 'P') {
-      const linked = node.innerText.replace(' qui ', ' <a href="qui">qui</a> ')
-      node.innerHTML = linked
-    }
-  })
-
-  let output = dom.innerHTML
-  */
   let output = value
 
   if (value && showDiff) {
