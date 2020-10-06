@@ -24,6 +24,7 @@ import {
 
 import { Loader, Split, SubmissionFormFeedback } from '../../../ui'
 import SubmissionForm from '../../components/SubmissionForm'
+import { getEntities, getKeywordSets } from '../../fetch/bioentityApi'
 
 const FullHeightSplit = styled(Split)`
   height: 100%;
@@ -308,6 +309,8 @@ const SubmissionFormPage = props => {
   const form = (
     <SubmissionForm
       data={formData}
+      getEntities={getEntities}
+      getKeywordSets={getKeywordSets}
       saveForm={saveFormFn}
       submissionType={submissionType}
       submitManuscript={submitManuscriptFn}

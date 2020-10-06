@@ -4,6 +4,7 @@ const axios = require('axios')
 const { ManuscriptVersion } = require('@pubsweet/models')
 
 const baseUrl = 'https://bioentity.link/dmc/keyWordSet'
+// const baseUrl = 'http://localhost:8080/keyWordSet'
 
 const headers = {
   'content-type': 'application/vnd.api+json',
