@@ -72,13 +72,10 @@ const EditorView = props => {
     setShowChatModal(true)
   }
 
-  const onClickCuratorChat = () => {
-    const selectedChat =
-      assignedCurator &&
-      chatData.find(
-        item =>
-          item.chatType === 'curator' && item.reviewerId === assignedCurator.id,
-      )
+  const onClickCuratorChat = curatorId => {
+    const selectedChat = chatData.find(
+      item => item.chatType === 'curator' && item.reviewerId === curatorId,
+    )
     setChatModalThreadId(selectedChat.id)
     setChatModalHeader('Chat with Curator')
     setShowChatModal(true)
@@ -302,7 +299,8 @@ const EditorView = props => {
 
       const editorName = assignedEditor && assignedEditor.displayName
       const curatorId = assignedCurator && assignedCurator.id
-      const curatorName = assignedCurator && assignedCurator.displayName
+      const curatorNames =
+        assignedCurator && assignedCurator.map(c => c.displayName)
       const sectionEditorName =
         assignedSectionEditor && assignedSectionEditor.displayName
       const scienceOfficerName =
@@ -323,7 +321,7 @@ const EditorView = props => {
             categories={categories}
             createDoi={createDoi}
             curatorId={curatorId}
-            curatorName={curatorName}
+            curatorName={curatorNames}
             curatorReview={curatorReview}
             dataType={dataType}
             dbReferenceId={dbReferenceId}

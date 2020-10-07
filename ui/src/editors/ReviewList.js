@@ -18,7 +18,7 @@ const StyledReview = styled(Review)`
 `
 
 const ReviewList = props => {
-  const { onClickChat, reviews, showChat } = props
+  const { label, onClickChat, reviews, showChat } = props
 
   const [notify] = useState(null)
 
@@ -32,7 +32,7 @@ const ReviewList = props => {
 
   return (
     <div>
-      <Header>Reviewer feedback</Header>
+      <Header>{label}</Header>
 
       {(!reviews || reviews.length === 0) &&
         `No reviewers have accepted their invitation for this article yet`}
@@ -52,6 +52,7 @@ const ReviewList = props => {
 }
 
 ReviewList.propTypes = {
+  label: PropTypes.string,
   onClickChat: PropTypes.func,
   reviews: PropTypes.arrayOf(
     PropTypes.shape({
@@ -68,6 +69,7 @@ ReviewList.propTypes = {
 }
 
 ReviewList.defaultProps = {
+  label: 'Reviewer feedback',
   onClickChat: null,
   reviews: [],
   showChat: false,
