@@ -59,20 +59,34 @@ const Footer = props => {
   )
 }
 
-const userToValue = user => ({
-  label: user.displayName,
-  isDisabled: user.isDisabled,
-  value: user.id,
-})
+const userToValue = user => {
+  if (Array.isArray(user)) {
+    return user.map(u => ({
+      label: u.displayName,
+      isDisabled: u.isDisabled,
+      value: u.id,
+    }))
+  }
+  return {
+    label: user.displayName,
+    isDisabled: user.isDisabled,
+    value: user.id,
+  }
+}
 
 const Role = props => {
-  const { label, name, options, setFieldValue, value } = props
+  const { isMulti, label, name, options, setFieldValue, value } = props
 
   const selectOptions = options ? options.map(userToValue) : []
 
   const handleChange = selected => {
-    if (!selected) {
+    if (!selected || selected.length === 0) {
       setFieldValue(name, null)
+    } else if (Array.isArray(selected)) {
+      const selectedOptions = selected.map(user =>
+        options.find(item => item.id === user.value),
+      )
+      setFieldValue(name, selectedOptions)
     } else {
       const option = options.find(item => item.id === selected.value)
       setFieldValue(name, option)
@@ -85,6 +99,7 @@ const Role = props => {
       <Select
         // menuIsOpen
         isClearable
+        isMulti={isMulti}
         onChange={handleChange}
         options={selectOptions}
         value={value && userToValue(value)}
@@ -169,6 +184,7 @@ const ManuscriptTeamManager = props => {
               />
 
               <Role
+                isMulti
                 label="curator"
                 name="curator"
                 options={curators}

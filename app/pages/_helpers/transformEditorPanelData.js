@@ -141,11 +141,7 @@ export default (data, mutations) => {
     const invitedReviewers = getInvitedReviewersTeam(teams)
     const reviewerCounts = getReviewerCounts(teams)
     const versionReviews = transformReviews(reviews)
-    const curatorReview =
-      assignedCurator &&
-      transformCuratorReviews(curatorReviews).find(
-        item => item.curatorId === assignedCurator.id,
-      )
+    const curatorReview = transformCuratorReviews(curatorReviews)
 
     const previousReviewers = []
     if (latest && filteredVersions.length > 1) {
@@ -241,8 +237,13 @@ export default (data, mutations) => {
 
   const updateManuscriptTeams = values => {
     const curatorMembers = []
-    if (values.curator && values.curator.id)
-      curatorMembers.push(values.curator.id)
+    if (values.curator) {
+      values.curator.forEach(curator => {
+        if (curator.id) {
+          curatorMembers.push(curator.id)
+        }
+      })
+    }
 
     const editorMembers = []
     if (values.editor && values.editor.id) {
