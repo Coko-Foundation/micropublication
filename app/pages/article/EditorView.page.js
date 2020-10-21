@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import { clone } from 'lodash'
 
 import {
   EDITOR_PANEL,
@@ -32,6 +33,7 @@ import {
   saveToStorage,
 } from '../_helpers/common'
 import { publishDoi } from '../../fetch/DataCiteApi'
+import { getEntities, getKeywordSets } from '../../fetch/bioentityApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -88,12 +90,11 @@ const EditorView = props => {
    * Queries & mutations
    */
 
-  const { data: previewData, loading: previewLoading } = useQuery(
-    FULL_PREVIEW,
-    {
-      variables: { id: manuscriptId },
-    },
-  )
+  const { data, loading: previewLoading } = useQuery(FULL_PREVIEW, {
+    variables: { id: manuscriptId },
+  })
+
+  const [previewData, setPreviewData] = useState(data)
 
   const { data: editorData, loading: editorLoading } = useQuery(EDITOR_PANEL, {
     variables: { id: manuscriptId },
@@ -312,6 +313,98 @@ const EditorView = props => {
         reinviteReviewerFn(version.id, reviewerId)
       const submitDecision = input => submitDecisionFn(version.id, input)
 
+      const getEntitiesForVersion = kws => getEntities(version.id, kws)
+
+      const linkEntity = (doc, entity) => {
+        const paragraphs = doc.getElementsByTagName('p')
+        Array.from(paragraphs).forEach(paragraph => {
+          const iter = document.createNodeIterator(
+            paragraph,
+            NodeFilter.SHOW_TEXT,
+          )
+          let node = iter.nextNode()
+          const textNodes = []
+          while (node) {
+            textNodes.push(node)
+            node = iter.nextNode()
+          }
+
+          textNodes.forEach(textNode => {
+            const parent = textNode.parentElement
+            const start = textNode.nodeValue.indexOf(entity.match)
+            if (start !== -1) {
+              if (start > 0) {
+                const startText = doc.createTextNode(
+                  textNode.nodeValue.substring(0, start),
+                )
+                parent.appendChild(startText)
+              }
+
+              const linkText = doc.createTextNode(entity.match)
+              const link = doc.createElement('a')
+              link.setAttribute('href', entity.url)
+              link.appendChild(linkText)
+              parent.appendChild(link)
+
+              const endText = doc.createTextNode(
+                textNode.nodeValue.substring(start + entity.match.length),
+              )
+              parent.appendChild(endText)
+              parent.removeChild(textNode)
+            }
+          })
+        })
+      }
+
+      const linkHTML = entities => {
+        const domParser = new DOMParser()
+        const mainDoc = domParser.parseFromString(
+          version.patternDescription,
+          'text/html',
+        )
+        const methodsDoc = domParser.parseFromString(
+          version.methods,
+          'text/html',
+        )
+        const reagentsDoc = domParser.parseFromString(
+          version.reagents,
+          'text/html',
+        )
+        const captionDoc = domParser.parseFromString(
+          version.imageCaption,
+          'text/html',
+        )
+
+        entities.forEach(entity => {
+          linkEntity(mainDoc, entity)
+          linkEntity(methodsDoc, entity)
+          linkEntity(reagentsDoc, entity)
+          linkEntity(captionDoc, entity)
+        })
+
+        const serializer = new XMLSerializer()
+        const mainOutput = serializer.serializeToString(mainDoc)
+        const methodsOutput = serializer.serializeToString(methodsDoc)
+        const reagentsOutput = serializer.serializeToString(reagentsDoc)
+        const imageCaptionOutput = serializer.serializeToString(captionDoc)
+
+        const newData = clone(previewData)
+
+        const newVersions = previewData.manuscript.versions.map(v => {
+          const newV = clone(v)
+          if (v.id === version.id) {
+            newV.patternDescription = mainOutput
+            newV.methods = methodsOutput
+            newV.reagents = reagentsOutput
+            newV.imageCaption = imageCaptionOutput
+          }
+          return newV
+        })
+
+        newData.manuscript.versions = newVersions
+        setPreviewData(newData)
+      }
+
       return {
         key: id,
         label: <Label created={created} index={index} />,
@@ -332,10 +425,13 @@ const EditorView = props => {
             doi={doi}
             editorName={editorName}
             finalizeDoi={finalizeDoi}
+            getEntities={getEntitiesForVersion}
+            getKeywordSets={getKeywordSets}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
+            linkHTML={linkHTML}
             onClickCuratorChat={onClickCuratorChat}
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}

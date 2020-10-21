@@ -13,6 +13,7 @@ import EditorPanelRibbon from './EditorPanelRibbon'
 import InfoSection from './InfoSection'
 import MetadataSection from './MetadataSection'
 import ReviewsSection from './ReviewsSection'
+import LinkPanel from '../curationTool/LinkPanel'
 
 const Wrapper = styled.div`
   padding: ${grid(1)} 0;
@@ -52,8 +53,11 @@ const EditorPanel = props => {
     doi,
     editorName,
     finalizeDoi,
+    getEntities,
+    getKeywordSets,
     getSavedDecision,
     getSavedSOChat,
+    linkHTML,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -198,6 +202,14 @@ const EditorPanel = props => {
           />
         </Accordion>
       )}
+
+      <Accordion label="Entity Linking">
+        <LinkPanel
+          getEntities={getEntities}
+          getKeywordSets={getKeywordSets}
+          linkHTML={linkHTML}
+        />
+      </Accordion>
     </Wrapper>
   )
 }
