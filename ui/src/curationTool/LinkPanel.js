@@ -119,90 +119,11 @@ const EntityTable = props => {
 }
 
 const LinkPanel = props => {
-  const { getEntities, getKeywordSets, linkHTML, versionId } = props
+  const { getEntities, getKeywordSets, linkHTML } = props
 
   const [entities, setEntities] = useState([])
   const [loading, setLoading] = useState(false)
-  // const { kws, setKWS } = useState([])
 
-  /*
-
-  const {
-    patternDescription: mainText,
-    imageCaption,
-    methods,
-    reagents,
-  } = version
-  */
-  /*
-  const fetchKeyWords = async () => {
-    const index = createIndex(version.patternDescription)
-    const matches = await getKeyWords(index)
-    const parser = new DOMParser()
-    const doc = parser.parseFromString(
-      `<div>${version.patternDescription}</div>`,
-      'text/xml',
-    )
-
-    const paragraphs = doc.childNodes[0].childNodes
-
-    matches.forEach(match => {
-      paragraphs.forEach(paragraph => {
-        console.log(linkText(paragraph, match.match))
-      })
-    })
-  }
-
-  const linkText = (paragraph, match) => {
-    if (paragraph.nodeName !== '#text') {
-      paragraph.childNodes.forEach(node => linkText(node, match))
-    } else {
-      const newParagraph = document.createElement('p')
-      if (paragraph.nodeValue && paragraph.nodeValue.includes(match)) {
-        newParagraph.innerHTML = paragraph.nodeValue.replace(
-          match,
-          `<a href="">${match}</a>`,
-        )
-      } else {
-        newParagraph.innerHTML = paragraph.nodeValue
-      }
-      return newParagraph
-    }
-  }
-  */
-
-  /*
-                const findEntities = async event => {
-                  const manuscriptText = stripHTML(
-                    `${mainText} ${imageCaption} ${methods} ${reagents}`,
-                  )
-                    
-                  const index = createIndex(manuscriptText)
-                  const keyWords = await getKeyWords(event.name, index)
-
-                  const entities = keyWords
-                    .filter(match => {
-                      const re = new RegExp(
-                        `^${match.match}[^A-Za-z0-9_]|[^A-Za-df-qs-z0-9_]${match.match}[^A-Za-z0-9_]`,
-                        'g',
-                      )
-                      return re.test(manuscriptText)
-                    })
-                    .map(match => {
-                      const re = new RegExp(
-                        `^${match.match}[^A-Za-z0-9_]|[^A-Za-df-qs-z0-9_]${match.match}[^A-Za-z0-9_]`,
-                        'g',
-                      )
-                      const count = manuscriptText.match(re)
-                      const matchWithCount = clone(match)
-                      matchWithCount.count = count.length
-                      return matchWithCount
-                    })
-                    .concat(state.entities)
-
-                  setState({ entities })
-                }
-                */
   const deleteRow = index => {
     const newEntities = clone(entities)
     newEntities.splice(index, 1)
@@ -224,12 +145,10 @@ const LinkPanel = props => {
 
   const changeKWS = async kws => {
     setLoading(true)
-    // linkHTML([])
 
-    return getEntities(versionId, kws.name)
+    return getEntities(kws.name)
       .then(res => res.json())
       .then(result => {
-        console.log(result)
         linkHTML(result)
         setEntities(result)
         setLoading(false)
