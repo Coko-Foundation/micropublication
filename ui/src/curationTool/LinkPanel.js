@@ -4,12 +4,12 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 import ReactTable from 'react-table'
 
-import { clone } from 'lodash'
+import { clone, uniqBy } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
 import { Link } from '@pubsweet/ui'
 
-import { Select } from '../common/index'
+import { Button, Select } from '../common/index'
 import DiscreetButton from '../common/DiscreetButton'
 
 const EmptyMessage = styled.div`
@@ -109,9 +109,9 @@ const EntityTable = props => {
           className="-striped -highlight"
           columns={columns}
           data={rows}
+          defaultPageSize={10}
           minRows={0}
           resizable={false}
-          showPagination={false}
         />
       )}
     </React.Fragment>
@@ -119,12 +119,13 @@ const EntityTable = props => {
 }
 
 const LinkPanel = props => {
-  const { getEntities, getKeywordSets, linkHTML } = props
+  const { deleteLinks, getEntities, getKeywordSets, linkHTML } = props
 
   const [entities, setEntities] = useState([])
   const [loading, setLoading] = useState(false)
 
   const deleteRow = index => {
+    deleteLinks([entities[index]])
     const newEntities = clone(entities)
     newEntities.splice(index, 1)
     setEntities(newEntities)
@@ -143,6 +144,11 @@ const LinkPanel = props => {
         },
       )
 
+  const revertEntities = () => {
+    deleteLinks(entities)
+    setEntities([])
+  }
+
   const changeKWS = async kws => {
     setLoading(true)
 
@@ -155,13 +161,26 @@ const LinkPanel = props => {
           return 0
         })
         linkHTML(sortedEntities)
-        setEntities(result)
+        setEntities(uniqBy([...entities, ...result], e => e.sourceId))
         setLoading(false)
       })
   }
 
+  const saveEntities = () => {
+    const entityOutput = {}
+    entities.forEach(entity => {
+      if (!entityOutput[entity.type]) entityOutput[entity.type] = []
+      entityOutput[entity.type].push({
+        value: entity.match,
+        modId: entity.sourceId,
+      })
+    })
+  }
+
   return (
     <div>
+      <Button onClick={revertEntities}>Revert</Button>
+      <Button onClick={saveEntities}>Save</Button>
       <Select
         async
         defaultOptions

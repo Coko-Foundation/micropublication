@@ -8,8 +8,6 @@ import ModalHeader from '../../../ui/src/modals/ModalHeader'
 import Split from '../../../ui/src/split/Split'
 import LinkPanel from '../../../ui/src/curationTool/LinkPanel'
 
-// import { formValuesToData } from '../../../app/components/formElements/helpers'
-
 const FullHeightSplit = styled(Split)`
   height: 100%;
 `
@@ -18,7 +16,7 @@ const Header = <ModalHeader text="entity linker" />
 
 const LinkingModal = props => {
   const {
-    article,
+    deleteLinks,
     getEntities,
     getKeywordSets,
     linkHTML,
@@ -26,7 +24,7 @@ const LinkingModal = props => {
     ...rest
   } = props
 
-  if (!article && !values) return null
+  if (!values) return null
 
   const [articleValues, setArticleValues] = useState(values)
 
@@ -36,6 +34,15 @@ const LinkingModal = props => {
   }
 
   const getEntitiesForVersion = kws => getEntities(articleValues.id, kws)
+
+  const deleteLinksForVersion = entities => {
+    let newValues = articleValues
+    entities.forEach(e => {
+      newValues = deleteLinks(newValues, e)
+    })
+
+    setArticleValues(newValues)
+  }
 
   const preview = (
     <ArticlePreview
@@ -48,6 +55,7 @@ const LinkingModal = props => {
 
   const linkPanel = (
     <LinkPanel
+      deleteLinks={deleteLinksForVersion}
       getEntities={getEntitiesForVersion}
       getKeywordSets={getKeywordSets}
       linkHTML={linkHTMLForVersion}

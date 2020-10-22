@@ -33,7 +33,7 @@ import {
   saveToStorage,
 } from '../_helpers/common'
 import { getEntities, getKeywordSets } from '../../fetch/bioentityApi'
-import linkHTML from '../_helpers/linking'
+import { deleteLinks, linkHTML } from '../_helpers/linking'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -447,6 +447,7 @@ const EditorView = props => {
       )}
 
       <LinkingModal
+        deleteLinks={deleteLinks}
         getEntities={getEntities}
         getKeywordSets={getKeywordSets}
         isOpen={showLinkingModal}
