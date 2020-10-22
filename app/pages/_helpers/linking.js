@@ -11,14 +11,12 @@ const linkEntity = (doc, entity) => {
       node = iter.nextNode()
     }
 
-    // const entityRE = new RegExp(`\\W*(${entity.match})\\W*`)
-    // const start = textValue.indexOf(entity.match)
     const charTest = /\w/
     textNodes.forEach(textNode => {
       const parent = textNode.parentElement
       const textValue = textNode.nodeValue
       const start = textValue.indexOf(entity.match)
-      // const match = textValue.match(entityRE)
+
       if (parent.nodeName !== 'A' && start !== -1) {
         if (start > 0 && charTest.test(textValue.substring(start - 1, start)))
           return
@@ -43,7 +41,6 @@ const linkEntity = (doc, entity) => {
         link.appendChild(linkText)
         parent.insertBefore(link, textNode)
 
-        // if (start + entity.match.length > )
         const endText = textValue.substring(start + entity.match.length)
         const endNode = doc.createTextNode(endText)
         parent.insertBefore(endNode, textNode)
@@ -54,39 +51,56 @@ const linkEntity = (doc, entity) => {
   })
 }
 
-const linkHTML = (version, entities) => {
+const linkDoc = (html, entities) => {
   const domParser = new DOMParser()
-  const mainDoc = domParser.parseFromString(
-    version.patternDescription,
-    'text/html',
-  )
-  const methodsDoc = domParser.parseFromString(version.methods, 'text/html')
-  const reagentsDoc = domParser.parseFromString(version.reagents, 'text/html')
-  const captionDoc = domParser.parseFromString(
-    version.imageCaption,
-    'text/html',
-  )
+  const mainDoc = domParser.parseFromString(html, 'text/html')
 
   entities.forEach(entity => {
     linkEntity(mainDoc, entity)
-    linkEntity(methodsDoc, entity)
-    linkEntity(reagentsDoc, entity)
-    linkEntity(captionDoc, entity)
   })
 
   const serializer = new XMLSerializer()
   const mainOutput = serializer.serializeToString(mainDoc)
-  const methodsOutput = serializer.serializeToString(methodsDoc)
-  const reagentsOutput = serializer.serializeToString(reagentsDoc)
-  const imageCaptionOutput = serializer.serializeToString(captionDoc)
 
+  return mainOutput
+}
+
+const linkHTML = (version, entities) => {
   const newData = clone(version)
 
-  newData.patternDescription = mainOutput
-  newData.methods = methodsOutput
-  newData.reagents = reagentsOutput
-  newData.imageCaption = imageCaptionOutput
+  newData.patternDescription = linkDoc(version.patternDescription, entities)
+  newData.methods = linkDoc(version.methods, entities)
+  newData.reagents = linkDoc(version.reagents, entities)
+  newData.imageCaption = linkDoc(version.imageCaption, entities)
   return newData
 }
 
-export default linkHTML
+const deleteEntity = (html, entity) => {
+  const domParser = new DOMParser()
+  const mainDoc = domParser.parseFromString(html, 'text/html')
+
+  const anchors = mainDoc.getElementsByTagName('A')
+  Array.from(anchors).forEach(anchor => {
+    if (anchor.text === entity.match) {
+      const textNode = mainDoc.createTextNode(entity.match)
+      anchor.parentNode.replaceChild(textNode, anchor)
+    }
+  })
+
+  const serializer = new XMLSerializer()
+  const mainOutput = serializer.serializeToString(mainDoc)
+
+  return mainOutput
+}
+
+const deleteLinks = (version, entity) => {
+  const newData = clone(version)
+
+  newData.patternDescription = deleteEntity(version.patternDescription, entity)
+  newData.methods = deleteEntity(version.methods, entity)
+  newData.reagents = deleteEntity(version.reagents, entity)
+  newData.imageCaption = deleteEntity(version.imageCaption, entity)
+  return newData
+}
+
+export { linkHTML, deleteLinks }
