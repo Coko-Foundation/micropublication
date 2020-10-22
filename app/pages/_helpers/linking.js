@@ -11,11 +11,28 @@ const linkEntity = (doc, entity) => {
       node = iter.nextNode()
     }
 
+    // const entityRE = new RegExp(`\\W*(${entity.match})\\W*`)
+    // const start = textValue.indexOf(entity.match)
+    const charTest = /\w/
     textNodes.forEach(textNode => {
       const parent = textNode.parentElement
       const textValue = textNode.nodeValue
       const start = textValue.indexOf(entity.match)
+      // const match = textValue.match(entityRE)
       if (parent.nodeName !== 'A' && start !== -1) {
+        if (start > 0 && charTest.test(textValue.substring(start - 1, start)))
+          return
+        if (
+          start + entity.match.length < textValue.length &&
+          charTest.test(
+            textValue.substring(
+              start + entity.match.length,
+              start + entity.match.length + 1,
+            ),
+          )
+        )
+          return
+
         const startText = textValue.substring(0, start)
         const startNode = doc.createTextNode(startText)
         parent.insertBefore(startNode, textNode)
@@ -26,6 +43,7 @@ const linkEntity = (doc, entity) => {
         link.appendChild(linkText)
         parent.insertBefore(link, textNode)
 
+        // if (start + entity.match.length > )
         const endText = textValue.substring(start + entity.match.length)
         const endNode = doc.createTextNode(endText)
         parent.insertBefore(endNode, textNode)
