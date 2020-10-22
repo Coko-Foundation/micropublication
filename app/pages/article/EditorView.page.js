@@ -18,11 +18,12 @@ import {
   DataTypeConfirmation,
   DateParser,
   EditorPanel,
+  LinkingModal,
   ManuscriptTeamManager,
   SyncedTabs,
 } from '../../../ui'
 
-import { ArticlePreview, ArticlePreviewModal } from '../../components/ui'
+import { ArticlePreview } from '../../components/ui'
 
 import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
@@ -451,7 +452,7 @@ const EditorView = props => {
         />
       )}
 
-      <ArticlePreviewModal
+      <LinkingModal
         getEntities={getEntities}
         getKeywordSets={getKeywordSets}
         isOpen={showLinkingModal}
