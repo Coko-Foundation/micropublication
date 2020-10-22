@@ -1006,15 +1006,7 @@ const makeSchema = vals => {
 }
 
 const SubmissionForm = props => {
-  const {
-    data,
-    getEntities,
-    getKeywordSets,
-    saveForm,
-    submissionType,
-    submitManuscript,
-    upload,
-  } = props
+  const { data, saveForm, submissionType, submitManuscript, upload } = props
 
   const [showPreviewModal, setShowPreviewModal] = useState(false)
   const [showConfirmationModal, setShowConfirmationModal] = useState(false)
@@ -1095,11 +1087,8 @@ const SubmissionForm = props => {
               )}
 
               <ArticlePreviewModal
-                getEntities={getEntities}
-                getKeywordSets={getKeywordSets}
                 isOpen={showPreviewModal}
                 onRequestClose={() => setShowPreviewModal(false)}
-                setFieldValue={setFieldValue}
                 values={values}
               />
 
