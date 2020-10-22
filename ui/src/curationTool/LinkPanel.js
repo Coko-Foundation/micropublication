@@ -149,7 +149,12 @@ const LinkPanel = props => {
     return getEntities(kws.name)
       .then(res => res.json())
       .then(result => {
-        linkHTML(result)
+        const sortedEntities = result.sort((a, b) => {
+          if (a.match.length < b.match.length) return 1
+          if (a.match.length > b.match.length) return -1
+          return 0
+        })
+        linkHTML(sortedEntities)
         setEntities(result)
         setLoading(false)
       })
