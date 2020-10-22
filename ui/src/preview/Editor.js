@@ -149,7 +149,6 @@ const Editor = props => {
   } = props
 
   if (isHTMLEmpty(value)) return null
-
   let output = value
 
   if (value && showDiff) {
