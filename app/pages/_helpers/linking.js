@@ -31,6 +31,8 @@ const linkEntity = (doc, entity) => {
         )
           return
 
+        if (textValue.indexOf('LET-23') !== -1) console.log(entity)
+
         const startText = textValue.substring(0, start)
         const startNode = doc.createTextNode(startText)
         parent.insertBefore(startNode, textNode)

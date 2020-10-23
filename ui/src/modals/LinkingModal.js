@@ -2,11 +2,12 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 
-import ArticlePreview from '../../../app/components/ui/ArticlePreview'
-import Modal from '../../../ui/src/modals/Modal'
-import ModalHeader from '../../../ui/src/modals/ModalHeader'
-import Split from '../../../ui/src/split/Split'
-import LinkPanel from '../../../ui/src/curationTool/LinkPanel'
+// import ArticlePreview from '../../../app/components/ui/ArticlePreview'
+import Modal from './Modal'
+import ModalHeader from './ModalHeader'
+import Split from '../split/Split'
+import LinkPanel from '../curationTool/LinkPanel'
+import Manuscript from '../preview/Manuscript'
 
 const FullHeightSplit = styled(Split)`
   height: 100%;
@@ -45,12 +46,7 @@ const LinkingModal = props => {
   }
 
   const preview = (
-    <ArticlePreview
-      article={articleValues}
-      // livePreview
-      isModal
-      showHeader={false}
-    />
+    <Manuscript isLinker isModal showHeader={false} version={articleValues} />
   )
 
   const linkPanel = (

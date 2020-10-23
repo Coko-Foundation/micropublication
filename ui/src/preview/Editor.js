@@ -45,6 +45,12 @@ const metadataStyles = css`
   font-family: ${th('fontInterface')};
 `
 
+const linkerStyles = css`
+  i {
+    color: red;
+  }
+`
+
 const StyledEditor = styled(AbstractEditor)`
   border: 0;
   font-family: ${th('fontReading')};
@@ -82,6 +88,7 @@ const StyledEditor = styled(AbstractEditor)`
       if (variant === 'caption') return captionStyles
       if (variant === 'metadata') return metadataStyles
       if (variant === 'equalContribution') return smallFontReading
+      if (variant === 'linker') return linkerStyles
     }
 
     return null

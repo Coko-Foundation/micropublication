@@ -161,7 +161,7 @@ const LinkPanel = props => {
           return 0
         })
         linkHTML(sortedEntities)
-        setEntities(uniqBy([...entities, ...result], e => e.sourceId))
+        setEntities(uniqBy([...entities, ...result], e => e.match))
         setLoading(false)
       })
   }
