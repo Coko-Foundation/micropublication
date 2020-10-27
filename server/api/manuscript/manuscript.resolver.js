@@ -347,6 +347,20 @@ const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   }
 }
 
+const updateEntities = async (_, { entities, manuscriptId }, ctx) => {
+  try {
+    await Manuscript.query()
+      .patch({
+        entities,
+      })
+      .where({ id: manuscriptId })
+    return manuscriptId
+  } catch (e) {
+    logger.error('Update entities: Update failed!')
+    throw new Error(e)
+  }
+}
+
 const setDataType = async (_, { manuscriptId, input }, ctx) => {
   const { user: userId } = ctx
   const { dataType } = input
@@ -389,5 +403,6 @@ module.exports = {
   manuscript,
   manuscripts,
   setDataType,
+  updateEntities,
   updateManuscriptMetadata,
 }

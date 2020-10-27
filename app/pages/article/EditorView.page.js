@@ -9,6 +9,7 @@ import {
   SEND_CHAT,
   SET_DATA_TYPE,
   SUBMIT_DECISION,
+  UPDATE_ENTITIES,
   UPDATE_MANUSCRIPT_METADATA,
   UPDATE_MANUSCRIPT_TEAMS,
 } from '../../graphql'
@@ -33,7 +34,7 @@ import {
   saveToStorage,
 } from '../_helpers/common'
 import { getEntities, getKeywordSets } from '../../fetch/bioentityApi'
-import { deleteLinks, linkHTML } from '../_helpers/linking'
+import { countLinks, deleteLinks, linkHTML } from '../_helpers/linking'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -149,6 +150,8 @@ const EditorView = props => {
     queryRefetch,
   )
 
+  const [updateEntitiesMutation] = useMutation(UPDATE_ENTITIES, queryRefetch)
+
   /**
    * Left side: preview
    */
@@ -215,7 +218,11 @@ const EditorView = props => {
   let rightSections
   let editors, sectionEditors, scienceOfficers, curators
   let assignedEditor, assignedSectionEditor, assignedScienceOfficer
-  let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
+  let sendModalChatMessage,
+    setDataType,
+    updateManuscriptTeams,
+    updateMetadata,
+    updateEntities
 
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
   const saveChat = content =>
@@ -229,6 +236,7 @@ const EditorView = props => {
       submitDecisionMutation,
       updateManuscriptTeamsMutation,
       updateMetadataMutation,
+      updateEntitiesMutation,
     })
 
     ;({
@@ -247,6 +255,7 @@ const EditorView = props => {
       setDataType,
       updateManuscriptTeams,
       updateMetadata,
+      updateEntities,
     } = transformed)
 
     const {
@@ -376,6 +385,7 @@ const EditorView = props => {
             // startReviewsExpanded
             submissionTypes={submissionTypes}
             submitDecision={submitDecision}
+            updateEntities={updateEntities}
             updateMetadata={updateMetadata}
           />
         ),
@@ -447,12 +457,15 @@ const EditorView = props => {
       )}
 
       <LinkingModal
+        countLinks={countLinks}
         deleteLinks={deleteLinks}
         getEntities={getEntities}
         getKeywordSets={getKeywordSets}
         isOpen={showLinkingModal}
         linkHTML={linkHTML}
         onRequestClose={() => setShowLinkingModal(false)}
+        savedEntities={previewData && previewData.manuscript.entities}
+        updateEntities={updateEntities}
         values={previewData && previewData.manuscript.versions[0]}
       />
     </>

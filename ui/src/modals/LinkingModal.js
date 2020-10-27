@@ -17,10 +17,13 @@ const Header = <ModalHeader text="entity linker" />
 
 const LinkingModal = props => {
   const {
+    countLinks,
     deleteLinks,
+    savedEntities,
     getEntities,
     getKeywordSets,
     linkHTML,
+    updateEntities,
     values,
     ...rest
   } = props
@@ -31,7 +34,9 @@ const LinkingModal = props => {
 
   const linkHTMLForVersion = entities => {
     const newValues = linkHTML(articleValues, entities)
+    const entitiesWithCounts = countLinks(newValues, entities)
     setArticleValues(newValues)
+    return entitiesWithCounts
   }
 
   const getEntitiesForVersion = kws => getEntities(articleValues.id, kws)
@@ -55,6 +60,8 @@ const LinkingModal = props => {
       getEntities={getEntitiesForVersion}
       getKeywordSets={getKeywordSets}
       linkHTML={linkHTMLForVersion}
+      savedEntities={savedEntities}
+      updateEntities={updateEntities}
     />
   )
 

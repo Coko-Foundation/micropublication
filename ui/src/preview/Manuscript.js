@@ -31,6 +31,7 @@ const Wrapper = styled.div`
 
 const Manuscript = props => {
   const {
+    isLinker,
     isModal,
     showAdditionalData,
     showDiff: showDiffFromProps,
@@ -97,6 +98,8 @@ const Manuscript = props => {
   const previousEqualContributionValue = previousHasEqualContributionAuthor
     ? '<sup>*</sup>These authors contributed equally'
     : ''
+
+  const linkerVariant = isLinker ? 'linker' : null
 
   return (
     <Wrapper>
@@ -197,6 +200,7 @@ const Manuscript = props => {
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={patternDescription}
+        variant={linkerVariant}
       />
 
       <Editor
@@ -205,6 +209,7 @@ const Manuscript = props => {
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={methods}
+        variant={linkerVariant}
       />
 
       <Editor
@@ -213,6 +218,7 @@ const Manuscript = props => {
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={reagents}
+        variant={linkerVariant}
       />
 
       <EditorList
@@ -267,6 +273,8 @@ const Manuscript = props => {
 Manuscript.propTypes = {
   /** Indicate if the manuscript is displayed in a modal */
   isModal: PropTypes.bool,
+  /** Indicate if the manuscript is displayed in the linking tool */
+  isLinker: PropTypes.bool,
   /** Control showing of "additional data" section */
   showAdditionalData: PropTypes.bool,
   /** You can hardcode showing / not showing diffs with this */
@@ -546,6 +554,7 @@ Manuscript.propTypes = {
 }
 
 Manuscript.defaultProps = {
+  isLinker: false,
   isModal: false,
   previousVersion: null,
   showAdditionalData: false,
