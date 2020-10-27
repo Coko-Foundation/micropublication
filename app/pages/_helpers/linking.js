@@ -30,8 +30,8 @@ const linkEntity = (doc, entity) => {
           )
         )
           return
-
-        if (textValue.indexOf('LET-23') !== -1) console.log(entity)
+        if (entity.sourceId.indexOf('FB') === 0 && parent.nodeName !== 'I')
+          return
 
         const startText = textValue.substring(0, start)
         const startNode = doc.createTextNode(startText)
@@ -105,4 +105,33 @@ const deleteLinks = (version, entity) => {
   return newData
 }
 
-export { linkHTML, deleteLinks }
+const countEntity = (html, entity) => {
+  const domParser = new DOMParser()
+  const mainDoc = domParser.parseFromString(html, 'text/html')
+  let linkCount = 0
+
+  const anchors = mainDoc.getElementsByTagName('A')
+  Array.from(anchors).forEach(anchor => {
+    if (anchor.text === entity.match) {
+      linkCount += 1
+    }
+  })
+  return linkCount
+}
+
+const countLinks = (version, entities) => {
+  const newEntities = entities
+    .map(entity => {
+      const newEntity = clone(entity)
+      newEntity.count = 0
+      newEntity.count += countEntity(version.patternDescription, entity)
+      newEntity.count += countEntity(version.methods, entity)
+      newEntity.count += countEntity(version.reagents, entity)
+      newEntity.count += countEntity(version.imageCaption, entity)
+      return newEntity
+    })
+    .filter(entity => entity.count > 0)
+  return newEntities
+}
+
+export { linkHTML, countLinks, deleteLinks }

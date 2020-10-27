@@ -42,6 +42,10 @@ const EntityTable = props => {
     return <EmptyMessage>Retrieving entities from Bioentity.link</EmptyMessage>
   }
 
+  if (!entities) {
+    return <EmptyMessage>No entities</EmptyMessage>
+  }
+
   const rows = entities.map((entity, index) => {
     const deleteCell = () => {
       const deleteEntity = () => {
@@ -68,10 +72,10 @@ const EntityTable = props => {
       accessor: 'symbol',
       Header: 'Symbol',
     },
-    //  {
-    //    accessor: 'count',
-    //    Header: 'Count',
-    // },
+    {
+      accessor: 'count',
+      Header: 'Count',
+    },
     {
       accessor: 'source',
       Header: 'Source',
@@ -109,9 +113,10 @@ const EntityTable = props => {
           className="-striped -highlight"
           columns={columns}
           data={rows}
-          defaultPageSize={10}
+          defaultPageSize={entities.length}
           minRows={0}
           resizable={false}
+          showPagination={false}
         />
       )}
     </React.Fragment>
@@ -119,10 +124,18 @@ const EntityTable = props => {
 }
 
 const LinkPanel = props => {
-  const { deleteLinks, getEntities, getKeywordSets, linkHTML } = props
+  const {
+    deleteLinks,
+    savedEntities,
+    getEntities,
+    getKeywordSets,
+    linkHTML,
+    updateEntities,
+  } = props
 
-  const [entities, setEntities] = useState([])
+  const [entities, setEntities] = useState(savedEntities || [])
   const [loading, setLoading] = useState(false)
+  const [saving, setSaving] = useState(false)
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
@@ -160,27 +173,23 @@ const LinkPanel = props => {
           if (a.match.length > b.match.length) return -1
           return 0
         })
-        linkHTML(sortedEntities)
-        setEntities(uniqBy([...entities, ...result], e => e.match))
+        const entitiesWithCounts = linkHTML(sortedEntities)
+        setEntities(uniqBy([...entitiesWithCounts, ...entities], e => e.match))
         setLoading(false)
       })
   }
 
   const saveEntities = () => {
-    const entityOutput = {}
-    entities.forEach(entity => {
-      if (!entityOutput[entity.type]) entityOutput[entity.type] = []
-      entityOutput[entity.type].push({
-        value: entity.match,
-        modId: entity.sourceId,
-      })
-    })
+    setSaving(true)
+    updateEntities(entities).then(() => setSaving(false))
   }
 
   return (
     <div>
       <Button onClick={revertEntities}>Revert</Button>
-      <Button onClick={saveEntities}>Save</Button>
+      <Button loading={saving} onClick={saveEntities}>
+        Save
+      </Button>
       <Select
         async
         defaultOptions
