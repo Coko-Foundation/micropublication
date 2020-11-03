@@ -29,7 +29,7 @@
     "@pubsweet/models": "0.2.21",
     "@pubsweet/ui": "^12.3.2",
     "@pubsweet/ui-toolkit": "^2.2.19",
-    "@wormbase/graphical-curation": "^1.3.6",
+    "@wormbase/graphical-curation": "^1.3.7",
     "ajv": "^6.10.0",
     "apollo-client": "^2.6.3",
     "app-module-path": "^2.2.0",
