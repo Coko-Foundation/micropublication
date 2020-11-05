@@ -1,7 +1,12 @@
 import { css } from 'styled-components'
 import { merge } from 'lodash'
 
-import cokoTheme from '@pubsweet/coko-theme'
+/* eslint-disable import/extensions */
+import 'fontsource-fira-sans-condensed'
+import 'fontsource-vollkorn'
+/* eslint-enable import/extensions */
+
+import { theme as cokoTheme } from '@coko/client'
 import { th } from '@pubsweet/ui-toolkit'
 
 const activeTab = css`
@@ -44,8 +49,16 @@ const HeadingWeight = css`
 `
 
 const edits = {
+  // fonts
+  fontInterface: "'Fira Sans Condensed'",
+  fontHeading: "'Fira Sans Condensed'",
+  fontReading: "'Vollkorn'",
+  fontWriting: "'Fira Sans Condensed'",
+
+  // diffs
   colorAddition: 'palegreen',
   colorRemoval: 'lightcoral',
+
   cssOverrides: {
     ui: {
       Accordion: {

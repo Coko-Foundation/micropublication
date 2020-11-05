@@ -68,6 +68,7 @@ const DecisionSection = props => {
     getSavedDecision,
     decision,
     decisionLetter,
+    finalizeDoi,
     proofLink,
     reviewExists,
     saveDecision,
@@ -90,6 +91,9 @@ const DecisionSection = props => {
       decision: values.decision,
       decisionLetter: values.decisionLetter,
     })
+    if (values.decision === 'publish') {
+      finalizeDoi()
+    }
   }
 
   const proofsLetter = `
@@ -302,6 +306,8 @@ DecisionSection.propTypes = {
   decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
   decisionLetter: PropTypes.string,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
   /** Link to proof */
@@ -322,6 +328,7 @@ DecisionSection.defaultProps = {
   authorName: null,
   decision: null,
   decisionLetter: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   proofLink: null,
   reviewExists: false,
