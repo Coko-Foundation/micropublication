@@ -1,13 +1,17 @@
 /* eslint-disable react/prop-types */
 
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 import { get } from 'lodash'
 import { th } from '@pubsweet/ui-toolkit'
 
 import { getWBLaboratory, getWBPerson } from '../../fetch/WBApi'
 
-import { onAutocompleteChange, onSuggestionSelected } from './helpers'
+import {
+  onAutocompleteChange,
+  onSuggestionSelected,
+  countWords,
+} from './helpers'
 
 import AutoComplete from './AutoComplete'
 import Checkbox from './Checkbox'
@@ -48,6 +52,14 @@ const InitialSubmission = props => {
     values,
     upload,
   } = props
+
+  const [abstractCounter, setAbstractCounter] = useState(
+    countWords(get(values, 'abstract')),
+  )
+
+  const updateWordCounter = event => {
+    setAbstractCounter(countWords(event))
+  }
 
   return (
     <>
@@ -96,9 +108,12 @@ const InitialSubmission = props => {
         value={get(values, 'title')}
       />
 
+      <Info>{abstractCounter}</Info>
+
       <TextEditor
         data-test-id="abstract"
         error={get(errors, 'abstract')}
+        handleChange={updateWordCounter}
         italic
         key={`abstract-${props.readOnly}`}
         label="Abstract"

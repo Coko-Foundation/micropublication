@@ -81,9 +81,11 @@ const TextEditor = props => {
     subscript,
     superscript,
     table,
+    handleChange,
   } = props
 
-  const handleChange = newValue => {
+  const onChange = newValue => {
+    handleChange(newValue)
     setFieldValue(name, newValue)
   }
 
@@ -111,7 +113,7 @@ const TextEditor = props => {
         italic={italic || false}
         link={link || false}
         onBlur={handleBlur}
-        onChange={handleChange}
+        onChange={onChange}
         placeholder={placeholder}
         readonly={readOnly}
         // {...props}

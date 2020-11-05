@@ -614,9 +614,36 @@ const onAutocompleteChange = (e, field, setFieldValue, handleChange) => {
   handleChange(e)
 }
 
+const isWord = word => {
+  const alphaNumeric = word.split('').filter(char => {
+    const code = char.charCodeAt(0)
+    if (
+      (code > 47 && code < 58) || // numeric (0-9)
+      (code > 64 && code < 91) || // upper alpha (A-Z)
+      (code > 96 && code < 123) // lower alpha (a-z)
+    ) {
+      return true
+    }
+    return false
+  })
+  return alphaNumeric.length > 0
+}
+
+const countWords = words => {
+  const text = words.split(' ')
+  let wordCount = 0
+  text.forEach(word => {
+    if (word !== ' ' && isWord(word)) {
+      wordCount += 1
+    }
+  })
+  return wordCount
+}
+
 export {
   dataToFormValues,
   formValuesToData,
   onAutocompleteChange,
   onSuggestionSelected,
+  countWords,
 }
