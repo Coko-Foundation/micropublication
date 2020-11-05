@@ -123,6 +123,54 @@ const EntityTable = props => {
   )
 }
 
+const PredictionTable = props => {
+  const { predictions } = props
+
+  if (!predictions) {
+    return <EmptyMessage>No entities</EmptyMessage>
+  }
+
+  const rows = predictions.map(prediction => {
+    const row = {
+      symbol: prediction.match,
+      type: prediction.type,
+    }
+
+    return row
+  })
+
+  const columns = [
+    {
+      accessor: 'symbol',
+      Header: 'Symbol',
+    },
+    {
+      accessor: 'type',
+      Header: 'Type',
+    },
+  ]
+
+  return (
+    <React.Fragment>
+      {(!predictions || predictions.length === 0) && (
+        <EmptyMessage>There are currently no predicted entities</EmptyMessage>
+      )}
+
+      {predictions && predictions.length > 0 && (
+        <Table
+          className="-striped -highlight"
+          columns={columns}
+          data={rows}
+          defaultPageSize={predictions.length}
+          minRows={0}
+          resizable={false}
+          showPagination={false}
+        />
+      )}
+    </React.Fragment>
+  )
+}
+
 const LinkPanel = props => {
   const {
     deleteLinks,
@@ -130,12 +178,14 @@ const LinkPanel = props => {
     getEntities,
     getKeywordSets,
     linkHTML,
+    predictEntities,
     updateEntities,
   } = props
 
   const [entities, setEntities] = useState(savedEntities || [])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [predictions, setPredictions] = useState([])
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
@@ -184,12 +234,18 @@ const LinkPanel = props => {
     updateEntities(entities).then(() => setSaving(false))
   }
 
+  const updatePredictionTable = () => {
+    const temp = predictEntities()
+    setPredictions(temp)
+  }
+
   return (
     <div>
       <Button onClick={revertEntities}>Revert</Button>
       <Button loading={saving} onClick={saveEntities}>
         Save
       </Button>
+      <Button onClick={updatePredictionTable}>Predict</Button>
       <Select
         async
         defaultOptions
@@ -205,6 +261,8 @@ const LinkPanel = props => {
         entities={entities}
         loading={loading}
       />
+
+      <PredictionTable predictions={predictions} />
     </div>
   )
 }

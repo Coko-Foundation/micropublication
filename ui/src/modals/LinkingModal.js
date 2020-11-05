@@ -23,6 +23,7 @@ const LinkingModal = props => {
     getEntities,
     getKeywordSets,
     linkHTML,
+    predictEntities,
     updateEntities,
     values,
     ...rest
@@ -50,6 +51,8 @@ const LinkingModal = props => {
     setArticleValues(newValues)
   }
 
+  const predictEntitiesForVersion = () => predictEntities(articleValues)
+
   const preview = (
     <Manuscript isLinker isModal showHeader={false} version={articleValues} />
   )
@@ -60,6 +63,7 @@ const LinkingModal = props => {
       getEntities={getEntitiesForVersion}
       getKeywordSets={getKeywordSets}
       linkHTML={linkHTMLForVersion}
+      predictEntities={predictEntitiesForVersion}
       savedEntities={savedEntities}
       updateEntities={updateEntities}
     />
