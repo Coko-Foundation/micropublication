@@ -1,4 +1,4 @@
-import { clone } from 'lodash'
+import { clone, uniq } from 'lodash'
 
 const linkEntity = (doc, entity) => {
   const paragraphs = doc.getElementsByTagName('p')
@@ -134,4 +134,79 @@ const countLinks = (version, entities) => {
   return newEntities
 }
 
-export { linkHTML, countLinks, deleteLinks }
+const applyRegex = (html, pattern, italicRequired) => {
+  const domParser = new DOMParser()
+  const mainDoc = domParser.parseFromString(html, 'text/html')
+
+  const matches = []
+
+  const charTest = /\w/
+
+  const elements = italicRequired
+    ? mainDoc.getElementsByTagName('I')
+    : mainDoc.getElementsByTagName('P')
+  Array.from(elements).forEach(element => {
+    let result = pattern.exec(element.textContent)
+    while (result) {
+      if (
+        result &&
+        !charTest.test(
+          result.input.substring(result.index - 1, result.index),
+        ) &&
+        !charTest.test(
+          result.input.substring(
+            result.index + result[0].length,
+            result.index + result[0].length + 1,
+          ),
+        )
+      ) {
+        matches.push(result[0])
+      }
+      result = pattern.exec(element.textContent)
+    }
+  })
+  return uniq(matches)
+}
+
+const predictEntities = version => {
+  const { patternDescription, methods, reagents, imageCaption } = version
+  const html = `${patternDescription} ${methods} ${reagents} ${imageCaption}`
+
+  const genes = /[a-z]{1,4}-\d+/g
+  const proteins = /[A-Z]{1,4}-\d+/g
+  const variations = /[a-z]{1,3}\d+/g
+  const complexVariations = /[a-z]{1,3}\d+[a-z]{1,3}\d+(?!\.\d+)/g
+  const transgenes = /[a-z]{1,3}(Is|Si|Ex)\d+/g
+  const strains = /[A-Z]{1,3}\d+/g
+
+  const geneMatches = applyRegex(html, genes, true)
+  const proteinMatches = applyRegex(html, proteins, false)
+  const variationMatches = applyRegex(html, variations, true)
+  const complexVariationMatches = applyRegex(html, complexVariations, true)
+  const transgeneMatches = applyRegex(html, transgenes, true)
+  const strainMatches = applyRegex(html, strains, false)
+
+  const predictions = []
+  geneMatches.forEach(gene => {
+    predictions.push({ match: gene, type: 'Gene' })
+  })
+  proteinMatches.forEach(protein =>
+    predictions.push({ match: protein, type: 'Protein' }),
+  )
+  variationMatches.forEach(variation =>
+    predictions.push({ match: variation, type: 'Variation' }),
+  )
+  complexVariationMatches.forEach(complexVariation =>
+    predictions.push({ match: complexVariation, type: 'Complex Variation' }),
+  )
+  transgeneMatches.forEach(transgene =>
+    predictions.push({ match: transgene, type: 'Transgene' }),
+  )
+  strainMatches.forEach(strain =>
+    predictions.push({ match: strain, type: 'Strain' }),
+  )
+
+  return predictions
+}
+
+export { linkHTML, countLinks, deleteLinks, predictEntities }
