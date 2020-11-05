@@ -329,6 +329,7 @@ const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
       categories,
       species,
     } = data
+
     await Manuscript.query()
       .patch({
         dbReferenceId,

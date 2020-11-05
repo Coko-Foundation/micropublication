@@ -51,6 +51,7 @@ const EditorPanel = props => {
     decisionSubmitted,
     doi,
     editorName,
+    finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
     onClickCuratorChat,
@@ -173,6 +174,7 @@ const EditorPanel = props => {
           <DecisionSection
             decision={decision}
             decisionLetter={decisionLetter}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             saveDecision={saveDecision}
             submitDecision={submitDecision}
@@ -187,6 +189,7 @@ const EditorPanel = props => {
             categories={categories}
             dbReferenceId={dbReferenceId}
             doi={doi}
+            finalizeDoi={finalizeDoi}
             pmcId={pmcId}
             pmId={pmId}
             species={species}
@@ -218,6 +221,8 @@ EditorPanel.propTypes = {
   decisionLetter: PropTypes.string,
   /** Whether the decision has been sent (as opposed to simply saved) */
   decisionSubmitted: PropTypes.bool,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
 
   /** Reference ID from organism database */
   dbReferenceId: PropTypes.string,
@@ -242,6 +247,7 @@ EditorPanel.propTypes = {
   curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
+
   /** Assigned section editor's display name */
   sectionEditorName: PropTypes.string,
   /** Assigned science officer's display name */
@@ -375,6 +381,7 @@ EditorPanel.defaultProps = {
   decisionSubmitted: false,
   doi: null,
   editorName: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   getSavedSOChat: null,
   onClickCuratorChat: null,
