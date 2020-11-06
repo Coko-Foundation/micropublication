@@ -1,6 +1,6 @@
 import { clone, uniq } from 'lodash'
 
-const linkEntity = (doc, entity) => {
+const linkEntity = (doc, entity, predicted) => {
   const paragraphs = doc.getElementsByTagName('p')
   Array.from(paragraphs).forEach(paragraph => {
     const iter = document.createNodeIterator(paragraph, NodeFilter.SHOW_TEXT)
@@ -30,7 +30,11 @@ const linkEntity = (doc, entity) => {
           )
         )
           return
-        if (entity.sourceId.indexOf('FB') === 0 && parent.nodeName !== 'I')
+        if (
+          entity.sourceId &&
+          entity.sourceId.indexOf('FB') === 0 &&
+          parent.nodeName !== 'I'
+        )
           return
 
         const startText = textValue.substring(0, start)
@@ -38,7 +42,9 @@ const linkEntity = (doc, entity) => {
         parent.insertBefore(startNode, textNode)
 
         const linkText = doc.createTextNode(entity.match)
-        const link = doc.createElement('a')
+        const link = predicted
+          ? doc.createElement('ins')
+          : doc.createElement('a')
         link.setAttribute('href', entity.url)
         link.appendChild(linkText)
         parent.insertBefore(link, textNode)
@@ -53,12 +59,12 @@ const linkEntity = (doc, entity) => {
   })
 }
 
-const linkDoc = (html, entities) => {
+const linkDoc = (html, entities, predicted) => {
   const domParser = new DOMParser()
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
   entities.forEach(entity => {
-    linkEntity(mainDoc, entity)
+    linkEntity(mainDoc, entity, predicted)
   })
 
   const serializer = new XMLSerializer()
@@ -67,13 +73,17 @@ const linkDoc = (html, entities) => {
   return mainOutput
 }
 
-const linkHTML = (version, entities) => {
+const linkHTML = (version, entities, predicted) => {
   const newData = clone(version)
 
-  newData.patternDescription = linkDoc(version.patternDescription, entities)
-  newData.methods = linkDoc(version.methods, entities)
-  newData.reagents = linkDoc(version.reagents, entities)
-  newData.imageCaption = linkDoc(version.imageCaption, entities)
+  newData.patternDescription = linkDoc(
+    version.patternDescription,
+    entities,
+    predicted,
+  )
+  newData.methods = linkDoc(version.methods, entities, predicted)
+  newData.reagents = linkDoc(version.reagents, entities, predicted)
+  newData.imageCaption = linkDoc(version.imageCaption, entities, predicted)
   return newData
 }
 
