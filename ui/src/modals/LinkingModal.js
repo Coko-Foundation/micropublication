@@ -33,8 +33,8 @@ const LinkingModal = props => {
 
   const [articleValues, setArticleValues] = useState(values)
 
-  const linkHTMLForVersion = entities => {
-    const newValues = linkHTML(articleValues, entities)
+  const linkHTMLForVersion = (entities, predicted) => {
+    const newValues = linkHTML(articleValues, entities, predicted)
     const entitiesWithCounts = countLinks(newValues, entities)
     setArticleValues(newValues)
     return entitiesWithCounts
@@ -51,7 +51,11 @@ const LinkingModal = props => {
     setArticleValues(newValues)
   }
 
-  const predictEntitiesForVersion = () => predictEntities(articleValues)
+  const predictEntitiesForVersion = () => {
+    const predictedEntities = predictEntities(articleValues)
+    linkHTMLForVersion(predictedEntities, true)
+    return predictedEntities
+  }
 
   const preview = (
     <Manuscript isLinker isModal showHeader={false} version={articleValues} />
