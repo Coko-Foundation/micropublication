@@ -1,6 +1,6 @@
 import { clone, uniq } from 'lodash'
 
-const linkEntity = (doc, entity, predicted) => {
+const linkEntity = (doc, entity) => {
   const paragraphs = doc.getElementsByTagName('p')
   Array.from(paragraphs).forEach(paragraph => {
     const iter = document.createNodeIterator(paragraph, NodeFilter.SHOW_TEXT)
@@ -42,7 +42,7 @@ const linkEntity = (doc, entity, predicted) => {
         parent.insertBefore(startNode, textNode)
 
         const linkText = doc.createTextNode(entity.match)
-        const link = predicted
+        const link = entity.predicted
           ? doc.createElement('ins')
           : doc.createElement('a')
         link.setAttribute('href', entity.url)
@@ -59,12 +59,12 @@ const linkEntity = (doc, entity, predicted) => {
   })
 }
 
-const linkDoc = (html, entities, predicted) => {
+const linkDoc = (html, entities) => {
   const domParser = new DOMParser()
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
   entities.forEach(entity => {
-    linkEntity(mainDoc, entity, predicted)
+    linkEntity(mainDoc, entity)
   })
 
   const serializer = new XMLSerializer()
@@ -91,11 +91,13 @@ const deleteEntity = (html, entity) => {
   const domParser = new DOMParser()
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
-  const anchors = mainDoc.getElementsByTagName('A')
-  Array.from(anchors).forEach(anchor => {
-    if (anchor.text === entity.match) {
+  const elements = entity.predicted
+    ? mainDoc.getElementsByTagName('INS')
+    : mainDoc.getElementsByTagName('A')
+  Array.from(elements).forEach(element => {
+    if (element.text === entity.match || element.textContent === entity.match) {
       const textNode = mainDoc.createTextNode(entity.match)
-      anchor.parentNode.replaceChild(textNode, anchor)
+      element.parentNode.replaceChild(textNode, element)
     }
   })
 
@@ -185,7 +187,7 @@ const predictEntities = version => {
   const genes = /(?:Bma-|Cel-|Cbr-|Cre-|Cbn-|Cjp-|Ovo-|Ppa-|Sra-|Tmu-)[a-z]{1,4}-\d+/g
   const proteins = /[A-Z]{1,4}-\d+/g
   const variations = /[a-z]{1,3}\d+/g
-  const complexVariations = /[a-z]{1,3}\d+[a-z]{1,3}\d+(?:!\.\d+)/g
+  const complexVariations = /[a-z]{1,3}\d+[a-z]{1,3}\d+(?!\.\d+)/g
   const transgenes = /[a-z]{1,3}(Is|Si|Ex)\d+/g
   const strains = /[A-Z]{1,3}\d+/g
 
@@ -198,22 +200,26 @@ const predictEntities = version => {
 
   const predictions = []
   geneMatches.forEach(gene => {
-    predictions.push({ match: gene, type: 'Gene' })
+    predictions.push({ match: gene, type: 'Gene', predicted: true })
   })
   proteinMatches.forEach(protein =>
-    predictions.push({ match: protein, type: 'Protein' }),
+    predictions.push({ match: protein, type: 'Protein', predicted: true }),
   )
   variationMatches.forEach(variation =>
-    predictions.push({ match: variation, type: 'Variation' }),
+    predictions.push({ match: variation, type: 'Variation', predicted: true }),
   )
   complexVariationMatches.forEach(complexVariation =>
-    predictions.push({ match: complexVariation, type: 'Complex Variation' }),
+    predictions.push({
+      match: complexVariation,
+      type: 'Complex Variation',
+      predicted: true,
+    }),
   )
   transgeneMatches.forEach(transgene =>
-    predictions.push({ match: transgene, type: 'Transgene' }),
+    predictions.push({ match: transgene, type: 'Transgene', predicted: true }),
   )
   strainMatches.forEach(strain =>
-    predictions.push({ match: strain, type: 'Strain' }),
+    predictions.push({ match: strain, type: 'Strain', predicted: true }),
   )
 
   return predictions
