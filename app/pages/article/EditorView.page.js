@@ -350,7 +350,7 @@ const EditorView = props => {
             doi={doi}
             editorName={editorName}
             finalizeDoi={finalizeDoi}
-            getEntities={getEntitiesForVersion}
+            getEntities={getEntities}
             getKeywordSets={getKeywordSets}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}

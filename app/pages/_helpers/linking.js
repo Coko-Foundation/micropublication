@@ -11,7 +11,7 @@ const linkEntity = (doc, entity) => {
       node = iter.nextNode()
     }
 
-    const charTest = /\w/
+    const charTest = /[\w^:]/
     textNodes.forEach(textNode => {
       const parent = textNode.parentElement
       const textValue = textNode.nodeValue
