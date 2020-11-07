@@ -42,10 +42,10 @@ const LinkingModal = props => {
 
   const getEntitiesForVersion = kws => getEntities(articleValues.id, kws)
 
-  const deleteLinksForVersion = (entities, predicted) => {
+  const deleteLinksForVersion = entities => {
     let newValues = articleValues
     entities.forEach(e => {
-      newValues = deleteLinks(newValues, e, predicted)
+      newValues = deleteLinks(newValues, e)
     })
 
     setArticleValues(newValues)
