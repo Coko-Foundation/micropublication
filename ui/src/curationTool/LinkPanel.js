@@ -7,10 +7,9 @@ import ReactTable from 'react-table'
 import { clone, uniqBy } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { Link } from '@pubsweet/ui'
+import { Link, IconButton } from '@pubsweet/ui'
 
 import { Button, Select } from '../common/index'
-import DiscreetButton from '../common/DiscreetButton'
 
 const EmptyMessage = styled.div`
   color: ${th('colorTextPlaceholder')};
@@ -51,7 +50,7 @@ const EntityTable = props => {
       const deleteEntity = () => {
         deleteRow(index)
       }
-      return <DiscreetButton onClick={deleteEntity}>X</DiscreetButton>
+      return <IconButton icon="x_square" onClick={deleteEntity} />
     }
 
     const row = {
@@ -124,16 +123,23 @@ const EntityTable = props => {
 }
 
 const PredictionTable = props => {
-  const { predictions } = props
+  const { deleteRow, predictions } = props
 
   if (!predictions) {
     return <EmptyMessage>No entities</EmptyMessage>
   }
 
-  const rows = predictions.map(prediction => {
+  const rows = predictions.map((prediction, index) => {
+    const deleteCell = () => {
+      const deleteEntity = () => {
+        deleteRow(index)
+      }
+      return <IconButton icon="x_square" onClick={deleteEntity} />
+    }
     const row = {
       symbol: prediction.match,
       type: prediction.type,
+      delete: deleteCell(),
     }
 
     return row
@@ -147,6 +153,10 @@ const PredictionTable = props => {
     {
       accessor: 'type',
       Header: 'Type',
+    },
+    {
+      accessor: 'delete',
+      Header: 'Delete',
     },
   ]
 
@@ -192,6 +202,13 @@ const LinkPanel = props => {
     const newEntities = clone(entities)
     newEntities.splice(index, 1)
     setEntities(newEntities)
+  }
+
+  const deletePrediction = index => {
+    deleteLinks([predictions[index]])
+    const newPredictions = clone(predictions)
+    newPredictions.splice(index, 1)
+    setPredictions(newPredictions)
   }
 
   const getOptionValue = option => option.uuid
@@ -263,7 +280,7 @@ const LinkPanel = props => {
         loading={loading}
       />
 
-      <PredictionTable predictions={predictions} />
+      <PredictionTable deleteRow={deletePrediction} predictions={predictions} />
     </div>
   )
 }
