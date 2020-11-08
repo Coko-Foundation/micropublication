@@ -1931,10 +1931,10 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@coko/client@^0.0.3":
-  version "0.0.3"
-  resolved "https://registry.yarnpkg.com/@coko/client/-/client-0.0.3.tgz#a7bbc803027ce34d263d99b2f65136bf2d142daf"
-  integrity sha512-gxDDUGVx8ook1PNYPfHPCwbFed0DEnREdm9CvYRLdtXihJYvH7Bia3ZpJ17BhXIRv1jZ1QLCweeJ05FzQ9oRVw==
+"@coko/client@^0.0.4":
+  version "0.0.4"
+  resolved "https://registry.yarnpkg.com/@coko/client/-/client-0.0.4.tgz#4d457f3f98c4690eb2c4c292106bce884c6d66d3"
+  integrity sha512-3SWj2wagkInP+qikqRxX/KrkB0W5hobH3D5ie7zXbWjzTw/U5pr9At+atO22vGd3D4QilU93/UafTWe6whoNBw==
   dependencies:
     "@pubsweet/ui-toolkit" "^2.3.2"
     styled-components "^5.2.1"
