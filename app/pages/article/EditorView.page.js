@@ -31,7 +31,7 @@ import {
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
-import { publishDoi } from '../../fetch/DataCiteApi'
+import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -321,6 +321,7 @@ const EditorView = props => {
             authorEmail={authorEmail}
             authorName={authorName}
             categories={categories}
+            createDoi={createDoi}
             curatorId={curatorId}
             curatorName={curatorName}
             curatorReview={curatorReview}

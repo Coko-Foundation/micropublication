@@ -41,6 +41,7 @@ const EditorPanel = props => {
     authorEmail,
     authorName,
     categories,
+    createDoi,
     curatorId,
     curatorName,
     curatorReview,
@@ -187,6 +188,7 @@ const EditorPanel = props => {
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
           <MetadataSection
             categories={categories}
+            createDoi={createDoi}
             dbReferenceId={dbReferenceId}
             doi={doi}
             finalizeDoi={finalizeDoi}
@@ -228,6 +230,8 @@ EditorPanel.propTypes = {
   dbReferenceId: PropTypes.string,
   /** DOI given to the manuscript */
   doi: PropTypes.string,
+  /** Function to generate new DOI */
+  createDoi: PropTypes.func,
   /** Categories for the manuscript */
   categories: PropTypes.arrayOf(PropTypes.string),
   /** PubMed ID for the manuscript */
@@ -371,6 +375,7 @@ EditorPanel.defaultProps = {
   authorEmail: null,
   authorName: null,
   categories: null,
+  createDoi: null,
   curatorId: null,
   curatorName: null,
   curatorReview: null,

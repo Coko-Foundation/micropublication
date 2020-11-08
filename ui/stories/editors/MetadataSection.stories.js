@@ -12,9 +12,15 @@ export const Base = () => {
     return Promise.resolve()
   }
 
+  const createDoi = () =>
+    new Promise(resolve => {
+      setTimeout(() => resolve('564827509234758942370596546'), 1000)
+    })
+
   return (
     <MetadataSection
       categories={values.categories}
+      createDoi={createDoi}
       dbReferenceId={values.dbReferenceId}
       doi={values.doi}
       pmcId={values.pmcId}
