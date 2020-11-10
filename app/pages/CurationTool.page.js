@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { useParams } from 'react-router-dom'
 
 import { useQuery, useMutation } from '@apollo/react-hooks'
@@ -6,8 +6,9 @@ import { clone, get, last } from 'lodash'
 
 import { CurationTool } from '../../ui'
 import { CURATION_ANNOTATIONS, SAVE_ANNOTATION, FULL_PREVIEW } from '../graphql'
-import { transformAnnotations } from './_helpers/common'
+import { transformAnnotations, transformEntities } from './_helpers/common'
 
+/*
 const getEntities = async doi => {
   if (!doi || doi === 'Undefined') return null
   return fetch(`https://bioentity.link/dmc/publication/lexica/${doi}`)
@@ -17,13 +18,14 @@ const getEntities = async doi => {
       throw Error(error)
     })
 }
+*/
 
 const CurationToolPage = props => {
   const { id: manuscriptId } = useParams()
 
-  const [entities, setEntities] = useState(null)
-  const [version, setVersion] = useState({})
-  const [isLoading, setLoading] = useState(true)
+  // const [entities, setEntities] = useState(null)
+  // const [version, setVersion] = useState({})
+  // const [isLoading, setLoading] = useState(false)
 
   const { data: manuscript, loading: manuscriptLoading } = useQuery(
     FULL_PREVIEW,
@@ -31,6 +33,11 @@ const CurationToolPage = props => {
       variables: { id: manuscriptId },
     },
   )
+
+  const entities =
+    manuscript &&
+    manuscript.manuscript &&
+    transformEntities(get(manuscript.manuscript, 'entities'))
 
   const { data } = useQuery(CURATION_ANNOTATIONS, {
     variables: { manuscriptId },
@@ -80,10 +87,14 @@ const CurationToolPage = props => {
     })
   }
 
+  /*
   useEffect(() => {
     if (manuscriptLoading) return
-    if (entities) return
+    // if (entities) return
     setVersion(last(manuscript.manuscript.versions))
+    setLoading(false)
+    
+       
     try {
       getEntities(manuscript.manuscript.doi).then(result => {
         const fetchedEntities = get(result, 'entities')
@@ -114,7 +125,12 @@ const CurationToolPage = props => {
       setEntities(null)
       setLoading(false)
     }
+    
   })
+ */
+
+  const version =
+    manuscript && manuscript.manuscript && last(manuscript.manuscript.versions)
 
   return (
     <CurationTool
@@ -122,7 +138,7 @@ const CurationToolPage = props => {
       entities={entities}
       evidence={doi}
       exprAnnotations={get(oldAnnotations, 'expression', {})}
-      loading={isLoading}
+      loading={manuscriptLoading}
       phenoAnnotations={get(oldAnnotations, 'phenotype', {})}
       saveAnnotations={saveAnnotations}
       version={version}

@@ -161,6 +161,21 @@ const transformAnnotations = annotations => {
   return newAnnotations
 }
 
+const transformEntities = entites => {
+  if (!entites) return null
+  const savedEntities = { entites: {} }
+  entites.forEach(entity => {
+    if (!savedEntities.entities[entity.type]) {
+      savedEntities.entities[entity.type] = []
+    }
+    savedEntities.entities[entity.type].push({
+      value: entity.match,
+      modId: entity.sourceId,
+    })
+  })
+  return savedEntities
+}
+
 export {
   getFromStorage,
   getInvitedReviewersTeam,
@@ -172,6 +187,7 @@ export {
   saveToStorage,
   transformAnnotations,
   transformChatMessages,
+  transformEntities,
   transformCuratorReviews,
   transformReviews,
 }
