@@ -9,6 +9,7 @@ const logger = require('@pubsweet/logger')
 
 const { ManuscriptVersion } = require('@pubsweet/models')
 const HTMLExport = require('./HTML')
+const PrintExport = require('./print')
 
 const readFile = promisify(fs.readFile)
 const writeFile = promisify(fs.writeFile)
@@ -99,6 +100,24 @@ const exportEndpoints = app => {
 
     // Delete HTML and zip files when done
     res.on('finish', deleteFiles)
+  })
+
+  app.get('/api/export/:manuscriptVersionId/print', async (req, res) => {
+    const { manuscriptVersionId } = req.params
+
+    // Get manuscript version
+    let version
+    try {
+      version = await ManuscriptVersion.query().findOne({
+        id: manuscriptVersionId,
+      })
+    } catch (e) {
+      logger.error(e)
+      throw new Error(e)
+    }
+
+    const html = PrintExport(version, `/uploads${version.image.url}`)
+    res.send(html)
   })
 }
 

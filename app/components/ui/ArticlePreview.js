@@ -42,7 +42,7 @@ const StyledPageHeader = styled(PageHeader)`
 //   }
 // `
 
-const ChatButtonWrapper = styled.div`
+const ButtonWrapper = styled.div`
   display: flex;
   justify-content: flex-end;
 `
@@ -58,7 +58,7 @@ const ArticlePreview = props => {
     isModal,
     showAdditionalData,
     // livePreview,
-    manuscriptId,
+    // manuscriptId,
     previousVersion,
     saveAuthorChat,
     sendAuthorChatMessage,
@@ -70,6 +70,7 @@ const ArticlePreview = props => {
   const { decision } = article
   const accepted = decision === 'accept'
   const rejected = decision === 'reject'
+  const declined = decision === 'decline'
 
   let ribbonMessage = `
     Your submission is with the editorial team. 
@@ -77,16 +78,18 @@ const ArticlePreview = props => {
   `
   if (accepted) ribbonMessage = 'This article has been accepted'
   if (rejected) ribbonMessage = 'This article has been rejected'
+  if (declined) ribbonMessage = 'This article has been declined'
 
   let ribbonStatus
   if (accepted) ribbonStatus = 'success'
   if (rejected) ribbonStatus = 'error'
+  if (declined) ribbonStatus = 'error'
 
   // const showAdditionalData = isEditor || isAuthor
   const showChat = isEditor || isAuthor
   const chatMessage =
     showChat && `chat with the ${isEditor ? 'author' : 'editors'}`
-  const showExport = isEditor && accepted
+  // const showExport = isEditor && accepted
 
   return (
     <Wrapper>
@@ -97,32 +100,31 @@ const ArticlePreview = props => {
         </>
       )}
 
-      {showChat && (
-        <ChatButtonWrapper>
-          {showExport && (
-            <DiscreetButton
-              onClick={() => exportManuscript(manuscriptId)}
-              primary
-            >
-              Export to HTML
-            </DiscreetButton>
-          )}
+      <ButtonWrapper>
+        {exportManuscript && (
+          <DiscreetButton onClick={() => exportManuscript(article.id)}>
+            Export for Print
+          </DiscreetButton>
+        )}
 
+        {showChat && (
           <DiscreetButton onClick={() => setShowChatModal(true)}>
             {chatMessage}
           </DiscreetButton>
+        )}
 
+        {showChat && (
           <ChatModal
             getSavedChat={getSavedAuthorChat}
-            headerText={`Chat with the ${isEditor ? 'authors' : 'editors'}`}
+            headerText={chatMessage}
             isOpen={showChatModal}
             messages={authorChatMessages}
             onRequestClose={() => setShowChatModal(false)}
             saveChat={saveAuthorChat}
             sendMessage={sendAuthorChatMessage}
           />
-        </ChatButtonWrapper>
-      )}
+        )}
+      </ButtonWrapper>
 
       {/* {!livePreview && accepted && (
         <HeaderWrapper>

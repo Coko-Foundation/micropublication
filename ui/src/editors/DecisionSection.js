@@ -39,6 +39,11 @@ const makeOptions = theme => [
     value: 'accept',
   },
   {
+    color: theme.colorError,
+    label: 'Decline',
+    value: 'decline',
+  },
+  {
     color: theme.colorWarning,
     label: 'Revise',
     value: 'revise',
@@ -60,6 +65,7 @@ const DecisionSection = props => {
     getSavedDecision,
     decision,
     decisionLetter,
+    finalizeDoi,
     saveDecision,
     submitDecision,
     submitted,
@@ -79,6 +85,9 @@ const DecisionSection = props => {
       decision: values.decision,
       decisionLetter: values.decisionLetter,
     })
+    if (values.decision === 'publish') {
+      finalizeDoi()
+    }
   }
 
   return (
@@ -155,9 +164,11 @@ const DecisionSection = props => {
 
 DecisionSection.propTypes = {
   /** Decision made by the editors */
-  decision: PropTypes.oneOf(['accept', 'reject', 'revise']),
+  decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
   decisionLetter: PropTypes.string,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
   /** Save decision without submitting */
@@ -171,6 +182,7 @@ DecisionSection.propTypes = {
 DecisionSection.defaultProps = {
   decision: null,
   decisionLetter: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   saveDecision: null,
   submitDecision: null,

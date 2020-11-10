@@ -10,6 +10,42 @@ const Demo = styled.div`
   padding-bottom: 10px;
 `
 
+const makeCuratorOptions = theme => [
+  {
+    color: theme.colorSuccess,
+    label: 'Meets DB standards',
+    value: 'accept',
+  },
+  {
+    color: theme.colorWarning,
+    label: 'Needs modification to meet DB standards',
+    value: 'revise',
+  },
+  {
+    color: theme.colorError,
+    label: 'I have major concerns with this article',
+    value: 'reject',
+  },
+]
+
+const makeReviewerOptions = theme => [
+  {
+    color: theme.colorSuccess,
+    label: 'Accept version',
+    value: 'accept',
+  },
+  {
+    color: theme.colorWarning,
+    label: 'Needs revision',
+    value: 'revise',
+  },
+  {
+    color: theme.colorError,
+    label: 'Reject ',
+    value: 'reject',
+  },
+]
+
 export const Base = () => {
   const [review, setReview] = useState(null)
   const [submitted, setSubmitted] = useState(false)
@@ -39,6 +75,7 @@ export const Base = () => {
       </Demo>
 
       <ReviewerPanel
+        makeOptions={makeReviewerOptions}
         onClickChat={() => console.log('open chat')}
         review={review}
         save={save}
@@ -51,6 +88,9 @@ export const Base = () => {
 
 export const CuratorPanel = () => (
   <ReviewerPanel
+    dbReferenceId="DBReferenceID"
+    doi="10.12345/publisher.123456"
+    makeOptions={makeCuratorOptions}
     onClickChat={() => console.log('open chat')}
     review={review}
     reviewTextAreaLabel="Curator review text"
@@ -70,14 +110,25 @@ const review = {
   askedToSeeRevision: random.boolean(),
 }
 
-export const Submitted = () => <ReviewerPanel review={review} submitted />
+export const Submitted = () => (
+  <ReviewerPanel makeOptions={makeReviewerOptions} review={review} submitted />
+)
 
 export const SubmittedAndDecisionExists = () => (
-  <ReviewerPanel decision="revise" review={review} submitted />
+  <ReviewerPanel
+    decision="revise"
+    makeOptions={makeReviewerOptions}
+    review={review}
+    submitted
+  />
 )
 
 export const TooLateToSubmit = () => (
-  <ReviewerPanel decision="revise" submtited={false} />
+  <ReviewerPanel
+    decision="revise"
+    makeOptions={makeReviewerOptions}
+    submtited={false}
+  />
 )
 
 export default {

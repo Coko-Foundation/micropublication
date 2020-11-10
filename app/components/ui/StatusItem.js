@@ -10,6 +10,7 @@ const StatusLabel = styled.span`
     if (label === 'accepted to proofs') return th('colorSuccess')
     if (label === 'rejected') return th('colorError')
     if (label === 'under revision') return th('colorWarning')
+    if (label === 'declined') return th('colorError')
 
     return th('colorPrimary')
   }};

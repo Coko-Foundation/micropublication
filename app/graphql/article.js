@@ -342,6 +342,7 @@ const EDITOR_PANEL = gql`
       # currentlyWith
       categories
       dataType
+      dbReferenceId
       doi
       id
       isDataTypeSelected
@@ -547,6 +548,8 @@ const CURATOR_PANEL = gql`
           }
         }
       }
+      dbReferenceId
+      doi
       versions {
         id
         created

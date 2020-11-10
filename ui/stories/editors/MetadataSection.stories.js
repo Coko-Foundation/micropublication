@@ -15,6 +15,7 @@ export const Base = () => {
   return (
     <MetadataSection
       categories={values.categories}
+      dbReferenceId={values.dbReferenceId}
       doi={values.doi}
       pmcId={values.pmcId}
       pmId={values.pmId}

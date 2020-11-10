@@ -109,9 +109,10 @@ const submitDecision = async (_, { manuscriptVersionId, input }, ctx) => {
   const { user: userId } = ctx
   const { decision, decisionLetter } = input
   const accept = decision === 'accept'
+  const decline = decision === 'decline'
   const reject = decision === 'reject'
   const revise = decision === 'revise'
-  // const publish = decision === 'publish'
+  const publish = decision === 'publish'
 
   let version
 
@@ -132,9 +133,10 @@ const submitDecision = async (_, { manuscriptVersionId, input }, ctx) => {
 
     const notifyContext = { userId, version }
     if (accept) notify('articleProof', notifyContext)
+    if (decline) notify('articleDeclined', notifyContext)
     if (reject) notify('articleRejected', notifyContext)
     if (revise) notify('articleRevision', notifyContext)
-    // if (publish) notify('articlePublish', notifyContext)
+    if (publish) notify('articlePublish', notifyContext)
 
     return version.id
   } catch (e) {

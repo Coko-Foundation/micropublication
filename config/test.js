@@ -1,4 +1,7 @@
 module.exports = {
+  datacite: {
+    url: 'https://api.test.datacite.org/dois',
+  },
   dbManager: {
     admin: true,
     email: 'admin@admin.com',

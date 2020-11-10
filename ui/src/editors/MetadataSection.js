@@ -6,8 +6,14 @@ import * as yup from 'yup'
 import { grid, th } from '../_helpers'
 import { Button, Form, Select, TextField } from '../common'
 import ValueList from './ValueList'
+import { createDoi } from '../../../app/fetch/DataCiteApi'
 
 const Wrapper = styled.div``
+
+const DoiWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+`
 
 const MetadataValues = styled(ValueList)`
   margin-bottom: ${grid(2)};
@@ -23,7 +29,18 @@ const Label = styled.label`
   padding: 10px 10px 0 0;
 `
 
+const FieldWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+`
+
+const StyledField = styled(TextField)`
+  margin-right: calc(${th('gridUnit')} * 3);
+  width: calc(${th('gridUnit')} * 35);
+`
+
 const validations = yup.object().shape({
+  dbReferenceId: yup.string(),
   doi: yup.string(),
   categories: yup.array().of(yup.string()),
   pmcId: yup.string(),
@@ -35,6 +52,7 @@ const validations = yup.object().shape({
 const MetadataSection = props => {
   const {
     categories,
+    dbReferenceId,
     doi,
     pmcId,
     pmId,
@@ -42,16 +60,24 @@ const MetadataSection = props => {
     submissionTypes,
     updateMetadata,
   } = props
+
   const [showForm, setShowForm] = useState(false)
+  const [fetchDoi, setFetchDoi] = useState(false)
 
   /**
    * Either value list
    */
   const data = [
+    { label: 'Species', status: 'primary', value: species },
     {
       label: 'Categories',
       status: 'primary',
       value: categories,
+    },
+    {
+      label: 'Submission Types',
+      status: 'primary',
+      value: submissionTypes,
     },
     {
       label: 'DOI',
@@ -60,11 +86,10 @@ const MetadataSection = props => {
     },
     { label: 'PMC ID', status: 'primary', value: pmcId },
     { label: 'PubMed ID', status: 'primary', value: pmId },
-    { label: 'Species', status: 'primary', value: species },
     {
-      label: 'Submission Types',
+      label: 'DB Reference ID',
       status: 'primary',
-      value: submissionTypes,
+      value: dbReferenceId,
     },
   ]
 
@@ -91,44 +116,53 @@ const MetadataSection = props => {
 
   const categoryOptions = [
     {
-      label: 'Pylogenetic Data',
-      value: 'pylogenetic data',
-    },
-    {
-      label: 'Database Updates',
-      value: 'database updates',
+      label: 'Phenotype Data',
+      value: 'phenotype data',
     },
     {
       label: 'Expression Data',
       value: 'expression data',
     },
     {
-      label: 'Genetic Screens',
-      value: 'genetic screens',
-    },
-    {
       label: 'Genotype Data',
       value: 'genotype data',
+    },
+    {
+      label: 'Methods',
+      value: 'methods',
+    },
+    {
+      label: 'Software',
+      value: 'software',
+    },
+    {
+      label: 'Database Updates',
+      value: 'database updates',
+    },
+    {
+      label: 'Genetic Screens',
+      value: 'genetic screens',
     },
     {
       label: 'Integrations',
       value: 'integrations',
     },
     {
-      label: 'New Methods',
-      value: 'new methods',
+      label: 'Interaction Data',
+      value: 'interaction data',
     },
     {
-      label: 'Phenotype Data',
-      value: 'phenotype data',
+      label: 'Models of Human Disease',
+      value: 'models of human disease',
     },
+    {
+      label: 'Phylogenetic Data',
+      value: 'phylogenetic data',
+    },
+
     {
       label: 'Science and Society',
       value: 'science and society',
-    },
-    {
-      label: 'Software',
-      value: 'software',
     },
   ]
 
@@ -162,12 +196,12 @@ const MetadataSection = props => {
 
   const submissionTypesOptions = [
     {
-      label: 'Commodity Validation',
-      value: 'commodity validation',
+      label: 'New Finding',
+      value: 'new finding',
     },
     {
-      label: 'Findings Previously Not Shown',
-      value: 'findings previously not shown',
+      label: 'New Methods',
+      value: 'new methods',
     },
     {
       label: 'Materials and Reagents',
@@ -178,44 +212,49 @@ const MetadataSection = props => {
       value: 'negative result',
     },
     {
-      label: 'New Finding',
-      value: 'new finding',
-    },
-    {
-      label: 'New Methods',
-      value: 'new methods',
-    },
-    {
-      label: 'Replication Successful',
-      value: 'replication successful',
-    },
-    {
       label: 'Software',
       value: 'software',
     },
     {
-      label: 'Data Updates',
-      value: 'data updates',
+      label: 'Commodity Validation',
+      value: 'commodity validation',
     },
     {
       label: 'Corrigendum',
       value: 'corrigendum',
     },
     {
+      label: 'Data Updates',
+      value: 'data updates',
+    },
+    {
       label: 'Erratum',
       value: 'erratum',
     },
     {
-      label: 'Retraction',
-      value: 'retraction',
+      label: 'Findings Previously Not Shown',
+      value: 'findings previously not shown',
+    },
+    {
+      label: 'Replication Successful',
+      value: 'replication successful',
+    },
+    {
+      label: 'Replication Unsuccessful',
+      value: 'replication unsuccessful',
     },
     {
       label: 'Retracted',
       value: 'retracted',
     },
+    {
+      label: 'Retraction',
+      value: 'retraction',
+    },
   ]
 
   const initialValues = {
+    dbReferenceId: dbReferenceId || '',
     doi: doi || '',
     categories: categories || [],
     pmId: pmId || '',
@@ -235,7 +274,9 @@ const MetadataSection = props => {
           errors,
           handleBlur,
           handleChange,
+          setFieldError,
           setFieldValue,
+          setFieldTouched,
           touched,
           values,
         } = formProps
@@ -271,50 +312,25 @@ const MetadataSection = props => {
         const handleSubmissionTypes = newValues =>
           handleSelect('submissionTypes', newValues)
 
+        const generateDoi = async () => {
+          setFetchDoi(true)
+          await createDoi()
+            .then(newDoi => {
+              setFieldValue('doi', newDoi)
+              values.doi = newDoi
+              updateMetadata(values)
+            })
+            .catch(error => {
+              setFieldError('doi', `Generate DOI Failed: ${error}`)
+              setFieldTouched('doi', true, false)
+            })
+            .finally(() => {
+              setFetchDoi(false)
+            })
+        }
+
         return (
           <Wrapper>
-            <Label>Categories</Label>
-            <StyledSelect
-              closeMenuOnSelect={false}
-              isMulti
-              name="categories"
-              onBlur={handleBlur}
-              onChange={handleCategories}
-              options={categoryOptions}
-              placeholder="Select Categories"
-              value={currentCategoriesValues}
-            />
-
-            <TextField
-              error={errors.doi}
-              handleBlur={handleBlur}
-              handleChange={handleChange}
-              label="DOI"
-              name="doi"
-              touched={touched}
-              value={values.doi}
-            />
-
-            <TextField
-              error={errors.pmcId}
-              handleBlur={handleBlur}
-              handleChange={handleChange}
-              label="PMC ID"
-              name="pmcId"
-              touched={touched}
-              value={values.pmcId}
-            />
-
-            <TextField
-              error={errors.pmId}
-              handleBlur={handleBlur}
-              handleChange={handleChange}
-              label="PubMed ID"
-              name="pmId"
-              touched={touched}
-              value={values.pmId}
-            />
-
             <Label>Species</Label>
             <StyledSelect
               closeMenuOnSelect={false}
@@ -325,6 +341,18 @@ const MetadataSection = props => {
               options={speciesOptions}
               placeholder="Select Species"
               value={currentSpeciesValues}
+            />
+
+            <Label>Categories</Label>
+            <StyledSelect
+              closeMenuOnSelect={false}
+              isMulti
+              name="categories"
+              onBlur={handleBlur}
+              onChange={handleCategories}
+              options={categoryOptions}
+              placeholder="Select Categories"
+              value={currentCategoriesValues}
             />
 
             <Label>Submission Types</Label>
@@ -339,7 +367,54 @@ const MetadataSection = props => {
               value={currentSubmissionTypesValues}
             />
 
+            <DoiWrapper>
+              <TextField
+                error={errors.doi}
+                handleBlur={handleBlur}
+                handleChange={handleChange}
+                label="DOI"
+                name="doi"
+                touched={touched}
+                value={values.doi}
+              />
+              <Button loading={fetchDoi} onClick={() => generateDoi()}>
+                Generate DOI
+              </Button>
+            </DoiWrapper>
+
+            <FieldWrapper>
+              <StyledField
+                error={errors.pmcId}
+                handleBlur={handleBlur}
+                handleChange={handleChange}
+                label="PMC ID"
+                name="pmcId"
+                touched={touched}
+                value={values.pmcId}
+              />
+              <StyledField
+                error={errors.pmId}
+                handleBlur={handleBlur}
+                handleChange={handleChange}
+                label="PubMed ID"
+                name="pmId"
+                touched={touched}
+                value={values.pmId}
+              />
+            </FieldWrapper>
+
+            <TextField
+              error={errors.dbReferenceId}
+              handleBlur={handleBlur}
+              handleChange={handleChange}
+              label="DB Reference ID"
+              name="dbReferenceId"
+              touched={touched}
+              value={values.dbReferenceId}
+            />
+
             <Button onClick={() => setShowForm(false)}>Cancel</Button>
+
             <Button primary type="submit">
               Save
             </Button>
@@ -352,6 +427,7 @@ const MetadataSection = props => {
 
 MetadataSection.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string),
+  dbReferenceId: PropTypes.string,
   doi: PropTypes.string,
   pmcId: PropTypes.string,
   pmId: PropTypes.string,
@@ -362,6 +438,7 @@ MetadataSection.propTypes = {
 
 MetadataSection.defaultProps = {
   categories: null,
+  dbReferenceId: null,
   doi: null,
   pmcId: null,
   pmId: null,

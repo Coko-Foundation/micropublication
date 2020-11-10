@@ -320,9 +320,19 @@ const manuscripts = async (_, { role }, ctx) => {
 
 const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   try {
-    const { doi, pmId, pmcId, submissionTypes, categories, species } = data
+    const {
+      dbReferenceId,
+      doi,
+      pmId,
+      pmcId,
+      submissionTypes,
+      categories,
+      species,
+    } = data
+
     await Manuscript.query()
       .patch({
+        dbReferenceId,
         doi,
         pmId,
         pmcId,

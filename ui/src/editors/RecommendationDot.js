@@ -9,6 +9,7 @@ const background = props => {
   if (recommendation === 'revise') return th('colorWarning')
   if (recommendation === 'accept') return th('colorSuccess')
   if (recommendation === 'reject') return th('colorError')
+  if (recommendation === 'decline') return th('colorError')
   return th('colorFurniture')
 }
 
@@ -28,7 +29,7 @@ const RecommendationDot = props => {
 }
 
 RecommendationDot.propTypes = {
-  recommendation: PropTypes.oneOf(['accept', 'reject', 'revise']),
+  recommendation: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
 }
 
 RecommendationDot.defaultProps = {

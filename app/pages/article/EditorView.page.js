@@ -24,13 +24,14 @@ import {
 
 import { ArticlePreview } from '../../components/ui'
 
-import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
 import {
   getFromStorage,
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
+import { publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -190,7 +191,7 @@ const EditorView = props => {
         <ArticlePreview
           article={version}
           authorChatMessages={authorChatMessages}
-          exportManuscript={exportManuscriptToHTML}
+          exportManuscript={exportManuscriptToPrint}
           getSavedAuthorChat={getSavedAuthorChat}
           isEditor
           manuscriptId={manuscriptId}
@@ -216,9 +217,11 @@ const EditorView = props => {
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
   const saveChat = content =>
     saveToStorage(content, `chat_${chatModalThreadId}`)
+  const finalizeDoi = () => publishDoi(manuscriptId)
 
   if (!editorLoading && editorData) {
     const transformed = transform(editorData, {
+      finalizeDoi,
       reinviteReviewerMutation,
       sendChatMutation,
       setDataTypeMutation,
@@ -247,6 +250,7 @@ const EditorView = props => {
 
     const {
       categories,
+      dbReferenceId,
       doi,
       pmId,
       pmcId,
@@ -321,11 +325,13 @@ const EditorView = props => {
             curatorName={curatorName}
             curatorReview={curatorReview}
             dataType={dataType}
+            dbReferenceId={dbReferenceId}
             decision={decision}
             decisionLetter={decisionLetter}
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
