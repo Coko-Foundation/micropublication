@@ -78,6 +78,13 @@ const FULL_PREVIEW = gql`
 
   query FullPreview($id: ID!) {
     manuscript(id: $id) {
+      entities {
+        match
+        url
+        source
+        sourceId
+        type
+      }
       id
       isDataTypeSelected
       isInitiallySubmitted
@@ -653,7 +660,7 @@ const UPDATE_MANUSCRIPT_METADATA = gql`
 `
 
 const UPDATE_ENTITIES = gql`
-  mutation UpdateEntities($manuscriptId: ID!, $data: EntityInput!) {
+  mutation UpdateEntities($manuscriptId: ID!, $data: [EntityInput]!) {
     updateEntities(manuscriptId: $manuscriptId, data: $data)
   }
 `

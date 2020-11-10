@@ -15,45 +15,58 @@ const linkEntity = (doc, entity) => {
     textNodes.forEach(textNode => {
       const parent = textNode.parentElement
       const textValue = textNode.nodeValue
-      const start = textValue.indexOf(entity.match)
-
-      if (parent.nodeName !== 'A' && start !== -1) {
-        if (start > 0 && charTest.test(textValue.substring(start - 1, start)))
-          return
-        if (
-          start + entity.match.length < textValue.length &&
-          charTest.test(
-            textValue.substring(
-              start + entity.match.length,
-              start + entity.match.length + 1,
-            ),
+      //  const start = textValue.indexOf(entity.match)
+      // Escape entity for regular expression
+      const pattern = RegExp(
+        entity.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+        'g',
+      )
+      if (parent.nodeName !== 'A') {
+        let result = pattern.exec(textValue)
+        while (result) {
+          if (
+            result.index > 0 &&
+            charTest.test(textValue.substring(result.index - 1, result.index))
           )
-        )
-          return
-        if (
-          entity.sourceId &&
-          entity.sourceId.indexOf('FB') === 0 &&
-          parent.nodeName !== 'I'
-        )
-          return
+            return
+          if (
+            result.index + entity.match.length < textValue.length &&
+            charTest.test(
+              textValue.substring(
+                result.index + entity.match.length,
+                result.index + entity.match.length + 1,
+              ),
+            )
+          )
+            return
+          if (
+            entity.sourceId &&
+            entity.sourceId.indexOf('FB') === 0 &&
+            parent.nodeName !== 'I'
+          )
+            return
 
-        const startText = textValue.substring(0, start)
-        const startNode = doc.createTextNode(startText)
-        parent.insertBefore(startNode, textNode)
+          const startText = textValue.substring(0, result.index)
+          const startNode = doc.createTextNode(startText)
+          parent.insertBefore(startNode, textNode)
 
-        const linkText = doc.createTextNode(entity.match)
-        const link = entity.predicted
-          ? doc.createElement('ins')
-          : doc.createElement('a')
-        link.setAttribute('href', entity.url)
-        link.appendChild(linkText)
-        parent.insertBefore(link, textNode)
+          const linkText = doc.createTextNode(entity.match)
+          const link = entity.predicted
+            ? doc.createElement('ins')
+            : doc.createElement('a')
+          link.setAttribute('href', entity.url)
+          link.appendChild(linkText)
+          parent.insertBefore(link, textNode)
 
-        const endText = textValue.substring(start + entity.match.length)
-        const endNode = doc.createTextNode(endText)
-        parent.insertBefore(endNode, textNode)
+          const endText = textValue.substring(
+            result.index + entity.match.length,
+          )
+          const endNode = doc.createTextNode(endText)
+          parent.insertBefore(endNode, textNode)
+          parent.removeChild(textNode)
 
-        parent.removeChild(textNode)
+          result = pattern.exec(textValue)
+        }
       }
     })
   })

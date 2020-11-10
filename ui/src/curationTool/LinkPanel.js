@@ -249,7 +249,14 @@ const LinkPanel = props => {
 
   const saveEntities = () => {
     setSaving(true)
-    updateEntities(entities).then(() => setSaving(false))
+    const entitiesToSave = entities.map(entity => {
+      const clonedEntity = clone(entity)
+      delete clonedEntity.count
+      return clonedEntity
+    })
+    updateEntities(entitiesToSave).then(() => {
+      setSaving(false)
+    })
   }
 
   const updatePredictionTable = () => {

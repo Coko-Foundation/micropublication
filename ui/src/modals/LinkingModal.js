@@ -33,8 +33,8 @@ const LinkingModal = props => {
 
   const [articleValues, setArticleValues] = useState(values)
 
-  const linkHTMLForVersion = (entities, predicted) => {
-    const newValues = linkHTML(articleValues, entities, predicted)
+  const linkHTMLForVersion = entities => {
+    const newValues = linkHTML(articleValues, entities)
     const entitiesWithCounts = countLinks(newValues, entities)
     setArticleValues(newValues)
     return entitiesWithCounts

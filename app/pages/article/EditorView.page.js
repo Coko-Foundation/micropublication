@@ -156,7 +156,9 @@ const EditorView = props => {
     queryRefetch,
   )
 
-  const [updateEntitiesMutation] = useMutation(UPDATE_ENTITIES, queryRefetch)
+  const [updateEntitiesMutation] = useMutation(UPDATE_ENTITIES, {
+    refetchQueries: [{ query: FULL_PREVIEW, variables: { id: manuscriptId } }],
+  })
 
   /**
    * Left side: preview
@@ -476,7 +478,15 @@ const EditorView = props => {
         linkHTML={linkHTML}
         onRequestClose={() => setShowLinkingModal(false)}
         predictEntities={predictEntities}
-        savedEntities={previewData && previewData.manuscript.entities}
+        savedEntities={
+          previewData &&
+          previewData.manuscript &&
+          previewData.manuscript.entities &&
+          countLinks(
+            previewData.manuscript.versions[0],
+            previewData.manuscript.entities,
+          )
+        }
         updateEntities={updateEntities}
         values={previewData && previewData.manuscript.versions[0]}
       />

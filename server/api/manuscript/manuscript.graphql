@@ -8,7 +8,7 @@ extend type Mutation {
   createManuscript: ID!
   deleteManuscript(id: ID!): ID!
   handleInvitation(action: String!, articleVersionId: ID!): Boolean!
-  updateEntities(manuscriptId: ID!, data: EntityInput!): ID!
+  updateEntities(manuscriptId: ID!, data: [EntityInput]!): ID!
   updateManuscriptMetadata(manuscriptId: ID!, data: MetadataInput!): ID!
   setDataType(manuscriptId: ID!, input: SetDataTypeInput!): ID!
 }

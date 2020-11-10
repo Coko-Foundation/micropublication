@@ -348,11 +348,11 @@ const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   }
 }
 
-const updateEntities = async (_, { entities, manuscriptId }, ctx) => {
+const updateEntities = async (_, { data, manuscriptId }, ctx) => {
   try {
     await Manuscript.query()
       .patch({
-        entities,
+        entities: data,
       })
       .where({ id: manuscriptId })
     return manuscriptId
