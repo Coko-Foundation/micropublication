@@ -7,7 +7,7 @@ import ReactTable from 'react-table'
 import { clone, uniqBy } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { Link, IconButton } from '@pubsweet/ui'
+import { Link, IconButton, Icon } from '@pubsweet/ui'
 
 import { Button, Select } from '../common/index'
 
@@ -34,6 +34,16 @@ const Table = styled(ReactTable)`
   }
 `
 
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+`
+
+const DeleteButton = styled(IconButton)`
+  min-width: calc(${th('gridUnit')} * 16);
+`
+
 const EntityTable = props => {
   const { deleteRow, entities, loading } = props
 
@@ -50,7 +60,7 @@ const EntityTable = props => {
       const deleteEntity = () => {
         deleteRow(index)
       }
-      return <IconButton icon="x_square" onClick={deleteEntity} />
+      return <DeleteButton icon="x_square" onClick={deleteEntity} />
     }
 
     const row = {
@@ -74,6 +84,7 @@ const EntityTable = props => {
     {
       accessor: 'count',
       Header: 'Count',
+      width: 50,
     },
     {
       accessor: 'source',
@@ -98,6 +109,7 @@ const EntityTable = props => {
     {
       accessor: 'delete',
       Header: 'Delete',
+      width: 60,
     },
   ]
 
@@ -134,7 +146,7 @@ const PredictionTable = props => {
       const deleteEntity = () => {
         deleteRow(index)
       }
-      return <IconButton icon="x_square" onClick={deleteEntity} />
+      return <DeleteButton icon="x_square" onClick={deleteEntity} />
     }
     const row = {
       symbol: prediction.match,
@@ -196,6 +208,7 @@ const LinkPanel = props => {
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [predictions, setPredictions] = useState([])
+  const [kws, setKWS] = useState(null)
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
@@ -230,10 +243,11 @@ const LinkPanel = props => {
     setPredictions([])
   }
 
-  const changeKWS = async kws => {
+  const changeKWS = () => {
+    if (!kws) return
     setLoading(true)
 
-    return getEntities(kws.name)
+    getEntities(kws.name)
       .then(res => res.json())
       .then(result => {
         const sortedEntities = result.sort((a, b) => {
@@ -271,15 +285,20 @@ const LinkPanel = props => {
         Save
       </Button>
       <Button onClick={updatePredictionTable}>Predict</Button>
-      <Select
-        async
-        defaultOptions
-        getOptionLabel={getOptionLabel}
-        getOptionValue={getOptionValue}
-        loadOptions={loadOptions}
-        name="kws"
-        onChange={changeKWS}
-      />
+      <Wrapper>
+        <Select
+          async
+          defaultOptions
+          getOptionLabel={getOptionLabel}
+          getOptionValue={getOptionValue}
+          loadOptions={loadOptions}
+          name="kws"
+          onChange={setKWS}
+        />
+        <Button loading={loading} onClick={changeKWS}>
+          Link<Icon>link</Icon>
+        </Button>
+      </Wrapper>
 
       <EntityTable
         deleteRow={deleteRow}

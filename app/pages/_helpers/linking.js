@@ -74,6 +74,8 @@ const linkEntity = (doc, entity) => {
 }
 
 const linkDoc = (html, entities) => {
+  if (!entities) return html
+
   const domParser = new DOMParser()
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
