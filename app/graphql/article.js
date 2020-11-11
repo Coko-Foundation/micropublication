@@ -79,6 +79,13 @@ const FULL_PREVIEW = gql`
   query FullPreview($id: ID!) {
     manuscript(id: $id) {
       id
+      entities {
+        type
+        source
+        sourceId
+        url
+        match
+      }
       doi
       isDataTypeSelected
       isInitiallySubmitted

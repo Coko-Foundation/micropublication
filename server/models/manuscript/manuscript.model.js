@@ -7,6 +7,7 @@ const {
   id,
   object,
   string,
+  arrayOfObjects,
 } = require('../_helpers/types')
 
 class Manuscript extends BaseModel {
@@ -28,6 +29,7 @@ class Manuscript extends BaseModel {
         dataType: string,
         dbReferenceId: string,
         doi: string,
+        entities: arrayOfObjects,
         isDataTypeSelected: boolean,
         isInitiallySubmitted: boolean,
         pmcId: string,

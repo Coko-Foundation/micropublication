@@ -19,6 +19,7 @@ type Manuscript {
   dataType: String
   dbReferenceId: String
   doi: String
+  entities: [Entity]
   id: ID!
   isDataTypeSelected: Boolean
   isInitiallySubmitted: Boolean
@@ -33,6 +34,14 @@ type Manuscript {
     invitedToReviewOnly: Boolean
     last: Int
   ): [ManuscriptVersion!]
+}
+
+type Entity {
+  type: String
+  url: String
+  source: String
+  sourceId: String
+  match: String
 }
 
 type Status {

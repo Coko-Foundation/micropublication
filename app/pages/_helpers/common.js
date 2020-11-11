@@ -161,14 +161,28 @@ const transformAnnotations = annotations => {
   return newAnnotations
 }
 
-const transformEntities = entites => {
-  if (!entites) return null
-  const savedEntities = { entites: {} }
-  entites.forEach(entity => {
-    if (!savedEntities.entities[entity.type]) {
-      savedEntities.entities[entity.type] = []
-    }
-    savedEntities.entities[entity.type].push({
+const transformEntities = entities => {
+  if (!entities) return null
+  const savedEntities = {
+    GENE: [],
+    ANATOMY: [],
+    GENEONTOLOGY: [],
+    LIFESTAGE: [],
+    PROTEIN: [],
+    EXPRTYPE: [],
+    OTHER: [],
+    VARIANT: [],
+    ASSAYS: [
+      { value: 'In situ Hybridization' },
+      { value: 'Immunohistochemistry' },
+      { value: 'Reporter gene' },
+      { value: 'Western Blot' },
+      { value: 'Northern blot' },
+      { value: 'RT-PCR' },
+    ],
+  }
+  entities.forEach(entity => {
+    savedEntities[entity.type].push({
       value: entity.match,
       modId: entity.sourceId,
     })
