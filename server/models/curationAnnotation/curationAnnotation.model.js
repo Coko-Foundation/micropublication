@@ -1,12 +1,6 @@
 const BaseModel = require('@pubsweet/base-model')
 
-const {
-  arrayOfObjects,
-  id,
-  object,
-  string,
-  dateNotNullable,
-} = require('../_helpers/types')
+const { arrayOfObjects, id, object, string } = require('../_helpers/types')
 
 class CurationAnnotation extends BaseModel {
   static get tableName() {
@@ -24,7 +18,7 @@ class CurationAnnotation extends BaseModel {
         anatomyTerms: arrayOfObjects,
         assay: object,
         cellularComponent: arrayOfObjects,
-        dateAssigned: dateNotNullable,
+        dateAssigned: string,
         evidence: string,
         gene: object,
         genotype: string,

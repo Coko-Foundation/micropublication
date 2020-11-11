@@ -3,6 +3,7 @@ extend type Query {
 }
 
 extend type Mutation {
+  deleteAnnotation(id: ID!): ID!
   saveAnnotation(manuscriptId: ID!, type: String!, input: AnnotationInput!): ID!
 }
 

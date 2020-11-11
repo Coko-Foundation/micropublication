@@ -5,7 +5,12 @@ import { useQuery, useMutation } from '@apollo/react-hooks'
 import { clone, get, last } from 'lodash'
 
 import { CurationTool } from '../../ui'
-import { CURATION_ANNOTATIONS, SAVE_ANNOTATION, FULL_PREVIEW } from '../graphql'
+import {
+  CURATION_ANNOTATIONS,
+  SAVE_ANNOTATION,
+  FULL_PREVIEW,
+  DELETE_ANNOTATION,
+} from '../graphql'
 import { transformAnnotations, transformEntities } from './_helpers/common'
 import { linkHTML } from './_helpers/linking'
 
@@ -44,9 +49,17 @@ const CurationToolPage = props => {
     variables: { manuscriptId },
   })
 
+  const [deleteAnnotation] = useMutation(DELETE_ANNOTATION)
+
   const oldAnnotations = data && transformAnnotations(data.curationAnnotations)
+
   const [saveAnnotation] = useMutation(SAVE_ANNOTATION, {
-    refetchQueries: [CURATION_ANNOTATIONS, { variables: { manuscriptId } }],
+    refetchQueries: [
+      {
+        query: CURATION_ANNOTATIONS,
+        variables: { manuscriptId },
+      },
+    ],
   })
 
   const saveAnnotations = annotations => {
@@ -85,6 +98,17 @@ const CurationToolPage = props => {
           input,
         },
       })
+    })
+
+    oldAnnotations.expression.forEach(annotation => {
+      if (
+        !annotations.expression.some(
+          newAnnotation =>
+            newAnnotation.annotationId === annotation.annotationId,
+        )
+      ) {
+        deleteAnnotation({ variables: { id: annotation.annotationId } })
+      }
     })
   }
 

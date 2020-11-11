@@ -646,6 +646,12 @@ const CURATION_ANNOTATIONS = gql`
   }
 `
 
+const DELETE_ANNOTATION = gql`
+  mutation DeleteAnnotation($id: ID!) {
+    deleteAnnotation(id: $id)
+  }
+`
+
 const REINVITE_REVIEWER = gql`
   mutation ReinviteReviewer($input: ReinviteReviewerInput!) {
     reinviteReviewer(input: $input)
@@ -760,6 +766,7 @@ export {
   CURATOR_PANEL,
   CURATOR_PREVIEW,
   CURATION_ANNOTATIONS,
+  DELETE_ANNOTATION,
   EDITOR_PANEL,
   MANUSCRIPT_SUBMISSION_FORM,
   MANUSCRIPT_STATUS,

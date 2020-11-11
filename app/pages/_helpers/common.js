@@ -127,7 +127,7 @@ const transformAnnotations = annotations => {
     const { id, dateAssigned, evidence } = annotation
     const newAnnotation = {
       annotationId: id,
-      dateAssigned: new Date(dateAssigned * 1000),
+      dateAssigned: parseInt(dateAssigned, 10),
       evidence,
     }
 

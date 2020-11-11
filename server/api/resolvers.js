@@ -7,6 +7,7 @@ const {
 const { manuscriptChatThreads } = require('./chatThread/chatThread.resolver')
 const {
   curationAnnotations,
+  deleteAnnotation,
   saveAnnotation,
 } = require('./curationAnnotation/curationAnnotation.resolver')
 const {
@@ -96,6 +97,7 @@ const resolvers = {
     addExternalReviewer,
     createManuscript,
     deleteManuscript,
+    deleteAnnotation,
     handleInvitation,
     inviteReviewer,
     login,
