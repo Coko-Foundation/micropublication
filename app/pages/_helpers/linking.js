@@ -14,16 +14,16 @@ const linkEntity = (doc, entity) => {
     const charTest = /[\w^:]/
     textNodes.forEach(textNode => {
       const parent = textNode.parentElement
+      if (!parent) return
       const textValue = textNode.nodeValue
       //  const start = textValue.indexOf(entity.match)
       // Escape entity for regular expression
       const pattern = RegExp(
         entity.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        'g',
       )
-      if (parent.nodeName !== 'A') {
-        let result = pattern.exec(textValue)
-        while (result) {
+      if (parent.nodeName !== 'A' && parent.nodeName !== 'INS') {
+        const result = pattern.exec(textValue)
+        if (result) {
           if (
             result.index > 0 &&
             charTest.test(textValue.substring(result.index - 1, result.index))
@@ -65,7 +65,8 @@ const linkEntity = (doc, entity) => {
           parent.insertBefore(endNode, textNode)
           parent.removeChild(textNode)
 
-          result = pattern.exec(textValue)
+          // result = pattern.exec(textValue)
+          linkEntity(doc, entity)
         }
       }
     })
@@ -87,6 +88,7 @@ const linkDoc = (html, entities) => {
 }
 
 const linkHTML = (version, entities, predicted) => {
+  if (!version) return entities
   const newData = clone(version)
 
   newData.patternDescription = linkDoc(
@@ -145,6 +147,7 @@ const countEntity = (html, entity) => {
 }
 
 const countLinks = (version, entities) => {
+  if (!entities) return []
   const newEntities = entities
     .map(entity => {
       const newEntity = clone(entity)

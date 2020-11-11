@@ -37,14 +37,6 @@ type Manuscript {
   ): [ManuscriptVersion!]
 }
 
-type Entity {
-  type: String
-  url: String
-  source: String
-  sourceId: String
-  match: String
-}
-
 type Status {
   reviewers: ReviewerStatus
   scienceOfficer: ScienceOfficerStatus

@@ -7,6 +7,7 @@ import { clone, get, last } from 'lodash'
 import { CurationTool } from '../../ui'
 import { CURATION_ANNOTATIONS, SAVE_ANNOTATION, FULL_PREVIEW } from '../graphql'
 import { transformAnnotations, transformEntities } from './_helpers/common'
+import { linkHTML } from './_helpers/linking'
 
 /*
 const getEntities = async doi => {
@@ -39,20 +40,20 @@ const CurationToolPage = props => {
     manuscript.manuscript &&
     transformEntities(get(manuscript.manuscript, 'entities'))
 
-  const { data } = useQuery(CURATION_ANNOTATIONS, {
+  const { data, loading } = useQuery(CURATION_ANNOTATIONS, {
     variables: { manuscriptId },
   })
 
   const oldAnnotations = data && transformAnnotations(data.curationAnnotations)
-  const doi =
-    manuscript && manuscript.manuscript && get(manuscript.manuscript, 'doi')
-
-  const [saveAnnotation] = useMutation(SAVE_ANNOTATION)
+  const [saveAnnotation] = useMutation(SAVE_ANNOTATION, {
+    refetchQueries: [CURATION_ANNOTATIONS, { variables: { manuscriptId } }],
+  })
 
   const saveAnnotations = annotations => {
     annotations.expression.forEach(annotation => {
       const input = clone(annotation)
       delete input.dateAssigned
+      delete input.assay.modId
       saveAnnotation({
         variables: {
           manuscriptId,
@@ -130,16 +131,20 @@ const CurationToolPage = props => {
  */
 
   const version =
-    manuscript && manuscript.manuscript && last(manuscript.manuscript.versions)
+    manuscript &&
+    manuscript.manuscript &&
+    linkHTML(
+      last(manuscript.manuscript.versions),
+      manuscript.manuscript.entities,
+    )
 
   return (
     <CurationTool
-      anatomyFuncAnnotations={get(oldAnnotations, 'anatomyFunction', {})}
+      anatomyFuncAnnotations={get(oldAnnotations, 'anatomyFunction', [])}
       entities={entities}
-      evidence={doi}
-      exprAnnotations={get(oldAnnotations, 'expression', {})}
-      loading={manuscriptLoading}
-      phenoAnnotations={get(oldAnnotations, 'phenotype', {})}
+      exprAnnotations={get(oldAnnotations, 'expression', [])}
+      loading={manuscriptLoading || loading}
+      phenoAnnotations={get(oldAnnotations, 'phenotype', [])}
       saveAnnotations={saveAnnotations}
       version={version}
     />

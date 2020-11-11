@@ -8,11 +8,11 @@ import GraphicalCuration from '@wormbase/graphical-curation'
 
 // import '../../../node_modules/bootstrap/dist/css/bootstrap.min.css'
 
+// import { v4 as uuid } from 'uuid'
+
 import { Loader, PageHeader as DefaultPageHeader } from '../common'
 import Split from '../split/Split'
 import Manuscript from '../preview/Manuscript'
-
-// import { v4 as uuid } from 'uuid'
 
 const PageWrapper = styled.div`
   margin: 0 auto;
@@ -79,7 +79,8 @@ const phenoAnnotations = [
     phenotypeStatement: '',
     dateAssigned: Date.now(),
   },
-] */
+]
+*/
 
 const CurationTool = props => {
   const {

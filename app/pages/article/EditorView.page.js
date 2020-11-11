@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import { last } from 'lodash'
 
 import {
   EDITOR_PANEL,
@@ -410,6 +411,21 @@ const EditorView = props => {
    * Render
    */
 
+  const savedEntities =
+    previewData && previewData.manuscript && previewData.manuscript.entities
+  // countLinks(
+  //   previewData.manuscript.versions[0],
+  //    previewData.manuscript.entities,
+  // )
+
+  const latestVersion =
+    previewData &&
+    previewData.manuscript &&
+    previewData.manuscript.versions &&
+    linkHTML(last(previewData.manuscript.versions), savedEntities)
+
+  const countedEntities = countLinks(latestVersion, savedEntities)
+
   return (
     <>
       <SyncedTabs
@@ -478,17 +494,9 @@ const EditorView = props => {
         linkHTML={linkHTML}
         onRequestClose={() => setShowLinkingModal(false)}
         predictEntities={predictEntities}
-        savedEntities={
-          previewData &&
-          previewData.manuscript &&
-          previewData.manuscript.entities &&
-          countLinks(
-            previewData.manuscript.versions[0],
-            previewData.manuscript.entities,
-          )
-        }
+        savedEntities={countedEntities}
         updateEntities={updateEntities}
-        values={previewData && previewData.manuscript.versions[0]}
+        values={latestVersion}
       />
     </>
   )
