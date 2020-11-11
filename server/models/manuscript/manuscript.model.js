@@ -2,12 +2,12 @@ const BaseModel = require('@pubsweet/base-model')
 const { Team } = require('@pubsweet/models')
 
 const {
+  arrayOfObjectsNullable,
   arrayOfStrings,
   boolean,
   id,
   object,
   string,
-  arrayOfObjects,
 } = require('../_helpers/types')
 
 class Manuscript extends BaseModel {
@@ -29,7 +29,7 @@ class Manuscript extends BaseModel {
         dataType: string,
         dbReferenceId: string,
         doi: string,
-        entities: arrayOfObjects,
+        entities: arrayOfObjectsNullable,
         isDataTypeSelected: boolean,
         isInitiallySubmitted: boolean,
         pmcId: string,

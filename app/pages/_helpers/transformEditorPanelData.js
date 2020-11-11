@@ -61,6 +61,7 @@ export default (data, mutations) => {
     submitDecisionMutation,
     updateManuscriptTeamsMutation,
     updateMetadataMutation,
+    updateEntitiesMutation,
   } = mutations
 
   /**
@@ -301,6 +302,14 @@ export default (data, mutations) => {
       },
     })
 
+  const updateEntities = entities =>
+    updateEntitiesMutation({
+      variables: {
+        manuscriptId: manuscript.id,
+        data: entities,
+      },
+    })
+
   return {
     editors,
     sectionEditors,
@@ -332,5 +341,6 @@ export default (data, mutations) => {
     submitDecision,
     updateManuscriptTeams,
     updateMetadata,
+    updateEntities,
   }
 }

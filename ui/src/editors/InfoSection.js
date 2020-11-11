@@ -26,6 +26,7 @@ const InfoSection = props => {
     sectionEditorName,
     scienceOfficerName,
     onClickTeamManager,
+    onClickShowLinker,
     showTeamManager,
   } = props
 
@@ -66,6 +67,9 @@ const InfoSection = props => {
           <Button onClick={onClickTeamManager} primary>
             Manage Team
           </Button>
+          <Button onClick={onClickShowLinker} primary>
+            Linker
+          </Button>
         </TeamManagerWrapper>
       )}
     </Wrapper>
@@ -79,6 +83,7 @@ InfoSection.propTypes = {
   editorName: PropTypes.string,
   sectionEditorName: PropTypes.string,
   scienceOfficerName: PropTypes.string,
+  onClickShowLinker: PropTypes.func,
   onClickTeamManager: PropTypes.func,
   showTeamManager: PropTypes.bool,
 }
@@ -88,6 +93,7 @@ InfoSection.defaultProps = {
   editorName: null,
   sectionEditorName: null,
   scienceOfficerName: null,
+  onClickShowLinker: null,
   onClickTeamManager: null,
   showTeamManager: false,
 }

@@ -23,6 +23,7 @@ const {
   handleInvitation,
   manuscript,
   updateManuscriptMetadata,
+  updateEntities,
   manuscripts,
   setDataType,
 } = require('./manuscript/manuscript.resolver')
@@ -119,6 +120,7 @@ const resolvers = {
     submitReview,
     updateAssignedEditor,
     updateAssignedScienceOfficer,
+    updateEntities,
     updateGlobalTeamMembership,
     updateManuscriptTeamMembership,
     updateReviewerPool,

@@ -78,6 +78,13 @@ const FULL_PREVIEW = gql`
 
   query FullPreview($id: ID!) {
     manuscript(id: $id) {
+      entities {
+        match
+        url
+        source
+        sourceId
+        type
+      }
       id
       entities {
         type
@@ -351,6 +358,13 @@ const EDITOR_PANEL = gql`
       dataType
       dbReferenceId
       doi
+      entities {
+        match
+        url
+        sourceId
+        source
+        type
+      }
       id
       isDataTypeSelected
       isInitiallySubmitted
@@ -722,6 +736,12 @@ const UPDATE_MANUSCRIPT_METADATA = gql`
   }
 `
 
+const UPDATE_ENTITIES = gql`
+  mutation UpdateEntities($manuscriptId: ID!, $data: [EntityInput]!) {
+    updateEntities(manuscriptId: $manuscriptId, data: $data)
+  }
+`
+
 const UPDATE_MANUSCRIPT_TEAMS = gql`
   mutation UpdateManuscriptTeams($input: UpdateTeamMembershipInput!) {
     updateManuscriptTeamMembership(input: $input)
@@ -760,6 +780,7 @@ export {
   SUBMIT_DECISION,
   SUBMIT_MANUSCRIPT,
   SUBMIT_REVIEW,
+  UPDATE_ENTITIES,
   UPDATE_MANUSCRIPT_METADATA,
   UPDATE_MANUSCRIPT_TEAMS,
   UPLOAD_FILE,

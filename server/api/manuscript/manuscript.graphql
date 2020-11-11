@@ -8,6 +8,7 @@ extend type Mutation {
   createManuscript: ID!
   deleteManuscript(id: ID!): ID!
   handleInvitation(action: String!, articleVersionId: ID!): Boolean!
+  updateEntities(manuscriptId: ID!, data: [EntityInput]!): ID!
   updateManuscriptMetadata(manuscriptId: ID!, data: MetadataInput!): ID!
   setDataType(manuscriptId: ID!, input: SetDataTypeInput!): ID!
 }
@@ -68,6 +69,14 @@ type SubmissionStatus {
   initial: Boolean
 }
 
+type Entity {
+  match: String
+  url: String
+  sourceId: String
+  source: String
+  type: String
+}
+
 input MetadataInput {
   categories: [String!]
   dbReferenceId: String!
@@ -80,4 +89,12 @@ input MetadataInput {
 
 input SetDataTypeInput {
   dataType: String!
+}
+
+input EntityInput {
+  match: String
+  url: String
+  sourceId: String
+  source: String
+  type: String
 }

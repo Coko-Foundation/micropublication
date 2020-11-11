@@ -9,6 +9,7 @@ import {
   SEND_CHAT,
   SET_DATA_TYPE,
   SUBMIT_DECISION,
+  UPDATE_ENTITIES,
   UPDATE_MANUSCRIPT_METADATA,
   UPDATE_MANUSCRIPT_TEAMS,
 } from '../../graphql'
@@ -18,6 +19,7 @@ import {
   DataTypeConfirmation,
   DateParser,
   EditorPanel,
+  LinkingModal,
   ManuscriptTeamManager,
   SyncedTabs,
 } from '../../../ui'
@@ -32,6 +34,13 @@ import {
   saveToStorage,
 } from '../_helpers/common'
 import { publishDoi } from '../../fetch/DataCiteApi'
+import { getEntities, getKeywordSets } from '../../fetch/bioentityApi'
+import {
+  countLinks,
+  deleteLinks,
+  linkHTML,
+  predictEntities,
+} from '../_helpers/linking'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -59,6 +68,7 @@ const EditorView = props => {
   const [chatModalHeader, setChatModalHeader] = useState(null)
   const [showChatModal, setShowChatModal] = useState(false)
   const [showTeamManager, setShowTeamManager] = useState(false)
+  const [showLinkingModal, setShowLinkingModal] = useState(false)
 
   const onClickSetDataType = selected => {
     setSelectedDataType(selected)
@@ -146,6 +156,10 @@ const EditorView = props => {
     queryRefetch,
   )
 
+  const [updateEntitiesMutation] = useMutation(UPDATE_ENTITIES, {
+    refetchQueries: [{ query: FULL_PREVIEW, variables: { id: manuscriptId } }],
+  })
+
   /**
    * Left side: preview
    */
@@ -212,7 +226,11 @@ const EditorView = props => {
   let rightSections
   let editors, sectionEditors, scienceOfficers, curators
   let assignedEditor, assignedSectionEditor, assignedScienceOfficer
-  let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
+  let sendModalChatMessage,
+    setDataType,
+    updateManuscriptTeams,
+    updateMetadata,
+    updateEntities
 
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
   const saveChat = content =>
@@ -228,6 +246,7 @@ const EditorView = props => {
       submitDecisionMutation,
       updateManuscriptTeamsMutation,
       updateMetadataMutation,
+      updateEntitiesMutation,
     })
 
     ;({
@@ -246,6 +265,7 @@ const EditorView = props => {
       setDataType,
       updateManuscriptTeams,
       updateMetadata,
+      updateEntities,
     } = transformed)
 
     const {
@@ -332,6 +352,8 @@ const EditorView = props => {
             doi={doi}
             editorName={editorName}
             finalizeDoi={finalizeDoi}
+            getEntities={getEntities}
+            getKeywordSets={getKeywordSets}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}
@@ -340,6 +362,7 @@ const EditorView = props => {
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}
             onClickSetDataType={onClickSetDataType}
+            onClickShowLinker={() => setShowLinkingModal(true)}
             onClickTeamManager={() => setShowTeamManager(true)}
             pmcId={pmcId}
             pmId={pmId}
@@ -375,6 +398,7 @@ const EditorView = props => {
             // startReviewsExpanded
             submissionTypes={submissionTypes}
             submitDecision={submitDecision}
+            updateEntities={updateEntities}
             updateMetadata={updateMetadata}
           />
         ),
@@ -444,6 +468,28 @@ const EditorView = props => {
           sendMessage={sendModalChatMessage}
         />
       )}
+
+      <LinkingModal
+        countLinks={countLinks}
+        deleteLinks={deleteLinks}
+        getEntities={getEntities}
+        getKeywordSets={getKeywordSets}
+        isOpen={showLinkingModal}
+        linkHTML={linkHTML}
+        onRequestClose={() => setShowLinkingModal(false)}
+        predictEntities={predictEntities}
+        savedEntities={
+          previewData &&
+          previewData.manuscript &&
+          previewData.manuscript.entities &&
+          countLinks(
+            previewData.manuscript.versions[0],
+            previewData.manuscript.entities,
+          )
+        }
+        updateEntities={updateEntities}
+        values={previewData && previewData.manuscript.versions[0]}
+      />
     </>
   )
 }

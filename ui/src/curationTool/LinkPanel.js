@@ -1,0 +1,295 @@
+/* eslint-disable react/prop-types */
+
+import React, { useState } from 'react'
+import styled from 'styled-components'
+import ReactTable from 'react-table'
+
+import { clone, uniqBy } from 'lodash'
+
+import { th } from '@pubsweet/ui-toolkit'
+import { Link, IconButton } from '@pubsweet/ui'
+
+import { Button, Select } from '../common/index'
+
+const EmptyMessage = styled.div`
+  color: ${th('colorTextPlaceholder')};
+  margin: 0 auto;
+`
+
+const Table = styled(ReactTable)`
+  width: 100%;
+
+  .rt-tbody {
+    text-align: center;
+  }
+
+  .rt-th {
+    &:focus {
+      outline: none;
+    }
+  }
+
+  div.rt-noData {
+    display: none;
+  }
+`
+
+const EntityTable = props => {
+  const { deleteRow, entities, loading } = props
+
+  if (loading) {
+    return <EmptyMessage>Retrieving entities from Bioentity.link</EmptyMessage>
+  }
+
+  if (!entities) {
+    return <EmptyMessage>No entities</EmptyMessage>
+  }
+
+  const rows = entities.map((entity, index) => {
+    const deleteCell = () => {
+      const deleteEntity = () => {
+        deleteRow(index)
+      }
+      return <IconButton icon="x_square" onClick={deleteEntity} />
+    }
+
+    const row = {
+      symbol: entity.match,
+      count: entity.count,
+      source: entity.source.replace('_', ' '),
+      type: entity.type,
+      sourceId: entity.sourceId,
+      sourceUrl: entity.url,
+      delete: deleteCell(),
+    }
+
+    return row
+  })
+
+  const columns = [
+    {
+      accessor: 'symbol',
+      Header: 'Symbol',
+    },
+    {
+      accessor: 'count',
+      Header: 'Count',
+    },
+    {
+      accessor: 'source',
+      Header: 'Source',
+    },
+    {
+      accessor: 'type',
+      Header: 'Type',
+    },
+    {
+      accessor: 'sourceId',
+      Header: 'Source Id',
+      Cell: context => {
+        const { sourceUrl, sourceId } = context.original
+        return (
+          <Link target="_blank" to={sourceUrl}>
+            {sourceId}
+          </Link>
+        )
+      },
+    },
+    {
+      accessor: 'delete',
+      Header: 'Delete',
+    },
+  ]
+
+  return (
+    <React.Fragment>
+      {(!entities || entities.length === 0) && (
+        <EmptyMessage>There are currently no identified entities</EmptyMessage>
+      )}
+
+      {entities && entities.length > 0 && (
+        <Table
+          className="-striped -highlight"
+          columns={columns}
+          data={rows}
+          defaultPageSize={entities.length}
+          minRows={0}
+          resizable={false}
+          showPagination={false}
+        />
+      )}
+    </React.Fragment>
+  )
+}
+
+const PredictionTable = props => {
+  const { deleteRow, predictions } = props
+
+  if (!predictions) {
+    return <EmptyMessage>No entities</EmptyMessage>
+  }
+
+  const rows = predictions.map((prediction, index) => {
+    const deleteCell = () => {
+      const deleteEntity = () => {
+        deleteRow(index)
+      }
+      return <IconButton icon="x_square" onClick={deleteEntity} />
+    }
+    const row = {
+      symbol: prediction.match,
+      type: prediction.type,
+      delete: deleteCell(),
+    }
+
+    return row
+  })
+
+  const columns = [
+    {
+      accessor: 'symbol',
+      Header: 'Symbol',
+    },
+    {
+      accessor: 'type',
+      Header: 'Type',
+    },
+    {
+      accessor: 'delete',
+      Header: 'Delete',
+    },
+  ]
+
+  return (
+    <React.Fragment>
+      {(!predictions || predictions.length === 0) && (
+        <EmptyMessage>There are currently no predicted entities</EmptyMessage>
+      )}
+
+      {predictions && predictions.length > 0 && (
+        <Table
+          className="-striped -highlight"
+          columns={columns}
+          data={rows}
+          defaultPageSize={predictions.length}
+          minRows={0}
+          resizable={false}
+          showPagination={false}
+        />
+      )}
+    </React.Fragment>
+  )
+}
+
+const LinkPanel = props => {
+  const {
+    deleteLinks,
+    savedEntities,
+    getEntities,
+    getKeywordSets,
+    linkHTML,
+    predictEntities,
+    updateEntities,
+  } = props
+
+  const [entities, setEntities] = useState(savedEntities || [])
+  const [loading, setLoading] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [predictions, setPredictions] = useState([])
+
+  const deleteRow = index => {
+    deleteLinks([entities[index]])
+    const newEntities = clone(entities)
+    newEntities.splice(index, 1)
+    setEntities(newEntities)
+  }
+
+  const deletePrediction = index => {
+    deleteLinks([predictions[index]])
+    const newPredictions = clone(predictions)
+    newPredictions.splice(index, 1)
+    setPredictions(newPredictions)
+  }
+
+  const getOptionValue = option => option.uuid
+  const getOptionLabel = option => option.name.replace('_', ' ')
+
+  const loadOptions = async () =>
+    getKeywordSets()
+      .then(res => res.json())
+      .then(
+        result => result,
+        error => {
+          console.log(error)
+        },
+      )
+
+  const revertEntities = () => {
+    deleteLinks([...entities, ...predictions])
+    setEntities([])
+    setPredictions([])
+  }
+
+  const changeKWS = async kws => {
+    setLoading(true)
+
+    return getEntities(kws.name)
+      .then(res => res.json())
+      .then(result => {
+        const sortedEntities = result.sort((a, b) => {
+          if (a.match.length < b.match.length) return 1
+          if (a.match.length > b.match.length) return -1
+          return 0
+        })
+        const entitiesWithCounts = linkHTML(sortedEntities)
+        setEntities(uniqBy([...entitiesWithCounts, ...entities], e => e.match))
+        setLoading(false)
+      })
+  }
+
+  const saveEntities = () => {
+    setSaving(true)
+    const entitiesToSave = entities.map(entity => {
+      const clonedEntity = clone(entity)
+      delete clonedEntity.count
+      return clonedEntity
+    })
+    updateEntities(entitiesToSave).then(() => {
+      setSaving(false)
+    })
+  }
+
+  const updatePredictionTable = () => {
+    const temp = predictEntities()
+    setPredictions(temp)
+  }
+
+  return (
+    <div>
+      <Button onClick={revertEntities}>Revert</Button>
+      <Button loading={saving} onClick={saveEntities}>
+        Save
+      </Button>
+      <Button onClick={updatePredictionTable}>Predict</Button>
+      <Select
+        async
+        defaultOptions
+        getOptionLabel={getOptionLabel}
+        getOptionValue={getOptionValue}
+        loadOptions={loadOptions}
+        name="kws"
+        onChange={changeKWS}
+      />
+
+      <EntityTable
+        deleteRow={deleteRow}
+        entities={entities}
+        loading={loading}
+      />
+
+      <PredictionTable deleteRow={deletePrediction} predictions={predictions} />
+    </div>
+  )
+}
+
+export default LinkPanel
