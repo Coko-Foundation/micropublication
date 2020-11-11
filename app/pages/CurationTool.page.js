@@ -49,7 +49,14 @@ const CurationToolPage = props => {
     variables: { manuscriptId },
   })
 
-  const [deleteAnnotation] = useMutation(DELETE_ANNOTATION)
+  const [deleteAnnotation] = useMutation(DELETE_ANNOTATION, {
+    refetchQueries: [
+      {
+        query: CURATION_ANNOTATIONS,
+        variables: { manuscriptId },
+      },
+    ],
+  })
 
   const oldAnnotations = data && transformAnnotations(data.curationAnnotations)
 
