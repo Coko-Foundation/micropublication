@@ -173,6 +173,8 @@ const transformEntities = entities => {
     OTHER: [],
     VARIANT: [],
     ASSAYS: [],
+    PHENOTERMS: [],
+    ANATOMY_FUNCTION_ASSAYS: [],
     //   { value: 'In situ Hybridization' },
     //   { value: 'Immunohistochemistry' },
     //   { value: 'Reporter gene' },

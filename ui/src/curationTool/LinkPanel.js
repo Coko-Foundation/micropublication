@@ -310,7 +310,7 @@ const LinkPanel = props => {
           loading={loading}
         />
       </Accordion>
-      <Accordion label="Preciction">
+      <Accordion label="Prediction">
         <Button onClick={updatePredictionTable}>Predict</Button>
 
         <PredictionTable
