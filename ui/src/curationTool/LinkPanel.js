@@ -55,26 +55,29 @@ const EntityTable = props => {
     return <EmptyMessage>No entities</EmptyMessage>
   }
 
-  const rows = entities.map((entity, index) => {
-    const deleteCell = () => {
-      const deleteEntity = () => {
-        deleteRow(index)
+  const rows = uniqBy(
+    entities.map((entity, index) => {
+      const deleteCell = () => {
+        const deleteEntity = () => {
+          deleteRow(index)
+        }
+        return <DeleteButton icon="x_square" onClick={deleteEntity} />
       }
-      return <DeleteButton icon="x_square" onClick={deleteEntity} />
-    }
 
-    const row = {
-      symbol: entity.match,
-      count: entity.count,
-      source: entity.source.replace('_', ' '),
-      type: entity.type,
-      sourceId: entity.sourceId,
-      sourceUrl: entity.url,
-      delete: deleteCell(),
-    }
+      const row = {
+        symbol: entity.match,
+        count: entity.count,
+        source: entity.source.replace('_', ' '),
+        type: entity.type,
+        sourceId: entity.sourceId,
+        sourceUrl: entity.url,
+        delete: deleteCell(),
+      }
 
-    return row
-  })
+      return row
+    }),
+    row => row.sourceId,
+  )
 
   const columns = [
     {
