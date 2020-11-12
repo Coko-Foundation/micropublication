@@ -361,18 +361,18 @@ const initialSubmission = async context => {
       validate: false,
     })
 
-    await web.channels.setTopic({
+    await web.conversations.setTopic({
       channel: channelResponse.channel.id,
       topic: formatManuscriptTitle(title),
     })
 
-    await web.channels.setPurpose({
+    await web.conversations.setPurpose({
       channel: channelResponse.channel.id,
       purpose: formatManuscriptTitle(title),
     })
 
     users.forEach(user => {
-      web.channels.invite({
+      web.conversations.invite({
         channel: channelResponse.channel.id,
         user,
       })
