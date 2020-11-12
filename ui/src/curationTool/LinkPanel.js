@@ -7,9 +7,9 @@ import ReactTable from 'react-table'
 import { clone, uniqBy } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { Link, IconButton, Icon } from '@pubsweet/ui'
+import { Link, IconButton } from '@pubsweet/ui'
 
-import { Button, Select } from '../common/index'
+import { Accordion, Button, Select } from '../common/index'
 
 const EmptyMessage = styled.div`
   color: ${th('colorTextPlaceholder')};
@@ -37,7 +37,7 @@ const Table = styled(ReactTable)`
 const Wrapper = styled.div`
   display: flex;
   flex-direction: row;
-  width: 100%;
+  justify-content: space-around;
 `
 
 const DeleteButton = styled(IconButton)`
@@ -146,7 +146,7 @@ const PredictionTable = props => {
       const deleteEntity = () => {
         deleteRow(index)
       }
-      return <DeleteButton icon="x_square" onClick={deleteEntity} />
+      return <IconButton icon="x_square" onClick={deleteEntity} />
     }
     const row = {
       symbol: prediction.match,
@@ -281,32 +281,40 @@ const LinkPanel = props => {
   return (
     <div>
       <Button onClick={revertEntities}>Revert</Button>
-      <Button loading={saving} onClick={saveEntities}>
-        Save
-      </Button>
-      <Button onClick={updatePredictionTable}>Predict</Button>
-      <Wrapper>
-        <Select
-          async
-          defaultOptions
-          getOptionLabel={getOptionLabel}
-          getOptionValue={getOptionValue}
-          loadOptions={loadOptions}
-          name="kws"
-          onChange={setKWS}
+
+      <Accordion label="Linking" startExpanded>
+        <Wrapper>
+          <Select
+            async
+            defaultOptions
+            getOptionLabel={getOptionLabel}
+            getOptionValue={getOptionValue}
+            loadOptions={loadOptions}
+            name="kws"
+            onChange={setKWS}
+          />
+          <Button loading={loading} onClick={changeKWS} primary>
+            Link
+          </Button>
+          <Button loading={saving} onClick={saveEntities} primary>
+            Save
+          </Button>
+        </Wrapper>
+
+        <EntityTable
+          deleteRow={deleteRow}
+          entities={entities}
+          loading={loading}
         />
-        <Button loading={loading} onClick={changeKWS}>
-          Link<Icon>link</Icon>
-        </Button>
-      </Wrapper>
+      </Accordion>
+      <Accordion label="Preciction">
+        <Button onClick={updatePredictionTable}>Predict</Button>
 
-      <EntityTable
-        deleteRow={deleteRow}
-        entities={entities}
-        loading={loading}
-      />
-
-      <PredictionTable deleteRow={deletePrediction} predictions={predictions} />
+        <PredictionTable
+          deleteRow={deletePrediction}
+          predictions={predictions}
+        />
+      </Accordion>
     </div>
   )
 }
