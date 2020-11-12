@@ -64,9 +64,17 @@ const EntityTable = props => {
         return <DeleteButton icon="x_square" onClick={deleteEntity} />
       }
 
+      let { count } = entity
+
+      for (let i = index + 1; i < entities.length; i += 1) {
+        if (entities[i].sourceId === entity.sourceId) {
+          count += entities[i].count
+        }
+      }
+
       const row = {
         symbol: entity.match,
-        count: entity.count,
+        count,
         source: entity.source.replace('_', ' '),
         type: entity.type,
         sourceId: entity.sourceId,
