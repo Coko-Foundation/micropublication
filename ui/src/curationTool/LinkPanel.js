@@ -274,7 +274,10 @@ const LinkPanel = props => {
   }
 
   const updatePredictionTable = () => {
-    const temp = predictEntities()
+    const temp = predictEntities().filter(
+      prediction => !entities.some(entity => entity.match === prediction.match),
+    )
+
     setPredictions(temp)
   }
 
