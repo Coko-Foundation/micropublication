@@ -202,7 +202,7 @@ const predictEntities = version => {
   const { patternDescription, methods, reagents, imageCaption } = version
   const html = `${patternDescription} ${methods} ${reagents} ${imageCaption}`
 
-  const genes = /(?:Bma-|Cel-|Cbr-|Cre-|Cbn-|Cjp-|Ovo-|Ppa-|Sra-|Tmu-)[a-z]{1,4}-\d+/g
+  const genes = /(?:Bma-|Cel-|Cbr-|Cre-|Cbn-|Cjp-|Ovo-|Ppa-|Sra-|Tmu-)?[a-z]{1,4}-\d+/g
   const proteins = /[A-Z]{1,4}-\d+/g
   const variations = /[a-z]{1,3}\d+/g
   const complexVariations = /[a-z]{1,3}\d+[a-z]{1,3}\d+(?!\.\d+)/g
