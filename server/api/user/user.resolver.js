@@ -86,7 +86,7 @@ const sendPasswordResetEmail = async (_, { email }, ctx) => {
 
   const identity = await Identity.query().findOne({
     isDefault: true,
-    email,
+    email: email.toLowerCase(),
   })
 
   if (!identity) {
