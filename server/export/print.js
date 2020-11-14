@@ -58,6 +58,15 @@ const unCamelCase = string =>
 /* End Helpers */
 
 /* Parts */
+const abstractEl = abstract => {
+  if (!abstract) {
+    return ''
+  }
+  return /* html */ `
+    <p><strong>Abstract</stong></p>${abstract}
+  `
+}
+
 const acknowledgmentsEl = acknowledgments =>
   acknowledgments !== ''
     ? `<p><strong>Acknowledgments:</strong> ${acknowledgments}</p>`
@@ -290,6 +299,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${header}
   ${titleEl(manuscript.title)}
   ${authorsEl(manuscript.authors)}
+  ${abstractEl(manuscript.abstract)}
   ${imageEl(imageSrc, manuscript.imageTitle, manuscript.imageCaption)}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
