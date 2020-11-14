@@ -108,15 +108,13 @@ const InitialSubmission = props => {
         value={get(values, 'title')}
       />
 
-      <Info>{abstractCounter}</Info>
-
       <TextEditor
         data-test-id="abstract"
         error={get(errors, 'abstract')}
         handleChange={updateWordCounter}
         italic
         key={`abstract-${props.readOnly}`}
-        label="Abstract"
+        label={`Abstract. Word Count: ${abstractCounter - 1}`}
         name="abstract"
         placeholder="Please enter an abstract with a suggested length of 100 words"
         required
