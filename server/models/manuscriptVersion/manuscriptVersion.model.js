@@ -56,6 +56,7 @@ class ManuscriptVersion extends BaseModel {
         references: arrayOfObjectsNullable,
         suggestedReviewer: objectNullable,
         title: stringNullable,
+        primaryDatasets: arrayOfObjectsNullable,
 
         dataTypeFormData: object,
 

@@ -30,6 +30,7 @@ type ManuscriptVersion {
   references: [Reference]
   suggestedReviewer: WBPerson
   title: String
+  primaryDatasets: [File]
 
   decision: String
   decisionLetter: String
@@ -63,6 +64,7 @@ input SubmissionFormInput {
   references: [ReferenceInput]
   suggestedReviewer: WBPersonInput
   title: String
+  primaryDatasets: [FileInput]
 }
 
 type Author {

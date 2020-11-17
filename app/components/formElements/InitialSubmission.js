@@ -16,6 +16,7 @@ import References from './References'
 import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
+import PrimaryDatasets from './PrimaryDatasets'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
@@ -236,6 +237,18 @@ const InitialSubmission = props => {
         setFieldTouched={setFieldTouched}
         setFieldValue={setFieldValue}
         touched={touched}
+      />
+
+      <PrimaryDatasets
+        data-test-id="primaryDatasets"
+        errors={errors}
+        label="Primary Datasets"
+        name="primaryDatasets"
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        touched={touched}
+        upload={upload}
+        values={values}
       />
 
       <TextField
