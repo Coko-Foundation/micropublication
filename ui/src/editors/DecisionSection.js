@@ -182,7 +182,7 @@ const DecisionSection = props => {
     )}" to microPublication Biology.
     </p>
     <p>
-    Before sending the article out for peer-review we kindly ask you to address the following in the <a href="${articleUrl}">submission platform</a>:
+    Before sending your article out for peer-review we kindly ask you to address the following in the <a href="${articleUrl}">submission platform</a>:
     </p>
   `
 
