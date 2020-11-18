@@ -16,7 +16,7 @@ import References from './References'
 import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
-import PrimaryDatasets from './PrimaryDatasets'
+import PrimaryDatasets from '../../../ui/src/submissionForm/PrimaryDatasets'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
