@@ -9,7 +9,7 @@ import { clone, uniqBy } from 'lodash'
 import { th } from '@pubsweet/ui-toolkit'
 import { Link, IconButton } from '@pubsweet/ui'
 
-import { Accordion, Button, Select } from '../common/index'
+import { Accordion, Button, Select, TextField } from '../common/index'
 
 const EmptyMessage = styled.div`
   color: ${th('colorTextPlaceholder')};
@@ -211,6 +211,7 @@ const LinkPanel = props => {
     getEntities,
     getKeywordSets,
     linkHTML,
+    newEntity,
     predictEntities,
     updateEntities,
   } = props
@@ -321,12 +322,20 @@ const LinkPanel = props => {
           loading={loading}
         />
       </Accordion>
-      <Accordion label="Prediction">
+
+      <Accordion label="Prediction" startExpanded>
         <Button onClick={updatePredictionTable}>Predict</Button>
 
         <PredictionTable
           deleteRow={deletePrediction}
           predictions={predictions}
+        />
+      </Accordion>
+
+      <Accordion label="New Entity" startExpanded>
+        <TextField
+          placeholder="Select entity in manuscript"
+          value={newEntity}
         />
       </Accordion>
     </div>

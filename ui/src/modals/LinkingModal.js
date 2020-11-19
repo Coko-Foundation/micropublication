@@ -32,6 +32,7 @@ const LinkingModal = props => {
   if (!values) return null
 
   const [articleValues, setArticleValues] = useState(values)
+  const [newEntity, setNewEntity] = useState(null)
 
   const linkHTMLForVersion = entities => {
     const newValues = linkHTML(articleValues, entities)
@@ -57,8 +58,18 @@ const LinkingModal = props => {
     return predictedEntities
   }
 
+  const handleSelect = text => {
+    setNewEntity(text)
+  }
+
   const preview = (
-    <Manuscript isLinker isModal showHeader={false} version={articleValues} />
+    <Manuscript
+      handleSelect={handleSelect}
+      isLinker
+      isModal
+      showHeader={false}
+      version={articleValues}
+    />
   )
 
   const linkPanel = (
@@ -67,6 +78,7 @@ const LinkingModal = props => {
       getEntities={getEntitiesForVersion}
       getKeywordSets={getKeywordSets}
       linkHTML={linkHTMLForVersion}
+      newEntity={newEntity}
       predictEntities={predictEntitiesForVersion}
       savedEntities={savedEntities}
       updateEntities={updateEntities}

@@ -143,6 +143,7 @@ const diffIt = (oldValues, newValues, options = {}) => {
 
 const Editor = props => {
   const {
+    handleSelect,
     isAdded,
     isRemoved,
     label,
@@ -184,6 +185,7 @@ const Editor = props => {
           key={uniqueId()}
           onBlur={noop}
           onChange={noop}
+          onSelect={handleSelect}
           readonly
           value={output}
           variant={variant}
@@ -197,6 +199,7 @@ const Editor = props => {
       key={uniqueId()}
       onBlur={noop}
       onChange={noop}
+      onSelect={handleSelect}
       readonly
       value={output}
       variant={variant}
@@ -205,6 +208,8 @@ const Editor = props => {
 }
 
 Editor.propTypes = {
+  /** Function to handle when text is selected */
+  handleSelect: PropTypes.func,
   /** Whether the whole text is an addition */
   isAdded: PropTypes.bool,
   /** Whether the whole text is a removal */
@@ -228,6 +233,7 @@ Editor.propTypes = {
 }
 
 Editor.defaultProps = {
+  handleSelect: null,
   isAdded: false,
   isRemoved: false,
   label: null,
