@@ -44,6 +44,11 @@ const DeleteButton = styled(IconButton)`
   min-width: calc(${th('gridUnit')} * 16);
 `
 
+const StyledTextField = styled(TextField)`
+  margin-bottom: 0;
+  width: calc(${th('gridUnit')} * 25);
+`
+
 const EntityTable = props => {
   const { deleteRow, entities, loading } = props
 
@@ -204,6 +209,64 @@ const PredictionTable = props => {
   )
 }
 
+const NewEntityTable = props => {
+  const { deleteRow, newEntities } = props
+
+  if (!newEntities) {
+    return <EmptyMessage>No entities</EmptyMessage>
+  }
+
+  const rows = newEntities.map((entity, index) => {
+    const deleteCell = () => {
+      const deleteEntity = () => {
+        deleteRow(index)
+      }
+      return <IconButton icon="x_square" onClick={deleteEntity} />
+    }
+    const row = {
+      symbol: entity.match,
+      type: entity.type,
+      delete: deleteCell(),
+    }
+
+    return row
+  })
+
+  const columns = [
+    {
+      accessor: 'symbol',
+      Header: 'Symbol',
+    },
+    {
+      accessor: 'type',
+      Header: 'Type',
+    },
+    {
+      accessor: 'delete',
+      Header: 'Delete',
+    },
+  ]
+
+  return (
+    <React.Fragment>
+      {(!newEntities || newEntities.length === 0) && (
+        <EmptyMessage>There are currently no added entities</EmptyMessage>
+      )}
+
+      {newEntities && newEntities.length > 0 && (
+        <Table
+          className="-striped -highlight"
+          columns={columns}
+          data={rows}
+          minRows={0}
+          resizable={false}
+          showPagination={false}
+        />
+      )}
+    </React.Fragment>
+  )
+}
+
 const LinkPanel = props => {
   const {
     deleteLinks,
@@ -221,12 +284,14 @@ const LinkPanel = props => {
   const [saving, setSaving] = useState(false)
   const [predictions, setPredictions] = useState([])
   const [kws, setKWS] = useState(null)
+  const [newEntities, setNewEntities] = useState([])
+  const [entityType, setEntityType] = useState(null)
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
-    const newEntities = clone(entities)
-    newEntities.splice(index, 1)
-    setEntities(newEntities)
+    const clonedEntities = clone(entities)
+    clonedEntities.splice(index, 1)
+    setEntities(clonedEntities)
   }
 
   const deletePrediction = index => {
@@ -234,6 +299,13 @@ const LinkPanel = props => {
     const newPredictions = clone(predictions)
     newPredictions.splice(index, 1)
     setPredictions(newPredictions)
+  }
+
+  const deleteNewEntity = index => {
+    deleteLinks([newEntities[index]])
+    const clonedNewEntities = clone(newEntities)
+    clonedNewEntities.splice(index, 1)
+    setNewEntities(clonedNewEntities)
   }
 
   const getOptionValue = option => option.uuid
@@ -293,6 +365,39 @@ const LinkPanel = props => {
     setPredictions(temp)
   }
 
+  const saveNewEntity = () => {
+    const entity = { match: newEntity, type: entityType, predicted: true }
+    linkHTML([entity])
+    setNewEntities([entity, ...newEntities])
+  }
+
+  const entityTypes = [
+    {
+      label: 'GENE',
+      value: 'GENE',
+    },
+    {
+      label: 'PROTEIN',
+      value: 'PROTEIN',
+    },
+    {
+      label: 'VARIANT',
+      value: 'VARIANT',
+    },
+    {
+      label: 'TRANSGENE',
+      value: 'TRANSGENE',
+    },
+    {
+      label: 'STRAIN',
+      value: 'STRAIN',
+    },
+  ]
+
+  const setNewEntityType = selectedType => {
+    setEntityType(selectedType.value)
+  }
+
   return (
     <div>
       <Button onClick={revertEntities}>Revert</Button>
@@ -333,10 +438,26 @@ const LinkPanel = props => {
       </Accordion>
 
       <Accordion label="New Entity" startExpanded>
-        <TextField
-          placeholder="Select entity in manuscript"
-          value={newEntity}
-        />
+        <Wrapper>
+          <StyledTextField
+            placeholder="Highlight the entity in the manuscript"
+            readOnly
+            value={newEntity && newEntity.trim()}
+          />
+          <Select
+            menuPlacement="top"
+            onChange={setNewEntityType}
+            options={entityTypes}
+          />
+          <Button
+            disabled={!newEntity || !entityType}
+            onClick={saveNewEntity}
+            primary
+          >
+            Add
+          </Button>
+        </Wrapper>
+        <NewEntityTable deleteRow={deleteNewEntity} newEntities={newEntities} />
       </Accordion>
     </div>
   )
