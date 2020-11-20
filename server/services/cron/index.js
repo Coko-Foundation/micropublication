@@ -1,3 +1,3 @@
-require('./sample')
-require('./reviewer')
 require('./report')
+require('./reviewer')
+

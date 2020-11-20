@@ -99,8 +99,8 @@ const MetadataSection = props => {
 
   const categoryOptions = [
     {
-      label: 'Pylogenetic Data',
-      value: 'pylogenetic data',
+      label: 'Phylogenetic Data',
+      value: 'phylogenetic data',
     },
     {
       label: 'Database Updates',
@@ -151,8 +151,16 @@ const MetadataSection = props => {
       value: 'drosophila',
     },
     {
+      label: 'Mouse',
+      value: 'mouse',
+    },
+    {
       label: 'S. cerevisiae',
       value: 's. cerevisiae',
+    },
+    {
+      label: 'S. pombe',
+      value: 's. pombe',
     },
     {
       label: 'Universal',

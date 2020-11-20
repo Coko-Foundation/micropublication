@@ -194,7 +194,13 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
           userId,
         })
 
-      await Review.query(trx).insert({
+      let review = await Review.query(trx).findOne({
+        articleVersionId: manuscriptVersionId,
+        reviewerId: userId,
+      })
+
+      if (!review) {
+      review = await Review.query(trx).insert({
         articleVersionId: manuscriptVersionId,
         reviewerId: userId,
         status: {
@@ -202,6 +208,7 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
           submitted: false,
         },
       })
+      }
 
       if (action === 'accept') {
         const manuscriptVersion = await ManuscriptVersion.query(trx).findById(

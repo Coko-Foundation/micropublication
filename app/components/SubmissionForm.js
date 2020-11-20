@@ -557,8 +557,8 @@ const initialValidations = {
     yup
       .object()
       .shape({
-        doi: yup.string(),
-        pubmedId: yup.string(), // 1-8 digit number
+        doi: yup.string().nullable(),
+        pubmedId: yup.string().nullable(), // 1-8 digit number
         reference: yup.string(),
       })
       .test(

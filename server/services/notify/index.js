@@ -7,7 +7,7 @@ const validNotifications = ['email', 'slack']
 
 const mapper = {
   articleAccepted: ['email', 'slack'],
-  articleDelined: ['email'],
+  articleDeclined: ['email'],
   articleRejected: ['email', 'slack'],
   articleRevision: ['email', 'slack'],
   articleProof: ['email', 'slack'],

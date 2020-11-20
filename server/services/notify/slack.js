@@ -148,6 +148,8 @@ const articleAccepted = async context => {
 
 const articleProof = async context => {
   const { version } = context
+
+  /*
   const authors = await getAuthors(version.id)
 
   const authorNames = await Promise.all(
@@ -191,8 +193,9 @@ const articleProof = async context => {
     The microPublication Editors
     </p>
   `
+  */
 
-  sendMessage(version.id, content)
+  sendMessage(version.id, version.decisionLetter)
 }
 
 const articlePublish = async context => {
