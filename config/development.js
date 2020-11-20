@@ -24,6 +24,9 @@ const logger = new winston.Logger({
 })
 
 module.exports = {
+  datacite: {
+    url: 'https://api.test.datacite.org/dois',
+  },
   'pubsweet-client': {
     baseUrl: deferConfig(
       cfg => `http://localhost:${cfg['pubsweet-server'].port}`,

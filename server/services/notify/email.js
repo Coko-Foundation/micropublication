@@ -1275,7 +1275,8 @@ const uninviteReviewer = async context => {
   const content = `
     <p>Reviewer ${name} ${acceptedMessage}. They should be un-invited from '${formatManuscriptTitle(
     version.title,
-  )}'.</p>`
+  )}'.</p>
+  `
 
   const data = {
     content,

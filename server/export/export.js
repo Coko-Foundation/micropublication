@@ -102,15 +102,14 @@ const exportEndpoints = app => {
     res.on('finish', deleteFiles)
   })
 
-  app.get('/api/export/:manuscriptId/print', async (req, res) => {
-    const { manuscriptId } = req.params
+  app.get('/api/export/:manuscriptVersionId/print', async (req, res) => {
+    const { manuscriptVersionId } = req.params
 
     // Get manuscript version
     let version
     try {
       version = await ManuscriptVersion.query().findOne({
-        active: true,
-        manuscriptId,
+        id: manuscriptVersionId,
       })
     } catch (e) {
       logger.error(e)
@@ -119,12 +118,6 @@ const exportEndpoints = app => {
 
     const html = PrintExport(version, `/uploads${version.image.url}`)
     res.send(html)
-  })
-
-  app.get('/api/export/logo.png', async (req, res) => {
-    const logoPath = path.join(__dirname, 'logo.png')
-
-    res.sendFile(logoPath)
   })
 }
 

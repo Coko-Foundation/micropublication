@@ -10,12 +10,12 @@ const exportManuscriptToHTML = articleId => {
   window.location.assign(`${apiUrl}/${articleId}/html`)
 }
 
-const exportManuscriptToPrint = articleId => {
-  window.open(`${apiUrl}/${articleId}/print`)
+const exportManuscriptToPrint = versionId => {
+  window.open(`${apiUrl}/${versionId}/print`)
 }
 
-const exportManuscriptToPDF = articleId => {
-  window.open(`${pdfUrl}${apiUrl}/${articleId}/print`)
+const exportManuscriptToPDF = versionId => {
+  window.open(`${pdfUrl}${apiUrl}/${versionId}/print`)
 }
 
 /* eslint-disable import/prefer-default-export */

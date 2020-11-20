@@ -3,6 +3,8 @@ import { internet, name, random } from 'faker'
 
 import UserSectionItem from '../../src/userManager/UserSectionItem'
 
+const updateUserData = input => Promise.resolve(input)
+
 const user = {
   admin: random.boolean(),
   displayName: name.findName(),
@@ -19,6 +21,7 @@ export const Base = () => (
     email={user.email}
     givenNames={user.givenNames}
     surname={user.surname}
+    updateUserData={updateUserData}
     username={user.username}
   />
 )

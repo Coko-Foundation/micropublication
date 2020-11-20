@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import { State } from 'react-powerplug'
 
 import { Action as UIAction } from '@pubsweet/ui'
+
 import {
   ArticlePreviewModal,
   AuthorSectionItem,
@@ -129,8 +130,8 @@ const Dashboard = props => {
       value: 'under revision',
     },
     {
-      label: 'Accepted To Proofs',
-      value: 'accepted to proofs',
+      label: 'Declined',
+      value: 'declined',
     },
     {
       label: 'Declined',
@@ -143,6 +144,10 @@ const Dashboard = props => {
     {
       label: 'Published',
       value: 'published',
+    },
+    {
+      label: 'Accepted To Proofs',
+      value: 'accepted to proofs',
     },
     {
       label: 'Revision Submitted',
@@ -174,7 +179,11 @@ const Dashboard = props => {
         storedStatuses.map(s => s.value).includes(article.displayStatus),
       )
     }
-    return editorArticles
+
+    return editorArticles.filter(
+      article =>
+        !['published', 'rejected', 'declined'].includes(article.displayStatus),
+    )
   }
 
   return (
@@ -220,7 +229,13 @@ const Dashboard = props => {
             )
             setState({ filteredArticles })
           } else {
-            setState({ filteredArticles: editorArticles })
+            const filteredArticles = editorArticles.filter(
+              article =>
+                !['published', 'rejected', 'declined'].includes(
+                  article.displayStatus,
+                ),
+            )
+            setState({ filteredArticles })
           }
         }
 

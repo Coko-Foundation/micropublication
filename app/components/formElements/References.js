@@ -206,9 +206,9 @@ const References = props => {
         References
         <p>
           References should be listed in alphabetical order. Enter the PubMed ID
-          of the reference into the PubMed ID box and click the download button
-          to retrieve the citation from PubMed. Please make sure the retrieved
-          citation is correct.
+          (not PMC ID) of the reference into the PubMed ID box and click the
+          download button to retrieve the citation from PubMed. Please make sure
+          the retrieved citation is correct.
         </p>
         <p>
           If the citation does not have a PubMed ID, enter the DOI in the DOI

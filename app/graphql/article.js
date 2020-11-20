@@ -6,6 +6,7 @@ const previewBaseFragment = gql`
     created
     active
     submitted
+    abstract
     acknowledgements
     authors {
       affiliations
@@ -150,6 +151,7 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
         id
         decisionLetter
         submitted
+        abstract
         acknowledgements
         authors {
           affiliations
@@ -339,6 +341,7 @@ const EDITOR_PANEL = gql`
       # currentlyWith
       categories
       dataType
+      dbReferenceId
       doi
       id
       isDataTypeSelected
@@ -544,6 +547,8 @@ const CURATOR_PANEL = gql`
           }
         }
       }
+      dbReferenceId
+      doi
       versions {
         id
         created

@@ -31,7 +31,7 @@ import {
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
-import { publishDoi } from '../../fetch/DataCiteApi'
+import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -217,7 +217,6 @@ const EditorView = props => {
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
   const saveChat = content =>
     saveToStorage(content, `chat_${chatModalThreadId}`)
-
   const finalizeDoi = () => publishDoi(manuscriptId)
 
   if (!editorLoading && editorData) {
@@ -251,6 +250,7 @@ const EditorView = props => {
 
     const {
       categories,
+      dbReferenceId,
       doi,
       pmId,
       pmcId,
@@ -321,15 +321,18 @@ const EditorView = props => {
             authorEmail={authorEmail}
             authorName={authorName}
             categories={categories}
+            createDoi={createDoi}
             curatorId={curatorId}
             curatorName={curatorName}
             curatorReview={curatorReview}
             dataType={dataType}
+            dbReferenceId={dbReferenceId}
             decision={decision}
             decisionLetter={decisionLetter}
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
             invitedReviewersCount={invitedReviewersCount}

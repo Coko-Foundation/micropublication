@@ -207,6 +207,7 @@ const permissions = {
           'categories',
           'currentlyWith',
           'dataType',
+          'dbReferenceId',
           'decisionLetter',
           'doi',
           'pmId',
@@ -231,6 +232,7 @@ const permissions = {
       if (isAuthor(user, object, context, operation)) {
         // WARNING: remove status
         const authorWhitelist = [
+          'abstract',
           'acknowledgements',
           'affiliations',
           'authors',

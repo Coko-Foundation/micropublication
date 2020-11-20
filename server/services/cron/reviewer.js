@@ -11,6 +11,14 @@ const {
   Review,
 } = require('@pubsweet/models')
 
+/**
+ * Automates reminders to reviewers and editors when reviewers fail to take action.
+ * - If the reviewer hasn't accepted the invite after 5 days, another invite notification is sent.
+ * - If the reviewer hasn't accepted the invite after 7 days, they will be uninvited (currently just a notification to the editors telling them to un-invite).
+ * - If the reviewer has accepted but didn't leave a review for 3 days after acceptance, a reminder will be sent to the reviewer.
+ * - If the reviewer has accepted but didn't leave a review for 7 days after acceptance, they will be uninvited (again, just a notification to editors for now).
+ */
+
 const checkReviewers = async () => {
   const teams = await Team.query().where({ role: 'reviewer' })
 

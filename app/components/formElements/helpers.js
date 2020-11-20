@@ -17,6 +17,7 @@ import _, {
 } from 'lodash'
 
 const defaultFormValues = {
+  abstract: '',
   acknowledgements: '',
   authors: [
     {

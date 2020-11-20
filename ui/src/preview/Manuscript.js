@@ -39,6 +39,7 @@ const Manuscript = props => {
   } = props
 
   const {
+    abstract,
     acknowledgements,
     authors,
     comments,
@@ -78,17 +79,15 @@ const Manuscript = props => {
     hasEqualContributionAuthor: previousHasEqualContributionAuthor,
   } = transformAuthorData(get(previousVersion, 'authors'))
 
-  // console.log(methods, previousVersion.methods)
-
   const imageSource =
     image &&
     image.url &&
-    (image.url.match(/^blob/) ? image.url : `/uploads/${image.url}`)
+    (image.url.match(/^static/) ? image.url : `/uploads/${image.url}`)
 
   const previousImageSource =
     previousImage &&
     previousImage.url &&
-    (previousImage.url.match(/^blob/)
+    (previousImage.url.match(/^static/)
       ? previousImage.url
       : `/uploads/${previousImage.url}`)
 
@@ -162,6 +161,15 @@ const Manuscript = props => {
         showRemoved={showRemoved}
         value={equalContributionValue}
         variant="equalContribution"
+      />
+
+      <Editor
+        label="abstract"
+        previousValue={get(previousVersion, 'abstract')}
+        showDiff={showDiff}
+        showRemoved={showRemoved}
+        value={abstract}
+        variant="abstract"
       />
 
       <Image
@@ -265,6 +273,7 @@ Manuscript.propTypes = {
   showDiff: PropTypes.bool,
   /** Manuscript version */
   version: PropTypes.shape({
+    abstract: PropTypes.string,
     acknowledgements: PropTypes.string,
     authors: PropTypes.arrayOf(
       PropTypes.shape({
@@ -400,6 +409,7 @@ Manuscript.propTypes = {
   }).isRequired,
   /** Same as version. For diffs. If existent and showDiff is true (it is by default), diffs will be triggered. */
   previousVersion: PropTypes.shape({
+    abstract: PropTypes.string,
     acknowledgements: PropTypes.string,
     authors: PropTypes.arrayOf(
       PropTypes.shape({

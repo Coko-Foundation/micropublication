@@ -116,7 +116,7 @@ const Review = props => {
             </InfoRow>
           )}
 
-          <Editor readOnly value={content} />
+          <Editor bold italic readOnly subscript superscript value={content} />
         </>
       )}
 

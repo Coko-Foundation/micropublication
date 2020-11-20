@@ -154,21 +154,26 @@ const citationEl = (authors, date, title) => {
   return `<p><strong>Citation:</strong> ${authorNames} (${timestamp.getFullYear()}), ${titleWithoutParagraph}. microPublication Biology.</p>`
 }
 
-const copyRight = /* html */ `
+const copyRight = date => {
+  const timestamp = new Date(Number(date))
+  const year = timestamp.getFullYear()
+
+  return /* html */ `
   <p data-id="copyright-section">
     <span data-id="copyright-header">
       <strong>Copyright:</strong>
     </span>
 
     <span data-id="copyright-content"> 
-      © 2020 by the authors. This is an open-access article distributed 
+      © ${year} by the authors. This is an open-access article distributed 
       under the terms of the Creative Commons Attribution 4.0 International 
       (CC BY 4.0) License, which permits unrestricted use, distribution, and 
       reproduction in any medium, provided the original author and source are 
       credited.
     </span>
   </p>
-`
+  `
+}
 
 const descriptionEl = description =>
   textSectionWithHeader({
@@ -182,119 +187,49 @@ const fundingEl = funding => /* html */ `
 
 const footer = date => {
   const timestamp = new Date(Number(date))
+  const month = timestamp.getMonth() + 1
+  const manuscriptDate = `${month}/${timestamp.getDate()}/${timestamp.getFullYear()}`
 
   return /* html */ `
-  </div>
-  </td></tr></tbody>
-  <tfoot><tr><td style="border: 0;">
-  <div class="footer-space">&nbsp;</div>
-  </td></tr></tfoot>
-  </table>
-  <div class="header"><img src="/api/export/logo.png" style="float: right; margin-right: 10px;" height="39"></div>
+              </div>
+            </td>   
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td style="border: 0;">
+              <div class="footer-space">&nbsp;</div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="header"><img src="/logo.png" style="float: right; margin-right: 10px;" height="39"></div>
 
-  <div class="header3">${timestamp.getMonth() +
-    1}/${timestamp.getDate()}/${timestamp.getFullYear()} - <em>Open Access</em></div>
-  </body></html>
+      <div class="header3">${manuscriptDate} - <em>Open Access</em></div>
+    </body>
+  </html>
 `
 }
 
 const header = /* html */ `
   <html>
     <head>
-      <style>
-.header-space {
-  height: 55px;
-}
+      <link rel="stylesheet" type="text/css" href="/print.css"/>
+    </head>
 
-.header, .header2 {
-	height: 40px;
-}
-
-.header {
-	position: fixed;
-	top: 0;
-	width: 100%;
-	border-bottom: 1px solid black;
-}
-
-.header2 {
-	position: fixed;
-	top: 0;
-	right: 0;
-	width: 5%;
-	background-color: #990000; 
-/*#c45911;*/
-}
-
-.header3 {
-	position: fixed;
-	top: 40px;
-	left: 10px;
-	font-size: 10pt;
-}
-
-.content {
- 	margin-left: 20px;
-	margin-right: 20px;
-	text-align: justify;
-	font-size: 10pt;
-}
-
-img {
-	max-width: 100%;
-	max-height: 7in;
-	display: block;
-	margin-left: auto;
-	margin-right: auto;
-}
-
-table {
-	font-size: 10pt;
-	width: 100%;
-	border-collapse: collapse;
-	page-break-inside: avoid;
-}
-
-td {
-	border: 1px solid black;
-	padding: 3px;
-	
-}
-
-h3 {
-	margin-top: 1em;
-	margin-bottom: 0;
-}
-
-p {
-	margin-top: 0.5em;
-	margin-bottom: 0.5em;
-}
-
-h1 {
-	font-size: 16pt;
-	margin-top: 0;
-	margin-bottom: 0;
-}
-
-p.references {
-	margin-block-end: .5em;
-}
-
-.figure p:first-child:before {
-    content: 'Figure 1. ';
-    font-weight: bold;
-}
-
-</style>
-</head>
-<body onLoad="window.print()">
-<table>
-<thead><tr><td style="border: 0;">
-<div class="header-space">&nbsp;</div>
-</td></tr></thead>
-<tbody><tr><td style="border: 0;">
-<div class="content">
+    <body>
+    <table>
+      <thead>
+        <tr>
+          <td style="border: 0;">
+            <div class="header-space">&nbsp;</div>
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 0;">
+            <div class="content">
 `
 
 const imageEl = (imageSrc, imageTitle, imageCaption) => /* html */ `
@@ -363,7 +298,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${referencesEl(manuscript.references)}
   ${fundingEl(manuscript.funding)}
   ${authorContributionsEl(manuscript.authors)}
-  ${copyRight}
+  ${copyRight(manuscript.updated)}
   ${citationEl(manuscript.authors, manuscript.updated, manuscript.title)}
   ${footer(manuscript.updated)}
 `

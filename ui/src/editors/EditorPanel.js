@@ -41,15 +41,18 @@ const EditorPanel = props => {
     authorEmail,
     authorName,
     categories,
+    createDoi,
     curatorId,
     curatorName,
     curatorReview,
     dataType,
+    dbReferenceId,
     decision,
     decisionLetter,
     decisionSubmitted,
     doi,
     editorName,
+    finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
     manuscriptId,
@@ -173,6 +176,7 @@ const EditorPanel = props => {
           <DecisionSection
             decision={decision}
             decisionLetter={decisionLetter}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             manuscriptId={manuscriptId}
             saveDecision={saveDecision}
@@ -186,7 +190,10 @@ const EditorPanel = props => {
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
           <MetadataSection
             categories={categories}
+            createDoi={createDoi}
+            dbReferenceId={dbReferenceId}
             doi={doi}
+            finalizeDoi={finalizeDoi}
             pmcId={pmcId}
             pmId={pmId}
             species={species}
@@ -218,9 +225,15 @@ EditorPanel.propTypes = {
   decisionLetter: PropTypes.string,
   /** Whether the decision has been sent (as opposed to simply saved) */
   decisionSubmitted: PropTypes.bool,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
 
+  /** Reference ID from organism database */
+  dbReferenceId: PropTypes.string,
   /** DOI given to the manuscript */
   doi: PropTypes.string,
+  /** Function to generate new DOI */
+  createDoi: PropTypes.func,
   /** Categories for the manuscript */
   categories: PropTypes.arrayOf(PropTypes.string),
   /** PubMed ID for the manuscript */
@@ -367,15 +380,18 @@ EditorPanel.defaultProps = {
   authorEmail: null,
   authorName: null,
   categories: null,
+  createDoi: null,
   curatorId: null,
   curatorName: null,
   curatorReview: null,
   dataType: null,
+  dbReferenceId: null,
   decision: null,
   decisionLetter: null,
   decisionSubmitted: false,
   doi: null,
   editorName: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   getSavedSOChat: null,
   manuscriptId: null,

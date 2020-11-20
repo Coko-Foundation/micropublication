@@ -67,6 +67,7 @@ const DecisionSection = props => {
     decision,
     decisionLetter,
     manuscriptId,
+    finalizeDoi,
     saveDecision,
     submitDecision,
     submitted,
@@ -87,6 +88,9 @@ const DecisionSection = props => {
       decision: values.decision,
       decisionLetter: values.decisionLetter,
     })
+    if (values.decision === 'publish') {
+      finalizeDoi()
+    }
   }
 
   const { pdfUrl, baseUrl } = config['pubsweet-client']
@@ -218,6 +222,8 @@ DecisionSection.propTypes = {
   decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
   decisionLetter: PropTypes.string,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
   /** ID for manuscript */
@@ -233,6 +239,7 @@ DecisionSection.propTypes = {
 DecisionSection.defaultProps = {
   decision: null,
   decisionLetter: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   manuscriptId: null,
   saveDecision: null,

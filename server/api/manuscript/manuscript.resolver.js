@@ -200,14 +200,14 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
       })
 
       if (!review) {
-      review = await Review.query(trx).insert({
-        articleVersionId: manuscriptVersionId,
-        reviewerId: userId,
-        status: {
-          pending: true,
-          submitted: false,
-        },
-      })
+        review = await Review.query(trx).insert({
+          articleVersionId: manuscriptVersionId,
+          reviewerId: userId,
+          status: {
+            pending: true,
+            submitted: false,
+          },
+        })
       }
 
       if (action === 'accept') {
@@ -330,9 +330,19 @@ const manuscripts = async (_, { role }, ctx) => {
 
 const updateManuscriptMetadata = async (_, { data, manuscriptId }, ctx) => {
   try {
-    const { doi, pmId, pmcId, submissionTypes, categories, species } = data
+    const {
+      dbReferenceId,
+      doi,
+      pmId,
+      pmcId,
+      submissionTypes,
+      categories,
+      species,
+    } = data
+
     await Manuscript.query()
       .patch({
+        dbReferenceId,
         doi,
         pmId,
         pmcId,

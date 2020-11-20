@@ -13,6 +13,7 @@ type ManuscriptVersion {
   submitted: Boolean
   isApprovedByScienceOfficer: Boolean
 
+  abstract: String
   acknowledgements: String
   authors: [Author]
   comments: String
@@ -44,6 +45,7 @@ input SubmitDecisionInput {
 }
 
 input SubmissionFormInput {
+  abstract: String
   acknowledgements: String
   authors: [AuthorInput]
   comments: String

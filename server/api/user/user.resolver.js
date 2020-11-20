@@ -349,8 +349,8 @@ const updatePassword = async (_, { input }, ctx) => {
 
 // NO AUTH
 const updatePersonalInformation = async (_, { input }, ctx) => {
-  const userId = ctx.user
   const { givenNames, surname, orcid } = input
+  const userId = input.userId || ctx.user
 
   await Identity.query()
     .patch({ orcid })
@@ -367,8 +367,8 @@ const updatePersonalInformation = async (_, { input }, ctx) => {
 
 // NO AUTH
 const updateUsername = async (_, { input }, ctx) => {
-  const userId = ctx.user
   const { username } = input
+  const userId = input.userId || ctx.user
 
   return User.query().patchAndFetchById(userId, { username })
 }

@@ -17,6 +17,7 @@ type Manuscript {
   currentlyWith: ID
   chatThreads(currentUserOnly: Boolean, type: ChatType): [ChatThread!]!
   dataType: String
+  dbReferenceId: String
   doi: String
   id: ID!
   isDataTypeSelected: Boolean
@@ -60,6 +61,7 @@ type SubmissionStatus {
 
 input MetadataInput {
   categories: [String!]
+  dbReferenceId: String!
   doi: String!
   pmId: String!
   pmcId: String!

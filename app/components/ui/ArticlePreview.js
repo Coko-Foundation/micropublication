@@ -58,7 +58,7 @@ const ArticlePreview = props => {
     isModal,
     showAdditionalData,
     // livePreview,
-    manuscriptId,
+    // manuscriptId,
     previousVersion,
     saveAuthorChat,
     sendAuthorChatMessage,
@@ -102,27 +102,27 @@ const ArticlePreview = props => {
 
       <ButtonWrapper>
         {exportManuscript && (
-          <DiscreetButton onClick={() => exportManuscript(manuscriptId)}>
+          <DiscreetButton onClick={() => exportManuscript(article.id)}>
             Export to PDF
           </DiscreetButton>
         )}
+
         {showChat && (
           <DiscreetButton onClick={() => setShowChatModal(true)}>
             {chatMessage}
           </DiscreetButton>
         )}
+
         {showChat && (
-          <div>
-            <ChatModal
-              getSavedChat={getSavedAuthorChat}
-              headerText={chatMessage}
-              isOpen={showChatModal}
-              messages={authorChatMessages}
-              onRequestClose={() => setShowChatModal(false)}
-              saveChat={saveAuthorChat}
-              sendMessage={sendAuthorChatMessage}
-            />
-          </div>
+          <ChatModal
+            getSavedChat={getSavedAuthorChat}
+            headerText={chatMessage}
+            isOpen={showChatModal}
+            messages={authorChatMessages}
+            onRequestClose={() => setShowChatModal(false)}
+            saveChat={saveAuthorChat}
+            sendMessage={sendAuthorChatMessage}
+          />
         )}
       </ButtonWrapper>
 

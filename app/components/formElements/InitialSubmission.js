@@ -96,6 +96,23 @@ const InitialSubmission = props => {
         value={get(values, 'title')}
       />
 
+      <TextEditor
+        data-test-id="abstract"
+        error={get(errors, 'abstract')}
+        italic
+        key={`abstract-${props.readOnly}`}
+        label="Abstract"
+        name="abstract"
+        placeholder="Please enter an abstract with a suggested length of 100 words"
+        required
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        subscript
+        superscript
+        touched={touched}
+        value={get(values, 'abstract')}
+      />
+
       <Image
         data-test-id="image"
         errors={errors}
@@ -109,14 +126,19 @@ const InitialSubmission = props => {
         values={values}
       />
 
-      <TextField
+      <TextEditor
+        bold
         data-test-id="image-title"
         error={get(errors, 'imageTitle')}
-        handleBlur={handleBlur}
-        handleChange={handleChange}
+        italic
+        key={`image-title-${props.readOnly}`}
         label="Image title"
         name="imageTitle"
         placeholder="The 'Figure 1' label will be added automatically"
+        setFieldTouched={setFieldTouched}
+        setFieldValue={setFieldValue}
+        subscript
+        superscript
         touched={touched}
         value={get(values, 'imageTitle')}
       />
@@ -257,23 +279,14 @@ const InitialSubmission = props => {
         value={get(values, 'funding')}
       />
 
-      <AutoComplete
+      <TextField
         data-test-id="suggested-reviewer"
         error={get(errors, 'suggestedReviewer.name')}
-        fetchData={getWBPerson}
         handleBlur={handleBlur}
+        handleChange={handleChange}
         label="Suggested Reviewers"
         name="suggestedReviewer.name"
-        onChange={e =>
-          onAutocompleteChange(
-            e,
-            'suggestedReviewer.name',
-            setFieldValue,
-            handleChange,
-          )
-        }
-        onSuggestionSelected={onSuggestionSelected}
-        placeholder="Please suggest reviewers"
+        placeholder="Please suggest reviewers, including email or ORCiD if possible"
         required
         setFieldValue={setFieldValue}
         touched={touched}
@@ -295,12 +308,14 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'disclaimer')}
       />
+
       <Info>
         If you are planning to submit similar articles within a week or if this
         microPublication is part of an integration set, please notify the editor
         with a comment in the box below. This will help us speed the review
         process.
       </Info>
+
       <TextEditor
         data-test-id="comments"
         error={get(props.errors, 'comments')}
