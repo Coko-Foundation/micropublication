@@ -47,7 +47,7 @@ const metadataStyles = css`
 
 const linkerStyles = css`
   i {
-    color: red;
+    color: magenta;
   }
 `
 

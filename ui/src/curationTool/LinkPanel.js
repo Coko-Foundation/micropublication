@@ -322,9 +322,10 @@ const LinkPanel = props => {
       )
 
   const revertEntities = () => {
-    deleteLinks([...entities, ...predictions])
+    deleteLinks([...entities, ...predictions, ...newEntities])
     setEntities([])
     setPredictions([])
+    setNewEntities([])
   }
 
   const changeKWS = () => {
