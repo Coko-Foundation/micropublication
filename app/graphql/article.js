@@ -553,6 +553,7 @@ const CURATOR_PANEL = gql`
         id
         created
         decision
+        submitted
         curatorReviews(currentUserOnly: true) {
           id
           content

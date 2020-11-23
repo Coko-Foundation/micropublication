@@ -59,6 +59,7 @@ class AutoSave extends React.Component {
 
 const ReviewerPanel = props => {
   const {
+    canStillReview,
     dbReferenceId,
     decision,
     doi,
@@ -76,7 +77,7 @@ const ReviewerPanel = props => {
   } = props
   const decisionExists = !!decision
 
-  if (decisionExists && !submitted)
+  if (!canStillReview)
     return (
       <Wrapper>
         <Status status="error">
@@ -224,6 +225,7 @@ const ReviewerPanel = props => {
 const validDecisions = ['accept', 'reject', 'revise']
 
 ReviewerPanel.propTypes = {
+  canStillReview: PropTypes.bool.isRequired,
   dbReferenceId: PropTypes.string,
   decision: PropTypes.oneOf(validDecisions),
   doi: PropTypes.string,

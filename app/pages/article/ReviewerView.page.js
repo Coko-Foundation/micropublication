@@ -192,11 +192,14 @@ const ReviewerView = props => {
         }
       }
 
+      const canStillReview = latest && !decision && !submitted
+
       return {
         key: version.id,
         label: <Label created={version.created} index={index} />,
         content: (
           <ReviewerPanel
+            canStillReview={canStillReview}
             decision={decision}
             key={version.id}
             makeOptions={makeOptions}
