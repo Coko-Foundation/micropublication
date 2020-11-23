@@ -6,6 +6,7 @@ node_modules
 uploads
 logs
 
+.envrc
 npm-debug.log
 package-lock.json
 yarn-error.log
