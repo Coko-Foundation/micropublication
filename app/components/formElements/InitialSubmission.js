@@ -16,12 +16,25 @@ import References from './References'
 import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
+import {
+  categoryOptions,
+  speciesOptions,
+  submissionTypeOptions,
+} from '../../../ui/src/editors/MetadataOptions'
+import { Select } from '../../../ui/src/common'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};
   width: 600px;
+`
+
+const MetaDataWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  margin-bottom: ${th('gridUnit')};
 `
 
 const disclaimerDescription = (
@@ -51,17 +64,36 @@ const InitialSubmission = props => {
 
   return (
     <>
+      <Info>Metadata</Info>
+      <MetaDataWrapper>
+        <Select
+          closeMenuOnSelect={false}
+          isMulti
+          options={speciesOptions}
+          placeholder="Select Species"
+        />
+        <Select
+          closeMenuOnSelect={false}
+          isMulti
+          options={categoryOptions}
+          placeholder="Select Categories"
+        />
+        <Select
+          closeMenuOnSelect={false}
+          isMulti
+          options={submissionTypeOptions}
+          placeholder="Select Submission Types"
+        />
+      </MetaDataWrapper>
       <Info>
         Enter author names in the order they will appear in the article. If you
         have a middle initial, enter it after your fist name.
       </Info>
-
       <Info>
         Note: Some fields query WormBase for autocomplete. Researchers
         submitting non-C. elegans manuscripts should disregard the autocomplete
         for those fields.
       </Info>
-
       <TextFieldGroup
         authors
         data={getWBPerson}
@@ -78,7 +110,6 @@ const InitialSubmission = props => {
         touched={touched}
         values={values}
       />
-
       <TextEditor
         data-test-id="title"
         error={get(errors, 'title')}
@@ -95,7 +126,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'title')}
       />
-
       <TextEditor
         data-test-id="abstract"
         error={get(errors, 'abstract')}
@@ -112,7 +142,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'abstract')}
       />
-
       <Image
         data-test-id="image"
         errors={errors}
@@ -125,7 +154,6 @@ const InitialSubmission = props => {
         upload={upload}
         values={values}
       />
-
       <TextEditor
         bold
         data-test-id="image-title"
@@ -142,7 +170,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'imageTitle')}
       />
-
       <TextEditor
         bold
         data-test-id="image-caption"
@@ -160,7 +187,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'imageCaption')}
       />
-
       <TextEditor
         bold
         createtable
@@ -181,7 +207,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'patternDescription')}
       />
-
       <TextEditor
         bold
         createtable
@@ -201,7 +226,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'methods')}
       />
-
       <TextEditor
         bold
         createtable
@@ -221,7 +245,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'reagents')}
       />
-
       <References
         errors={errors}
         handleBlur={handleBlur}
@@ -232,7 +255,6 @@ const InitialSubmission = props => {
         setFieldValue={setFieldValue}
         touched={touched}
       />
-
       <TextField
         data-test-id="acknowledgements"
         error={get(errors, 'acknowledgements')}
@@ -244,7 +266,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'acknowledgements')}
       />
-
       <AutoComplete
         data-test-id="laboratory"
         error={get(errors, 'laboratory.name')}
@@ -265,7 +286,6 @@ const InitialSubmission = props => {
         setFieldValue={setFieldValue}
         value={get(values, 'laboratory.name')}
       />
-
       <TextField
         data-test-id="funding"
         error={get(errors, 'funding')}
@@ -278,7 +298,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'funding')}
       />
-
       <TextField
         data-test-id="suggested-reviewer"
         error={get(errors, 'suggestedReviewer.name')}
@@ -292,7 +311,6 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'suggestedReviewer.name')}
       />
-
       <Checkbox
         checkBoxText="I agree"
         checked={get(values, 'disclaimer')}
@@ -308,14 +326,12 @@ const InitialSubmission = props => {
         touched={touched}
         value={get(values, 'disclaimer')}
       />
-
       <Info>
         If you are planning to submit similar articles within a week or if this
         microPublication is part of an integration set, please notify the editor
         with a comment in the box below. This will help us speed the review
         process.
       </Info>
-
       <TextEditor
         data-test-id="comments"
         error={get(props.errors, 'comments')}
