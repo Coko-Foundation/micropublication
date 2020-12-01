@@ -24,6 +24,8 @@ class Review extends BaseModel {
         recommendation: { type: 'string' },
         openAcknowledgement: { type: 'boolean' },
         askedToSeeRevision: { type: 'boolean' },
+        confidentialComments: { type: 'string' },
+        reviseQualifier: { type: 'string' },
       },
     }
   }

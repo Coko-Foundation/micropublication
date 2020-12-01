@@ -13,6 +13,7 @@ import {
 import {
   ChatModal,
   DateParser,
+  ReviewerGuidelines,
   ReviewerPanel,
   ReviewSubmissionConfirmation,
   SyncedTabs,
@@ -34,9 +35,28 @@ const makeOptions = theme => [
     value: 'accept',
   },
   {
-    color: theme.colorWarning,
-    label: 'Needs revision',
-    value: 'revise',
+    color: theme.colorText,
+    label: 'Accept, with minor modifications to figure and/or text',
+    value: 'accept, with minor modifications to figure and/or text',
+  },
+  {
+    color: theme.colorText,
+    label: 'Accept, with major modifications to figure and/or text',
+    value: 'accept, with major modifications to figure and/or text',
+  },
+  {
+    color: theme.colorText,
+    label:
+      'Accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications',
+    value:
+      'accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications',
+  },
+  {
+    color: theme.colorText,
+    label:
+      'Accept, with the addition of missing essential data; in the absence of this data, then Reject',
+    value:
+      'accept, with the addition of missing essential data; in the absence of this data, then reject',
   },
   {
     color: theme.colorError,
@@ -67,6 +87,7 @@ const ReviewerView = props => {
 
   const [showChatModal, setShowChatModal] = useState(false)
   const [showConfirmSubmission, setShowConfirmSubmission] = useState(false)
+  const [showReviewerGuidelines, setShowReviewerGuidelines] = useState(false)
   const [submissionData, setSubmissionData] = useState(null)
 
   /**
@@ -161,6 +182,8 @@ const ReviewerView = props => {
         recommendation: thisReview.recommendation,
         openAcknowledgement: thisReview.openAcknowledgement,
         askedToSeeRevision: thisReview.askedToSeeRevision,
+        confidentialComments: thisReview.confidentialComments,
+        reviseQualifier: thisReview.reviseQualifier,
       }
 
       let save, handleClickSubmit
@@ -206,6 +229,7 @@ const ReviewerView = props => {
             onClickChat={() => setShowChatModal(true)}
             review={review}
             save={save}
+            showReviewerGuidelines={() => setShowReviewerGuidelines(true)}
             submit={handleClickSubmit}
             submitted={submitted}
           />
@@ -247,6 +271,12 @@ const ReviewerView = props => {
           setSubmissionData(null)
           setShowConfirmSubmission(false)
         }}
+      />
+
+      <ReviewerGuidelines
+        isOpen={showReviewerGuidelines}
+        onConfirm={() => setShowReviewerGuidelines(false)}
+        onRequestClose={() => setShowReviewerGuidelines(false)}
       />
     </>
   )

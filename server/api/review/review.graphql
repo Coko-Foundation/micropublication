@@ -11,6 +11,7 @@ extend type Mutation {
 
 type Review {
   articleVersionId: ID
+  confidentialComments: String
   content: String
   created: String
   events: ReviewEvents
@@ -19,6 +20,7 @@ type Review {
   recommendation: String
   reviewerId: ID
   reviewer: User
+  reviseQualifier: String
   status: ReviewStatus
   askedToSeeRevision: Boolean
 }
@@ -47,19 +49,23 @@ input ReinviteReviewerInput {
 
 input SubmitReviewInput {
   content: String
+  confidentialComments: String
   openAcknowledgement: Boolean
   recommendation: String
+  reviseQualifier: String
   askedToSeeRevision: Boolean
 }
 
 type ReviewForArticle {
   articleVersionId: ID
+  confidential_comments: String
   content: String
   events: ReviewEvents
   id: ID!
   openAcknowledgement: Boolean
   recommendation: String
   reviewer: User
+  reviseQualifier: String
   status: ReviewStatus
   askedToSeeRevision: Boolean
 }

@@ -217,6 +217,7 @@ const CuratorView = props => {
             reviewTextAreaLabel="Curator assesssment"
             reviewTextAreaPlaceholder="Enter your curator feedback here"
             save={save}
+            showConfidentialCommentsEditor={false}
             showRequestToSeeRevision={false}
             submit={handleClickSubmit}
             submitted={submitted}

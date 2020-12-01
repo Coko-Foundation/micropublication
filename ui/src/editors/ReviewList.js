@@ -56,12 +56,14 @@ ReviewList.propTypes = {
   reviews: PropTypes.arrayOf(
     PropTypes.shape({
       askedToSeeRevision: PropTypes.bool,
+      confidentialComments: PropTypes.string,
       content: PropTypes.string,
       openAcknowledgement: PropTypes.bool,
       pending: PropTypes.bool,
       recommendation: PropTypes.oneOf(['accept', 'reject', 'revise']),
       reviewerId: PropTypes.string,
       reviewerName: PropTypes.string,
+      reviseQualifier: PropTypes.string,
     }),
   ),
   showChat: PropTypes.bool,

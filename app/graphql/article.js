@@ -389,12 +389,14 @@ const EDITOR_PANEL = gql`
         reviews {
           id
           content
+          confidentialComments
           openAcknowledgement
           recommendation
           reviewer {
             id
             displayName
           }
+          reviseQualifier
           askedToSeeRevision
           status {
             pending
@@ -466,12 +468,14 @@ const SCIENCE_OFFICER_PANEL = gql`
         reviews {
           id
           content
+          confidentialComments
           openAcknowledgement
           recommendation
           reviewer {
             id
             displayName
           }
+          reviseQualifier
           askedToSeeRevision
           status {
             pending
@@ -517,8 +521,10 @@ const REVIEWER_PANEL = gql`
         decision
         reviews(currentUserOnly: true) {
           id
+          confidentialComments
           content
           recommendation
+          reviseQualifier
           openAcknowledgement
           askedToSeeRevision
           status {
