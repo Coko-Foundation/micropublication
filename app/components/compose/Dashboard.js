@@ -54,6 +54,10 @@ const getCurrentStatus = manuscript => {
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      const hasSubmittedReview = !!beforeLastVersion.reviews.find(
+        r => r.status.submitted,
+      )
+      if (!hasSubmittedReview) return 'editorial re-submission'
       return 'under revision'
     }
     if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
