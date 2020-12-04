@@ -328,6 +328,22 @@ const LinkPanel = props => {
     setNewEntities([])
   }
 
+  const fixGeneOntology = entitiesToFix =>
+    entitiesToFix.map(entity => {
+      if (entity.type === 'GENEONTOLOGY') {
+        const goEntity = clone(entity)
+        if (goEntity.source === 'GO_bp') {
+          newEntity.type = 'GOBP'
+        } else if (goEntity.source === 'GO_cc') {
+          goEntity.type = 'GOCC'
+        } else if (goEntity.source === 'GO_mf') {
+          goEntity.type = 'GOMF'
+        }
+        return goEntity
+      }
+      return entity
+    })
+
   const changeKWS = () => {
     if (!kws) return
     setLoading(true)
@@ -341,7 +357,10 @@ const LinkPanel = props => {
           return 0
         })
         const entitiesWithCounts = linkHTML(sortedEntities)
-        setEntities(uniqBy([...entitiesWithCounts, ...entities], e => e.match))
+        console.log(entitiesWithCounts)
+        const fixedEntities = fixGeneOntology(entitiesWithCounts)
+        console.log(fixedEntities)
+        setEntities(uniqBy([...fixedEntities, ...entities], e => e.match))
         setLoading(false)
       })
   }
