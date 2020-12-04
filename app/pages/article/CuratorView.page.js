@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import { clone } from 'lodash'
 
 import {
   CURATOR_PREVIEW,
@@ -172,19 +173,28 @@ const CuratorView = props => {
       let save, handleClickSubmit
 
       if (latest) {
-        save = input =>
+        save = input => {
+          const curatorInput = clone(input)
+          delete curatorInput.confidentialComments
+          delete curatorInput.reviseQualifier
+
           saveMutation({
             variables: {
               id: thisReview.id,
-              input,
+              input: curatorInput,
             },
           })
+        }
 
         submitReview = input => {
+          const curatorInput = clone(input)
+          delete curatorInput.confidentialComments
+          delete curatorInput.reviseQualifier
+
           submitMutation({
             variables: {
               id: thisReview.id,
-              input,
+              input: curatorInput,
             },
           }).then(() => {
             setSubmissionData(null)

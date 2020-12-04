@@ -85,7 +85,7 @@ const ReviewerPanel = props => {
   } = props
   const decisionExists = !!decision
 
-  if (!canStillReview)
+  if (!canStillReview && !submitted)
     return (
       <Wrapper>
         <Status status="error">
