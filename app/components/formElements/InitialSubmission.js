@@ -34,7 +34,7 @@ const MetaDataWrapper = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
-  margin-bottom: ${th('gridUnit')};
+  margin-bottom: calc(${th('gridUnit')} * 2);
 `
 
 const disclaimerDescription = (
@@ -54,6 +54,7 @@ const InitialSubmission = props => {
     errors,
     handleBlur,
     handleChange,
+    isInitialSubmission,
     setFieldTouched,
     setFieldValue,
     setErrors,
@@ -64,22 +65,25 @@ const InitialSubmission = props => {
 
   return (
     <>
-      <Info>Metadata</Info>
+      <Info>Metadata *</Info>
       <MetaDataWrapper>
         <Select
           closeMenuOnSelect={false}
+          isDisabled={!isInitialSubmission}
           isMulti
           options={speciesOptions}
           placeholder="Select Species"
         />
         <Select
           closeMenuOnSelect={false}
+          isDisabled={!isInitialSubmission}
           isMulti
           options={categoryOptions}
           placeholder="Select Categories"
         />
         <Select
           closeMenuOnSelect={false}
+          isDisabled={!isInitialSubmission}
           isMulti
           options={submissionTypeOptions}
           placeholder="Select Submission Types"

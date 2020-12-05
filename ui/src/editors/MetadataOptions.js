@@ -104,16 +104,8 @@ const submissionTypeOptions = [
     value: 'commodity validation',
   },
   {
-    label: 'Corrigendum',
-    value: 'corrigendum',
-  },
-  {
     label: 'Data Updates',
     value: 'data updates',
-  },
-  {
-    label: 'Erratum',
-    value: 'erratum',
   },
   {
     label: 'Findings Previously Not Shown',
@@ -126,14 +118,6 @@ const submissionTypeOptions = [
   {
     label: 'Replication Unsuccessful',
     value: 'replication unsuccessful',
-  },
-  {
-    label: 'Retracted',
-    value: 'retracted',
-  },
-  {
-    label: 'Retraction',
-    value: 'retraction',
   },
 ]
 

@@ -1066,6 +1066,7 @@ const SubmissionForm = props => {
                 errors={errors}
                 handleBlur={handleBlur}
                 handleChange={handleChange}
+                isInitialSubmission={submissionType === 'initial'}
                 setErrors={setErrors}
                 setFieldTouched={setFieldTouched}
                 setFieldValue={setFieldValue}
