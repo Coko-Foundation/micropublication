@@ -71,6 +71,7 @@ const DecisionSection = props => {
     finalizeDoi,
     proofLink,
     reviewExists,
+    reviseQualifier,
     saveDecision,
     submitDecision,
     submitted,
@@ -129,6 +130,7 @@ const DecisionSection = props => {
     The microPublication Editorial Team
     </p>
   `
+
   const rejectLetter = `
     <p>
     Dear ${authorName},
@@ -149,24 +151,48 @@ const DecisionSection = props => {
     </p>
   `
 
+  const reviseQualifierLetters = {
+    'accept, with minor modifications to figure and/or text': `
+      Your article ${stripHTML(articleTitle)}" has been accepted, with minor 
+      modifications.
+  `,
+
+    'accept, with major modifications to figure and/or text': `
+    Your article "${stripHTML(articleTitle)}" has been accepted, with major 
+    modifications.
+  `,
+
+    'accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications': `
+    Your article "${stripHTML(articleTitle)}" has been accepted, with 
+    additional data, which may entail further experiments. If gathering more 
+    data or doing more experiments is not possible, please include a caveat 
+    that the relevant conclusion is preliminary.
+  `,
+
+    'accept, with the addition of missing essential data; in the absence of this data, then reject': `
+    Your article "${stripHTML(articleTitle)}" has been conditionally accepted 
+    as it requires the addition of missing essential data.  If gathering more 
+    data or doing more experiments is not possible, we will, unfortunately, 
+    need to reject your article. 
+  `,
+  }
+
   const reviseLetter = reviewExists
     ? `
     <p>
     Dear ${authorName},
     </p>
     <p>
-    We are pleased to let you know that your article "${stripHTML(
-      articleTitle,
-    )}" has been accepted pending revisions.
-    </p>
-    <p>  
-    Please address all reviewer comments as provided below. Please use the "Comments to the Editor" section to detail your responses to the comments.
+    ${reviseQualifierLetters[reviseQualifier]}
     </p>
     <p>
-    You can edit the document directly in the <a href="${articleUrl}">submission platform</a>. Do not hesitate to contact us should you have questions.
+    ** list revision requests here **
     </p>
     <p>
-    Best wishes,
+    We kindly ask you to address each point and summarize your changes in the 
+    'Comments to Editor' section on the platform. In order to expedite the 
+    processing of your revised manuscript, please be as specific as possible 
+    in your responses.
     </p>
     <p>
     The microPublication Editorial Team
@@ -314,6 +340,8 @@ DecisionSection.propTypes = {
   proofLink: PropTypes.string,
   /** Whether a review has been submitted */
   reviewExists: PropTypes.bool,
+  /** The qualifer for review revise decision */
+  reviseQualifier: PropTypes.string,
   /** Save decision without submitting */
   saveDecision: PropTypes.func,
   /** Submit decision */
@@ -332,6 +360,7 @@ DecisionSection.defaultProps = {
   getSavedDecision: null,
   proofLink: null,
   reviewExists: false,
+  reviseQualifier: null,
   saveDecision: null,
   submitDecision: null,
   submitted: false,

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
 import config from 'config'
+import { first } from 'lodash'
 
 import {
   EDITOR_PANEL,
@@ -320,6 +321,12 @@ const EditorView = props => {
 
       const reviewExists = reviews.some(review => !review.pending)
 
+      const reviseQualifier = first(
+        reviews
+          .filter(review => review.reviseQualifier)
+          .map(review => review.reviseQualifier),
+      )
+
       return {
         key: id,
         label: <Label created={created} index={index} />,
@@ -360,6 +367,7 @@ const EditorView = props => {
             reviewersPageUrl={`/assign-reviewers/${manuscriptId}`}
             reviewExists={reviewExists}
             reviews={reviews}
+            reviseQualifier={reviseQualifier}
             saveDecision={saveDecision}
             saveSOChat={saveSOChat}
             scienceOfficerChatMessages={scienceOfficerChatMessages}

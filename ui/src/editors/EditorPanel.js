@@ -69,6 +69,7 @@ const EditorPanel = props => {
     reviewersPageUrl,
     reviews,
     reviewExists,
+    reviseQualifier,
     saveDecision,
     saveSOChat,
     scienceOfficerChatMessages,
@@ -186,6 +187,7 @@ const EditorPanel = props => {
             getSavedDecision={getSavedDecision}
             proofLink={proofLink}
             reviewExists={reviewExists}
+            reviseQualifier={reviseQualifier}
             saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
@@ -242,6 +244,8 @@ EditorPanel.propTypes = {
   proofLink: PropTypes.string,
   /** Whether a review has been submitted yet */
   reviewExists: PropTypes.bool,
+  /** Qualifier for the revise review decision */
+  reviseQualifier: PropTypes.string,
 
   /** Reference ID from organism database */
   dbReferenceId: PropTypes.string,
@@ -420,6 +424,7 @@ EditorPanel.defaultProps = {
   reviewersPageUrl: null,
   reviews: [],
   reviewExists: false,
+  reviseQualifier: null,
   saveDecision: null,
   saveSOChat: null,
   scienceOfficerName: null,
