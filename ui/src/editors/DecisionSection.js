@@ -257,7 +257,7 @@ const DecisionSection = props => {
             } else if (value === 'publish') {
               setFieldValue(
                 'decisionLetter',
-                'E-Mail is currently disabled when the publish decision is selected',
+                "E-Mail is currently disabled when the publish decision is selected. Don't forget to generate the DOI.",
               )
             } else if (value === 'revise') {
               setFieldValue('decisionLetter', reviseLetter)
