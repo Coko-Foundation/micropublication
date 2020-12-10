@@ -43,7 +43,10 @@ const categoryOptions = [
     label: 'Phylogenetic Data',
     value: 'phylogenetic data',
   },
-
+  {
+    label: 'Protein Modification',
+    value: 'protein modification',
+  },
   {
     label: 'Science and Society',
     value: 'science and society',
