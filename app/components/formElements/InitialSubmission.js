@@ -21,7 +21,7 @@ import {
   speciesOptions,
   submissionTypeOptions,
 } from '../../../ui/src/editors/MetadataOptions'
-import { Select } from '../../../ui/src/common'
+import { DiscreetButton, Select } from '../../../ui/src/common'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
@@ -58,6 +58,7 @@ const InitialSubmission = props => {
     setFieldTouched,
     setFieldValue,
     setErrors,
+    showCategoryDescriptions,
     touched,
     values,
     upload,
@@ -81,6 +82,9 @@ const InitialSubmission = props => {
           options={categoryOptions}
           placeholder="Select Categories"
         />
+        <DiscreetButton onClick={showCategoryDescriptions}>
+          category descriptions
+        </DiscreetButton>
         <Select
           closeMenuOnSelect={false}
           isDisabled={!isInitialSubmission}

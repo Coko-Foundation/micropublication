@@ -9,7 +9,7 @@ import ValueList from './ValueList'
 import {
   categoryOptions,
   speciesOptions,
-  submissionTypesOptions,
+  submissionTypeOptions,
 } from './MetadataOptions'
 
 const Wrapper = styled.div``
@@ -164,7 +164,7 @@ const MetadataSection = props => {
 
         const currentSubmissionTypesValues = currentValues(
           values.submissionTypes,
-          submissionTypesOptions,
+          submissionTypeOptions,
         )
 
         const handleSelect = (type, newValues) => {
@@ -228,7 +228,7 @@ const MetadataSection = props => {
               name="submissionTypes"
               onBlur={handleBlur}
               onChange={handleSubmissionTypes}
-              options={submissionTypesOptions}
+              options={submissionTypeOptions}
               placeholder="Select Submission Types"
               value={currentSubmissionTypesValues}
             />

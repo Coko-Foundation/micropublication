@@ -15,7 +15,6 @@ const Centered = styled.div`
   display: flex;
   font-family: ${th('fontInterface')};
   font-size: ${th('fontSizeBase')};
-  height: 100%;
   justify-content: center;
   line-height: ${th('lineHeightBase')};
   text-align: center;

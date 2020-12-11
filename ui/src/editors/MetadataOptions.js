@@ -24,6 +24,10 @@ const categoryOptions = [
     value: 'database updates',
   },
   {
+    label: 'Electrophysiology Data',
+    value: 'electrophysiology data',
+  },
+  {
     label: 'Genetic Screens',
     value: 'genetic screens',
   },

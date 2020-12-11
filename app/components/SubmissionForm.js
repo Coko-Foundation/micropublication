@@ -23,6 +23,7 @@ import { Button } from '@pubsweet/ui'
 
 import { ArticlePreviewModal, PageHeader as Header } from './ui'
 import SubmissionConfirmationModal from '../../ui/src/modals/SubmissionConfirmationModal'
+import CategoryDescriptions from '../../ui/src/modals/CategoryDescriptions'
 // import SubmissionSuccessModal from '../../ui/src/modals/SubmissionSuccessModal'
 import InitialSubmission from './formElements/InitialSubmission'
 // import GeneExpressionForm from './formElements/GeneExpressionForm'
@@ -1010,6 +1011,9 @@ const SubmissionForm = props => {
 
   const [showPreviewModal, setShowPreviewModal] = useState(false)
   const [showConfirmationModal, setShowConfirmationModal] = useState(false)
+  const [showCategoryDescriptions, setShowCategoryDescriptions] = useState(
+    false,
+  )
   // const [showSuccessModal, setShowSuccessModal] = useState(false)
 
   //   const initialSubmissionState = !initial
@@ -1070,6 +1074,9 @@ const SubmissionForm = props => {
                 setErrors={setErrors}
                 setFieldTouched={setFieldTouched}
                 setFieldValue={setFieldValue}
+                showCategoryDescriptions={() =>
+                  setShowCategoryDescriptions(true)
+                }
                 touched={touched}
                 upload={upload}
                 values={values}
@@ -1100,6 +1107,11 @@ const SubmissionForm = props => {
                 isRevisionSubmission={submissionType === 'revision'}
                 onConfirm={submitForm}
                 onRequestClose={() => setShowConfirmationModal(false)}
+              />
+
+              <CategoryDescriptions
+                isOpen={showCategoryDescriptions}
+                onRequestClose={() => setShowCategoryDescriptions(false)}
               />
 
               {/* <SubmissionSuccessModal
