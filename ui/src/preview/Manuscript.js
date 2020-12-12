@@ -31,6 +31,8 @@ const Wrapper = styled.div`
 
 const Manuscript = props => {
   const {
+    handleSelect,
+    isLinker,
     isModal,
     showAdditionalData,
     showDiff: showDiffFromProps,
@@ -97,6 +99,8 @@ const Manuscript = props => {
   const previousEqualContributionValue = previousHasEqualContributionAuthor
     ? '<sup>*</sup>These authors contributed equally'
     : ''
+
+  const linkerVariant = isLinker ? 'linker' : null
 
   return (
     <Wrapper>
@@ -183,6 +187,7 @@ const Manuscript = props => {
 
       <Editor
         figureTitle={imageTitle}
+        handleSelect={handleSelect}
         previousFigureTitle={get(previousVersion, 'imageTitle')}
         previousValue={get(previousVersion, 'imageCaption')}
         showDiff={showDiff}
@@ -192,27 +197,33 @@ const Manuscript = props => {
       />
 
       <Editor
+        handleSelect={handleSelect}
         label="description"
         previousValue={get(previousVersion, 'patternDescription')}
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={patternDescription}
+        variant={linkerVariant}
       />
 
       <Editor
+        handleSelect={handleSelect}
         label="methods"
         previousValue={get(previousVersion, 'methods')}
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={methods}
+        variant={linkerVariant}
       />
 
       <Editor
+        handleSelect={handleSelect}
         label="reagents"
         previousValue={get(previousVersion, 'reagents')}
         showDiff={showDiff}
         showRemoved={showRemoved}
         value={reagents}
+        variant={linkerVariant}
       />
 
       <EditorList
@@ -265,6 +276,10 @@ const Manuscript = props => {
 }
 
 Manuscript.propTypes = {
+  /** Function to run when text is selected */
+  handleSelect: PropTypes.func,
+  /** Indicate if the manuscript is disaplayed in the linking tool */
+  isLinker: PropTypes.bool,
   /** Indicate if the manuscript is displayed in a modal */
   isModal: PropTypes.bool,
   /** Control showing of "additional data" section */
@@ -546,6 +561,8 @@ Manuscript.propTypes = {
 }
 
 Manuscript.defaultProps = {
+  handleSelect: null,
+  isLinker: false,
   isModal: false,
   previousVersion: null,
   showAdditionalData: false,

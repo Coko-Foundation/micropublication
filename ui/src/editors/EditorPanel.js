@@ -60,6 +60,7 @@ const EditorPanel = props => {
     onClickReviewerReinvite,
     onClickSetDataType,
     onClickTeamManager,
+    onClickShowLinker,
     pmcId,
     pmId,
     reviewersFromPreviousVersions,
@@ -106,6 +107,7 @@ const EditorPanel = props => {
           authorName={authorName}
           curatorName={curatorName}
           editorName={editorName}
+          onClickShowLinker={onClickShowLinker}
           onClickTeamManager={onClickTeamManager}
           scienceOfficerName={scienceOfficerName}
           sectionEditorName={sectionEditorName}
@@ -267,6 +269,8 @@ EditorPanel.propTypes = {
   onClickSetDataType: PropTypes.func,
   /** Function to run on clicking 'team manager' */
   onClickTeamManager: PropTypes.func,
+  /** Function to open the linking modal */
+  onClickShowLinker: PropTypes.func,
   /** Function to run on clicking 'send to author' in the decision section */
   submitDecision: PropTypes.func,
   /** Function to run on clicking 'update metadata' */
@@ -394,6 +398,7 @@ EditorPanel.defaultProps = {
   onClickReviewerReinvite: null,
   onClickSetDataType: null,
   onClickTeamManager: null,
+  onClickShowLinker: null,
   pmId: null,
   pmcId: null,
   reviewersFromPreviousVersions: [],
