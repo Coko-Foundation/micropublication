@@ -151,6 +151,7 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^25.2.7",
     "lint-staged": "^7.2.0",
+    "node-wait-for-it": "^0.2.0",
     "nodemon": "^1.19.1",
     "prettier": "^1.13.2",
     "standard-version": "5.0.1",

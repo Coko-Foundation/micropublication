@@ -14948,6 +14948,11 @@ node-releases@^1.1.50:
   dependencies:
     semver "^6.3.0"
 
+node-wait-for-it@^0.2.0:
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/node-wait-for-it/-/node-wait-for-it-0.2.0.tgz#598f13cedd25be61f5d2ab1691eb1923eea17464"
+  integrity sha512-y3EiZ5xUhbP3vhptMVjyaVVWPtmb0mgXJUVRpMY6TM+CGjDg1tc1+foxF8sgiUVHqwOKtRZfqcfxDPNElNLofQ==
+
 nodemailer-mailgun-transport@^1.4.0:
   version "1.4.0"
   resolved "https://registry.yarnpkg.com/nodemailer-mailgun-transport/-/nodemailer-mailgun-transport-1.4.0.tgz#5459528bc813164d903c8b3daa450f0c1d4839d2"

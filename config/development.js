@@ -1,5 +1,5 @@
 const { deferConfig } = require('config/defer')
-const path = require('path')
+// const path = require('path')
 const winston = require('winston')
 require('winston-daily-rotate-file')
 
@@ -7,19 +7,20 @@ const logger = new winston.Logger({
   transports: [
     new winston.transports.Console({
       colorize: true,
+      handleExceptions: true,
       humanReadableUnhandledException: true,
       prettyPrint: true,
     }),
-    new winston.transports.DailyRotateFile({
-      datePattern: 'DD-MM-YYYY',
-      dirname: path.join(__dirname, '../logs/development'),
-      filename: 'app-%DATE%.log',
-      handleExceptions: true,
-      humanReadableUnhandledException: true,
-      json: true,
-      maxFiles: '30d',
-      zippedArchive: true,
-    }),
+    // new winston.transports.DailyRotateFile({
+    //   datePattern: 'DD-MM-YYYY',
+    //   dirname: path.join(__dirname, '../logs/development'),
+    //   filename: 'app-%DATE%.log',
+    //   handleExceptions: true,
+    //   humanReadableUnhandledException: true,
+    //   json: true,
+    //   maxFiles: '30d',
+    //   zippedArchive: true,
+    // }),
   ],
 })
 
