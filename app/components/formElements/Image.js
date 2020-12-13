@@ -40,7 +40,7 @@ class DropArea extends React.Component {
 
     const file = {
       name: values.image.name,
-      preview: `/uploads/${values.image.url}`,
+      preview: values.image.url,
       url: values.image.url,
     }
 
