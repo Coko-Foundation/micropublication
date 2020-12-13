@@ -42,9 +42,12 @@ module.exports = {
       port: 5480,
       user: 'dev',
     },
-    host: 'http://localhost',
-    logger,
+
+    protocol: 'http',
+    host: 'localhost',
     port: 3000,
+
+    logger,
     secret: 'somesecret',
   },
 }

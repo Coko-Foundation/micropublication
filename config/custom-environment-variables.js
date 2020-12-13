@@ -17,6 +17,9 @@ module.exports = {
       user: 'POSTGRES_USER',
       password: 'POSTGRES_PASSWORD',
     },
+    protocol: 'SERVER_PROTOCOL',
+    host: 'SERVER_HOST',
+    port: 'SERVER_PORT',
     secret: 'PUBSWEET_SECRET',
   },
 }

@@ -82,9 +82,10 @@ module.exports = {
     API_ENDPOINT: '/api',
   },
   'pubsweet-server': {
-    baseUrl: deferConfig(
-      cfg => `${cfg['pubsweet-server'].host}:${cfg['pubsweet-server'].port}`,
-    ),
+    baseUrl: deferConfig(cfg => {
+      const { protocol, host, port } = cfg['pubsweet-server']
+      return `${protocol}://${host}${port ? `:${port}` : ''}`
+    }),
     cron: {
       path: path.join(__dirname, '..', 'server', 'services', 'cron'),
     },
