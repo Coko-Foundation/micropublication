@@ -300,8 +300,10 @@ const EditorView = props => {
         previousReviewers,
       } = version
 
-      const getSavedDecision = () => getFromStorage(`decision_${id}`)
-      const saveDecision = message => saveToStorage(message, `decision_${id}`)
+      const getSavedDecision = () =>
+        JSON.parse(getFromStorage(`decision_${id}`))
+      const saveDecision = message =>
+        saveToStorage(JSON.stringify(message), `decision_${id}`)
 
       const editorName = assignedEditor && assignedEditor.displayName
       const curatorId = assignedCurator && assignedCurator.id

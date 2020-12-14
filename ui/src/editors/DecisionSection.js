@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, ThemeContext, withTheme } from 'styled-components'
 import * as yup from 'yup'
+import { get } from 'lodash'
 
 import { stripHTML } from '../_helpers'
 import { Button, Form, PanelTextEditor, Radio, Status } from '../common'
@@ -80,10 +81,12 @@ const DecisionSection = props => {
   const theme = useContext(ThemeContext)
   const radioOptions = makeOptions(theme)
 
+  const savedDecision = getSavedDecision()
+
   const initialValues = {
-    decision: decision || '',
+    decision: decision || get(savedDecision, 'decision') || '',
     decisionLetter:
-      decisionLetter || (getSavedDecision && getSavedDecision()) || '',
+      decisionLetter || get(savedDecision, 'decisionLetter') || '',
     key: '',
   }
 
@@ -245,7 +248,11 @@ const DecisionSection = props => {
             values,
           } = formProps
 
-          saveDecision && saveDecision(values.decisionLetter)
+          saveDecision &&
+            saveDecision({
+              decision: values.decision,
+              decisionLetter: values.decisionLetter,
+            })
 
           const decisionStatus =
             decision === 'accept' ? 'accept and send proofs' : decision
