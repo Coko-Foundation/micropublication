@@ -23,6 +23,11 @@ import {
 } from '../../../ui/src/editors/MetadataOptions'
 import { DiscreetButton, Select } from '../../../ui/src/common'
 
+const Error = styled.span`
+  color: ${th('colorError')};
+  padding-left: ${th('gridUnit')};
+`
+
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
@@ -64,33 +69,70 @@ const InitialSubmission = props => {
     upload,
   } = props
 
+  const handleSelect = (type, newValues) => {
+    const selectValues = newValues.map(item => item.value)
+    setFieldValue(type, selectValues)
+  }
+
+  const handleCategories = newValues => handleSelect('categories', newValues)
+  const handleSpecies = newValues => handleSelect('species', newValues)
+  const handleSubmissionTypes = newValues =>
+    handleSelect('submissionTypes', newValues)
+
+  const currentValues = (items, options) =>
+    items
+      ? items.map(value => options.find(option => option.value === value))
+      : []
+
+  const currentCategoriesValues = currentValues(
+    values.categories,
+    categoryOptions,
+  )
+
+  const currentSpeciesValues = currentValues(values.species, speciesOptions)
+
+  const currentSubmissionTypesValues = currentValues(
+    values.submissionTypes,
+    submissionTypeOptions,
+  )
   return (
     <>
-      <Info>Metadata *</Info>
+      <Info>
+        Metadata *
+        <Error>
+          {errors.species || errors.categories || errors.submissionTypes}
+        </Error>
+      </Info>
+      <DiscreetButton onClick={showCategoryDescriptions}>
+        category descriptions
+      </DiscreetButton>
       <MetaDataWrapper>
         <Select
           closeMenuOnSelect={false}
           isDisabled={!isInitialSubmission}
           isMulti
+          onChange={handleSpecies}
           options={speciesOptions}
           placeholder="Select Species"
+          value={currentSpeciesValues}
         />
         <Select
           closeMenuOnSelect={false}
           isDisabled={!isInitialSubmission}
           isMulti
+          onChange={handleCategories}
           options={categoryOptions}
           placeholder="Select Categories"
+          value={currentCategoriesValues}
         />
-        <DiscreetButton onClick={showCategoryDescriptions}>
-          category descriptions
-        </DiscreetButton>
         <Select
           closeMenuOnSelect={false}
           isDisabled={!isInitialSubmission}
           isMulti
+          onChange={handleSubmissionTypes}
           options={submissionTypeOptions}
           placeholder="Select Submission Types"
+          value={currentSubmissionTypesValues}
         />
       </MetaDataWrapper>
       <Info>

@@ -313,6 +313,9 @@ const defaultValues = {
     WBId: '',
   },
   title: '',
+  categories: [],
+  species: [],
+  submissionTypes: [],
 }
 
 const buildInitialValues = data => {
@@ -604,6 +607,30 @@ const initialValidations = {
     if (!val) return false
     return stripHTML(val).length > 0
   }),
+  categories: yup
+    .array()
+    .of(yup.string())
+    .test(
+      'categories set',
+      'Please select at least one category',
+      val => !isArrayEmpty(val),
+    ),
+  species: yup
+    .array()
+    .of(yup.string())
+    .test(
+      'species set',
+      'Please select at least one species',
+      val => !isArrayEmpty(val),
+    ),
+  submissionTypes: yup
+    .array()
+    .of(yup.string())
+    .test(
+      'submission types set',
+      'Please select at least one submission type',
+      val => !isArrayEmpty(val),
+    ),
 }
 
 const geneExpression = {

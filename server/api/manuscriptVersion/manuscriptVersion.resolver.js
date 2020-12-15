@@ -49,6 +49,9 @@ const manuscriptVersions = async (
   const restructured = versions.map(version => {
     const v = clone(version)
     v.geneExpression = version.dataTypeFormData && version.dataTypeFormData.data
+    v.categories = manuscript.categories
+    v.species = manuscript.species
+    v.submissionTypes = manuscript.submissionTypes
     return v
   })
 
@@ -88,6 +91,9 @@ const saveSubmissionForm = async (_, { input }, ctx) => {
 
   const versionId = data.id
   delete data.id
+  delete data.categories
+  delete data.species
+  delete data.submissionTypes
 
   if (data.geneExpression) {
     data.dataTypeFormData = {
@@ -97,9 +103,18 @@ const saveSubmissionForm = async (_, { input }, ctx) => {
     delete data.geneExpression
   }
 
-  return ManuscriptVersion.query()
-    .findById(versionId)
-    .patch(data)
+  const version = await ManuscriptVersion.query().patchAndFetchById(
+    versionId,
+    data,
+  )
+
+  return Manuscript.query()
+    .findById(version.manuscriptId)
+    .patch({
+      categories: input.categories,
+      species: input.species,
+      submissionTypes: input.submissionTypes,
+    })
 }
 
 const setSOApproval = async (_, { manuscriptVersionId, approval }, ctx) => {
@@ -164,6 +179,9 @@ const submitManuscript = async (_, { input }, ctx) => {
   const { user: userId } = ctx
   const { id } = input
   const data = clone(input)
+  delete data.categories
+  delete data.species
+  delete data.submissionTypes
 
   const version = await ManuscriptVersion.query().findById(id)
   const manuscript = await Manuscript.query().findById(version.manuscriptId)
@@ -192,7 +210,12 @@ const submitManuscript = async (_, { input }, ctx) => {
       }
 
       if (!isInitiallySubmitted) {
-        await manuscript.$query(trx).patch({ isInitiallySubmitted: true })
+        await manuscript.$query(trx).patch({
+          isInitiallySubmitted: true,
+          categories: input.categories,
+          species: input.species,
+          submissionTypes: input.submissionTypes,
+        })
       } else {
         data.submitted = true
       }

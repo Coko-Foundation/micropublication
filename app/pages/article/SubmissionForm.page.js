@@ -241,6 +241,9 @@ const SubmissionFormPage = props => {
   let formData, feedbackData
   if (data && data.manuscript) {
     formData = dataToFormValues(last(data.manuscript.versions))
+    formData.categories = data.manuscript.categories
+    formData.species = data.manuscript.species
+    formData.submissionTypes = data.manuscript.submissionTypes
 
     feedbackData = data.manuscript.versions
       .filter(v => v.submitted)

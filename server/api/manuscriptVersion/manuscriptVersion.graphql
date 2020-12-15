@@ -48,6 +48,7 @@ input SubmissionFormInput {
   abstract: String
   acknowledgements: String
   authors: [AuthorInput]
+  categories: [String]
   comments: String
   disclaimer: Boolean
   funding: String
@@ -61,6 +62,8 @@ input SubmissionFormInput {
   reagents: String
   patternDescription: String
   references: [ReferenceInput]
+  species: [String]
+  submissionTypes: [String]
   suggestedReviewer: WBPersonInput
   title: String
 }
