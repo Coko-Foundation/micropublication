@@ -37,6 +37,7 @@ const Table = styled(ReactTable)`
 const Wrapper = styled.div`
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: space-around;
 `
 
@@ -46,7 +47,7 @@ const DeleteButton = styled(IconButton)`
 
 const StyledTextField = styled(TextField)`
   margin-bottom: 0;
-  width: calc(${th('gridUnit')} * 25);
+  width: calc(${th('gridUnit')} * 28);
 `
 
 const EntityTable = props => {
