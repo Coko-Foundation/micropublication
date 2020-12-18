@@ -29,6 +29,18 @@ const CategoryDescriptions = props => (
           specific allele or locus.
         </p>
         <p>
+          <b>Genetic Screens:</b> Your paper focuses on identifying and
+          selecting animals with a phenotype of interest among a mutagenized
+          population.
+        </p>
+        <p>
+          <b>Interaction Data:</b> Your paper contains data analyzing a possible
+          influence one gene may have on the function of another, or on a
+          physical interaction between a gene and a gene product
+          (protein-protein, DNA protein, RNA protein).
+        </p>
+
+        <p>
           <b>Methods:</b> Your paper describes a new experimental or analysis
           technique used to study a given process.
         </p>
@@ -48,24 +60,12 @@ const CategoryDescriptions = props => (
           proteins, e.g. transporters or ion channels.
         </p>
         <p>
-          <b>Genetic Screens:</b> Your paper focuses on identifying and
-          selecting animals with a phenotype of interest among a mutagenized
-          population.
-        </p>
-        <p>
-          <b>Interaction Data:</b> Your paper contains data analyzing a possible
-          influence one gene may have on the function of another, or on a
-          physical interaction between a gene and a gene product
-          (protein-protein, DNA protein, RNA protein).
-        </p>
-        <p>
           <b>Model of Human Disease:</b> The paper describes an experimental
           model for a specific human disease (e.g., Parkinson’s disease) for
           example through the study of a gene/allele or strain that
           recapitulates disease phenotype(s) and provides insight into disease
           pathogenesis.
         </p>
-
         <p>
           <b>Phylogenetic Data:</b> Your paper describes evidence for the
           evolutionary standing of a species or group of species with respect to

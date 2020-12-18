@@ -4,6 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { get } from 'lodash'
 import { th } from '@pubsweet/ui-toolkit'
+import { Icon } from '@pubsweet/ui'
 
 import { getWBLaboratory, getWBPerson } from '../../fetch/WBApi'
 
@@ -21,7 +22,7 @@ import {
   speciesOptions,
   submissionTypeOptions,
 } from '../../../ui/src/editors/MetadataOptions'
-import { DiscreetButton, Select } from '../../../ui/src/common'
+import { Select } from '../../../ui/src/common'
 
 const Error = styled.span`
   color: ${th('colorError')};
@@ -40,6 +41,19 @@ const MetaDataWrapper = styled.div`
   flex-direction: row;
   justify-content: space-evenly;
   margin-bottom: calc(${th('gridUnit')} * 2);
+`
+
+const HelpButton = styled.div`
+  cursor: pointer;
+  svg {
+    height: calc(${th('gridUnit')} * 2);
+    stroke: ${th('colorFurniture')};
+  }
+`
+
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: row;
 `
 
 const disclaimerDescription = (
@@ -103,9 +117,7 @@ const InitialSubmission = props => {
           {errors.species || errors.categories || errors.submissionTypes}
         </Error>
       </Info>
-      <DiscreetButton onClick={showCategoryDescriptions}>
-        category descriptions
-      </DiscreetButton>
+
       <MetaDataWrapper>
         <Select
           closeMenuOnSelect={false}
@@ -116,15 +128,20 @@ const InitialSubmission = props => {
           placeholder="Select Species"
           value={currentSpeciesValues}
         />
-        <Select
-          closeMenuOnSelect={false}
-          isDisabled={!isInitialSubmission}
-          isMulti
-          onChange={handleCategories}
-          options={categoryOptions}
-          placeholder="Select Categories"
-          value={currentCategoriesValues}
-        />
+        <Wrapper>
+          <Select
+            closeMenuOnSelect={false}
+            isDisabled={!isInitialSubmission}
+            isMulti
+            onChange={handleCategories}
+            options={categoryOptions}
+            placeholder="Select Categories"
+            value={currentCategoriesValues}
+          />
+          <HelpButton onClick={showCategoryDescriptions}>
+            <Icon title="Click for category descriptions...">help_circle</Icon>
+          </HelpButton>
+        </Wrapper>
         <Select
           closeMenuOnSelect={false}
           isDisabled={!isInitialSubmission}

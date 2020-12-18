@@ -12,6 +12,14 @@ const categoryOptions = [
     value: 'genotype data',
   },
   {
+    label: 'Genetic Screens',
+    value: 'genetic screens',
+  },
+  {
+    label: 'Interaction Data',
+    value: 'interaction data',
+  },
+  {
     label: 'Methods',
     value: 'methods',
   },
@@ -28,16 +36,8 @@ const categoryOptions = [
     value: 'electrophysiology data',
   },
   {
-    label: 'Genetic Screens',
-    value: 'genetic screens',
-  },
-  {
     label: 'Integrations',
     value: 'integrations',
-  },
-  {
-    label: 'Interaction Data',
-    value: 'interaction data',
   },
   {
     label: 'Models of Human Disease',
