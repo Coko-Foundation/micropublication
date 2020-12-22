@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import { last } from 'lodash'
 
 import {
   EDITOR_PANEL,
@@ -18,6 +19,7 @@ import {
   DataTypeConfirmation,
   DateParser,
   EditorPanel,
+  LinkingModal,
   ManuscriptTeamManager,
   SyncedTabs,
 } from '../../../ui'
@@ -32,6 +34,13 @@ import {
   saveToStorage,
 } from '../_helpers/common'
 import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
+import { getEntities, getKeywordSets } from '../../fetch/BioentityApi'
+import {
+  countLinks,
+  deleteLinks,
+  linkHTML,
+  predictEntities,
+} from '../_helpers/linking'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -59,6 +68,7 @@ const EditorView = props => {
   const [chatModalHeader, setChatModalHeader] = useState(null)
   const [showChatModal, setShowChatModal] = useState(false)
   const [showTeamManager, setShowTeamManager] = useState(false)
+  const [showLinkingModal, setShowLinkingModal] = useState(false)
 
   const onClickSetDataType = selected => {
     setSelectedDataType(selected)
@@ -342,6 +352,7 @@ const EditorView = props => {
             onClickReviewerChat={onClickReviewerChat}
             onClickReviewerReinvite={reinviteReviewer}
             onClickSetDataType={onClickSetDataType}
+            onClickShowLinker={() => setShowLinkingModal(true)}
             onClickTeamManager={() => setShowTeamManager(true)}
             pmcId={pmcId}
             pmId={pmId}
@@ -388,6 +399,12 @@ const EditorView = props => {
   /**
    * Render
    */
+
+  const latestVersion =
+    previewData &&
+    previewData.manuscript &&
+    previewData.manuscript.versions &&
+    last(previewData.manuscript.versions)
 
   return (
     <>
@@ -447,6 +464,18 @@ const EditorView = props => {
           sendMessage={sendModalChatMessage}
         />
       )}
+
+      <LinkingModal
+        countLinks={countLinks}
+        deleteLinks={deleteLinks}
+        getEntities={getEntities}
+        getKeywordSets={getKeywordSets}
+        isOpen={showLinkingModal}
+        linkHTML={linkHTML}
+        onRequestClose={() => setShowLinkingModal(false)}
+        predictEntities={predictEntities}
+        values={latestVersion}
+      />
     </>
   )
 }

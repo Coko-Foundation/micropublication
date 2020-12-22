@@ -102,12 +102,14 @@ const transformCuratorReviews = reviews =>
 const transformReviews = reviews =>
   reviews.map(review => ({
     askedToSeeRevision: review.askedToSeeRevision,
+    confidentialComments: review.confidentialComments,
     content: review.content,
     openAcknowledgement: review.openAcknowledgement,
     pending: review.status.pending,
     recommendation: review.recommendation,
     reviewerId: review.reviewer.id,
     reviewerName: review.reviewer.displayName,
+    reviseQualifier: review.reviseQualifier,
   }))
 
 const getFromStorage = item => localStorage.getItem(item)

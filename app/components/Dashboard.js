@@ -157,6 +157,10 @@ const Dashboard = props => {
       label: 'Proofs Submitted',
       value: 'proofs submitted',
     },
+    {
+      label: 'Editorial Re-submission',
+      value: 'editorial re-submission',
+    },
   ]
 
   const headerActions = [

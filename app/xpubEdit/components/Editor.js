@@ -23,7 +23,7 @@ class Editor extends React.Component {
 
   createEditorView = node => {
     const { state } = this.state
-    const { autoFocus, className, readonly, onBlur } = this.props
+    const { autoFocus, className, readonly, onBlur, onSelect } = this.props
 
     this.view = new EditorView(node, {
       state,
@@ -41,6 +41,15 @@ class Editor extends React.Component {
               onBlur(view.state.doc.content)
             }
           : null,
+        mouseup: view => {
+          if (!readonly) return
+          if (!onSelect) return
+          const { doc, selection } = view.state
+          const selectedText = doc.cut(selection.from, selection.to).textContent
+          if (selectedText) {
+            onSelect(selectedText)
+          }
+        },
       },
     })
 

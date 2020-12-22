@@ -45,6 +45,12 @@ const metadataStyles = css`
   font-family: ${th('fontInterface')};
 `
 
+const linkerStyles = css`
+  i {
+    color: magenta;
+  }
+`
+
 const StyledEditor = styled(AbstractEditor)`
   border: 0;
   font-family: ${th('fontReading')};
@@ -82,6 +88,7 @@ const StyledEditor = styled(AbstractEditor)`
       if (variant === 'caption') return captionStyles
       if (variant === 'metadata') return metadataStyles
       if (variant === 'equalContribution') return smallFontReading
+      if (variant === 'linker') return linkerStyles
     }
 
     return null
@@ -136,6 +143,7 @@ const diffIt = (oldValues, newValues, options = {}) => {
 
 const Editor = props => {
   const {
+    handleSelect,
     isAdded,
     isRemoved,
     label,
@@ -177,6 +185,7 @@ const Editor = props => {
           key={uniqueId()}
           onBlur={noop}
           onChange={noop}
+          onSelect={handleSelect}
           readonly
           value={output}
           variant={variant}
@@ -190,6 +199,7 @@ const Editor = props => {
       key={uniqueId()}
       onBlur={noop}
       onChange={noop}
+      onSelect={handleSelect}
       readonly
       value={output}
       variant={variant}
@@ -198,6 +208,8 @@ const Editor = props => {
 }
 
 Editor.propTypes = {
+  /** Function to hanle when text is selected */
+  handleSelect: PropTypes.func,
   /** Whether the whole text is an addition */
   isAdded: PropTypes.bool,
   /** Whether the whole text is a removal */
@@ -217,10 +229,11 @@ Editor.propTypes = {
   /** Text that will be rendered. Not required as the preview could be partially complete. (eg. before submission) */
   value: PropTypes.string,
   /** Different style setups */
-  variant: PropTypes.oneOf(['caption', 'metadata', 'title']),
+  variant: PropTypes.oneOf(['caption', 'metadata', 'title', 'linker']),
 }
 
 Editor.defaultProps = {
+  handleSelect: null,
   isAdded: false,
   isRemoved: false,
   label: null,

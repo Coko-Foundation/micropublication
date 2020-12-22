@@ -13,6 +13,7 @@ import {
   Status,
   TextEditor,
 } from '../common'
+import { stripHTML } from '../_helpers'
 
 const Wrapper = styled.div``
 
@@ -23,7 +24,6 @@ const ChatWrapper = styled.div`
 `
 
 const Editor = styled(TextEditor)`
-  min-height: 50vh;
   width: 100%;
 `
 
@@ -32,10 +32,16 @@ const StyledRadio = styled(Radio)`
 `
 
 const validations = yup.object().shape({
-  content: yup.string().required('Cannot leave review empty'),
+  content: yup
+    .string()
+    .test('content-not-empty', 'Cannot leave review empty', val => {
+      if (!val) return false
+      return stripHTML(val).length > 0
+    }),
   recommendation: yup.string().required('You need to make a recommendation'),
   openAcknowledgement: yup.boolean(),
   askedToSeeRevision: yup.boolean(),
+  confidentialComments: yup.string(),
 })
 
 /* eslint-disable react/prop-types */
@@ -59,6 +65,7 @@ class AutoSave extends React.Component {
 
 const ReviewerPanel = props => {
   const {
+    canStillReview,
     dbReferenceId,
     decision,
     doi,
@@ -69,14 +76,16 @@ const ReviewerPanel = props => {
     reviewTextAreaLabel,
     reviewTextAreaPlaceholder,
     save,
+    showConfidentialCommentsEditor,
     showRequestToSeeRevision,
+    showReviewerGuidelines,
     submit,
     submitted,
     theme,
   } = props
   const decisionExists = !!decision
 
-  if (decisionExists && !submitted)
+  if (!canStillReview)
     return (
       <Wrapper>
         <Status status="error">
@@ -85,9 +94,15 @@ const ReviewerPanel = props => {
       </Wrapper>
     )
 
+  const recommendation =
+    get(review, 'recommendation') === 'revise'
+      ? get(review, 'reviseQualifier')
+      : get(review, 'recommendation')
+
   const initialValues = {
     content: get(review, 'content') || '',
-    recommendation: get(review, 'recommendation') || '',
+    confidentialComments: get(review, 'confidentialComments') || '',
+    recommendation: recommendation || '',
     openAcknowledgement: get(review, 'openAcknowledgement') || false,
   }
 
@@ -102,6 +117,11 @@ const ReviewerPanel = props => {
   return (
     <Wrapper>
       <ChatWrapper>
+        {showReviewerGuidelines && (
+          <DiscreetButton onClick={showReviewerGuidelines}>
+            reviewer guidelines
+          </DiscreetButton>
+        )}
         <DiscreetButton onClick={onClickChat}>
           chat with the editors
         </DiscreetButton>
@@ -150,8 +170,31 @@ const ReviewerPanel = props => {
             values,
           } = formProps
 
+          const setRecommendation = (_, value) => {
+            if (!['reject', 'accept'].includes(value)) {
+              setFieldValue('reviseQualifier', value)
+              setFieldValue('recommendation', 'revise')
+            } else {
+              setFieldValue('reviseQualifier', '')
+              setFieldValue('recommendation', value)
+            }
+          }
+
           return (
             <>
+              <StyledRadio
+                error={errors.recommendation}
+                label="Recommendation to the Editors"
+                name="recommendation"
+                options={radioOptions}
+                readOnly={submitted}
+                required
+                setFieldValue={setRecommendation}
+                theme={theme}
+                touched={touched}
+                value={get(values, 'reviseQualifier') || values.recommendation}
+              />
+
               <Editor
                 bold
                 error={errors.content}
@@ -170,19 +213,24 @@ const ReviewerPanel = props => {
                 value={values.content}
               />
 
-              <StyledRadio
-                error={errors.recommendation}
-                inline
-                label="Recommendation to the Editors"
-                name="recommendation"
-                options={radioOptions}
-                readOnly={submitted}
-                required
-                setFieldValue={setFieldValue}
-                theme={theme}
-                touched={touched}
-                value={values.recommendation}
-              />
+              {showConfidentialCommentsEditor && (
+                <Editor
+                  bold
+                  error={errors.confidentialComments}
+                  italic
+                  key={submitted}
+                  label="Confidential comments to the editor"
+                  name="confidentialComments"
+                  placeholder="Comments could include concerns about the data quality, issues related to plagiarism, inappropriate figure manipulation, etc. These comments will not be shown to the author(s)."
+                  readOnly={submitted}
+                  setFieldTouched={setFieldTouched}
+                  setFieldValue={setFieldValue}
+                  subscript
+                  superscript
+                  touched={touched}
+                  value={values.confidentialComments}
+                />
+              )}
 
               <Checkbox
                 checkBoxText={openAcknowledgementLabel}
@@ -224,6 +272,7 @@ const ReviewerPanel = props => {
 const validDecisions = ['accept', 'reject', 'revise']
 
 ReviewerPanel.propTypes = {
+  canStillReview: PropTypes.bool.isRequired,
   dbReferenceId: PropTypes.string,
   decision: PropTypes.oneOf(validDecisions),
   doi: PropTypes.string,
@@ -233,13 +282,16 @@ ReviewerPanel.propTypes = {
   review: PropTypes.shape({
     content: PropTypes.string,
     recommendation: PropTypes.oneOf(validDecisions),
+    reviseQualifier: PropTypes.string,
     openAcknowledgement: PropTypes.bool,
     askedToSeeRevision: PropTypes.bool,
   }),
   reviewTextAreaLabel: PropTypes.string,
   reviewTextAreaPlaceholder: PropTypes.string,
   save: PropTypes.func,
+  showConfidentialCommentsEditor: PropTypes.bool,
   showRequestToSeeRevision: PropTypes.bool,
+  showReviewerGuidelines: PropTypes.func,
   submit: PropTypes.func,
   submitted: PropTypes.bool,
 }
@@ -252,10 +304,13 @@ ReviewerPanel.defaultProps = {
     'I would like to be openly acknowledged as the reviewer',
   makeOptions: null,
   review: null,
-  reviewTextAreaLabel: 'Review text',
+  reviewTextAreaLabel:
+    'In the space below please explain acceptance, rejection, or detail the modifications that should be made. If modifications are requested, enumerate each point the author(s) should address.',
   reviewTextAreaPlaceholder: 'Write your review',
   save: null,
+  showConfidentialCommentsEditor: true,
   showRequestToSeeRevision: true,
+  showReviewerGuidelines: null,
   submit: null,
   submitted: false,
 }
