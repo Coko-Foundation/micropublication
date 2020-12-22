@@ -26,7 +26,7 @@ const getManuscriptTeam = manuscriptTeams => {
   const manuscriptSO = manuscriptSOs && manuscriptSOs[0]
 
   const manuscriptCurators = membersOfTeam(manuscriptTeams, 'curator')
-  const manuscriptCurator = manuscriptCurators && manuscriptCurators[0]
+  const manuscriptCurator = manuscriptCurators
 
   return {
     curator: manuscriptCurator,
@@ -94,8 +94,13 @@ const transformCuratorReviews = reviews =>
   reviews.map(review => ({
     content: review.content,
     curatorId: get(review, 'curator.id'),
+    curatorName: get(review, 'curator.displayName'),
     openAcknowledgement: review.openAcknowledgement,
+    pending: !review.submitted,
     recommendation: review.recommendation,
+    reviewerId: get(review, 'curator.id'),
+    reviewerName: get(review, 'curator.displayName'),
+    showRequestToSeeRevision: false,
     submitted: review.submitted,
   }))
 

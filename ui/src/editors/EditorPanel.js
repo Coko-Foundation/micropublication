@@ -1,7 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
-import { get } from 'lodash'
 
 import { grid } from '../_helpers'
 import { Accordion as AccordionBase, Chat } from '../common'
@@ -144,13 +143,10 @@ const EditorPanel = props => {
       {showCurators && (
         <Accordion label="Curator" startExpanded={startCuratorsExpanded}>
           <CuratorSection
-            content={get(curatorReview, 'content')}
             curatorId={curatorId}
             curatorName={curatorName}
             onClickChat={onClickCuratorChat}
-            openAcknowledgement={get(curatorReview, 'openAcknowledgement')}
-            pending={!get(curatorReview, 'submitted')}
-            recommendation={get(curatorReview, 'recommendation')}
+            reviews={curatorReview}
             showChat={showCuratorChat}
           />
         </Accordion>

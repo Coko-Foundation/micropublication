@@ -49,7 +49,7 @@ const InfoSection = props => {
     {
       label: 'Curator',
       status: 'primary',
-      value: curatorName,
+      value: curatorName.join(', '),
     },
     {
       label: 'Submitting Author',
