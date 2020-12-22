@@ -133,6 +133,7 @@ export default (data, mutations) => {
       reviews,
       submitted,
       teams,
+      title,
     } = version
 
     const latest = index === filteredVersions.length - 1
@@ -184,6 +185,7 @@ export default (data, mutations) => {
       dataType,
       decision,
       decisionLetter,
+      title,
 
       authorEmail,
       authorName,
