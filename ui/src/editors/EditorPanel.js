@@ -95,6 +95,7 @@ const EditorPanel = props => {
     submissionTypes,
     submitDecision,
     updateMetadata,
+    versionId,
   } = props
 
   return (
@@ -182,6 +183,7 @@ const EditorPanel = props => {
             saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
+            versionId={versionId}
           />
         </Accordion>
       )}

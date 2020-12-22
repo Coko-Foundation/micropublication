@@ -378,6 +378,7 @@ const EditorView = props => {
             submissionTypes={submissionTypes}
             submitDecision={submitDecision}
             updateMetadata={updateMetadata}
+	    versionId={version.id}
           />
         ),
       }
