@@ -1,5 +1,6 @@
 const { transaction } = require('objection')
 const clone = require('lodash/clone')
+const config = require('config')
 
 const {
   CuratorReview,
@@ -52,6 +53,20 @@ const manuscriptVersions = async (
   })
 
   return restructured
+}
+
+const manuscriptVersionImage = async (manuscriptVersion, args, ctx) => {
+  const { image } = manuscriptVersion
+
+  if (image && image.url) {
+    const serverUrl =
+      config.has('pubsweet-server.baseUrl') &&
+      config.get('pubsweet-server.baseUrl')
+
+    image.url = `${serverUrl}/uploads${image.url}`
+  }
+
+  return manuscriptVersion.image
 }
 
 const manuscriptVersionCuratorReviews = async (
@@ -207,6 +222,7 @@ const submitManuscript = async (_, { input }, ctx) => {
 module.exports = {
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
+  manuscriptVersionImage,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,

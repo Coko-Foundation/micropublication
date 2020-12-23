@@ -191,7 +191,6 @@ const References = props => {
       .catch(e => {
         const referenceIndex = name.replace(/[^\d]/g, '')
         // eslint-disable-next-line no-console
-        console.log(e)
         if (!errors.references) {
           errors.references = []
         }

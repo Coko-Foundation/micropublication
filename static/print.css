@@ -73,11 +73,15 @@ h1 {
   margin-bottom: 0;
 }
 
-p.references {
-  margin-block-end: 0.5em;
+.reference p:first-child {
+  margin-bottom: 0;
 }
 
 .figure p:first-child:before {
   content: 'Figure 1. ';
   font-weight: bold;
+}
+
+.warning {
+  color: gray;
 }

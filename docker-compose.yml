@@ -1,11 +1,86 @@
 version: '3'
 
 services:
+  client:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-development
+    depends_on:
+      - server
+    command:
+      [
+        'node_modules/.bin/webpack-dev-server',
+        '--config',
+        './webpack/webpack.development.config.js',
+      ]
+    ports:
+      - ${CLIENT_PORT:-4000}:4000
+    environment:
+      - NODE_ENV=development
+      - CLIENT_HOST=0.0.0.0
+      - SERVER_PROTOCOL=http
+      - SERVER_HOST=server
+      - SERVER_PORT=${SERVER_PORT:-3OOO}
+    volumes:
+      - ./app:/home/node/app/app
+      - ./config:/home/node/app/config
+      - ./ui:/home/node/app/ui
+
+  server:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-development
+    depends_on:
+      - db
+    entrypoint:
+      [
+        'node_modules/.bin/wait-for-it',
+        'db:5432',
+        '--',
+        'sh',
+        'scripts/docker/setupDevServer.sh',
+      ]
+    command:
+      [
+        'node_modules/.bin/nodemon',
+        'startServer.js',
+        '--watch',
+        'server',
+        '--watch',
+        'config',
+        '--ext',
+        'js,graphql',
+      ]
+    ports:
+      - ${SERVER_PORT:-3000}:${SERVER_PORT:-3000}
+    environment:
+      - NODE_ENV=development
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=${POSTGRES_DB:-wb}
+      - POSTGRES_USER=${POSTGRES_USER:-dev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-pass}
+      - PUBSWEET_SECRET=${PUBSWEET_SECRET:-dev_secret}
+      - SERVER_PORT=${SERVER_PORT:-3000}
+      - CLIENT_PROTOCOL=${CLIENT_PROTOCOL:-http}
+      - CLIENT_HOST=${CLIENT_HOST:-0.0.0.0}
+      - CLIENT_PORT=${CLIENT_PORT:-4000}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-password}
+      - ADMIN_GIVEN_NAMES=${ADMIN_GIVEN_NAMES:-Admin}
+      - ADMIN_SURNAME=${ADMIN_SURNAME:-Adminius}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@admin.com}
+      - DATACITE_USERNAME=${DATACITE_USERNAME}
+      - DATACITE_PASSWORD=${DATACITE_PASSWORD}
+    volumes:
+      - ./config:/home/node/app/config
+      - ./server:/home/node/app/server
+
   db:
     image: postgres:10-alpine
     ports:
-      - ${DB_PORT:-5480}:5432
+      - ${POSTGRES_PORT:-5432}:5432
     environment:
-      - POSTGRES_DB=${DB_NAME:-wb}
-      - POSTGRES_USER=${DB_USER:-dev}
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-pass}
+      - POSTGRES_DB=${POSTGRES_NAME:-wb}
+      - POSTGRES_USER=${POSTGRES_USER:-dev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-pass}

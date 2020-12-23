@@ -101,8 +101,16 @@ const speciesOptions = [
     value: 'drosophila',
   },
   {
+    label: 'Mouse',
+    value: 'mouse',
+  },
+  {
     label: 'S. cerevisiae',
     value: 's. cerevisiae',
+  },
+  {
+    label: 'S. pombe',
+    value: 's. pombe',
   },
   {
     label: 'Universal',

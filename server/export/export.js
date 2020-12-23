@@ -4,10 +4,11 @@ const fs = require('fs')
 const path = require('path')
 const { promisify } = require('util')
 const JSZip = require('jszip')
+const config = require('config')
 
 const logger = require('@pubsweet/logger')
-
 const { ManuscriptVersion } = require('@pubsweet/models')
+
 const HTMLExport = require('./HTML')
 const PrintExport = require('./print')
 
@@ -104,6 +105,9 @@ const exportEndpoints = app => {
 
   app.get('/api/export/:manuscriptVersionId/print', async (req, res) => {
     const { manuscriptVersionId } = req.params
+    const serverUrl =
+      config.has('pubsweet-server.baseUrl') &&
+      config.get('pubsweet-server.baseUrl')
 
     // Get manuscript version
     let version
@@ -116,7 +120,10 @@ const exportEndpoints = app => {
       throw new Error(e)
     }
 
-    const html = PrintExport(version, `/uploads${version.image.url}`)
+    const html = PrintExport(
+      version,
+      `${serverUrl}/uploads${version.image.url}`,
+    )
     res.send(html)
   })
 }

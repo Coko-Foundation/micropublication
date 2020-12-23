@@ -134,7 +134,7 @@ const updateManuscriptTeamMembership = async (
 
       if (addedUserEmails) {
         const role = unCamelCase(newTeam.role)
-        const title = formatManuscriptTitle(version.title)
+        const title = version ? formatManuscriptTitle(version.title) : ''
 
         const content = `
           <p>

@@ -256,9 +256,18 @@ const mapProps = args => {
     globalTeams &&
     getTeamByType(globalTeams, 'scienceOfficers').members.map(m => m.user)
 
+  const allCurators =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalCurator').members.map(m => m.user)
+  const allSectionEditors =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalSectionEditor').members.map(m => m.user)
+
   return {
+    allCurators,
     allEditors,
     allScienceOfficers,
+    allSectionEditors,
     authorArticles,
     curatorArticles,
     createManuscript: args.createManuscript.createManuscript,

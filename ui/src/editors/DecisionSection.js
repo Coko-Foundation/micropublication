@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, ThemeContext, withTheme } from 'styled-components'
 import * as yup from 'yup'
-import config from 'config'
+import { get } from 'lodash'
 
 import { stripHTML } from '../_helpers'
 import { Button, Form, PanelTextEditor, Radio, Status } from '../common'
@@ -63,11 +63,16 @@ const makeOptions = theme => [
 
 const DecisionSection = props => {
   const {
+    articleTitle,
+    articleUrl,
+    authorName,
     getSavedDecision,
     decision,
     decisionLetter,
-    manuscriptId,
     finalizeDoi,
+    proofLink,
+    reviewExists,
+    reviseQualifier,
     saveDecision,
     submitDecision,
     submitted,
@@ -76,10 +81,12 @@ const DecisionSection = props => {
   const theme = useContext(ThemeContext)
   const radioOptions = makeOptions(theme)
 
+  const savedDecision = getSavedDecision()
+
   const initialValues = {
-    decision: decision || '',
+    decision: decision || get(savedDecision, 'decision') || '',
     decisionLetter:
-      decisionLetter || (getSavedDecision && getSavedDecision()) || '',
+      decisionLetter || get(savedDecision, 'decisionLetter') || '',
     key: '',
   }
 
@@ -93,13 +100,9 @@ const DecisionSection = props => {
     }
   }
 
-  const { pdfUrl, baseUrl } = config['pubsweet-client']
-  const proofLink = `${pdfUrl}${baseUrl}/api/export/${manuscriptId}/print`
-  const articleUrl = `${baseUrl}/article/${manuscriptId}`
-
   const proofsLetter = `
     <p>
-    Dear authors,
+    Dear ${authorName},
     </p>
     <p>
     We are happy to let you know that your article has been accepted for publication. Congratulations!
@@ -127,8 +130,106 @@ const DecisionSection = props => {
     Best wishes,
     </p>
     <p>
-    The microPublication Editors
+    The microPublication Editorial Team
     </p>
+  `
+
+  const rejectLetter = `
+    <p>
+    Dear ${authorName},
+    </p>
+    <p>
+    We regret to inform you that your article "${stripHTML(
+      articleTitle,
+    )}" has been rejected following the reviewer's comments, see below.
+    </p>
+    <p>
+    We are sorry not to have better news for you, however, we thank you for giving us the opportunity to consider your manuscript.
+    </p>
+    <p>
+    Best wishes,
+    </p>
+    <p>
+    The microPublication Editorial Team
+    </p>
+  `
+
+  const reviseQualifierLetters = {
+    'accept, with minor modifications to figure and/or text': `
+      Your article ${stripHTML(articleTitle)}" has been accepted, with minor 
+      modifications.
+  `,
+
+    'accept, with major modifications to figure and/or text': `
+    Your article "${stripHTML(articleTitle)}" has been accepted, with major 
+    modifications.
+  `,
+
+    'accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications': `
+    Your article "${stripHTML(articleTitle)}" has been accepted, with 
+    additional data, which may entail further experiments. If gathering more 
+    data or doing more experiments is not possible, please include a caveat 
+    that the relevant conclusion is preliminary.
+  `,
+
+    'accept, with the addition of missing essential data; in the absence of this data, then reject': `
+    Your article "${stripHTML(articleTitle)}" has been conditionally accepted 
+    as it requires the addition of missing essential data.  If gathering more 
+    data or doing more experiments is not possible, we will, unfortunately, 
+    need to reject your article. 
+  `,
+  }
+
+  const reviseLetter = reviewExists
+    ? `
+    <p>
+    Dear ${authorName},
+    </p>
+    <p>
+    ${reviseQualifierLetters[reviseQualifier]}
+    </p>
+    <p>
+    ** list revision requests here **
+    </p>
+    <p>
+    We kindly ask you to address each point and summarize your changes in the 
+    'Comments to Editor' section on the platform. In order to expedite the 
+    processing of your revised manuscript, please be as specific as possible 
+    in your responses.
+    </p>
+    <p>
+    The microPublication Editorial Team
+    </p>
+  `
+    : `
+    <p>
+    Dear ${authorName},
+    </p>
+    <p>
+    Thank you for submitting your manuscript "${stripHTML(
+      articleTitle,
+    )}" to microPublication Biology.
+    </p>
+    <p>
+    Before sending your article out for peer-review we kindly ask you to address the following in the <a href="${articleUrl}">submission platform</a>:
+    </p>
+  `
+
+  const declineLetter = `
+      <p>
+      Dear ${authorName},
+      </p>
+      <p>
+      We regret to inform you we need to decline your manuscript "${stripHTML(
+        articleTitle,
+      )}".
+      </p>
+      <p>
+      Sincerely,
+      </p>
+      <p>
+      The microPublication  Editorial Team
+      </p>
   `
 
   return (
@@ -147,7 +248,11 @@ const DecisionSection = props => {
             values,
           } = formProps
 
-          saveDecision && saveDecision(values.decisionLetter)
+          saveDecision &&
+            saveDecision({
+              decision: values.decision,
+              decisionLetter: values.decisionLetter,
+            })
 
           const decisionStatus =
             decision === 'accept' ? 'accept and send proofs' : decision
@@ -159,8 +264,14 @@ const DecisionSection = props => {
             } else if (value === 'publish') {
               setFieldValue(
                 'decisionLetter',
-                'E-Mail is currently disabled when the publish decision is selected',
+                "E-Mail is currently disabled when the publish decision is selected. Don't forget to generate the DOI.",
               )
+            } else if (value === 'revise') {
+              setFieldValue('decisionLetter', reviseLetter)
+            } else if (value === 'reject') {
+              setFieldValue('decisionLetter', rejectLetter)
+            } else if (value === 'decline') {
+              setFieldValue('decisionLetter', declineLetter)
             }
           }
 
@@ -218,6 +329,12 @@ const DecisionSection = props => {
 }
 
 DecisionSection.propTypes = {
+  /** Title of article */
+  articleTitle: PropTypes.string,
+  /** Url for the article */
+  articleUrl: PropTypes.string,
+  /** Name of submitting author */
+  authorName: PropTypes.string,
   /** Decision made by the editors */
   decision: PropTypes.oneOf(['accept', 'decline', 'reject', 'revise']),
   /** Decision letter text content */
@@ -226,8 +343,12 @@ DecisionSection.propTypes = {
   finalizeDoi: PropTypes.func,
   /** Fetch saved (but not submitted) decision */
   getSavedDecision: PropTypes.func,
-  /** ID for manuscript */
-  manuscriptId: PropTypes.string,
+  /** Link to proof */
+  proofLink: PropTypes.string,
+  /** Whether a review has been submitted */
+  reviewExists: PropTypes.bool,
+  /** The qualifer for review revise decision */
+  reviseQualifier: PropTypes.string,
   /** Save decision without submitting */
   saveDecision: PropTypes.func,
   /** Submit decision */
@@ -237,11 +358,16 @@ DecisionSection.propTypes = {
 }
 
 DecisionSection.defaultProps = {
+  articleTitle: null,
+  articleUrl: null,
+  authorName: null,
   decision: null,
   decisionLetter: null,
   finalizeDoi: null,
   getSavedDecision: null,
-  manuscriptId: null,
+  proofLink: null,
+  reviewExists: false,
+  reviseQualifier: null,
   saveDecision: null,
   submitDecision: null,
   submitted: false,
