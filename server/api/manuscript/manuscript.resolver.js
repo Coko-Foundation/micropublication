@@ -26,7 +26,16 @@ const createManuscript = async (_, variables, ctx) => {
     let manuscript
 
     await transaction(Manuscript.knex(), async trx => {
-      manuscript = await Manuscript.query(trx).insert({})
+      manuscript = await Manuscript.query(trx).insert({
+        history: {
+          received: null,
+          sentForReview: null,
+          reviewReceived: null,
+          revisionReceived: null,
+          accepted: null,
+          published: null,
+        },
+      })
 
       // Create first version
       const version = await ManuscriptVersion.query(trx).insert({

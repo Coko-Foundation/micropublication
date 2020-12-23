@@ -10,6 +10,7 @@ import CuratorSection from './CuratorSection'
 import DataType from './DataType'
 import DecisionSection from './DecisionSection'
 import EditorPanelRibbon from './EditorPanelRibbon'
+import HistorySection from './HistorySection'
 import InfoSection from './InfoSection'
 import MetadataSection from './MetadataSection'
 import ReviewsSection from './ReviewsSection'
@@ -57,6 +58,7 @@ const EditorPanel = props => {
     finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
+    history,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -81,6 +83,7 @@ const EditorPanel = props => {
     showDataType,
     showDataTypeSelection,
     showDecision,
+    showHistory,
     showInfo,
     showManageReviewers,
     showMetadata,
@@ -94,6 +97,7 @@ const EditorPanel = props => {
     startCuratorsExpanded,
     startDataTypeExpanded,
     startDecisionExpanded,
+    startHistoryExpanded,
     startMetadataExpanded,
     startReviewsExpanded,
     submissionTypes,
@@ -211,6 +215,12 @@ const EditorPanel = props => {
           />
         </Accordion>
       )}
+
+      {showHistory && (
+        <Accordion label="History" startExpanded={startHistoryExpanded}>
+          <HistorySection history={history} />
+        </Accordion>
+      )}
     </Wrapper>
   )
 }
@@ -263,6 +273,16 @@ EditorPanel.propTypes = {
   species: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.string)),
   /** Submission Type */
   submissionTypes: PropTypes.arrayOf(PropTypes.string),
+
+  /** Dates of events for the manuscript */
+  history: PropTypes.shape({
+    received: PropTypes.string,
+    sentForReview: PropTypes.string,
+    reviewReceived: PropTypes.string,
+    revisionReceived: PropTypes.string,
+    accepted: PropTypes.string,
+    published: PropTypes.string,
+  }),
 
   /** Submitting author's email */
   authorEmail: PropTypes.string,
@@ -363,6 +383,8 @@ EditorPanel.propTypes = {
   showDecision: PropTypes.bool,
   /** Control whether the metadata section is shown or not */
   showMetadata: PropTypes.bool,
+  /** Control whether the history section is shown or not */
+  showHistory: PropTypes.bool,
 
   /** Control whether to show the datatype dropdown when there is no value */
   showDataTypeSelection: PropTypes.bool,
@@ -388,8 +410,10 @@ EditorPanel.propTypes = {
   startReviewsExpanded: PropTypes.bool,
   /** Control whether the decision section should start expanded */
   startDecisionExpanded: PropTypes.bool,
-  /** Contro whether the metadata section should start expanded */
+  /** Control whether the metadata section should start expanded */
   startMetadataExpanded: PropTypes.bool,
+  /** Control whether the history section should start expanded */
+  startHistoryExpanded: PropTypes.bool,
 }
 
 EditorPanel.defaultProps = {
@@ -412,6 +436,7 @@ EditorPanel.defaultProps = {
   finalizeDoi: null,
   getSavedDecision: null,
   getSavedSOChat: null,
+  history: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
@@ -437,6 +462,7 @@ EditorPanel.defaultProps = {
   showDataTypeSelection: false,
   showDecision: false,
   showInfo: false,
+  showHistory: false,
   showManageReviewers: false,
   showMetadata: false,
   showPreviousReviewers: false,
@@ -449,6 +475,7 @@ EditorPanel.defaultProps = {
   startCuratorsExpanded: false,
   startDataTypeExpanded: false,
   startDecisionExpanded: false,
+  startHistoryExpanded: false,
   startMetadataExpanded: false,
   startReviewsExpanded: false,
   submissionTypes: null,

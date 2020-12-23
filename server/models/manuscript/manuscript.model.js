@@ -28,6 +28,7 @@ class Manuscript extends BaseModel {
         dataType: string,
         dbReferenceId: string,
         doi: string,
+        history: object,
         isDataTypeSelected: boolean,
         isInitiallySubmitted: boolean,
         pmcId: string,
