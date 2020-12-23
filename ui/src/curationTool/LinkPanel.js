@@ -326,11 +326,11 @@ const LinkPanel = props => {
     setNewEntities([])
   }
 
-  const changeKWS = () => {
+  const changeKWS = async () => {
     if (!kws) return
     setLoading(true)
 
-    getEntities(kws.name)
+    await getEntities(kws.name)
       .then(res => res.json())
       .then(result => {
         const sortedEntities = result.sort((a, b) => {
