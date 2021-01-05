@@ -110,6 +110,7 @@ const InitialSubmission = props => {
         subscript
         superscript
         touched={touched}
+        underline
         value={get(values, 'abstract')}
       />
 
@@ -158,6 +159,7 @@ const InitialSubmission = props => {
         subscript
         superscript
         touched={touched}
+        underline
         value={get(values, 'imageCaption')}
       />
 
@@ -179,6 +181,7 @@ const InitialSubmission = props => {
         superscript
         table
         touched={touched}
+        underline
         value={get(values, 'patternDescription')}
       />
 
@@ -199,6 +202,7 @@ const InitialSubmission = props => {
         superscript
         table
         touched={touched}
+        underline
         value={get(values, 'methods')}
       />
 
@@ -219,6 +223,7 @@ const InitialSubmission = props => {
         superscript
         table
         touched={touched}
+        underline
         value={get(values, 'reagents')}
       />
 
