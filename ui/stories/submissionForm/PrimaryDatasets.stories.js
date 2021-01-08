@@ -1,10 +1,9 @@
 import React from 'react'
+import ExtendedData from '../../src/submissionForm/ExtendedData'
 
-import PrimaryDatasets from '../../src/submissionForm/PrimaryDatasets'
-
-export const Base = () => <PrimaryDatasets />
+export const Base = () => <ExtendedData />
 
 export default {
-  component: PrimaryDatasets,
-  title: 'Submission Form/Primary Datasets',
+  component: ExtendedData,
+  title: 'Submission Form/Extended Data',
 }

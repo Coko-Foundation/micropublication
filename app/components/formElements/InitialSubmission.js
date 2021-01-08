@@ -16,7 +16,7 @@ import References from './References'
 import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
-import PrimaryDatasets from '../../../ui/src/submissionForm/PrimaryDatasets'
+import ExtendedData from '../../../ui/src/submissionForm/ExtendedData'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
@@ -239,16 +239,18 @@ const InitialSubmission = props => {
         touched={touched}
       />
 
-      <PrimaryDatasets
-        data-test-id="primaryDatasets"
-        errors={errors}
-        label="Primary Datasets"
-        name="primaryDatasets"
+      <ExtendedData
+        data-test-id="extendedData"
+        error={get(errors, 'extendedData')}
+        handleBlur={handleBlur}
+        handleChange={handleChange}
+        label="Extended Data"
+        name="extendedData"
         setFieldTouched={setFieldTouched}
         setFieldValue={setFieldValue}
         touched={touched}
         upload={upload}
-        values={values}
+        values={get(values, 'extendedData')}
       />
 
       <TextField
