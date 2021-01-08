@@ -12,6 +12,7 @@ import Affiliation from './Affiliation'
 import Author from './Author'
 import CorrespondingAuthors from './CorrespondingAuthors'
 import DiffArray from './DiffArray'
+import ExtendedData from './ExtendedData'
 import Editor from './Editor'
 import EditorList from './EditorList'
 import Image from './Image'
@@ -44,6 +45,7 @@ const Manuscript = props => {
     authors,
     comments,
     dataType,
+    extendedData,
     funding,
     geneExpression,
     laboratory,
@@ -206,6 +208,8 @@ const Manuscript = props => {
         value={reagents}
       />
 
+      <ExtendedData files={extendedData} />
+
       <EditorList
         label="references"
         previousValues={
@@ -276,6 +280,14 @@ Manuscript.propTypes = {
     ),
     comments: PropTypes.string,
     dataType: PropTypes.string,
+    extendedData: PropTypes.arrayOf(
+      PropTypes.shape({
+        name: PropTypes.string,
+        url: PropTypes.string,
+        description: PropTypes.string,
+        resourceType: PropTypes.string,
+      }),
+    ),
     funding: PropTypes.string,
     geneExpression: PropTypes.shape({
       antibodyUsed: PropTypes.string,
