@@ -235,7 +235,7 @@ const References = props => {
               reference={item}
               setFieldTouched={setFieldTouched}
               setFieldValue={setFieldValue}
-              touchec={touched}
+              touched={touched}
             />
           )
         })}
