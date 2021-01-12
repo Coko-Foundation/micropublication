@@ -29,6 +29,17 @@ const FullHeightSplit = styled(Split)`
   height: 100%;
 `
 
+const isUrl = str => {
+  if (!str) return false
+
+  // this is a very basic check for http in the url, but it allows for localhost urls
+  const expression = /(https?:\/\/[^\s]+)/g
+  const regex = new RegExp(expression)
+
+  const match = str.match(regex)
+  return match !== null
+}
+
 const dataToFormValues = data => {
   const vals = cloneDeep(data)
   const { authors, image, references } = data
@@ -221,6 +232,10 @@ const formValuesToData = values => {
   delete data.created
   delete data.isApprovedByScienceOfficer
   delete data.decisionLetter
+
+  if (data.image && isUrl(data.image.url)) {
+    delete data.image
+  }
 
   return data
 }
