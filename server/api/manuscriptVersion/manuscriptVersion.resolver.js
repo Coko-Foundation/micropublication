@@ -98,6 +98,9 @@ const saveSubmissionForm = async (_, { input }, ctx) => {
     delete data.geneExpression
   }
 
+  if (data.image && data.image.url)
+    data.image.url = `/${data.image.url.split('/').pop()}`
+
   return ManuscriptVersion.query()
     .findById(versionId)
     .patch(data)
@@ -212,6 +215,9 @@ const submitManuscript = async (_, { input }, ctx) => {
       } else {
         data.submitted = true
       }
+
+      if (data.image && data.image.url)
+        data.image.url = `/${data.image.url.split('/').pop()}`
 
       updatedVersion = await version.$query(trx).patchAndFetch(data)
 
