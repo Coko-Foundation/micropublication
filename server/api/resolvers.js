@@ -25,6 +25,7 @@ const {
 const {
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
+  manuscriptVersionExtendedData,
   manuscriptVersionImage,
   saveSubmissionForm,
   setSOApproval,
@@ -140,6 +141,7 @@ const resolvers = {
   },
   ManuscriptVersion: {
     curatorReviews: manuscriptVersionCuratorReviews,
+    extendedData: manuscriptVersionExtendedData,
     image: manuscriptVersionImage,
     reviews: manuscriptVersionReviews,
     teams: teamsForObject,

@@ -12,7 +12,7 @@ const ExtendedData = props => {
       <Label value="Extended Data" />
       {files.map(file => (
         <p>
-          <RouterLink to={file.name}>
+          <RouterLink to={file.url}>
             {`${file.name} (${file.resourceType}): ${file.description}`}
           </RouterLink>
         </p>

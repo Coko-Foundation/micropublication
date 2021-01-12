@@ -155,6 +155,7 @@ const defaultValues = {
   ],
   comments: '',
   disclaimer: false,
+  extendedData: [],
   funding: '',
   geneExpression: {
     antibodyUsed: '',
