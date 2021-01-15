@@ -242,15 +242,11 @@ const InitialSubmission = props => {
       <ExtendedData
         data-test-id="extendedData"
         error={get(errors, 'extendedData')}
-        handleBlur={handleBlur}
         handleChange={handleChange}
         label="Extended Data"
-        name="extendedData"
-        setFieldTouched={setFieldTouched}
         setFieldValue={setFieldValue}
-        touched={touched}
         upload={upload}
-        values={get(values, 'extendedData')}
+        values={values}
       />
 
       <TextField

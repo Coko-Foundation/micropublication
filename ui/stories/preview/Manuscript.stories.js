@@ -1,5 +1,4 @@
 import React from 'react'
-import { MemoryRouter } from 'react-router-dom'
 import { lorem, internet, name, random, system } from 'faker'
 import { cloneDeep, range } from 'lodash'
 import { v4 as uuid } from 'uuid'
@@ -147,9 +146,9 @@ const version = {
   extendedData: [
     {
       name: system.fileName(),
-      url: internet.url(),
+      url: Image,
       description: lorem.sentence(),
-      resourceType: 'Dataset',
+      resourceType: 'Image',
     },
   ],
   patternDescription: makeHTMLData(),
@@ -238,6 +237,5 @@ export const WithDiff = () => (
 
 export default {
   component: Manuscript,
-  decorators: [storyFn => <MemoryRouter>{storyFn()}</MemoryRouter>],
   title: 'Preview/Manuscript',
 }
