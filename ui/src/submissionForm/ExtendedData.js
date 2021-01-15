@@ -56,20 +56,16 @@ const IconButton = styled(Button)`
   }
 `
 
-const ExtendedData = props => {
+const DataFile = props => {
   const {
-    label,
+    dataFile,
     error,
-    handleChange,
     name,
+    handleRemoveFile,
+    handleChange,
     readOnly,
-    required,
     setFieldValue,
-    upload,
-    values,
   } = props
-  // const [files, setFiles] = useState(values || [])
-  // const [uploading, setUploading] = useState(false)
 
   const resourceTypes = [
     { value: 'Dataset', label: 'Dataset' },
@@ -84,21 +80,80 @@ const ExtendedData = props => {
     { value: 'Workflow', label: 'Workflow' },
   ]
 
+  const selectedResourceType = dataFile.resourceType
+    ? { value: dataFile.resourceType, label: dataFile.resourceType }
+    : null
+
+  const setResourceType = value => {
+    setFieldValue(`${name}.resourceType`, value.value)
+  }
+
+  return (
+    <div key={dataFile.url}>
+      <div>{dataFile.name}</div>
+      {error && <Error>{error}</Error>}
+      <FieldWrapper>
+        <StyledField
+          handleChange={handleChange}
+          name={`${name}.description`}
+          placeholder="File description"
+          value={dataFile.description}
+        />
+        <Select
+          name={`${name}.resourceType`}
+          onChange={setResourceType}
+          options={resourceTypes}
+          placeholder="Select Resource Type..."
+          value={selectedResourceType}
+        />
+        {!readOnly && (
+          <IconButton
+            icon="minus_circle"
+            onClick={handleRemoveFile}
+            title="Remove file"
+          >
+            <Icon>minus_circle</Icon>
+          </IconButton>
+        )}
+      </FieldWrapper>
+    </div>
+  )
+}
+
+const ExtendedData = props => {
+  const {
+    label,
+    error,
+    handleChange,
+    readOnly,
+    required,
+    setFieldValue,
+    upload,
+    values,
+  } = props
+
+  const { extendedData } = values
+
   const handleDrop = fileList => {
     if (fileList.length > 0) {
       fileList.forEach(file =>
         upload(file).then(res => {
-          const newFile = { name: file.name, url: res.data.upload.url }
-          values.push(newFile)
-          setFieldValue(name, values)
+          const newFile = {
+            description: '',
+            name: file.name,
+            resourceType: '',
+            url: res.data.upload.url,
+          }
+          extendedData.push(newFile)
+          setFieldValue('extendedData', extendedData)
         }),
       )
     }
   }
 
-  const handleRemoveFile = filename => {
-    const newFiles = values.filter(val => val.name !== filename)
-    setFieldValue(name, newFiles)
+  const handleRemoveFile = url => {
+    const newFiles = extendedData.filter(val => val.url !== url)
+    setFieldValue('extendedData', newFiles)
   }
 
   return (
@@ -108,81 +163,81 @@ const ExtendedData = props => {
           <Label>
             {label} {required && ' *'}
           </Label>
-          {error && <Error>{error}</Error>}
         </>
       )}
 
       <StyledDropzone onDrop={handleDrop}>
         <p>Drag some files here, or click to select files</p>
       </StyledDropzone>
-      {values.map((file, index) => {
-        const removeFile = () => handleRemoveFile(file.name)
+      {extendedData.map((file, index) => {
+        const removeFile = () => handleRemoveFile(file.url)
 
-        const handleSetResourceType = resourceType => {
-          setFieldValue(`${name}[${index}].resourceType`, resourceType.value)
-        }
-
-        const selectedResourceType = file.resourceType
-          ? { value: file.resourceType, label: file.resourceType }
-          : null
+        const fileError =
+          error &&
+          error[index] &&
+          (error[index].description || error[index].resourceType)
 
         return (
-          <div>
-            <div>{file.name}</div>
-            <FieldWrapper key={file.url}>
-              <StyledField
-                handleChange={handleChange}
-                name={`${name}[${index}].description`}
-                placeholder="File description"
-                setFieldValue={setFieldValue}
-                value={file.description}
-              />
-              <Select
-                name={`${name}[${index}].resourceType`}
-                onChange={handleSetResourceType}
-                options={resourceTypes}
-                placeholder="Select Resource Type..."
-                value={selectedResourceType}
-              />
-              {!readOnly && (
-                <IconButton
-                  icon="minus_circle"
-                  onClick={removeFile}
-                  title="Remove file"
-                >
-                  <Icon>minus_circle</Icon>
-                </IconButton>
-              )}
-            </FieldWrapper>
-          </div>
+          <DataFile
+            dataFile={file}
+            error={fileError}
+            handleChange={handleChange}
+            handleRemoveFile={removeFile}
+            name={`extendedData[${index}]`}
+            readOnly={readOnly}
+            setFieldValue={setFieldValue}
+          />
         )
       })}
     </Wrapper>
   )
 }
 
+DataFile.propTypes = {
+  dataFile: PropTypes.shape({
+    description: PropTypes.string,
+    name: PropTypes.string,
+    resourceType: PropTypes.string,
+    url: PropTypes.string,
+  }),
+  error: PropTypes.string,
+  name: PropTypes.string,
+  handleChange: PropTypes.func,
+  handleRemoveFile: PropTypes.func,
+  readOnly: PropTypes.bool,
+  setFieldValue: PropTypes.func,
+}
+
+DataFile.defaultProps = {
+  dataFile: null,
+  error: null,
+  handleChange: null,
+  handleRemoveFile: null,
+  name: null,
+  readOnly: false,
+  setFieldValue: PropTypes.func,
+}
+
 ExtendedData.propTypes = {
   label: PropTypes.string,
   error: PropTypes.string,
   handleChange: PropTypes.func,
-  name: PropTypes.string,
   readOnly: PropTypes.bool,
   required: PropTypes.bool,
   setFieldValue: PropTypes.func,
   upload: PropTypes.func,
-  values: PropTypes.arrayOf(PropTypes.object),
+  values: PropTypes.shape({ extendedData: PropTypes.array }),
 }
 
 ExtendedData.defaultProps = {
   handleChange: null,
   label: null,
   error: null,
-  name: null,
   readOnly: false,
   required: false,
   setFieldValue: null,
   upload: null,
-  values: [],
+  values: null,
 }
 
 export default ExtendedData

@@ -1,16 +1,18 @@
 import React from 'react'
-import { MemoryRouter } from 'react-router-dom'
+// import { MemoryRouter } from 'react-router-dom'
 
-import { internet, lorem, system } from 'faker'
+import { lorem, system } from 'faker'
 
 import ExtendedData from '../../src/preview/ExtendedData'
+
+import ImageFile from './_sampleFiles/sample.png'
 
 const files = [
   {
     name: system.fileName(),
-    url: internet.url(),
+    url: ImageFile,
     description: lorem.sentence(),
-    resourceType: 'Dataset',
+    resourceType: 'Image',
   },
 ]
 
@@ -18,6 +20,5 @@ export const Base = () => <ExtendedData files={files} />
 
 export default {
   component: ExtendedData,
-  decorators: [storyFn => <MemoryRouter>{storyFn()}</MemoryRouter>],
   title: 'Preview/Extended Data',
 }
