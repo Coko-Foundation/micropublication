@@ -38,6 +38,8 @@ const DataFile = props => {
 const ExtendedData = props => {
   const { files } = props
 
+  if (!files) return null
+
   return (
     <>
       <Label value="Extended Data" />
