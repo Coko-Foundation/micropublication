@@ -208,7 +208,12 @@ const Manuscript = props => {
         value={reagents}
       />
 
-      <ExtendedData files={extendedData} />
+      <ExtendedData
+        previousValue={get(previousVersion, 'extendedData')}
+        showDiff={showDiff}
+        showRemoved={showRemoved}
+        values={extendedData}
+      />
 
       <EditorList
         label="references"

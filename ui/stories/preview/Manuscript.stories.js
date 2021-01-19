@@ -188,6 +188,12 @@ const newAuthor = makeAuthors(1)[0]
 newAuthor.affiliations = ['UC Berkley']
 // newAuthor.correspondingAuthor = false
 newVersion.authors.push(newAuthor)
+newVersion.extendedData[0] = {
+  name: system.fileName(),
+  url: Image,
+  description: lorem.sentence(),
+  resourceType: 'Image',
+}
 newVersion.image = {
   name: 'second sample',
   url: NewImage,
