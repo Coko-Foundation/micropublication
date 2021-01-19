@@ -6,6 +6,8 @@ import { th } from '@pubsweet/ui-toolkit'
 
 import { Icon } from '../common'
 import Label from './Label'
+import DiffArray from './DiffArray'
+import { diff } from './_cssFragments'
 
 const Line = styled.div`
   display: flex;
@@ -18,10 +20,17 @@ const StyledIcon = styled(Icon)`
   }
 `
 
+const StyledDataFile = styled.div`
+  margin-bottom: 1em;
+  ${diff}
+`
+
 const DataFile = props => {
-  const { description, name, resourceType, url } = props
+  const { isAdded, isRemoved, showDiff, value } = props
+  const { description, name, resourceType, url } = value
+
   return (
-    <>
+    <StyledDataFile isAdded={isAdded} isRemoved={isRemoved} showDiff={showDiff}>
       <Line>Filename: {name}</Line>
       <Line>Description: {description}</Line>
       <Line>Resource Type: {resourceType}</Line>
@@ -31,52 +40,63 @@ const DataFile = props => {
           <StyledIcon>download</StyledIcon>
         </a>
       </Line>
-    </>
+    </StyledDataFile>
   )
 }
 
 const ExtendedData = props => {
-  const { files } = props
+  const { previousValues, showDiff, showRemoved, values } = props
 
-  if (!files) return null
+  if (!values) return null
+
+  const transformedValues = values.map(value => ({ value }))
+  const transformedPreviousValues = previousValues.map(value => ({ value }))
 
   return (
     <>
       <Label value="Extended Data" />
-      {files.map(file => (
-        <p>
-          <DataFile
-            description={file.description}
-            name={file.name}
-            resourceType={file.resourceType}
-            url={file.url}
-          />
-        </p>
-      ))}
+      <DiffArray
+        component={DataFile}
+        currentArray={transformedValues}
+        previousArray={transformedPreviousValues}
+        showDiff={showDiff}
+        showRemoved={showRemoved}
+      />
     </>
   )
 }
 
 DataFile.propTypes = {
-  description: PropTypes.string,
-  name: PropTypes.string,
-  resourceType: PropTypes.string,
-  url: PropTypes.string,
+  isAdded: PropTypes.bool,
+  isRemoved: PropTypes.bool,
+  showDiff: PropTypes.bool,
+  value: PropTypes.shape({
+    description: PropTypes.string,
+    name: PropTypes.string,
+    resourceType: PropTypes.string,
+    url: PropTypes.string,
+  }),
 }
 
 DataFile.defaultProps = {
-  description: null,
-  name: null,
-  resourceType: null,
-  url: null,
+  isAdded: false,
+  isRemoved: false,
+  showDiff: false,
+  value: null,
 }
 
 ExtendedData.propTypes = {
-  files: PropTypes.arrayOf(PropTypes.object),
+  previousValues: PropTypes.arrayOf(PropTypes.object),
+  showDiff: PropTypes.bool,
+  showRemoved: PropTypes.bool,
+  values: PropTypes.arrayOf(PropTypes.object),
 }
 
 ExtendedData.defaultProps = {
-  files: [],
+  previousValues: [],
+  showDiff: false,
+  showRemoved: false,
+  values: [],
 }
 
 export default ExtendedData
