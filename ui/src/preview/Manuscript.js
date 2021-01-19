@@ -209,7 +209,7 @@ const Manuscript = props => {
       />
 
       <ExtendedData
-        previousValue={get(previousVersion, 'extendedData')}
+        previousValues={get(previousVersion, 'extendedData')}
         showDiff={showDiff}
         showRemoved={showRemoved}
         values={extendedData}
