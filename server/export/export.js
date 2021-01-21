@@ -120,10 +120,7 @@ const exportEndpoints = app => {
       throw new Error(e)
     }
 
-    const html = PrintExport(
-      version,
-      `${serverUrl}/uploads${version.image.url}`,
-    )
+    const html = PrintExport(version, `${serverUrl}/uploads`)
     res.send(html)
   })
 }
