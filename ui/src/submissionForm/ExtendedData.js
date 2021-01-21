@@ -171,7 +171,7 @@ const ExtendedData = props => {
       )}
 
       <StyledDropzone onDrop={handleDrop}>
-        <p>Drag some files here, or click to select files</p>
+        <p>Drag files here, or click to select files</p>
       </StyledDropzone>
       {extendedData.map((file, index) => {
         const removeFile = () => handleRemoveFile(file.url)
