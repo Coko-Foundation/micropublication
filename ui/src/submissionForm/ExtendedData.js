@@ -162,6 +162,10 @@ const ExtendedData = props => {
         <>
           <Label>
             {label} {required && ' *'}
+            <p>
+              Please only include extended data if the files are strictly
+              necessary to interpret the results presented in the main text.
+            </p>
           </Label>
         </>
       )}
