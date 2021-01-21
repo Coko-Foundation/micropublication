@@ -10,7 +10,7 @@ const mapper = {
   articleRejected: ['email'],
   articleRevision: ['email'],
   articleProof: ['email'],
-  articlePublish: [],
+  articlePublish: ['email'],
   chat: ['email'],
   curationSubmitted: ['email'],
   currentlyWith: ['email'],
