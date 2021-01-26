@@ -45,6 +45,7 @@ export default (data, mutations) => {
     dataType,
     dbReferenceId,
     doi,
+    history,
     isInitiallySubmitted,
     isDataTypeSelected,
     pmId,
@@ -325,6 +326,7 @@ export default (data, mutations) => {
     pmcId,
     species,
     submissionTypes,
+    history,
     // isInitiallySubmitted,
     // isDataTypeSelected,
 

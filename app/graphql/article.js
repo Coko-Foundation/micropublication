@@ -343,6 +343,14 @@ const EDITOR_PANEL = gql`
       dataType
       dbReferenceId
       doi
+      history {
+        received
+        sentForReview
+        reviewReceived
+        revisionReceived
+        accepted
+        published
+      }
       id
       isDataTypeSelected
       isInitiallySubmitted

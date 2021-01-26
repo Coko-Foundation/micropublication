@@ -262,6 +262,7 @@ const EditorView = props => {
       doi,
       pmId,
       pmcId,
+      history,
       reinviteReviewer: reinviteReviewerFn,
       sendChatMessage,
       species,
@@ -362,6 +363,7 @@ const EditorView = props => {
             finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
+            history={history}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
             onClickCuratorChat={onClickCuratorChat}
@@ -390,6 +392,7 @@ const EditorView = props => {
             showDataType={latest}
             showDataTypeSelection
             showDecision
+            showHistory={latest}
             showInfo={latest}
             showManageReviewers={latest}
             showMetadata={latest}

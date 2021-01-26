@@ -2,6 +2,7 @@ const clone = require('lodash/clone')
 
 const {
   Identity,
+  Manuscript,
   ManuscriptVersion,
   Review,
   Team,
@@ -79,6 +80,20 @@ const submitReview = async (_, { reviewId, input }, ctx) => {
 
   try {
     const updated = await Review.query().patchAndFetchById(reviewId, data)
+
+    // If this is the first review submitted, set `reviewReceived`
+    const manuscript = await Manuscript.query()
+      .leftJoin(
+        'manuscript_versions',
+        'manuscripts.id',
+        'manuscript_versions.manuscript_id',
+      )
+      .findOne({ 'manuscript_versions.id': updated.articleVersionId })
+
+    if (!manuscript.history.reviewReceived) {
+      manuscript.history.reviewReceived = new Date().toISOString()
+      await manuscript.$query().patch({ history: manuscript.history })
+    }
 
     notify('reviewSubmitted', {
       reviewId,

@@ -10,6 +10,7 @@ const AbstractEditor = props => (
     smallcaps
     subscript
     superscript
+    underline
     {...props}
   />
 )
