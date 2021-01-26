@@ -31,36 +31,36 @@ import { exportManuscriptToPDF } from '../../fetch/exportManuscript'
 const makeOptions = theme => [
   {
     color: theme.colorSuccess,
-    label: 'Accept version',
-    value: 'accept',
+    label: 'ACCEPT version as is',
+    value: 'accept version as is',
   },
   {
     color: theme.colorText,
-    label: 'Accept, with minor modifications to figure and/or text',
+    label: 'ACCEPT, with MINOR modifications to figure and/or text',
     value: 'accept, with minor modifications to figure and/or text',
   },
   {
     color: theme.colorText,
-    label: 'Accept, with major modifications to figure and/or text',
+    label: 'ACCEPT, with MAJOR modifications to figure and/or text',
     value: 'accept, with major modifications to figure and/or text',
   },
   {
     color: theme.colorText,
     label:
-      'Accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications',
+      'ACCEPT, with ADDITIONAL DATA/experiment OR a CAVEAT concerning the conclusion given the missing information, as well as any additional minor or major modifications',
     value:
-      'accept, with either an additional data/experiment or include a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications',
+      'accept, with additional data/experiment or a caveat concerning the conclusion given the missing information, as well as any additional minor or major modifications',
   },
   {
     color: theme.colorText,
     label:
-      'Accept, with the addition of missing essential data; in the absence of this data, then Reject',
+      'ACCEPT, with the addition of MISSING ESSENTIAL DATA; in the absence of these data, then REJECT',
     value:
-      'accept, with the addition of missing essential data; in the absence of this data, then reject',
+      'accept, with the addition of missing essential data; in the absence of these data, then reject',
   },
   {
     color: theme.colorError,
-    label: 'Reject ',
+    label: 'REJECT',
     value: 'reject',
   },
 ]
