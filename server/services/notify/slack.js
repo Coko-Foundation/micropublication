@@ -88,7 +88,7 @@ const getChannelName = async versionId => {
   const uuid = manuscriptId.substring(0, 8)
 
   const channelName = `upub_${authorNames}_${titleBeginning}_${uuid}`
-  return channelName
+  return channelName.toLowerCase()
 }
 
 const web = new WebClient(config.get('slack.apiKey'))
