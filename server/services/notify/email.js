@@ -26,8 +26,7 @@ const dashboardLink = `
   </p>
 `
 const publishingEditorEmail =
-  // 'Publishing Editor <publishingeditor@micropublication.org>'
-  'nicholasstiffler@gmail.com'
+  'Publishing Editor <publishingeditor@micropublication.org>'
 
 const formatManuscriptTitle = str => {
   const $ = cheerio.load(str)

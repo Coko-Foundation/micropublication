@@ -88,7 +88,7 @@ const getChannelName = async versionId => {
   const uuid = manuscriptId.substring(0, 8)
 
   const channelName = `upub_${authorNames}_${titleBeginning}_${uuid}`
-  return channelName
+  return channelName.toLowerCase()
 }
 
 const web = new WebClient(config.get('slack.apiKey'))
@@ -200,7 +200,6 @@ const articleProof = async context => {
 
 const articlePublish = async context => {
   const { version } = context
-
   sendMessage(version.id, 'Published')
 }
 
@@ -210,6 +209,7 @@ const articlePublish = async context => {
 const articleRejected = async context => {
   const { version } = context
 
+  /*
   const authors = await getAuthors(version.id)
   const authorNames = authors
     .map(a => `${a.givenNames} ${a.surname}`)
@@ -226,7 +226,8 @@ const articleRejected = async context => {
      ${version.decisionLetter}
    </p>
  `
-  sendMessage(version.id, content)
+ */
+  sendMessage(version.id, version.decisionLetter)
 }
 
 /* 
@@ -235,6 +236,7 @@ const articleRejected = async context => {
 const articleRevision = async context => {
   const { version } = context
 
+  /*
   const authors = await getAuthors(version.id)
   const authorNames = authors
     .map(a => `${a.givenNames} ${a.surname}`)
@@ -251,7 +253,9 @@ const articleRevision = async context => {
      ${version.decisionLetter}
    </p>
  `
-  sendMessage(version.id, content)
+ */
+
+  sendMessage(version.id, version.decisionLetter)
 }
 
 /* 
@@ -352,23 +356,23 @@ const initialSubmission = async context => {
   const title = formatManuscriptTitle(version.title)
 
   try {
-    const channelResponse = await web.channels.create({
+    const channelResponse = await web.conversations.create({
       name: channelName,
       validate: false,
     })
 
-    await web.channels.setTopic({
+    await web.conversations.setTopic({
       channel: channelResponse.channel.id,
       topic: formatManuscriptTitle(title),
     })
 
-    await web.channels.setPurpose({
+    await web.conversations.setPurpose({
       channel: channelResponse.channel.id,
       purpose: formatManuscriptTitle(title),
     })
 
     users.forEach(user => {
-      web.channels.invite({
+      web.conversations.invite({
         channel: channelResponse.channel.id,
         user,
       })
