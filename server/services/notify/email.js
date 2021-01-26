@@ -26,7 +26,8 @@ const dashboardLink = `
   </p>
 `
 const publishingEditorEmail =
-  'Publishing Editor <publishingeditor@micropublication.org>'
+  // 'Publishing Editor <publishingeditor@micropublication.org>'
+  'nicholasstiffler@gmail.com'
 
 const formatManuscriptTitle = str => {
   const $ = cheerio.load(str)
@@ -438,6 +439,38 @@ const articlePublish = async context => {
   const accepted =
     history.accepted || '<span style="color: red;">Not set</span>'
 
+  const manuscriptVersions = await ManuscriptVersion.query().where({
+    manuscriptId: version.manuscriptId,
+  })
+
+  // const reviewers = []
+
+  const reviewers = await Promise.all(
+    manuscriptVersions.map(async manuscriptVersion => {
+      const reviews = await Review.query().where({
+        articleVersionId: manuscriptVersion.id,
+      })
+
+      const reviewedBy = await Promise.all(
+        reviews.map(async review => {
+          if (review.status.submitted) {
+            const reviewerObject = await getUserById(review.reviewerId)
+            const reviewerName = await reviewerObject.displayName
+            const openAcknowledgement = review.openAcknowledgement
+              ? 'Open Acknowledgement'
+              : 'Anonymous Reviewer'
+            // reviewers.push(`${reviewerName} (${openAcknowledgement})`)
+            return `${reviewerName} (${openAcknowledgement})`
+          }
+          return null
+        }),
+      )
+      return reviewedBy.join('; ')
+    }),
+  )
+
+  const reviewedByString = reviewers.filter(reviewer => reviewer).join('; ')
+
   const content = `
     <p>Dear Publishing Editor,</p>
 
@@ -465,6 +498,11 @@ const articlePublish = async context => {
     </p>
 
     <p>
+    Reviewer(s)<br />
+    ${reviewedByString}
+    </p>
+
+    <p>
     Please import the article through this page:<br />
     <a href="https://www.micropublication.org/import-from-micropubapp/">https://www.micropublication.org/import-from-micropubapp/</a>
     </p>
@@ -473,7 +511,6 @@ const articlePublish = async context => {
     Make sure you select the correct submission and click on 'Import into WP'
     </p>
   `
-
   const data = {
     content,
     subject: 'A paper is ready',
