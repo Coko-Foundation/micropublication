@@ -356,7 +356,7 @@ const initialSubmission = async context => {
   const title = formatManuscriptTitle(version.title)
 
   try {
-    const channelResponse = await web.channels.create({
+    const channelResponse = await web.conversations.create({
       name: channelName,
       validate: false,
     })
