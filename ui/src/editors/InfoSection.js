@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
 
-import { Button } from '../common'
+import { Button, Link } from '../common'
 import ValueList from './ValueList'
 
 const Wrapper = styled.div`
@@ -49,7 +49,7 @@ const InfoSection = props => {
     {
       label: 'Curator',
       status: 'primary',
-      value: curatorName.join(', '),
+      value: curatorName ? curatorName.join(', ') : null,
     },
     {
       label: 'Submitting Author',
@@ -72,6 +72,9 @@ const InfoSection = props => {
           </Button>
         </TeamManagerWrapper>
       )}
+      <Link target="_blank" to="https://app.ithenticate.com">
+        iThenticate
+      </Link>
     </Wrapper>
   )
 }

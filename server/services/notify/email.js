@@ -25,6 +25,9 @@ const dashboardLink = `
     </a>
   </p>
 `
+const publishingEditorEmail =
+  // 'Publishing Editor <publishingeditor@micropublication.org>'
+  'nicholasstiffler@gmail.com'
 
 const formatManuscriptTitle = str => {
   const $ = cheerio.load(str)
@@ -351,6 +354,7 @@ const articleProof = async context => {
   sendEmail(data)
 }
 
+/*
 const articlePublish = async context => {
   const { version } = context
   const authorIds = await getAuthorIds(version.id)
@@ -391,6 +395,130 @@ const articlePublish = async context => {
 
   sendEmail(data)
 }
+*/
+
+const articlePublish = async context => {
+  const { version } = context
+
+  const authorIds = await getAuthorIds(version.id)
+  const authors = await Promise.all(
+    authorIds.map(async authorId => User.findById(authorId)),
+  )
+  const authorNames = await Promise.all(authors.map(async a => a.displayName))
+  const authorEmails = await getAuthorEmails(version.id)
+
+  const manuscript = await Manuscript.query().findById(version.manuscriptId)
+
+  const {
+    categories,
+    doi,
+    dbReferenceId,
+    history,
+    species,
+    submissionTypes,
+  } = manuscript
+
+  const speciesText =
+    species && species.length > 0
+      ? species.join(',')
+      : '<span style="color: red;">Species needs to be set</span>'
+  const categoriesText =
+    categories && categories.length > 0
+      ? categories.join(',')
+      : '<span style="color: red;">Categories need to be set</span>'
+  const submissionTypesText =
+    submissionTypes && submissionTypes.length > 0
+      ? submissionTypes.join(',')
+      : '<span style="color: red;">Submission types need to be set</span>'
+  const dbReferenceIdText = dbReferenceId || 'None'
+  const doiText = doi || '<span style="color: red;">DOI needs to be set</span>'
+  const submitted =
+    history.received || '<span style="color: red;">Not set</span>'
+  const revisionReceived =
+    history.revisionReceived || '<span style="color: red;">Not set</span>'
+  const accepted =
+    history.accepted || '<span style="color: red;">Not set</span>'
+
+  const manuscriptVersions = await ManuscriptVersion.query().where({
+    manuscriptId: version.manuscriptId,
+  })
+
+  // const reviewers = []
+
+  const reviewers = await Promise.all(
+    manuscriptVersions.map(async manuscriptVersion => {
+      const reviews = await Review.query().where({
+        articleVersionId: manuscriptVersion.id,
+      })
+
+      const reviewedBy = await Promise.all(
+        reviews.map(async review => {
+          if (review.status.submitted) {
+            const reviewerObject = await getUserById(review.reviewerId)
+            const reviewerName = await reviewerObject.displayName
+            const openAcknowledgement = review.openAcknowledgement
+              ? 'Open Acknowledgement'
+              : 'Anonymous Reviewer'
+            // reviewers.push(`${reviewerName} (${openAcknowledgement})`)
+            return `${reviewerName} (${openAcknowledgement})`
+          }
+          return null
+        }),
+      )
+      return reviewedBy.join('; ')
+    }),
+  )
+
+  const reviewedByString = reviewers.filter(reviewer => reviewer).join('; ')
+
+  const content = `
+    <p>Dear Publishing Editor,</p>
+
+    <p>A new submission is ready for publication.</p>
+
+    <p>
+    ${formatManuscriptTitle(version.title)}<br />
+    ${authorNames.join(',')}<br />
+    ${authorEmails}
+    </p>
+
+    <p>
+    METADATA<br />
+    SPECIES: ${speciesText}<br />
+    CATEGORIES: ${categoriesText}<br />
+    SUBMISSION: ${submissionTypesText}<br />
+    DOI: ${doiText} <br />
+    DB Reference ID: ${dbReferenceIdText}
+    </p>
+
+    <p>
+    Submitted: ${submitted}<br />
+    Revision Received: ${revisionReceived}<br />
+    Accepted: ${accepted}
+    </p>
+
+    <p>
+    Reviewer(s)<br />
+    ${reviewedByString}
+    </p>
+
+    <p>
+    Please import the article through this page:<br />
+    <a href="https://www.micropublication.org/import-from-micropubapp/">https://www.micropublication.org/import-from-micropubapp/</a>
+    </p>
+
+    <p>
+    Make sure you select the correct submission and click on 'Import into WP'
+    </p>
+  `
+  const data = {
+    content,
+    subject: 'A paper is ready',
+    to: publishingEditorEmail,
+  }
+
+  sendEmail(data)
+}
 
 /* 
   Sends article rejection email to author
@@ -422,6 +550,37 @@ const articleRejected = async context => {
   }
 
   sendEmail(data)
+
+  const publishingEditorContent = `
+    <p>
+    Dear Publishing Editor,
+    </p>
+    
+    <p>
+    A new submission has been rejected.
+    </p>
+
+    <p>
+    ${formatManuscriptTitle(version.title)}
+    </p>
+
+    <p>
+    Please go here<br />
+    <a href="https://www.micropublication.org/import-from-micropubapp/">https://www.micropublication.org/import-from-micropubapp/</a>
+    </p>
+
+    <p>
+    Make sure you select the correct submission and click on 'Import into WP'
+    </p>
+  `
+
+  const publishingEditorData = {
+    content: publishingEditorContent,
+    subject: 'A paper is rejected',
+    to: publishingEditorEmail,
+  }
+
+  sendEmail(publishingEditorData)
 }
 
 /* 
