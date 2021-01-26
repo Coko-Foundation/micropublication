@@ -30,6 +30,7 @@ type ManuscriptVersion {
   references: [Reference]
   suggestedReviewer: WBPerson
   title: String
+  extendedData: [ExtendedData]
 
   decision: String
   decisionLetter: String
@@ -63,6 +64,7 @@ input SubmissionFormInput {
   references: [ReferenceInput]
   suggestedReviewer: WBPersonInput
   title: String
+  extendedData: [ExtendedDataInput]
 }
 
 type Author {
@@ -257,4 +259,18 @@ type WBPerson {
 input WBPersonInput {
   name: String
   WBId: String
+}
+
+type ExtendedData {
+  name: String
+  url: String
+  description: String
+  resourceType: String
+}
+
+input ExtendedDataInput {
+  name: String
+  url: String
+  description: String
+  resourceType: String
 }

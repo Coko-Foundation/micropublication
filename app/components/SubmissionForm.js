@@ -155,6 +155,7 @@ const defaultValues = {
   ],
   comments: '',
   disclaimer: false,
+  extendedData: [],
   funding: '',
   geneExpression: {
     antibodyUsed: '',
@@ -517,6 +518,26 @@ const initialValidations = {
     ),
   comments: yup.string(),
   disclaimer: yup.boolean().test('disclaimer', 'Required', val => val),
+  extendedData: yup.array().of(
+    yup.object().shape({
+      description: yup
+        .string()
+        .test(
+          'data file has description',
+          'File description is required',
+          val => val && val !== '',
+        ),
+      name: yup.string(),
+      resourceType: yup
+        .string()
+        .test(
+          'data file has resource type',
+          'Resource type is required',
+          val => val && val !== '',
+        ),
+      url: yup.string(),
+    }),
+  ),
   funding: yup.string().required('Funding is required'),
   image: yup.object().shape({
     url: yup.string().required('Image is required'),

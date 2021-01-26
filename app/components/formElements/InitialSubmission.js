@@ -16,6 +16,7 @@ import References from './References'
 import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
+import ExtendedData from '../../../ui/src/submissionForm/ExtendedData'
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
@@ -236,6 +237,16 @@ const InitialSubmission = props => {
         setFieldTouched={setFieldTouched}
         setFieldValue={setFieldValue}
         touched={touched}
+      />
+
+      <ExtendedData
+        data-test-id="extendedData"
+        error={get(errors, 'extendedData')}
+        handleChange={handleChange}
+        label="Extended Data"
+        setFieldValue={setFieldValue}
+        upload={upload}
+        values={values}
       />
 
       <TextField

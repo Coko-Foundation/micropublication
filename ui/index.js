@@ -3,6 +3,7 @@ export { DateParser } from './src/common'
 export { default as ReviewerPanel } from './src/reviewerPanel/ReviewerPanel'
 export { default as EditorPanel } from './src/editors/EditorPanel'
 export { default as Loader } from './src/common/Loader'
+export { default as ExtendedData } from './src/submissionForm/ExtendedData'
 export { default as Split } from './src/split/Split'
 export {
   default as SubmissionFormFeedback,

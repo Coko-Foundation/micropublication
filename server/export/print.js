@@ -193,6 +193,22 @@ const descriptionEl = description =>
     name: 'description',
   })
 
+const extendedDataEl = extendedData => {
+  const extendedDataString = extendedData
+    .map((file, index) => {
+      const { description, name, resourceType, url } = file
+
+      return `<div data-id="extended-data-${index}" class="extended-data">${description}. ${resourceType}. <a href="${url}">${name}</a>.</div>`
+    })
+    .join('</p><p>')
+
+  return textSectionWithHeader({
+    data: `<p>${extendedDataString}</p>`,
+    label: 'Extended Data',
+    name: 'extended-data',
+  })
+}
+
 const fundingEl = funding => /* html */ `
  <p><strong>Funding:</strong> ${funding}</p>`
 
@@ -315,6 +331,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${methodsEl(manuscript.methods)}
   ${reagentsEl(manuscript.reagents)}
   ${acknowledgmentsEl(manuscript.acknowledgements)}
+  ${extendedDataEl(manuscript.extendedData)}
   ${referencesEl(manuscript.references)}
   ${fundingEl(manuscript.funding)}
   ${authorContributionsEl(manuscript.authors)}
