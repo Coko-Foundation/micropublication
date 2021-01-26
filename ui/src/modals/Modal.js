@@ -43,10 +43,10 @@ const large = css`
  * margin-top should be half the height
  */
 const medium = css`
-  height: 800px;
+  height: 600px;
   left: 50%;
   margin-left: -450px;
-  margin-top: -400px;
+  margin-top: -300px;
   top: 50%;
   width: 900px;
 `

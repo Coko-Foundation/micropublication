@@ -22,7 +22,8 @@ const makeAuthors = amount =>
     lastName: name.lastName(),
   }))
 
-const makeHTMLData = () => `<p>${lorem.sentences(8)}</p>`
+const makeHTMLData = () =>
+  `<p>${lorem.sentences(4)}</p><p>${lorem.sentences(4)}</p>`
 
 const imageData = {
   name: 'sample',

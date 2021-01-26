@@ -16,6 +16,10 @@ const options = {
     message: 'This version has been accepted to proofs',
     status: 'success',
   },
+  decline: {
+    message: 'This article has been declined',
+    status: 'error',
+  },
   publish: {
     message: 'This article has been published',
     status: 'success',
@@ -41,7 +45,13 @@ const EditorPanelRibbon = props => {
 
 EditorPanelRibbon.propTypes = {
   dataType: PropTypes.string,
-  decision: PropTypes.oneOf(['accept', 'reject', 'revise', 'publish']),
+  decision: PropTypes.oneOf([
+    'accept',
+    'decline',
+    'reject',
+    'revise',
+    'publish',
+  ]),
 }
 
 EditorPanelRibbon.defaultProps = {

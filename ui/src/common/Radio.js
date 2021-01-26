@@ -50,7 +50,7 @@ const RadioGroup = styled(UIRadioGroup)`
 
 const Wrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
-  width: 400px;
+  /* width: 400px; */
 `
 
 const Error = styled.span`
@@ -65,6 +65,7 @@ const Radio = props => {
     className,
     'data-test-id': dataTestId,
     error,
+    handleChange,
     label,
     name,
     options,
@@ -76,7 +77,12 @@ const Radio = props => {
   } = props
 
   const value = get(values, name)
-  const onChange = newValue => setFieldValue(name, newValue)
+  const onChange = newValue => {
+    if (handleChange) {
+      handleChange(newValue)
+    }
+    setFieldValue(name, newValue)
+  }
 
   const radioProps = omit(props, ['className', 'required'])
   const touchedThis = touched && touched[name]

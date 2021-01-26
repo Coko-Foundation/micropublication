@@ -16,6 +16,10 @@ export const Accepted = () => (
   <EditorPanelRibbon dataType="noDatatype" decision="accept" />
 )
 
+export const Declined = () => (
+  <EditorPanelRibbon dataType="noDatatype" decision="decline" />
+)
+
 export const Rejected = () => (
   <EditorPanelRibbon dataType="noDatatype" decision="reject" />
 )

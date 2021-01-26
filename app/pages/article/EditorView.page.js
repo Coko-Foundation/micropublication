@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { useQuery, useMutation } from '@apollo/react-hooks'
+import config from 'config'
+import { first } from 'lodash'
 
 import {
   EDITOR_PANEL,
@@ -24,13 +26,14 @@ import {
 
 import { ArticlePreview } from '../../components/ui'
 
-import { exportManuscriptToHTML } from '../../fetch/exportManuscript'
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
 import {
   getFromStorage,
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
+import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -190,7 +193,7 @@ const EditorView = props => {
         <ArticlePreview
           article={version}
           authorChatMessages={authorChatMessages}
-          exportManuscript={exportManuscriptToHTML}
+          exportManuscript={exportManuscriptToPrint}
           getSavedAuthorChat={getSavedAuthorChat}
           isEditor
           manuscriptId={manuscriptId}
@@ -216,9 +219,11 @@ const EditorView = props => {
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
   const saveChat = content =>
     saveToStorage(content, `chat_${chatModalThreadId}`)
+  const finalizeDoi = () => publishDoi(manuscriptId)
 
   if (!editorLoading && editorData) {
     const transformed = transform(editorData, {
+      finalizeDoi,
       reinviteReviewerMutation,
       sendChatMutation,
       setDataTypeMutation,
@@ -247,9 +252,11 @@ const EditorView = props => {
 
     const {
       categories,
+      dbReferenceId,
       doi,
       pmId,
       pmcId,
+      history,
       reinviteReviewer: reinviteReviewerFn,
       sendChatMessage,
       species,
@@ -283,6 +290,7 @@ const EditorView = props => {
         decisionLetter,
         id,
         latest,
+        title,
 
         invitedReviewersCount,
         acceptedReviewersCount,
@@ -293,8 +301,10 @@ const EditorView = props => {
         previousReviewers,
       } = version
 
-      const getSavedDecision = () => getFromStorage(`decision_${id}`)
-      const saveDecision = message => saveToStorage(message, `decision_${id}`)
+      const getSavedDecision = () =>
+        JSON.parse(getFromStorage(`decision_${id}`))
+      const saveDecision = message =>
+        saveToStorage(JSON.stringify(message), `decision_${id}`)
 
       const editorName = assignedEditor && assignedEditor.displayName
       const curatorId = assignedCurator && assignedCurator.id
@@ -308,26 +318,45 @@ const EditorView = props => {
         reinviteReviewerFn(version.id, reviewerId)
       const submitDecision = input => submitDecisionFn(version.id, input)
 
+      const { pdfUrl, baseUrl } = config['pubsweet-client']
+      const printLink = `{baseUrl}/api/export/${version.id}/print`
+      const proofLink = pdfUrl ? `${pdfUrl}${printLink}` : printLink
+      const articleUrl = `${baseUrl}/article/${manuscriptId}`
+
+      const reviewExists = reviews.some(review => !review.pending)
+
+      const reviseQualifier = first(
+        reviews
+          .filter(review => review.reviseQualifier)
+          .map(review => review.reviseQualifier),
+      )
+
       return {
         key: id,
         label: <Label created={created} index={index} />,
         content: (
           <EditorPanel
             acceptedReviewersCount={acceptedReviewersCount}
+            articleTitle={title}
+            articleUrl={articleUrl}
             authorEmail={authorEmail}
             authorName={authorName}
             categories={categories}
+            createDoi={createDoi}
             curatorId={curatorId}
             curatorName={curatorName}
             curatorReview={curatorReview}
             dataType={dataType}
+            dbReferenceId={dbReferenceId}
             decision={decision}
             decisionLetter={decisionLetter}
             decisionSubmitted={!!decision}
             doi={doi}
             editorName={editorName}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
             getSavedSOChat={getSavedSOChat}
+            history={history}
             invitedReviewersCount={invitedReviewersCount}
             key={version.id}
             onClickCuratorChat={onClickCuratorChat}
@@ -337,10 +366,13 @@ const EditorView = props => {
             onClickTeamManager={() => setShowTeamManager(true)}
             pmcId={pmcId}
             pmId={pmId}
+            proofLink={proofLink}
             rejectedReviewersCount={rejectedReviewersCount}
             reviewersFromPreviousVersions={previousReviewers}
             reviewersPageUrl={`/assign-reviewers/${manuscriptId}`}
+            reviewExists={reviewExists}
             reviews={reviews}
+            reviseQualifier={reviseQualifier}
             saveDecision={saveDecision}
             saveSOChat={saveSOChat}
             scienceOfficerChatMessages={scienceOfficerChatMessages}
@@ -352,6 +384,7 @@ const EditorView = props => {
             showDataType={latest}
             showDataTypeSelection
             showDecision
+            showHistory={latest}
             showInfo={latest}
             showManageReviewers={latest}
             showMetadata={latest}

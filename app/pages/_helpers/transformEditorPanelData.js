@@ -43,7 +43,9 @@ export default (data, mutations) => {
     categories,
     chatThreads,
     dataType,
+    dbReferenceId,
     doi,
+    history,
     isInitiallySubmitted,
     isDataTypeSelected,
     pmId,
@@ -132,6 +134,7 @@ export default (data, mutations) => {
       reviews,
       submitted,
       teams,
+      title,
     } = version
 
     const latest = index === filteredVersions.length - 1
@@ -183,6 +186,7 @@ export default (data, mutations) => {
       dataType,
       decision,
       decisionLetter,
+      title,
 
       authorEmail,
       authorName,
@@ -290,6 +294,7 @@ export default (data, mutations) => {
         manuscriptId: manuscript.id,
         data: {
           categories: metadata.categories,
+          dbReferenceId: metadata.dbReferenceId,
           doi: metadata.doi,
           pmId: metadata.pmId,
           pmcId: metadata.pmcId,
@@ -311,11 +316,13 @@ export default (data, mutations) => {
     assignedScienceOfficer,
 
     categories,
+    dbReferenceId,
     doi,
     pmId,
     pmcId,
     species,
     submissionTypes,
+    history,
     // isInitiallySubmitted,
     // isDataTypeSelected,
 

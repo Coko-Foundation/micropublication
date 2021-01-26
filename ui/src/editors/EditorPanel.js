@@ -10,6 +10,7 @@ import CuratorSection from './CuratorSection'
 import DataType from './DataType'
 import DecisionSection from './DecisionSection'
 import EditorPanelRibbon from './EditorPanelRibbon'
+import HistorySection from './HistorySection'
 import InfoSection from './InfoSection'
 import MetadataSection from './MetadataSection'
 import ReviewsSection from './ReviewsSection'
@@ -36,22 +37,28 @@ const Accordion = props => {
 const EditorPanel = props => {
   const {
     acceptedReviewersCount,
+    articleTitle,
     invitedReviewersCount,
     rejectedReviewersCount,
+    articleUrl,
     authorEmail,
     authorName,
     categories,
+    createDoi,
     curatorId,
     curatorName,
     curatorReview,
     dataType,
+    dbReferenceId,
     decision,
     decisionLetter,
     decisionSubmitted,
     doi,
     editorName,
+    finalizeDoi,
     getSavedDecision,
     getSavedSOChat,
+    history,
     onClickCuratorChat,
     onClickReviewerChat,
     onClickReviewerReinvite,
@@ -59,9 +66,12 @@ const EditorPanel = props => {
     onClickTeamManager,
     pmcId,
     pmId,
+    proofLink,
     reviewersFromPreviousVersions,
     reviewersPageUrl,
     reviews,
+    reviewExists,
+    reviseQualifier,
     saveDecision,
     saveSOChat,
     scienceOfficerChatMessages,
@@ -73,6 +83,7 @@ const EditorPanel = props => {
     showDataType,
     showDataTypeSelection,
     showDecision,
+    showHistory,
     showInfo,
     showManageReviewers,
     showMetadata,
@@ -86,6 +97,7 @@ const EditorPanel = props => {
     startCuratorsExpanded,
     startDataTypeExpanded,
     startDecisionExpanded,
+    startHistoryExpanded,
     startMetadataExpanded,
     startReviewsExpanded,
     submissionTypes,
@@ -170,9 +182,16 @@ const EditorPanel = props => {
       {showDecision && (
         <Accordion label="Decision" startExpanded={startDecisionExpanded}>
           <DecisionSection
+            articleTitle={articleTitle}
+            articleUrl={articleUrl}
+            authorName={authorName}
             decision={decision}
             decisionLetter={decisionLetter}
+            finalizeDoi={finalizeDoi}
             getSavedDecision={getSavedDecision}
+            proofLink={proofLink}
+            reviewExists={reviewExists}
+            reviseQualifier={reviseQualifier}
             saveDecision={saveDecision}
             submitDecision={submitDecision}
             submitted={decisionSubmitted}
@@ -184,13 +203,22 @@ const EditorPanel = props => {
         <Accordion label="Metadata" startExpanded={startMetadataExpanded}>
           <MetadataSection
             categories={categories}
+            createDoi={createDoi}
+            dbReferenceId={dbReferenceId}
             doi={doi}
+            finalizeDoi={finalizeDoi}
             pmcId={pmcId}
             pmId={pmId}
             species={species}
             submissionTypes={submissionTypes}
             updateMetadata={updateMetadata}
           />
+        </Accordion>
+      )}
+
+      {showHistory && (
+        <Accordion label="History" startExpanded={startHistoryExpanded}>
+          <HistorySection history={history} />
         </Accordion>
       )}
     </Wrapper>
@@ -210,15 +238,31 @@ EditorPanel.propTypes = {
   /** How many reviewers have rejected their invitation so far */
   rejectedReviewersCount: PropTypes.number.isRequired,
 
+  /** Title of article */
+  articleTitle: PropTypes.string,
+  /** Url for the article */
+  articleUrl: PropTypes.string,
   /** Decision that has been taken on this version */
   decision: PropTypes.oneOf(validDecisions),
   /** The decision letter that was sent to the author */
   decisionLetter: PropTypes.string,
   /** Whether the decision has been sent (as opposed to simply saved) */
   decisionSubmitted: PropTypes.bool,
+  /** Function to publish the DOI metadata at DataCite */
+  finalizeDoi: PropTypes.func,
+  /** Link for the proof */
+  proofLink: PropTypes.string,
+  /** Whether a review has been submitted yet */
+  reviewExists: PropTypes.bool,
+  /** Qualifier for the revise review decision */
+  reviseQualifier: PropTypes.string,
 
+  /** Reference ID from organism database */
+  dbReferenceId: PropTypes.string,
   /** DOI given to the manuscript */
   doi: PropTypes.string,
+  /** Function to generate new DOI */
+  createDoi: PropTypes.func,
   /** Categories for the manuscript */
   categories: PropTypes.arrayOf(PropTypes.string),
   /** PubMed ID for the manuscript */
@@ -230,6 +274,16 @@ EditorPanel.propTypes = {
   /** Submission Type */
   submissionTypes: PropTypes.arrayOf(PropTypes.string),
 
+  /** Dates of events for the manuscript */
+  history: PropTypes.shape({
+    received: PropTypes.string,
+    sentForReview: PropTypes.string,
+    reviewReceived: PropTypes.string,
+    revisionReceived: PropTypes.string,
+    accepted: PropTypes.string,
+    published: PropTypes.string,
+  }),
+
   /** Submitting author's email */
   authorEmail: PropTypes.string,
   /** Submitting author's display name */
@@ -238,6 +292,7 @@ EditorPanel.propTypes = {
   curatorName: PropTypes.string,
   /** Assigned editor's display name */
   editorName: PropTypes.string,
+
   /** Assigned section editor's display name */
   sectionEditorName: PropTypes.string,
   /** Assigned science officer's display name */
@@ -328,6 +383,8 @@ EditorPanel.propTypes = {
   showDecision: PropTypes.bool,
   /** Control whether the metadata section is shown or not */
   showMetadata: PropTypes.bool,
+  /** Control whether the history section is shown or not */
+  showHistory: PropTypes.bool,
 
   /** Control whether to show the datatype dropdown when there is no value */
   showDataTypeSelection: PropTypes.bool,
@@ -353,25 +410,33 @@ EditorPanel.propTypes = {
   startReviewsExpanded: PropTypes.bool,
   /** Control whether the decision section should start expanded */
   startDecisionExpanded: PropTypes.bool,
-  /** Contro whether the metadata section should start expanded */
+  /** Control whether the metadata section should start expanded */
   startMetadataExpanded: PropTypes.bool,
+  /** Control whether the history section should start expanded */
+  startHistoryExpanded: PropTypes.bool,
 }
 
 EditorPanel.defaultProps = {
+  articleTitle: null,
+  articleUrl: null,
   authorEmail: null,
   authorName: null,
   categories: null,
+  createDoi: null,
   curatorId: null,
   curatorName: null,
   curatorReview: null,
   dataType: null,
+  dbReferenceId: null,
   decision: null,
   decisionLetter: null,
   decisionSubmitted: false,
   doi: null,
   editorName: null,
+  finalizeDoi: null,
   getSavedDecision: null,
   getSavedSOChat: null,
+  history: null,
   onClickCuratorChat: null,
   onClickReviewerChat: null,
   onClickReviewerReinvite: null,
@@ -379,9 +444,12 @@ EditorPanel.defaultProps = {
   onClickTeamManager: null,
   pmId: null,
   pmcId: null,
+  proofLink: null,
   reviewersFromPreviousVersions: [],
   reviewersPageUrl: null,
   reviews: [],
+  reviewExists: false,
+  reviseQualifier: null,
   saveDecision: null,
   saveSOChat: null,
   scienceOfficerName: null,
@@ -394,6 +462,7 @@ EditorPanel.defaultProps = {
   showDataTypeSelection: false,
   showDecision: false,
   showInfo: false,
+  showHistory: false,
   showManageReviewers: false,
   showMetadata: false,
   showPreviousReviewers: false,
@@ -406,6 +475,7 @@ EditorPanel.defaultProps = {
   startCuratorsExpanded: false,
   startDataTypeExpanded: false,
   startDecisionExpanded: false,
+  startHistoryExpanded: false,
   startMetadataExpanded: false,
   startReviewsExpanded: false,
   submissionTypes: null,

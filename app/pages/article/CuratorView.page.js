@@ -19,6 +19,7 @@ import {
 } from '../../../ui'
 
 import { ArticlePreview } from '../../components/ui'
+import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import {
   transformChatMessages,
   getFromStorage,
@@ -101,17 +102,22 @@ const CuratorView = props => {
    * Left side: preview
    */
 
-  const leftSections =
+  const submittedVersions =
     previewData &&
     previewData.manuscript &&
-    previewData.manuscript.versions.map((version, index) => ({
+    previewData.manuscript.versions.filter(v => v.submitted)
+
+  const leftSections =
+    submittedVersions &&
+    submittedVersions.map((version, index) => ({
       key: version.id,
       label: <Label created={version.created} index={index} />,
       content: (
         <ArticlePreview
           article={version}
+          exportManuscript={exportManuscriptToPrint}
           manuscriptId={manuscriptId}
-          previousVersion={previewData.manuscript.versions[index - 1]}
+          previousVersion={submittedVersions[index - 1]}
           showAdditionalData
           showHeader={false}
         />
@@ -128,7 +134,7 @@ const CuratorView = props => {
 
   if (panelData && panelData.manuscript && panelData.manuscript.versions) {
     const { manuscript } = panelData
-    const { chatThreads, versions } = manuscript
+    const { chatThreads, dbReferenceId, doi, versions } = manuscript
 
     // there can only be one chat per curator per manuscript
     const chatThread = chatThreads[0]
@@ -147,9 +153,11 @@ const CuratorView = props => {
     saveChat = message => saveToStorage(message, `chat_${chatThread.id}`)
     getSavedChat = () => getFromStorage(`chat_${chatThread.id}`)
 
-    rightSections = versions.map((version, index) => {
+    const submittedPanelVersions = versions.filter(v => v.submitted)
+
+    rightSections = submittedPanelVersions.map((version, index) => {
       const { decision, curatorReviews } = version
-      const latest = index === versions.length - 1
+      const latest = index === submittedPanelVersions.length - 1
 
       // there can only be one review per curator per version
       const thisReview = curatorReviews[0]
@@ -190,12 +198,17 @@ const CuratorView = props => {
         }
       }
 
+      const canStillReview = latest && !submitted
+
       return {
         key: version.id,
         label: <Label created={version.created} index={index} />,
         content: (
           <ReviewerPanel
+            canStillReview={canStillReview}
+            dbReferenceId={dbReferenceId}
             decision={decision}
+            doi={doi}
             key={version.id}
             makeOptions={makeOptions}
             onClickChat={() => setShowChatModal(true)}
@@ -204,6 +217,7 @@ const CuratorView = props => {
             reviewTextAreaLabel="Curator assesssment"
             reviewTextAreaPlaceholder="Enter your curator feedback here"
             save={save}
+            showConfidentialCommentsEditor={false}
             showRequestToSeeRevision={false}
             submit={handleClickSubmit}
             submitted={submitted}

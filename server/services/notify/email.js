@@ -258,16 +258,49 @@ const articleAccepted = async context => {
   sendEmail(data)
 }
 
+/* 
+  Sends article declined email to author
+*/
+const articleDeclined = async context => {
+  const { version } = context
+  const authorEmails = await getAuthorEmails(version.id)
+
+  /*
+  const content = `
+    <p>
+      Your article "${formatManuscriptTitle(version.title)}" 
+      has been declined by the editors.
+    </p>
+    <h4>
+      Decision letter:
+    </h4>
+    <p>
+      ${version.decisionLetter}
+    </p>
+    ${dashboardLink}
+  `
+*/
+
+  const data = {
+    content: version.decisionLetter,
+    subject: 'Article declined',
+    to: authorEmails,
+  }
+
+  sendEmail(data)
+}
+
 const articleProof = async context => {
   const { version } = context
+
+  const authorEmails = await getAuthorEmails(version.id)
+
+  /*
   const authorIds = await getAuthorIds(version.id)
   const authors = await Promise.all(
     authorIds.map(async authorId => User.findById(authorId)),
   )
-
   const authorNames = await Promise.all(authors.map(async a => a.displayName))
-
-  const authorEmails = await getAuthorEmails(version.id)
 
   const pdfUrl = config.get('pdfUrl')
   const proofLink = `${pdfUrl}${version.manuscriptId}`
@@ -307,9 +340,10 @@ const articleProof = async context => {
     The microPublication Editors
     </p>
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article Proofs',
     to: authorEmails,
   }
@@ -365,6 +399,7 @@ const articleRejected = async context => {
   const { version } = context
   const authorEmails = await getAuthorEmails(version.id)
 
+  /*
   const content = `
     <p>
       Your article "${formatManuscriptTitle(version.title)}" 
@@ -378,9 +413,10 @@ const articleRejected = async context => {
     </p>
     ${dashboardLink}
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article rejected',
     to: authorEmails,
   }
@@ -394,6 +430,8 @@ const articleRejected = async context => {
 const articleRevision = async context => {
   const { version } = context
   const authorEmails = await getAuthorEmails(version.id)
+
+  /*
   const authorTeam = await Team.query()
     .findOne({
       objectId: version.id,
@@ -426,9 +464,10 @@ const articleRevision = async context => {
     </p>
     ${getArticleLink(version.manuscriptId)}
   `
+  */
 
   const data = {
-    content,
+    content: version.decisionLetter,
     subject: 'Article revision requested',
     to: authorEmails,
   }
@@ -795,7 +834,7 @@ const initialSubmission = async context => {
     </p>
     
     <p>
-      If you have have any further concerns you are welcome to contact us 
+      If you have any further concerns you are welcome to contact us 
       directly at 
       <a href="mailto:contact@micropublication.org">
         contact@micropublication.org
@@ -1229,6 +1268,7 @@ const uninviteReviewer = async context => {
 
 const mapper = {
   articleAccepted,
+  articleDeclined,
   articleProof,
   articlePublish,
   articleRejected,

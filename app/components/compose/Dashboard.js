@@ -42,6 +42,7 @@ const getCurrentStatus = manuscript => {
 
   if (lastVersion.decision === 'reject') return 'rejected'
   if (lastVersion.decision === 'publish') return 'published'
+  if (lastVersion.decision === 'decline') return 'declined'
 
   if (lastVersion.reviews) {
     const hasSubmittedReview = !!lastVersion.reviews.find(
@@ -53,6 +54,10 @@ const getCurrentStatus = manuscript => {
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      const hasSubmittedReview = !!beforeLastVersion.reviews.find(
+        r => r.status.submitted,
+      )
+      if (!hasSubmittedReview) return 'editorial re-submission'
       return 'under revision'
     }
     if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
@@ -251,9 +256,18 @@ const mapProps = args => {
     globalTeams &&
     getTeamByType(globalTeams, 'scienceOfficers').members.map(m => m.user)
 
+  const allCurators =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalCurator').members.map(m => m.user)
+  const allSectionEditors =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalSectionEditor').members.map(m => m.user)
+
   return {
+    allCurators,
     allEditors,
     allScienceOfficers,
+    allSectionEditors,
     authorArticles,
     curatorArticles,
     createManuscript: args.createManuscript.createManuscript,

@@ -341,7 +341,16 @@ const EDITOR_PANEL = gql`
       # currentlyWith
       categories
       dataType
+      dbReferenceId
       doi
+      history {
+        received
+        sentForReview
+        reviewReceived
+        revisionReceived
+        accepted
+        published
+      }
       id
       isDataTypeSelected
       isInitiallySubmitted
@@ -362,6 +371,7 @@ const EDITOR_PANEL = gql`
       }
       versions {
         id
+        title
         created
         active
         isApprovedByScienceOfficer
@@ -388,12 +398,14 @@ const EDITOR_PANEL = gql`
         reviews {
           id
           content
+          confidentialComments
           openAcknowledgement
           recommendation
           reviewer {
             id
             displayName
           }
+          reviseQualifier
           askedToSeeRevision
           status {
             pending
@@ -465,12 +477,14 @@ const SCIENCE_OFFICER_PANEL = gql`
         reviews {
           id
           content
+          confidentialComments
           openAcknowledgement
           recommendation
           reviewer {
             id
             displayName
           }
+          reviseQualifier
           askedToSeeRevision
           status {
             pending
@@ -516,8 +530,10 @@ const REVIEWER_PANEL = gql`
         decision
         reviews(currentUserOnly: true) {
           id
+          confidentialComments
           content
           recommendation
+          reviseQualifier
           openAcknowledgement
           askedToSeeRevision
           status {
@@ -546,10 +562,13 @@ const CURATOR_PANEL = gql`
           }
         }
       }
+      dbReferenceId
+      doi
       versions {
         id
         created
         decision
+        submitted
         curatorReviews(currentUserOnly: true) {
           id
           content

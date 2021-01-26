@@ -9,7 +9,9 @@ const StatusLabel = styled.span`
   color: ${({ label }) => {
     if (label === 'accepted to proofs') return th('colorSuccess')
     if (label === 'rejected') return th('colorError')
+    if (label === 'declined') return th('colorError')
     if (label === 'under revision') return th('colorWarning')
+    if (label === 'editorial re-submission') return th('colorWarning')
 
     return th('colorPrimary')
   }};

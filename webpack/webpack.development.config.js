@@ -10,7 +10,7 @@ const config = require('config')
 const { pick } = require('lodash')
 
 // TO DO -- maybe dotenv should be a proper dependency (not dev)
-const env = require('dotenv').config({ path: 'config/development.env' })
+// const env = require('dotenv').config({ path: 'config/development.env' })
 
 const rules = require('./common-rules')
 
@@ -24,28 +24,31 @@ const clientConfigPath = path.join(outputPath, 'client-config.json')
 fs.writeJsonSync(clientConfigPath, clientConfig, { spaces: 2 })
 
 const {
-  WEBPACK_DEV_SERVER_PORT: devServerPort = 4000,
+  CLIENT_HOST: clientHost = 'localhost',
+  CLIENT_PORT: clientPort = 4000,
+  SERVER_PROTOCOL: serverProtocol = 'http',
+  SERVER_HOST: serverHost = 'localhost',
   SERVER_PORT: serverPort = 3000,
-} = env
+} = process.env
 
-const serverUrl = `localhost:${serverPort}`
-const serverUrlHttp = `http://${serverUrl}`
-const serverUrlWs = `ws://${serverUrl}`
+const serverUrl = `${serverHost}${serverPort ? `:${serverPort}` : ''}`
+const serverUrlWithProtocol = `${serverProtocol}://${serverUrl}`
 
 const devServer = {
   // compress: true,
   // contentBase: outputPath,
   historyApiFallback: true,
+  host: clientHost,
   hot: true,
-  port: devServerPort,
+  port: clientPort,
   proxy: {
     '/subscriptions': {
-      target: serverUrlWs,
+      target: `ws://${serverUrl}`,
       ws: true,
     },
-    '/api': serverUrlHttp,
-    '/graphql': serverUrlHttp,
-    '/uploads': serverUrlHttp,
+    '/api': serverUrlWithProtocol,
+    '/graphql': serverUrlWithProtocol,
+    '/uploads': serverUrlWithProtocol,
   },
   publicPath: '/',
   // publicPath: '/assets/',
@@ -90,9 +93,12 @@ module.exports = {
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
     new webpack.NoEmitOnErrorsPlugin(),
-    new webpack.DefinePlugin({
-      'process.env.NODE_ENV': '"development"',
-    }),
+    new webpack.EnvironmentPlugin([
+      'NODE_ENV',
+      'SERVER_PROTOCOL',
+      'SERVER_HOST',
+      'SERVER_PORT',
+    ]),
     new HtmlWebpackPlugin({
       title: 'microPublication',
       template: '../app/index.ejs', // Load a custom template

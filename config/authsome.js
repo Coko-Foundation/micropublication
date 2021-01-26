@@ -207,6 +207,7 @@ const permissions = {
           'categories',
           'currentlyWith',
           'dataType',
+          'dbReferenceId',
           'decisionLetter',
           'doi',
           'pmId',
