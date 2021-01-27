@@ -50,7 +50,8 @@ const ExtendedData = props => {
   if (!values) return null
 
   const transformedValues = values.map(value => ({ value }))
-  const transformedPreviousValues = previousValues.map(value => ({ value }))
+  const transformedPreviousValues =
+    previousValues && previousValues.map(value => ({ value }))
 
   return (
     <>
