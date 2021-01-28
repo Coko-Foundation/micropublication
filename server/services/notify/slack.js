@@ -371,11 +371,9 @@ const initialSubmission = async context => {
       purpose: formatManuscriptTitle(title),
     })
 
-    users.forEach(user => {
-      web.conversations.invite({
-        channel: channelResponse.channel.id,
-        user,
-      })
+    await web.conversations.invite({
+      channel: channelResponse.channel.id,
+      users,
     })
   } catch (error) {
     logger.error(error)
