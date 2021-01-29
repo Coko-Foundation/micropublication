@@ -373,7 +373,7 @@ const initialSubmission = async context => {
 
     await web.conversations.invite({
       channel: channelResponse.channel.id,
-      users,
+      users: users.join(','),
     })
   } catch (error) {
     logger.error(error)
