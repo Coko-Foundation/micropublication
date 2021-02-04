@@ -237,8 +237,19 @@ const formValuesToData = values => {
     delete data.image
   }
 
+  if (data.extendedData && data.extendedData.length > 0) {
+    const newExtendedData = data.extendedData.map(file => {
+      if (isUrl(file.url)) {
+        file.url = `/${file.url.split('/').pop()}`
+      }
+      return file
+    })
+
+    data.extendedData = newExtendedData
+  }
   return data
 }
+
 /* eslint-enable no-underscore-dangle, no-param-reassign */
 
 const SubmissionFormPage = props => {
