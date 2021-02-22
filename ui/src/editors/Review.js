@@ -130,15 +130,17 @@ const Review = props => {
             value={content}
           />
 
-          <Editor
-            bold
-            italic
-            label="Confidential Comments"
-            readOnly
-            subscript
-            superscript
-            value={confidentialComments}
-          />
+          {confidentialComments && (
+            <Editor
+              bold
+              italic
+              label="Confidential Comments"
+              readOnly
+              subscript
+              superscript
+              value={confidentialComments}
+            />
+          )}
         </>
       )}
 

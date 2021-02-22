@@ -141,6 +141,7 @@ const ScienceOfficerView = props => {
     )
 
     const {
+      curator: assignedCurator,
       editor: assignedEditor,
       scienceOfficer: assignedScienceOfficer,
       sectionEditor: assignedSectionEditor,
@@ -163,6 +164,8 @@ const ScienceOfficerView = props => {
       const reviewerCounts = getReviewerCounts(teams)
       const versionReviews = transformReviews(reviews)
 
+      const curatorNames =
+        assignedCurator && assignedCurator.map(c => c.displayName)
       const editorName = assignedEditor && assignedEditor.displayName
       const sectionEditorName =
         assignedSectionEditor && assignedSectionEditor.displayName
@@ -177,6 +180,7 @@ const ScienceOfficerView = props => {
             acceptedReviewersCount={reviewerCounts.accepted}
             authorEmail={authorEmail}
             authorName={authorName}
+            curatorName={curatorNames}
             dataType={dataType}
             decision={decision}
             decisionLetter={decisionLetter}
