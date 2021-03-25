@@ -364,6 +364,7 @@ const EDITOR_PANEL = gql`
         sourceId
         source
         type
+      }
       history {
         received
         sentForReview
