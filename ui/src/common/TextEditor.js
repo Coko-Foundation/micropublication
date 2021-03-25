@@ -82,6 +82,7 @@ const TextEditor = props => {
     subscript,
     superscript,
     table,
+    underline,
   } = props
 
   const handleChange = newValue => {
@@ -120,6 +121,7 @@ const TextEditor = props => {
         subscript={subscript || false}
         superscript={superscript || false}
         table={table || false}
+        underline={underline || false}
         value={value || ''}
       />
     </Wrapper>

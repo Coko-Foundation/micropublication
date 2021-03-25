@@ -6,6 +6,7 @@ const pick = require('lodash/pick')
 const {
   Identity,
   Manuscript,
+  ManuscriptVersion,
   Team,
   TeamMember,
   User,
@@ -106,6 +107,21 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
       })
     } catch (e) {
       throw new Error(e)
+    }
+
+    // If this is the first invitation to review, set `sentForReview`
+    const manuscriptHistory = await ManuscriptVersion.query()
+      .select('manuscripts.history')
+      .leftJoin(
+        'manuscripts',
+        'manuscript_versions.manuscript_id',
+        'manuscripts.id',
+      )
+      .findOne({ 'manuscript_versions.id': manuscriptVersionId })
+
+    if (!manuscriptHistory.history.sentForReview) {
+      manuscriptHistory.history.sentForReview = new Date().toISOString()
+      await Manuscript.query().patch({ history: manuscriptHistory.history })
     }
   } else {
     result = reviewer

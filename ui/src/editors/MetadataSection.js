@@ -6,7 +6,6 @@ import * as yup from 'yup'
 import { grid, th } from '../_helpers'
 import { Button, Form, Select, TextField } from '../common'
 import ValueList from './ValueList'
-import { createDoi } from '../../../app/fetch/DataCiteApi'
 
 const Wrapper = styled.div``
 
@@ -39,6 +38,153 @@ const StyledField = styled(TextField)`
   width: calc(${th('gridUnit')} * 35);
 `
 
+const categoryOptions = [
+  {
+    label: 'Phenotype Data',
+    value: 'phenotype data',
+  },
+  {
+    label: 'Expression Data',
+    value: 'expression data',
+  },
+  {
+    label: 'Genotype Data',
+    value: 'genotype data',
+  },
+  {
+    label: 'Methods',
+    value: 'methods',
+  },
+  {
+    label: 'Software',
+    value: 'software',
+  },
+  {
+    label: 'Database Updates',
+    value: 'database updates',
+  },
+  {
+    label: 'Genetic Screens',
+    value: 'genetic screens',
+  },
+  {
+    label: 'Integrations',
+    value: 'integrations',
+  },
+  {
+    label: 'Interaction Data',
+    value: 'interaction data',
+  },
+  {
+    label: 'Models of Human Disease',
+    value: 'models of human disease',
+  },
+  {
+    label: 'Phylogenetic Data',
+    value: 'phylogenetic data',
+  },
+
+  {
+    label: 'Science and Society',
+    value: 'science and society',
+  },
+]
+
+const speciesOptions = [
+  {
+    label: 'Arabidopsis',
+    value: 'arabidopsis',
+  },
+  { label: 'C. elegans', value: 'c. elegans' },
+  {
+    label: 'Drosophila',
+    value: 'drosophila',
+  },
+  {
+    label: 'Mouse',
+    value: 'mouse',
+  },
+  {
+    label: 'S. cerevisiae',
+    value: 's. cerevisiae',
+  },
+  {
+    label: 'S. pombe',
+    value: 's. pombe',
+  },
+  {
+    label: 'Universal',
+    value: 'universal',
+  },
+  {
+    label: 'Xenopus',
+    value: 'xenopus',
+  },
+  {
+    label: 'Zebrafish',
+    value: 'zebrafish',
+  },
+]
+
+const submissionTypesOptions = [
+  {
+    label: 'New Finding',
+    value: 'new finding',
+  },
+  {
+    label: 'New Methods',
+    value: 'new methods',
+  },
+  {
+    label: 'Materials and Reagents',
+    value: 'materials and reagents',
+  },
+  {
+    label: 'Negative Result',
+    value: 'negative result',
+  },
+  {
+    label: 'Software',
+    value: 'software',
+  },
+  {
+    label: 'Commodity Validation',
+    value: 'commodity validation',
+  },
+  {
+    label: 'Corrigendum',
+    value: 'corrigendum',
+  },
+  {
+    label: 'Data Updates',
+    value: 'data updates',
+  },
+  {
+    label: 'Erratum',
+    value: 'erratum',
+  },
+  {
+    label: 'Findings Previously Not Shown',
+    value: 'findings previously not shown',
+  },
+  {
+    label: 'Replication Successful',
+    value: 'replication successful',
+  },
+  {
+    label: 'Replication Unsuccessful',
+    value: 'replication unsuccessful',
+  },
+  {
+    label: 'Retracted',
+    value: 'retracted',
+  },
+  {
+    label: 'Retraction',
+    value: 'retraction',
+  },
+]
+
 const validations = yup.object().shape({
   dbReferenceId: yup.string(),
   doi: yup.string(),
@@ -52,6 +198,7 @@ const validations = yup.object().shape({
 const MetadataSection = props => {
   const {
     categories,
+    createDoi,
     dbReferenceId,
     doi,
     pmcId,
@@ -113,145 +260,6 @@ const MetadataSection = props => {
   const handleSubmit = (values, formikBag) => {
     updateMetadata(values).then(() => setShowForm(false))
   }
-
-  const categoryOptions = [
-    {
-      label: 'Phenotype Data',
-      value: 'phenotype data',
-    },
-    {
-      label: 'Expression Data',
-      value: 'expression data',
-    },
-    {
-      label: 'Genotype Data',
-      value: 'genotype data',
-    },
-    {
-      label: 'Methods',
-      value: 'methods',
-    },
-    {
-      label: 'Software',
-      value: 'software',
-    },
-    {
-      label: 'Database Updates',
-      value: 'database updates',
-    },
-    {
-      label: 'Genetic Screens',
-      value: 'genetic screens',
-    },
-    {
-      label: 'Integrations',
-      value: 'integrations',
-    },
-    {
-      label: 'Interaction Data',
-      value: 'interaction data',
-    },
-    {
-      label: 'Models of Human Disease',
-      value: 'models of human disease',
-    },
-    {
-      label: 'Phylogenetic Data',
-      value: 'phylogenetic data',
-    },
-
-    {
-      label: 'Science and Society',
-      value: 'science and society',
-    },
-  ]
-
-  const speciesOptions = [
-    {
-      label: 'Arabidopsis',
-      value: 'arabidopsis',
-    },
-    { label: 'C. elegans', value: 'c. elegans' },
-    {
-      label: 'Drosophila',
-      value: 'drosophila',
-    },
-    {
-      label: 'S. cerevisiae',
-      value: 's. cerevisiae',
-    },
-    {
-      label: 'Universal',
-      value: 'universal',
-    },
-    {
-      label: 'Xenopus',
-      value: 'xenopus',
-    },
-    {
-      label: 'Zebrafish',
-      value: 'zebrafish',
-    },
-  ]
-
-  const submissionTypesOptions = [
-    {
-      label: 'New Finding',
-      value: 'new finding',
-    },
-    {
-      label: 'New Methods',
-      value: 'new methods',
-    },
-    {
-      label: 'Materials and Reagents',
-      value: 'materials and reagents',
-    },
-    {
-      label: 'Negative Result',
-      value: 'negative result',
-    },
-    {
-      label: 'Software',
-      value: 'software',
-    },
-    {
-      label: 'Commodity Validation',
-      value: 'commodity validation',
-    },
-    {
-      label: 'Corrigendum',
-      value: 'corrigendum',
-    },
-    {
-      label: 'Data Updates',
-      value: 'data updates',
-    },
-    {
-      label: 'Erratum',
-      value: 'erratum',
-    },
-    {
-      label: 'Findings Previously Not Shown',
-      value: 'findings previously not shown',
-    },
-    {
-      label: 'Replication Successful',
-      value: 'replication successful',
-    },
-    {
-      label: 'Replication Unsuccessful',
-      value: 'replication unsuccessful',
-    },
-    {
-      label: 'Retracted',
-      value: 'retracted',
-    },
-    {
-      label: 'Retraction',
-      value: 'retraction',
-    },
-  ]
 
   const initialValues = {
     dbReferenceId: dbReferenceId || '',
@@ -427,6 +435,7 @@ const MetadataSection = props => {
 
 MetadataSection.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string),
+  createDoi: PropTypes.func.isRequired,
   dbReferenceId: PropTypes.string,
   doi: PropTypes.string,
   pmcId: PropTypes.string,

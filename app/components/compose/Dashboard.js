@@ -54,6 +54,10 @@ const getCurrentStatus = manuscript => {
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      const hasSubmittedReview = !!beforeLastVersion.reviews.find(
+        r => r.status.submitted,
+      )
+      if (!hasSubmittedReview) return 'editorial re-submission'
       return 'under revision'
     }
     if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
@@ -149,8 +153,11 @@ const mapProps = args => {
         formattedData.author = submittingAuthor
 
         const curatorTeam = manuscript.teams.find(t => t.role === 'curator')
-        const curator = curatorTeam.members[0] && curatorTeam.members[0].user
-        formattedData.curator = curator
+        const curators =
+          curatorTeam.members.length > 0 &&
+          curatorTeam.members.map(member => member.user)
+
+        formattedData.curator = curators
 
         const editorTeam = manuscript.teams.find(t => t.role === 'editor')
         const editor = editorTeam.members[0] && editorTeam.members[0].user
@@ -252,9 +259,18 @@ const mapProps = args => {
     globalTeams &&
     getTeamByType(globalTeams, 'scienceOfficers').members.map(m => m.user)
 
+  const allCurators =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalCurator').members.map(m => m.user)
+  const allSectionEditors =
+    globalTeams &&
+    getTeamByType(globalTeams, 'globalSectionEditor').members.map(m => m.user)
+
   return {
+    allCurators,
     allEditors,
     allScienceOfficers,
+    allSectionEditors,
     authorArticles,
     curatorArticles,
     createManuscript: args.createManuscript.createManuscript,

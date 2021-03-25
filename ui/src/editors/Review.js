@@ -72,6 +72,7 @@ const Review = props => {
   const {
     askedToSeeRevision,
     className,
+    confidentialComments,
     content,
     onClickChat,
     openAcknowledgement,
@@ -79,11 +80,14 @@ const Review = props => {
     recommendation,
     reviewerId,
     reviewerName,
+    reviseQualifier,
     showChat,
     showRequestToSeeRevision,
   } = props
 
   const handleClickChat = () => onClickChat(reviewerId)
+
+  const recommendationOrQualifier = reviseQualifier || recommendation
 
   return (
     <Wrapper className={className}>
@@ -104,7 +108,7 @@ const Review = props => {
           <InfoRow>
             recommendation:{' '}
             <Recommendation status={recommendation}>
-              {recommendation}
+              {recommendationOrQualifier}
             </Recommendation>
           </InfoRow>
 
@@ -116,7 +120,27 @@ const Review = props => {
             </InfoRow>
           )}
 
-          <Editor bold italic readOnly subscript superscript value={content} />
+          <Editor
+            bold
+            italic
+            label="Review"
+            readOnly
+            subscript
+            superscript
+            value={content}
+          />
+
+          {confidentialComments && (
+            <Editor
+              bold
+              italic
+              label="Confidential Comments"
+              readOnly
+              subscript
+              superscript
+              value={confidentialComments}
+            />
+          )}
         </>
       )}
 
@@ -134,6 +158,8 @@ const Review = props => {
 Review.propTypes = {
   /** Controls the message underneath the recommendation */
   askedToSeeRevision: PropTypes.bool,
+  /** Confidential comments to the editor */
+  confidentialComments: PropTypes.string,
   /** The review text */
   content: PropTypes.string,
   /** Function to run on clicking the chat button */
@@ -148,6 +174,8 @@ Review.propTypes = {
   reviewerId: PropTypes.string.isRequired,
   /** The reviewer's display name */
   reviewerName: PropTypes.string,
+  /** Qualifer for the revise recommedation */
+  reviseQualifier: PropTypes.string,
   /** Controls whether to show the chat button */
   showChat: PropTypes.bool.isRequired,
   /** Controls whether to show the "asked to see revision" row */
@@ -156,11 +184,13 @@ Review.propTypes = {
 
 Review.defaultProps = {
   askedToSeeRevision: null,
+  confidentialComments: null,
   content: null,
   onClickChat: null,
   openAcknowledgement: null,
   recommendation: null,
   reviewerName: null,
+  reviseQualifier: null,
   showRequestToSeeRevision: true,
 }
 

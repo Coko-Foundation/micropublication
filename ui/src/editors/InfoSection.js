@@ -49,7 +49,7 @@ const InfoSection = props => {
     {
       label: 'Curator',
       status: 'primary',
-      value: curatorName,
+      value: curatorName && curatorName.join(', '),
     },
     {
       label: 'Submitting Author',
@@ -79,7 +79,7 @@ const InfoSection = props => {
 InfoSection.propTypes = {
   authorEmail: PropTypes.string.isRequired,
   authorName: PropTypes.string.isRequired,
-  curatorName: PropTypes.string,
+  curatorName: PropTypes.arrayOf(PropTypes.string),
   editorName: PropTypes.string,
   sectionEditorName: PropTypes.string,
   scienceOfficerName: PropTypes.string,

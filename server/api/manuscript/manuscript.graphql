@@ -21,6 +21,7 @@ type Manuscript {
   dbReferenceId: String
   doi: String
   entities: [Entity]
+  history: History
   id: ID!
   isDataTypeSelected: Boolean
   isInitiallySubmitted: Boolean
@@ -35,6 +36,15 @@ type Manuscript {
     invitedToReviewOnly: Boolean
     last: Int
   ): [ManuscriptVersion!]
+}
+
+type History {
+  received: String
+  sentForReview: String
+  reviewReceived: String
+  revisionReceived: String
+  accepted: String
+  published: String
 }
 
 type Status {

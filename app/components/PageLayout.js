@@ -20,9 +20,7 @@ const GlobalStyle = createGlobalStyle`
     height: 100%;
   }
 
-  p {
-    margin: 0;
-  }
+ 
 `
 
 const PageLayout = styled.div`

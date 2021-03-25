@@ -1,10 +1,12 @@
 const { transaction } = require('objection')
 const clone = require('lodash/clone')
+const config = require('config')
 
 const {
   CuratorReview,
   Manuscript,
   ManuscriptVersion,
+  Review,
 } = require('@pubsweet/models')
 
 const logger = require('@pubsweet/logger')
@@ -52,6 +54,20 @@ const manuscriptVersions = async (
   })
 
   return restructured
+}
+
+const manuscriptVersionImage = async (manuscriptVersion, args, ctx) => {
+  const { image } = manuscriptVersion
+
+  if (image && image.url) {
+    const serverUrl =
+      config.has('pubsweet-server.baseUrl') &&
+      config.get('pubsweet-server.baseUrl')
+
+    image.url = `${serverUrl}/uploads${image.url}`
+  }
+
+  return manuscriptVersion.image
 }
 
 const manuscriptVersionCuratorReviews = async (
@@ -129,15 +145,30 @@ const submitDecision = async (_, { manuscriptVersionId, input }, ctx) => {
       })
 
       if (revise || accept) await version.makeNewVersion(trx)
+
+      const notifyContext = { userId, version }
+      if (accept) {
+        const manuscript = await Manuscript.query(trx).findById(
+          version.manuscriptId,
+        )
+        manuscript.history.accepted = new Date().toISOString()
+        await manuscript.$query(trx).patch({ history: manuscript.history })
+
+        notify('articleProof', notifyContext)
+      }
+      if (decline) notify('articleDeclined', notifyContext)
+      if (reject) notify('articleRejected', notifyContext)
+      if (revise) notify('articleRevision', notifyContext)
+      if (publish) {
+        const manuscript = await Manuscript.query(trx).findById(
+          version.manuscriptId,
+        )
+        manuscript.history.published = new Date().toISOString()
+        await manuscript.$query(trx).patch({ history: manuscript.history })
+
+        notify('articlePublish', notifyContext)
+      }
     })
-
-    const notifyContext = { userId, version }
-    if (accept) notify('articleProof', notifyContext)
-    if (decline) notify('articleDeclined', notifyContext)
-    if (reject) notify('articleRejected', notifyContext)
-    if (revise) notify('articleRevision', notifyContext)
-    if (publish) notify('articlePublish', notifyContext)
-
     return version.id
   } catch (e) {
     logger.error('Submit decision: Transaction failed! Rolling back...')
@@ -152,11 +183,11 @@ const submitManuscript = async (_, { input }, ctx) => {
 
   const version = await ManuscriptVersion.query().findById(id)
   const manuscript = await Manuscript.query().findById(version.manuscriptId)
-  const numberOfVersions = await ManuscriptVersion.query()
+  const versions = await ManuscriptVersion.query()
     .where({
       manuscriptId: manuscript.id,
     })
-    .resultSize()
+    .orderBy('created')
 
   const { isInitiallySubmitted } = manuscript
   let updatedVersion
@@ -187,14 +218,36 @@ const submitManuscript = async (_, { input }, ctx) => {
       // Send email
       const notificationContext = { userId, version: updatedVersion }
 
-      if (!isInitiallySubmitted)
-        notify('initialSubmission', notificationContext)
+      if (!isInitiallySubmitted) {
+        const received = new Date().toISOString()
 
-      if (isInitiallySubmitted && numberOfVersions === 1)
+        await manuscript.$query(trx).patch({
+          history: {
+            received,
+          },
+        })
+
+        notify('initialSubmission', notificationContext)
+      }
+      if (isInitiallySubmitted && versions.length === 1)
         notify('fullSubmission', notificationContext)
 
-      if (isInitiallySubmitted && numberOfVersions > 1)
+      if (isInitiallySubmitted && versions.length > 1) {
+        // If previous version has a review and `revisionReceived` hasn't been set yet
+        if (!manuscript.history.revisionReceived) {
+          const previousVersion = versions[versions.length - 2]
+          const review = await Review.query().findOne({
+            articleVersionId: previousVersion.id,
+          })
+
+          if (review && review.status.submitted) {
+            manuscript.history.revisionReceived = new Date().toISOString()
+            await manuscript.$query(trx).patch({ history: manuscript.history })
+          }
+        }
+
         notify('revisionSubmitted', notificationContext)
+      }
     })
 
     return updatedVersion.id
@@ -207,6 +260,7 @@ const submitManuscript = async (_, { input }, ctx) => {
 module.exports = {
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
+  manuscriptVersionImage,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,

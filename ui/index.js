@@ -39,3 +39,4 @@ export {
 export { default as ImageModal } from './src/modals/ImageModal'
 
 export { default as LinkingModal } from './src/modals/LinkingModal'
+export { default as ReviewerGuidelines } from './src/modals/ReviewerGuidelines'

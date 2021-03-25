@@ -30,6 +30,7 @@ class Manuscript extends BaseModel {
         dbReferenceId: string,
         doi: string,
         entities: arrayOfObjectsNullable,
+        history: object,
         isDataTypeSelected: boolean,
         isInitiallySubmitted: boolean,
         pmcId: string,

@@ -85,7 +85,10 @@ const StatusRow = props => {
   const editorValue = editor ? editor.displayName : ''
   const sectionEditorValue = sectionEditor ? sectionEditor.displayName : ''
   const scienceOfficerValue = scienceOfficer ? scienceOfficer.displayName : ''
-  const curatorValue = curator ? curator.displayName : ''
+  const curatorValue =
+    curator && curator.length > 0
+      ? curator.map(user => user.displayName).join(', ')
+      : ''
 
   return (
     <>

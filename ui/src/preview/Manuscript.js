@@ -81,17 +81,8 @@ const Manuscript = props => {
     hasEqualContributionAuthor: previousHasEqualContributionAuthor,
   } = transformAuthorData(get(previousVersion, 'authors'))
 
-  const imageSource =
-    image &&
-    image.url &&
-    (image.url.match(/^static/) ? image.url : `/uploads/${image.url}`)
-
-  const previousImageSource =
-    previousImage &&
-    previousImage.url &&
-    (previousImage.url.match(/^static/)
-      ? previousImage.url
-      : `/uploads/${previousImage.url}`)
+  const imageSource = image && image.url
+  const previousImageSource = previousImage && previousImage.url
 
   const equalContributionValue = hasEqualContributionAuthor
     ? '<sup>*</sup>These authors contributed equally'

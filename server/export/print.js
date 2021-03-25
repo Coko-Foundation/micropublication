@@ -58,6 +58,17 @@ const unCamelCase = string =>
 /* End Helpers */
 
 /* Parts */
+const abstractEl = abstract => {
+  if (!abstract) {
+    return ''
+  }
+  return textSectionWithHeader({
+    data: abstract,
+    label: 'Abstract',
+    name: 'abstract',
+  })
+}
+
 const acknowledgmentsEl = acknowledgments =>
   acknowledgments !== ''
     ? `<p><strong>Acknowledgments:</strong> ${acknowledgments}</p>`
@@ -258,11 +269,19 @@ const reagentsEl = reagents =>
 
 const referencesEl = references => {
   const referencesString = references
-    .map(ref => {
+    .map((ref, index) => {
       const { reference } = ref
-      const doi = ref.doi === '' ? 'Not set' : ref.doi
-      const pubmedId = ref.pubmedId === '' ? 'Not set' : ref.pubmedId
-      return `${reference} DOI: ${doi} PMID: ${pubmedId}`
+      const doi =
+        ref.doi === ''
+          ? '<span class="warning">Please supply DOI or PubMed ID if possible.</span>'
+          : `<a href="https://doi.org/${ref.doi}">${ref.doi}</a>`
+      const pubmedId =
+        ref.pubmedId === ''
+          ? null
+          : `<a href="https://www.ncbi.nlm.nih.gov/pubmed/${ref.pubmedId}">PubMed</a>`
+
+      const referenceId = pubmedId || doi
+      return `<div data-id="reference-${index}" class="reference">${reference} ${referenceId}</div>`
     })
     .join('</p><p>')
 
@@ -290,6 +309,7 @@ const createHTML = (manuscript, imageSrc) => `
   ${header}
   ${titleEl(manuscript.title)}
   ${authorsEl(manuscript.authors)}
+  ${abstractEl(manuscript.abstract)}
   ${imageEl(imageSrc, manuscript.imageTitle, manuscript.imageCaption)}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
