@@ -358,9 +358,7 @@ const LinkPanel = props => {
           return 0
         })
         const entitiesWithCounts = linkHTML(sortedEntities)
-        console.log(entitiesWithCounts)
         const fixedEntities = fixGeneOntology(entitiesWithCounts)
-        console.log(fixedEntities)
         setEntities(uniqBy([...fixedEntities, ...entities], e => e.match))
         setLoading(false)
       })

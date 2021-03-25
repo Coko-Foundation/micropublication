@@ -45,6 +45,10 @@ const CurationToolPage = props => {
     manuscript.manuscript &&
     transformEntities(get(manuscript.manuscript, 'entities'))
 
+  if (!entities) {
+    return <>No entities saved for this article</>
+  }
+
   const { data, loading } = useQuery(CURATION_ANNOTATIONS, {
     variables: { manuscriptId },
   })

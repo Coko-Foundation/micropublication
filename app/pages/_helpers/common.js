@@ -188,11 +188,14 @@ const transformEntities = entities => {
       { value: 'Other' },
     ],
   }
+
   entities.forEach(entity => {
-    savedEntities[entity.type].push({
-      value: entity.match,
-      modId: entity.sourceId,
-    })
+    if (!savedEntities[entity.type].some(e => e.modId === entity.sourceId)) {
+      savedEntities[entity.type].push({
+        value: entity.match,
+        modId: entity.sourceId,
+      })
+    }
   })
   return savedEntities
 }
