@@ -167,25 +167,29 @@ const transformEntities = entities => {
     GENE: [],
     ANATOMY: [],
     GENEONTOLOGY: [],
+    GOCC: [],
     LIFESTAGE: [],
     PROTEIN: [],
     EXPRTYPE: [],
     OTHER: [],
     VARIANT: [],
-    ASSAYS: [],
     PHENOTERMS: [],
     ANATOMY_FUNCTION_ASSAYS: [],
-    //   { value: 'In situ Hybridization' },
-    //   { value: 'Immunohistochemistry' },
-    //   { value: 'Reporter gene' },
-    //   { value: 'Western Blot' },
-    //  { value: 'Northern blot' },
-    //   { value: 'RT-PCR' },
-    // ],
+    TRANSGENE: [],
+    STRAIN: [],
+    ASSAY: [
+      { value: 'In situ Hybridization' },
+      { value: 'Immunohistochemistry' },
+      { value: 'Reporter gene' },
+      { value: 'Western Blot' },
+      { value: 'Northern blot' },
+      { value: 'RT-PCR' },
+      { value: 'Genome editing' },
+      { value: 'Other' },
+    ],
   }
   entities.forEach(entity => {
-    const type = entity.type === 'ASSAY' ? 'ASSAYS' : entity.type
-    savedEntities[type].push({
+    savedEntities[entity.type].push({
       value: entity.match,
       modId: entity.sourceId,
     })

@@ -15,12 +15,15 @@ import Split from '../split/Split'
 import Manuscript from '../preview/Manuscript'
 
 const PageWrapper = styled.div`
-  margin: 0 auto;
-  max-width: 2000px;
+  height: 100%;
 `
 
 const PageHeader = styled(DefaultPageHeader)`
   margin-block-end: ${th('gridUnit')};
+`
+
+const StyledSplit = styled(Split)`
+  max-height: calc(100% - (${th('gridUnit')} * 6));
 `
 
 const autocompleteObj = new WBAutocomplete(
@@ -114,7 +117,7 @@ const CurationTool = props => {
   return (
     <PageWrapper>
       <PageHeader>Curation Tool</PageHeader>
-      <Split left={top} right={bottom} />
+      <StyledSplit left={top} right={bottom} />
     </PageWrapper>
   )
 }

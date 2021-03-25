@@ -6117,6 +6117,11 @@ authsome@^0.1.0:
   resolved "https://registry.yarnpkg.com/authsome/-/authsome-0.1.0.tgz#4152e666afcaa7f7c51ddbed94145ad7105904d9"
   integrity sha512-iS1xnWjtY5yRRkGAQNveteZJGi87FfJ8ZcC0Y9jo/xNxGKzHL6MPvP6+BPVWpqtYwEjZKmPDZqwKHtrcUIiFVg==
 
+autocomplete@^0.0.1:
+  version "0.0.1"
+  resolved "https://registry.yarnpkg.com/autocomplete/-/autocomplete-0.0.1.tgz#a2974c97aeb211b05cce655b0e910b3b32546c16"
+  integrity sha1-opdMl66yEbBczmVbDpELOzJUbBY=
+
 autoprefixer@^6.3.1:
   version "6.7.7"
   resolved "https://registry.yarnpkg.com/autoprefixer/-/autoprefixer-6.7.7.tgz#1dbd1c835658e35ce3f9984099db00585c782014"
