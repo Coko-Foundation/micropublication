@@ -66,7 +66,7 @@ const navLinks = (location, currentUser) => {
 
   let path = '/article/:id' // `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
   if (isReviewers) {
-    path = '/assign-reviews/:id'
+    path = '/assign-reviewers/:id'
   }
   if (isCurationTool) {
     path = '/curation/:id'
