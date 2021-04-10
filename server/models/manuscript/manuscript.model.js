@@ -1,4 +1,4 @@
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel } = require('@coko/server')
 const { Team } = require('@pubsweet/models')
 
 const {
@@ -8,6 +8,8 @@ const {
   object,
   string,
 } = require('../_helpers/types')
+
+const hasRoleHelper = require('../_helpers/hasRole')
 
 class Manuscript extends BaseModel {
   static get tableName() {
@@ -41,6 +43,14 @@ class Manuscript extends BaseModel {
 
   async $beforeDelete() {
     await Team.deleteAssociated(this.data.type, this.id)
+  }
+
+  static async hasRole(userId, manuscriptId, role) {
+    return hasRoleHelper(userId, manuscriptId, role)
+  }
+
+  async hasRole(userId, role) {
+    return hasRoleHelper(userId, this.id, role)
   }
 }
 

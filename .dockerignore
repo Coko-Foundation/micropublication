@@ -35,6 +35,7 @@ logs/
 stories/
 tmp/
 uploads/*
+!uploads/sample-image.jpg
 CONTRIBUTING.md
 
 # development config files

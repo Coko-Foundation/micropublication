@@ -27,6 +27,15 @@ const GET_MANUSCRIPT_STATUS_FOR_NAVIGATION = gql`
   }
 `
 
+// const Beta = styled.span`
+//   background: ${th('colorPrimary')};
+//   border-radius: 3px;
+//   color: ${th('colorTextReverse')};
+//   font-size: 12px;
+//   padding: 2px 4px;
+//   text-transform: uppercase;
+// `
+
 const Section = styled.div`
   align-items: center;
   display: flex;
@@ -59,11 +68,11 @@ const StyledBar = styled(AppBar)`
 const navLinks = (location, currentUser) => {
   const isDashboard = location.pathname.match(/dashboard/g)
   const isArticle = location.pathname.match(/article/g)
-  const isReviewers = location.pathname.match(/assign-reviewers/g)
+  const isReviewers = location.pathname.match(/assign-reviewers\//g)
   const isTeamManager = location.pathname.match(/teams/g)
   const isUserManager = location.pathname.match(/users/g)
 
-  const path = `/${isArticle ? 'article' : 'assign-reviewers'}/:id`
+  const path = `/(article|assign-reviewers|assign-reviewers-new)/:id`
   const match = matchPath(location.pathname, { path })
   let id
   if (match) ({ id } = match.params)

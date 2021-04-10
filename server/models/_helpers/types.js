@@ -36,6 +36,11 @@ const id = {
   format: 'uuid',
 }
 
+const integerPositive = {
+  type: 'integer',
+  minimum: 1,
+}
+
 const object = {
   type: 'object',
 }
@@ -97,6 +102,7 @@ module.exports = {
   dateNullable,
   email,
   id,
+  integerPositive,
   object,
   objectNullable,
   password,

@@ -1,4 +1,4 @@
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel } = require('@coko/server')
 
 const { dateNotNullable, id, stringNotEmpty } = require('../_helpers/types')
 

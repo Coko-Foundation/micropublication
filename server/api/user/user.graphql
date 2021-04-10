@@ -1,19 +1,27 @@
 extend type Query {
+  searchForReviewer(
+    searchQuery: String!
+    manuscriptVersionId: ID!
+    limit: Int
+  ): [UserSearchResult!]!
+
   validatePasswordTokenExpiry(token: String!): Boolean!
 }
 
 extend type Mutation {
   login(input: LoginUserInput): LoginResult
+  signUp(input: UserInput): User!
+
+  verifyEmail(token: String!): Boolean!
   resendVerificationEmail(token: String!): Boolean!
   resendVerificationEmailFromLogin(
     username: String!
     password: String!
   ): Boolean!
-  signUp(input: UserInput): User!
+
   updatePassword(input: UpdatePasswordInput): ID!
   updatePersonalInformation(input: UpdatePersonalInformationInput!): User!
   updateUsername(input: UpdateUsernameInput!): User!
-  verifyEmail(token: String!): Boolean!
 
   sendPasswordResetEmail(email: String!): Boolean!
   resetPassword(token: String!, password: String!): Boolean!
@@ -41,6 +49,20 @@ type Auth {
   isGlobalEditor: Boolean!
   isGlobalScienceOfficer: Boolean!
   isGlobalSectionEditor: Boolean!
+}
+
+type UserSearchMeta {
+  isAuthorOfItem: Boolean!
+  isCuratorOfItem: Boolean!
+  isEditorOfItem: Boolean!
+  isReviewerOfItem: Boolean!
+  isScienceOfficerOfItem: Boolean!
+  isSectionEditorOfItem: Boolean!
+}
+
+type UserSearchResult {
+  user: User!
+  meta: UserSearchMeta
 }
 
 extend input UserInput {

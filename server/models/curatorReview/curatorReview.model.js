@@ -1,6 +1,5 @@
-const BaseModel = require('@pubsweet/base-model')
+const { BaseModel, logger } = require('@coko/server')
 const { Team } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
 
 // When running tests, pubsweet/models has not loaded this yet, so import explicitly
 const { model: ManuscriptVersion } = require('../manuscriptVersion')

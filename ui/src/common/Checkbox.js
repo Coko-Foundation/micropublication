@@ -70,13 +70,16 @@ const Wrapper = styled.div`
   margin-bottom: calc(${th('gridUnit')} * 2);
   width: 100%;
 
+  /* stylelint-disable-next-line order/properties-alphabetical-order */
+  ${props => props.inline && `display: inline;`}
+
   label:last-of-type {
     margin-top: ${th('gridUnit')};
   }
 `
 
 const BoxWithError = styled.div`
-  display: flex;
+  display: ${props => (props.inline ? 'inline-flex' : 'flex')};
   justify-content: column;
 `
 
@@ -95,6 +98,7 @@ const Checkbox = props => {
     'data-test-id': dataTestId,
     description,
     errors,
+    inline,
     label,
     name,
     onBlur,
@@ -118,12 +122,12 @@ const Checkbox = props => {
   }
 
   return (
-    <Wrapper data-test-id={dataTestId}>
+    <Wrapper data-test-id={dataTestId} inline={inline}>
       {label && <Label>{`${label}${required ? ' *' : ''}`}</Label>}
 
       {description && <Description>{description}</Description>}
 
-      <BoxWithError>
+      <BoxWithError inline={inline}>
         <Check
           checked={checked}
           className={className}

@@ -3,11 +3,11 @@ config/local*
 config/*.env
 coverage
 node_modules
-uploads
+uploads/*
+!uploads/sample-image.jpg
 logs
 
-.env
-.envrc
+.env*
 npm-debug.log
 package-lock.json
 yarn-error.log

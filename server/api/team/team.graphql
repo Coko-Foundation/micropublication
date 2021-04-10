@@ -12,14 +12,14 @@ extend type Mutation {
     manuscriptVersionId: ID!
     input: InviteReviewerInput!
   ): TeamMember!
+  revokeInvitation(
+    manuscriptVersionId: ID!
+    reviewerId: ID!
+  ): ManuscriptVersion!
   updateAssignedEditor(input: UpdateAssignedInput): ID!
   updateAssignedScienceOfficer(input: UpdateAssignedInput): ID!
   updateGlobalTeamMembership(input: UpdateTeamMembershipInput!): Boolean!
   updateManuscriptTeamMembership(input: UpdateTeamMembershipInput!): Boolean!
-  updateReviewerPool(
-    manuscriptVersionId: ID!
-    input: UpdateReviewerPoolInput
-  ): Boolean!
 }
 
 input AddExternalReviewerInput {
@@ -44,8 +44,4 @@ input UpdateTeamMembershipInput {
 input UpdateTeamMembershipTeamInput {
   teamId: ID!
   members: [ID!]!
-}
-
-input UpdateReviewerPoolInput {
-  reviewerIds: [ID!]!
 }

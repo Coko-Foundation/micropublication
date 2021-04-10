@@ -27,6 +27,7 @@ const mapper = {
   reviewerInvited: ['email'],
   reviewSubmitted: ['email'],
   revisionSubmitted: ['email'],
+  revokeInvitation: ['email'],
   scienceOfficerApprovalStatusChange: ['email'],
   uninviteReviewer: ['email'],
 }

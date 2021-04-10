@@ -15,7 +15,7 @@ const {
 const logger = require('@pubsweet/logger')
 
 const { REVIEWER_STATUSES } = require('../constants')
-const { notify } = require('../../services')
+const { notify, schedule, stopJob } = require('../../services')
 
 const baseMessage = 'Manuscript resolver:'
 
@@ -196,12 +196,13 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
       if (action === 'accept') status = REVIEWER_STATUSES.accepted
       if (action === 'reject') status = REVIEWER_STATUSES.rejected
 
-      await TeamMember.query(trx)
+      const teamMember = await TeamMember.query(trx)
         .patch({ status })
-        .where({
+        .findOne({
           teamId: reviewerTeamForVersion.id,
           userId,
         })
+        .returning('*')
 
       await Review.query(trx).insert({
         articleVersionId: manuscriptVersionId,
@@ -212,12 +213,18 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
         },
       })
 
+      const manuscriptVersion = await ManuscriptVersion.query(trx).findById(
+        manuscriptVersionId,
+      )
+
+      // stop jobs that started on invitation
+      await stopJob(`reviewer-invitation-reminder-${teamMember.id}`)
+      await stopJob(`revoke-invitation-${teamMember.id}`)
+
       if (action === 'accept') {
-        const manuscriptVersion = await ManuscriptVersion.query(trx).findById(
-          manuscriptVersionId,
-        )
         const { manuscriptId } = manuscriptVersion
 
+        // create reviewer chat
         const queryData = {
           chatType: 'reviewer',
           manuscriptId,
@@ -225,9 +232,22 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
         }
 
         let reviewerChat = await ChatThread.query(trx).findOne(queryData)
-
         if (!reviewerChat) {
           reviewerChat = await ChatThread.query(trx).insert(queryData)
+        }
+
+        // start jobs on acceptance
+        await schedule('reviewerAccepted', {
+          teamMemberId: teamMember.id,
+          userId,
+          versionId: manuscriptVersion.id,
+        })
+      }
+
+      // invite more reviewers if automation is on
+      if (action === 'reject') {
+        if (manuscriptVersion.isReviewerAutomationOn) {
+          await manuscriptVersion.inviteMaxReviewers({ trx })
         }
       }
     })
@@ -285,10 +305,12 @@ const manuscripts = async (_, { role }, ctx) => {
         role,
         userId,
       })
-      .whereNot({
-        // Reviewers should only see manuscripts when they're invited
-        'members.status': REVIEWER_STATUSES.added,
-      })
+      .whereNotIn('members.status', [
+        // Reviewers should only see manuscripts when they're invited and that
+        // invitation has not been revoked
+        REVIEWER_STATUSES.added,
+        REVIEWER_STATUSES.revoked,
+      ])
 
     return sortResult(res)
   }

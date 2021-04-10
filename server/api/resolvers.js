@@ -23,13 +23,17 @@ const {
   setDataType,
 } = require('./manuscript/manuscript.resolver')
 const {
+  changeAmountOfReviewers,
+  changeReviewerAutomationStatus,
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
   manuscriptVersionImage,
+  reviewerPool,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,
   submitManuscript,
+  updateReviewerPool,
 } = require('./manuscriptVersion/manuscriptVersion.resolver')
 const {
   manuscriptVersionReviews,
@@ -47,6 +51,7 @@ const {
   inviteReviewer,
   members,
   reviewerStatus,
+  revokeInvitation,
   teams,
   teamsForObject,
   teamMemberUser,
@@ -54,15 +59,16 @@ const {
   updateAssignedScienceOfficer,
   updateGlobalTeamMembership,
   updateManuscriptTeamMembership,
-  updateReviewerPool,
 } = require('./team/team.resolver')
 const {
   chatMessageUser,
   currentUser,
+  displayName,
   login,
   resendVerificationEmail,
   resendVerificationEmailFromLogin,
   resetPassword,
+  searchForReviewer,
   sendPasswordResetEmail,
   signUp,
   updatePassword,
@@ -83,12 +89,15 @@ const resolvers = {
     manuscript,
     manuscripts,
     reviews,
+    searchForReviewer,
     teams,
     users,
     validatePasswordTokenExpiry,
   },
   Mutation: {
     addExternalReviewer,
+    changeAmountOfReviewers,
+    changeReviewerAutomationStatus,
     createManuscript,
     deleteManuscript,
     handleInvitation,
@@ -100,6 +109,7 @@ const resolvers = {
     resendVerificationEmail,
     resendVerificationEmailFromLogin,
     resetPassword,
+    revokeInvitation,
     saveCuratorReview,
     saveReview,
     saveSubmissionForm,
@@ -141,6 +151,7 @@ const resolvers = {
   ManuscriptVersion: {
     curatorReviews: manuscriptVersionCuratorReviews,
     image: manuscriptVersionImage,
+    reviewerPool,
     reviews: manuscriptVersionReviews,
     teams: teamsForObject,
   },
@@ -152,6 +163,9 @@ const resolvers = {
   },
   TeamMember: {
     user: teamMemberUser,
+  },
+  User: {
+    displayName,
   },
 }
 

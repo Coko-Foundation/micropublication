@@ -10,7 +10,12 @@ const {
   ConflictError,
   ValidationError,
 } = require('@pubsweet/errors')
-const { Identity, User } = require('@pubsweet/models')
+const {
+  Identity,
+  Manuscript,
+  ManuscriptVersion,
+  User,
+} = require('@pubsweet/models')
 const { createJWT } = require('@coko/server')
 
 const { auth, notify } = require('../../services')
@@ -44,6 +49,8 @@ const currentUser = async (_, { input }, ctx) => {
 
   return user
 }
+
+const displayName = async user => User.getDisplayName(user)
 
 const login = async (_, { input }, ctx) => {
   const { username, password } = input
@@ -424,13 +431,99 @@ const verifyEmail = async (_, { token }, ctx) => {
   }
 }
 
+const searchForReviewer = async (_, args, ctx) => {
+  const { searchQuery, manuscriptVersionId, limit } = args
+
+  try {
+    // We'll need the manuscript id as well (for building meta)
+    const manuscriptVersion = await ManuscriptVersion.query()
+      .findById(manuscriptVersionId)
+      .throwIfNotFound()
+
+    const { manuscriptId } = manuscriptVersion
+
+    // Find users that match
+    const search = `%${searchQuery}%`
+
+    let query = User.query()
+    if (limit && limit >= 0) query = query.limit(limit)
+
+    const userResults = await query
+      .where('givenNames', 'ilike', search)
+      .orWhere('surname', 'ilike', search)
+
+    // Build results with meta
+    const results = await Promise.all(
+      userResults.map(async user => {
+        const isAuthor = await ManuscriptVersion.hasRole(
+          user.id,
+          manuscriptVersionId,
+          'author',
+        )
+
+        const isReviewer = await ManuscriptVersion.hasRole(
+          user.id,
+          manuscriptVersionId,
+          'reviewer',
+        )
+
+        const isEditor = await Manuscript.hasRole(
+          user.id,
+          manuscriptId,
+          'editor',
+        )
+
+        const isSectionEditor = await Manuscript.hasRole(
+          user.id,
+          manuscriptId,
+          'sectionEditor',
+        )
+
+        const isScienceOfficer = await Manuscript.hasRole(
+          user.id,
+          manuscriptId,
+          'scienceOfficer',
+        )
+
+        const isCurator = await Manuscript.hasRole(
+          user.id,
+          manuscriptId,
+          'curator',
+        )
+
+        const notSignedUp = !user.agreedTc
+
+        return {
+          user,
+          meta: {
+            isAuthorOfItem: !!isAuthor,
+            isCuratorOfItem: !!isCurator,
+            isEditorOfItem: !!isEditor,
+            isReviewerOfItem: !!isReviewer,
+            isSectionEditorOfItem: !!isSectionEditor,
+            isScienceOfficerOfItem: !!isScienceOfficer,
+            notSignedUp,
+          },
+        }
+      }),
+    )
+
+    return results
+  } catch (e) {
+    logger.error(`User resolver: Search for reviewer: ${e}`)
+    throw new Error(e)
+  }
+}
+
 module.exports = {
   chatMessageUser,
   currentUser,
+  displayName,
   login,
   resendVerificationEmail,
   resendVerificationEmailFromLogin,
   resetPassword,
+  searchForReviewer,
   sendPasswordResetEmail,
   signUp,
   updatePassword,

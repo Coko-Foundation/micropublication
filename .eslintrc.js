@@ -12,6 +12,9 @@ module.exports = {
       {
         devDependencies: [
           '.storybook/**',
+          'scripts/seedManuscripts.js',
+          'scripts/seedUsers.js',
+          'server/models/__tests__/**',
           'ui/stories/**',
           'webpack/webpack.development.config.js',
         ],

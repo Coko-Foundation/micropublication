@@ -1,5 +1,3 @@
-const { TEAMS: ROLES, REVIEWER_STATUSES } = require('../../api/constants')
-
 const {
   ChatThread,
   CuratorReview,
@@ -10,6 +8,7 @@ const {
   User,
 } = require('@pubsweet/models')
 
+const { TEAMS: ROLES, REVIEWER_STATUSES } = require('../../api/constants')
 const clearDb = require('./helpers/clearDb')
 
 const expectManuscriptsToBeTiedToRole = async role => {
@@ -200,5 +199,107 @@ describe('Team Member Model', () => {
     expect(thread.userId).toEqual(user.id)
     expect(thread.chatType).toEqual('curator')
     expect(thread.manuscriptId).toEqual(manuscript.id)
+  })
+
+  test('can invite reviewer', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+
+    const version = await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+
+    const team = await Team.query().insert({
+      role: 'reviewer',
+      objectId: version.id,
+      objectType: 'manuscriptVersion',
+    })
+
+    const member = await TeamMember.query().insert({
+      userId: user.id,
+      teamId: team.id,
+    })
+
+    expect(member.canInvite()).toEqual(true)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.invited,
+    })
+
+    expect(member.canInvite()).toEqual(false)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.revoked,
+    })
+
+    expect(member.canInvite()).toEqual(false)
+  })
+
+  test('has reviewer been invited', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+
+    const version = await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+
+    const team = await Team.query().insert({
+      role: 'reviewer',
+      objectId: version.id,
+      objectType: 'manuscriptVersion',
+    })
+
+    const member = await TeamMember.query().insert({
+      userId: user.id,
+      teamId: team.id,
+    })
+
+    expect(member.hasBeenInvited()).toEqual(false)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.invited,
+    })
+
+    expect(member.hasBeenInvited()).toEqual(true)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.revoked,
+    })
+
+    expect(member.hasBeenInvited()).toEqual(true)
+  })
+
+  test('does reviewer have active invitation', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+
+    const version = await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+
+    const team = await Team.query().insert({
+      role: 'reviewer',
+      objectId: version.id,
+      objectType: 'manuscriptVersion',
+    })
+
+    const member = await TeamMember.query().insert({
+      userId: user.id,
+      teamId: team.id,
+    })
+
+    expect(member.hasActiveInvitation()).toEqual(false)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.invited,
+    })
+
+    expect(member.hasActiveInvitation()).toEqual(true)
+
+    await member.$query().patch({
+      status: REVIEWER_STATUSES.revoked,
+    })
+
+    expect(member.hasActiveInvitation()).toEqual(false)
   })
 })

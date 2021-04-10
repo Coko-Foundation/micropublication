@@ -4,9 +4,9 @@ const { ValidationError } = require('objection')
 const union = require('lodash/union')
 
 const PubsweetTeam = require('@pubsweet/model-team/src/team')
-const { TeamMember } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
+const TeamMember = require('../teamMember/teamMember.model')
 const { booleanDefaultFalse } = require('../_helpers/types')
 const useTransaction = require('../_helpers/useTransaction')
 

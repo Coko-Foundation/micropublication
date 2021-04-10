@@ -2,6 +2,9 @@
 
 /* eslint-disable sort-keys */
 const pick = require('lodash/pick')
+const range = require('lodash/range')
+const uniqueId = require('lodash/uniqueId')
+const { internet, name } = require('faker')
 
 const logger = require('@pubsweet/logger')
 const { Identity, Team, TeamMember, User } = require('@pubsweet/models')
@@ -50,6 +53,14 @@ const userData = [
     password: 'password',
   },
 ]
+
+const randomUsers = range(40).map(() => ({
+  email: internet.email(),
+  givenNames: name.firstName(),
+  surname: name.lastName(),
+  username: uniqueId('user-'),
+  password: 'password',
+}))
 
 const roleToGlobalTeamMapper = {
   editor: 'editors',
@@ -100,8 +111,10 @@ const seed = async () => {
   logger.info('### CREATING FAKE USERS ###')
   logger.info('>>> Creating users...')
 
+  const allUserData = [...userData, ...randomUsers]
+
   const newUsers = await Promise.all(
-    userData.map(async data => {
+    allUserData.map(async data => {
       let identity, user
 
       identity = await Identity.query().findOne({

@@ -2,6 +2,7 @@ const {
   ChatMessage,
   ChatThread,
   CuratorReview,
+  Identity,
   Manuscript,
   ManuscriptVersion,
   Review,
@@ -19,6 +20,7 @@ const clear = async () => {
   await ChatMessage.query().delete()
   await ChatThread.query().delete()
   await Manuscript.query().delete()
+  await Identity.query().delete()
   await User.query().delete()
 }
 

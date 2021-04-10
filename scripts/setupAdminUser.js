@@ -5,7 +5,7 @@ const { Identity, User } = require('@pubsweet/models')
 
 const {
   ADMIN_EMAIL: email,
-  ADMIN_GIVEN_NAME: givenNames,
+  ADMIN_GIVEN_NAMES: givenNames,
   ADMIN_PASSWORD: password,
   ADMIN_SURNAME: surname,
   ADMIN_USERNAME: username,

@@ -1,4 +1,4 @@
-const { Model, transaction } = require('objection')
+const { BaseModel } = require('@coko/server')
 
 const useTransaction = async (callback, options = {}) => {
   const { passedTrxOnly = false, trx } = options
@@ -10,7 +10,7 @@ const useTransaction = async (callback, options = {}) => {
    */
 
   if (!trx && !passedTrxOnly) {
-    return transaction(Model.knex(), async newtrx => callback(newtrx))
+    return BaseModel.transaction(async newtrx => callback(newtrx))
   }
 
   /**

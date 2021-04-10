@@ -9,9 +9,11 @@ const {
   User,
 } = require('@pubsweet/models')
 
-const clearDb = require('./helpers/clearDb')
+const { clearDb, createManuscript, createUsers } = require('./helpers')
 
-describe('Curator Review Model', () => {
+const { REVIEWER_STATUSES } = require('../../api/constants')
+
+describe('Manuscript Version Model', () => {
   beforeAll(() => clearDb())
   afterEach(() => clearDb())
 
@@ -104,5 +106,98 @@ describe('Curator Review Model', () => {
       manuscriptVersionId: secondVersion.id,
     })
     expect(secondCuratorReview).toBeDefined()
+  })
+
+  test('finds if a user has a role on a manuscript version', async () => {
+    const user = await User.query().insert({})
+    const manuscript = await Manuscript.query().insert({})
+    const manuscriptVersion = await ManuscriptVersion.query().insert({
+      manuscriptId: manuscript.id,
+    })
+    const team = await Team.query().insert({
+      role: 'author',
+      objectId: manuscriptVersion.id,
+      objectType: 'manuscriptVersion',
+    })
+
+    await Team.addMember(team.id, user.id)
+
+    const value = await manuscriptVersion.hasRole(user.id, 'author')
+    expect(value).toBe(true)
+
+    const valueStatic = await ManuscriptVersion.hasRole(
+      user.id,
+      manuscriptVersion.id,
+      'author',
+    )
+    expect(valueStatic).toBe(true)
+  })
+
+  test('invites all allowed reviewers from pool', async () => {
+    const users = await createUsers(4)
+
+    const manuscript = await createManuscript()
+
+    const version = await ManuscriptVersion.query()
+      .patch({
+        amountOfReviewers: 2,
+      })
+      .findOne({
+        manuscriptId: manuscript.id,
+      })
+      .returning('*')
+
+    const reviewerTeam = await Team.query().insert({
+      role: 'reviewer',
+      global: false,
+      objectId: version.id,
+      objectType: 'manuscriptVersion',
+    })
+
+    await version.$query().patch({
+      reviewerPool: users.map(user => user.id),
+    })
+
+    const poolMembers = await TeamMember.query().insert(
+      users.map(user => ({
+        userId: user.id,
+        teamId: reviewerTeam.id,
+      })),
+    )
+
+    const findInvited = async () =>
+      TeamMember.query().where({
+        teamId: reviewerTeam.id,
+        status: REVIEWER_STATUSES.invited,
+      })
+
+    let invited = await findInvited()
+    expect(invited).toHaveLength(0)
+
+    await version.inviteMaxReviewers()
+    invited = await findInvited()
+    expect(invited).toHaveLength(2)
+
+    expect(invited).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: poolMembers[0].id }),
+        expect.objectContaining({ id: poolMembers[1].id }),
+      ]),
+    )
+
+    await poolMembers[1].$query().patch({
+      status: REVIEWER_STATUSES.revoked,
+    })
+
+    await version.inviteMaxReviewers()
+    invited = await findInvited()
+    expect(invited).toHaveLength(2)
+
+    expect(invited).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: poolMembers[0].id }),
+        expect.objectContaining({ id: poolMembers[2].id }),
+      ]),
+    )
   })
 })

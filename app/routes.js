@@ -2,7 +2,6 @@ import React from 'react'
 import { Redirect, Route, Switch } from 'react-router-dom'
 
 import Dashboard from './components/Dashboard'
-import AssignReviewers from './components/AssignReviewers'
 import NavigationBar from './components/NavigationBar'
 import Login from './components/login/LoginContainer'
 import Signup from './components/signup/SignupContainer'
@@ -17,6 +16,7 @@ import Private from './components/Private'
 
 import {
   Article,
+  AssignReviewers,
   RequestPasswordReset,
   ResetPassword,
   TeamManager,

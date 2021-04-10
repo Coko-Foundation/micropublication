@@ -2,17 +2,23 @@ const clone = require('lodash/clone')
 const omit = require('lodash/omit')
 const { transaction } = require('objection')
 
-const BaseModel = require('@pubsweet/base-model')
-const { Team, TeamMember } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { BaseModel, logger } = require('@coko/server')
+
+const Team = require('../team/team.model')
+const TeamMember = require('../teamMember/teamMember.model')
+const hasRoleHelper = require('../_helpers/hasRole')
+const useTransaction = require('../_helpers/useTransaction')
+const { REVIEWER_STATUSES } = require('../../api/constants')
 
 const baseMessage = 'Manuscript Version Model:'
 
 const {
+  arrayOfIds,
   arrayOfObjectsNullable,
   boolean,
   booleanNullable,
   id,
+  integerPositive,
   object,
   objectNullable,
   string,
@@ -39,6 +45,10 @@ class ManuscriptVersion extends BaseModel {
         active: booleanNullable,
         submitted: boolean,
         isApprovedByScienceOfficer: booleanNullable,
+
+        amountOfReviewers: integerPositive,
+        isReviewerAutomationOn: boolean,
+        reviewerPool: arrayOfIds,
 
         abstract: stringNullable,
         acknowledgements: stringNullable,
@@ -171,6 +181,82 @@ class ManuscriptVersion extends BaseModel {
     } else {
       return makeChanges(trx)
     }
+  }
+
+  static async hasRole(userId, manuscriptVersionId, role) {
+    return hasRoleHelper(userId, manuscriptVersionId, role)
+  }
+
+  async hasRole(userId, role) {
+    return hasRoleHelper(userId, this.id, role)
+  }
+
+  /**
+   * Finds how many reviewers can still be invited for this version (defined by
+   * how many are alredy invited and what the max reviewer number is) and
+   * invites them.
+   *
+   * Returns the updated team members.
+   */
+  async inviteMaxReviewers(options = {}) {
+    // avoid circular dependency
+    /* eslint-disable-next-line global-require */
+    const { notify } = require('../../services')
+
+    const MAX_REVIEWERS = this.amountOfReviewers
+
+    return useTransaction(
+      async trx => {
+        const reviewerTeam = await Team.query(trx).findOne({
+          objectId: this.id,
+          role: 'reviewer',
+        })
+
+        const reviewerTeamMembers = await Promise.all(
+          this.reviewerPool.map(reviewerId =>
+            TeamMember.query(trx).findOne({
+              teamId: reviewerTeam.id,
+              userId: reviewerId,
+            }),
+          ),
+        )
+
+        const invitedAlready = reviewerTeamMembers.filter(m =>
+          m.hasActiveInvitation(),
+        )
+
+        if (invitedAlready.length >= MAX_REVIEWERS) {
+          logger.info(
+            `${baseMessage} inviteMaxReviewers: Already at reviewer capacity. Not inviting anyone.`,
+          )
+          return []
+        }
+
+        const numberOfReviewersToInvite = MAX_REVIEWERS - invitedAlready.length
+
+        const membersToInvite = reviewerTeamMembers
+          .filter(m => m.canInvite())
+          .slice(0, numberOfReviewersToInvite)
+
+        const invitedMembers = await Promise.all(
+          membersToInvite.map(member =>
+            member.$query(trx).patch({
+              status: REVIEWER_STATUSES.invited,
+            }),
+          ),
+        )
+
+        membersToInvite.forEach(member => {
+          notify('reviewerInvited', {
+            reviewerId: member.userId,
+            versionId: this.id,
+          })
+        })
+
+        return invitedMembers
+      },
+      { trx: options.trx },
+    )
   }
 }
 

@@ -1,11 +1,11 @@
 /* eslint-disable react/prop-types */
-import Select from 'react-select'
+import Select, { Async } from 'react-select'
 import React from 'react'
 
 import { withTheme } from 'styled-components'
 
 const StyledSelect = props => {
-  const { theme, ...rest } = props
+  const { async, theme, ...rest } = props
   const {
     borderStyle,
     borderWidth,
@@ -118,6 +118,16 @@ const StyledSelect = props => {
       padding: 0,
     }),
   }
+
+  if (async)
+    return (
+      <Async
+        classNamePrefix="react-select"
+        {...rest}
+        /* menuIsOpen */
+        styles={stylesFromTheme}
+      />
+    )
 
   return (
     <Select

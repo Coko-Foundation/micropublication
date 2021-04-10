@@ -7,12 +7,42 @@ const {
   Manuscript,
   ManuscriptVersion,
   Review,
+  Team,
+  TeamMember,
 } = require('@pubsweet/models')
 
 const logger = require('@pubsweet/logger')
 
 const { REVIEWER_STATUSES } = require('../constants')
 const { notify } = require('../../services')
+const useTransaction = require('../../models/_helpers/useTransaction')
+
+const changeReviewerAutomationStatus = async (_, args, ctx) => {
+  const { manuscriptVersionId, value } = args
+
+  try {
+    return useTransaction(async trx => {
+      const updated = await ManuscriptVersion.query(trx).patchAndFetchById(
+        manuscriptVersionId,
+        {
+          isReviewerAutomationOn: value,
+        },
+      )
+
+      // If turning automation on
+      if (value) {
+        await updated.inviteMaxReviewers({ trx })
+      }
+
+      return updated
+    })
+  } catch (e) {
+    logger.error(
+      `Manuscript version resolver: Change reviewer automation status: ${e}`,
+    )
+    throw new Error(e)
+  }
+}
 
 const manuscriptVersions = async (
   manuscript,
@@ -257,12 +287,116 @@ const submitManuscript = async (_, { input }, ctx) => {
   }
 }
 
+const validateReviewerPoolMember = async (userId, objectId, role) => {
+  let model = Manuscript
+  if (role === 'author') model = ManuscriptVersion
+
+  const isMember = await model.hasRole(userId, objectId, role)
+
+  if (isMember)
+    throw new Error(`Cannot add ${role} with user id ${userId} as a reviewer`)
+}
+
+const updateReviewerPool = async (_, args) => {
+  const { manuscriptVersionId, reviewerIds } = args
+
+  try {
+    // Reject membership if there are conflicts
+    const manuscriptVersion = await ManuscriptVersion.query()
+      .findById(manuscriptVersionId)
+      .throwIfNotFound()
+
+    const { manuscriptId } = manuscriptVersion
+
+    await Promise.all(
+      reviewerIds.map(async userId => {
+        // authors cannot be reviewers of their own manuscript
+        await validateReviewerPoolMember(userId, manuscriptVersionId, 'author')
+
+        // these roles cannot be reviewers when assigned
+        const manuscriptRolesToCheck = [
+          'editor',
+          'sectionEditor',
+          'scienceOfficer',
+          'curator',
+        ]
+
+        await Promise.all(
+          manuscriptRolesToCheck.map(async role =>
+            validateReviewerPoolMember(userId, manuscriptId, role),
+          ),
+        )
+      }),
+    )
+
+    return useTransaction(async trx => {
+      // update the array of ids that keeps the order
+      const updated = await ManuscriptVersion.query(trx).patchAndFetchById(
+        manuscriptVersionId,
+        {
+          reviewerPool: reviewerIds,
+        },
+      )
+
+      // update team membership
+      const reviewerTeam = await Team.query(trx).findOne({
+        role: 'reviewer',
+        objectId: manuscriptVersionId,
+      })
+
+      await Team.updateMembershipByTeamId(reviewerTeam.id, reviewerIds, { trx })
+
+      return updated
+    })
+  } catch (e) {
+    logger.error(`Manuscript version resolver: update reviewer pool: ${e}`)
+    throw new Error(e)
+  }
+}
+
+const reviewerPool = async (manuscriptVersion, args) => {
+  const reviewerTeam = await Team.query()
+    .findOne({
+      objectId: manuscriptVersion.id,
+      role: 'reviewer',
+    })
+    .throwIfNotFound()
+
+  const reviewers = await Promise.all(
+    manuscriptVersion.reviewerPool.map(reviewerId =>
+      TeamMember.query().findOne({
+        teamId: reviewerTeam.id,
+        userId: reviewerId,
+      }),
+    ),
+  )
+
+  return reviewers
+}
+
+const changeAmountOfReviewers = async (_, { manuscriptVersionId, amount }) => {
+  try {
+    return ManuscriptVersion.query().patchAndFetchById(manuscriptVersionId, {
+      amountOfReviewers: amount,
+    })
+  } catch (e) {
+    logger.error(
+      `Manuscript version resolver: Change amount of reviewers: Change failed!`,
+    )
+    throw new Error(e)
+  }
+}
+
 module.exports = {
+  changeAmountOfReviewers,
+  changeReviewerAutomationStatus,
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
   manuscriptVersionImage,
+  reviewerPool,
   saveSubmissionForm,
   setSOApproval,
   submitDecision,
   submitManuscript,
+  updateReviewerPool,
 }

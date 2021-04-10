@@ -10,7 +10,9 @@ const GlobalStyle = createGlobalStyle`
   }
 
   body {
+    font-family: ${props => props.theme.fontInterface};
     height: 100vh;
+    line-height: ${props => props.theme.lineHeightBase};
     overflow: hidden;
   }
 

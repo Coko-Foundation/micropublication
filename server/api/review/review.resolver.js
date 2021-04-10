@@ -12,7 +12,7 @@ const {
 const logger = require('@pubsweet/logger')
 
 const { REVIEWER_STATUSES } = require('../constants')
-const { notify } = require('../../services')
+const { notify, stopJob } = require('../../services')
 
 const reviewSubmittedStatus = {
   pending: false,
@@ -95,10 +95,22 @@ const submitReview = async (_, { reviewId, input }, ctx) => {
       await manuscript.$query().patch({ history: manuscript.history })
     }
 
+    const teamMember = await TeamMember.query()
+      .leftJoin('teams', 'teams.id', 'team_id')
+      .findOne({
+        userId: updated.reviewerId,
+        role: 'reviewer',
+        objectId: updated.articleVersionId,
+      })
+
     notify('reviewSubmitted', {
       reviewId,
       userId,
     })
+
+    // stop jobs that are not valid after submit
+    await stopJob(`review-reminder-${teamMember.id}`)
+    await stopJob(`revoke-invitation-after-accept-${teamMember.id}`)
 
     return updated.id
   } catch (e) {

@@ -26,21 +26,21 @@ const Wrapper = styled.span`
   width: ${props => grid(props.size)};
 `
 
-const Comp = props => {
+const LoaderInline = props => {
   const { className, color, size } = props
   return <Wrapper className={className} color={color} size={size} />
 }
 
-Comp.propTypes = {
+LoaderInline.propTypes = {
   /** Any color theme variable is valid */
   color: PropTypes.string,
   /** Will multiply this number by the grid size */
   size: PropTypes.number,
 }
 
-Comp.defaultProps = {
+LoaderInline.defaultProps = {
   color: 'colorText',
   size: 6,
 }
 
-export default Comp
+export default LoaderInline

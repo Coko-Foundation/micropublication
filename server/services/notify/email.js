@@ -4,15 +4,16 @@ const without = require('lodash/without')
 const isEmpty = require('lodash/isEmpty')
 
 const mailer = require('@pubsweet/component-send-email')
-const {
-  CuratorReview,
-  Identity,
-  Manuscript,
-  ManuscriptVersion,
-  Review,
-  Team,
-  User,
-} = require('@pubsweet/models')
+
+const CuratorReview = require('../../models/curatorReview/curatorReview.model')
+const Review = require('../../models/review/review.model')
+
+const Manuscript = require('../../models/manuscript/manuscript.model')
+const ManuscriptVersion = require('../../models/manuscriptVersion/manuscriptVersion.model')
+
+const Identity = require('../../models/identity/identity.model')
+const User = require('../../models/user/user.model')
+const Team = require('../../models/team/team.model')
 
 /* Helpers */
 
@@ -1167,6 +1168,35 @@ const revisionSubmitted = async context => {
   sendEmail(data)
 }
 
+const revokeInvitation = async context => {
+  const { reviewerId, versionId } = context
+  const version = await getVersionById(versionId)
+  const identity = await Identity.query().findOne({
+    isDefault: true,
+    userId: reviewerId,
+  })
+  const sendTo = identity.email
+
+  const content = `
+    <p>
+      We have invited another reviewer for the article "${formatManuscriptTitle(
+        version.title,
+      )}". Your link to 
+      this article will no longer show up on your dashboard in the microPublication portal. Please let us know if you have any 
+      questions or concerns.
+    </p>
+    <p>The microPublication Team</p>
+  `
+
+  const data = {
+    content,
+    subject: 'Invitation rescinded',
+    to: sendTo,
+  }
+
+  sendEmail(data)
+}
+
 /* 
   Sends email to editors when the science officer changes the approval status
   of an article
@@ -1289,6 +1319,7 @@ const mapper = {
   reviewerInvited,
   reviewSubmitted,
   revisionSubmitted,
+  revokeInvitation,
   scienceOfficerApprovalStatusChange,
   uninviteReviewer,
 }

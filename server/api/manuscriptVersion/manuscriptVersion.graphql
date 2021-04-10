@@ -1,4 +1,19 @@
 extend type Mutation {
+  changeAmountOfReviewers(
+    manuscriptVersionId: ID!
+    amount: Int!
+  ): ManuscriptVersion!
+
+  changeReviewerAutomationStatus(
+    manuscriptVersionId: ID!
+    value: Boolean!
+  ): ManuscriptVersion!
+
+  updateReviewerPool(
+    manuscriptVersionId: ID!
+    reviewerIds: [ID!]!
+  ): ManuscriptVersion!
+
   saveSubmissionForm(input: SubmissionFormInput!): ID!
   setSOApproval(manuscriptVersionId: ID!, approval: Boolean!): Boolean!
   submitManuscript(input: SubmissionFormInput!): ID!
@@ -12,6 +27,10 @@ type ManuscriptVersion {
   active: Boolean
   submitted: Boolean
   isApprovedByScienceOfficer: Boolean
+
+  amountOfReviewers: Int!
+  isReviewerAutomationOn: Boolean
+  reviewerPool: [TeamMember!]!
 
   abstract: String
   acknowledgements: String

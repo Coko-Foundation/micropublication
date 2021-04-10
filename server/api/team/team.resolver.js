@@ -1,7 +1,5 @@
 const { transaction } = require('objection')
-const clone = require('lodash/clone')
-const difference = require('lodash/difference')
-const pick = require('lodash/pick')
+const uniq = require('lodash/uniq')
 
 const {
   Identity,
@@ -11,10 +9,11 @@ const {
   TeamMember,
   User,
 } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+
+const { logger } = require('@coko/server')
 
 const { REVIEWER_STATUSES } = require('../constants')
-const { notify } = require('../../services')
+const { notify, schedule } = require('../../services')
 const useTransaction = require('../../models/_helpers/useTransaction')
 
 // NO AUTH
@@ -62,10 +61,30 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
           'Add external reviewer: User has already been added to reviewer team',
         )
       } else {
+        const version = await ManuscriptVersion.query(trx)
+          .findById(manuscriptVersionId)
+          .throwIfNotFound()
+
+        const currentMembers = await TeamMember.query(trx).where({
+          teamId: reviewersTeam.id,
+        })
+
+        if (
+          currentMembers &&
+          currentMembers.length > version.amountOfReviewers
+        ) {
+          throw new Error('Add external reviewer: No available reviewer slots')
+        }
+
         teamMember = await TeamMember.query(trx).insert({
-          status: REVIEWER_STATUSES.added,
+          status: REVIEWER_STATUSES.invited,
           teamId: reviewersTeam.id,
           userId: user.id,
+        })
+
+        // update reviewer pool
+        await version.$query(trx).patch({
+          reviewerPool: uniq([...version.reviewerPool, user.id]),
         })
       }
     })
@@ -129,6 +148,12 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
 
   notify('reviewerInvited', {
     reviewerId,
+    userId: context.user,
+    versionId: manuscriptVersionId,
+  })
+
+  schedule('reviewerInvited', {
+    teamMemberId: reviewer.id,
     userId: context.user,
     versionId: manuscriptVersionId,
   })
@@ -239,52 +264,6 @@ const updateAssignedEditor = async (_, { input }, ctx) =>
 const updateAssignedScienceOfficer = async (_, { input }, ctx) =>
   updateAssignedGlobalUser(ctx.user, input, 'science-officer')
 
-// NO AUTH
-const updateReviewerPool = async (_, { manuscriptVersionId, input }, ctx) => {
-  const { reviewerIds } = input
-
-  const reviewerTeam = await Team.query()
-    .findOne({
-      objectId: manuscriptVersionId,
-      role: 'reviewer',
-    })
-    .eager('members.user')
-
-  let membersToUpsert = clone(reviewerTeam.members)
-
-  // remove members that have been removed from the team
-  membersToUpsert = membersToUpsert.filter(m => reviewerIds.includes(m.user.id))
-  // remove unnecessary data
-  membersToUpsert = membersToUpsert.map(m => pick(m, ['id', 'user.id']))
-  // add new members to array
-  const newMemberIds = difference(
-    reviewerIds,
-    membersToUpsert.map(i => i.user.id),
-  )
-  newMemberIds.forEach(id => {
-    const status = 'notInvited'
-    membersToUpsert.push({ status, user: { id } })
-  })
-
-  const knex = Team.knex()
-  try {
-    await transaction(knex, async trx => {
-      await Team.query(trx).upsertGraph(
-        {
-          id: reviewerTeam.id,
-          members: membersToUpsert,
-        },
-        { relate: true },
-      )
-    })
-  } catch (e) {
-    logger.error('Update reviewer pool: Transaction failed! Rolling back...')
-    throw e
-  }
-
-  return true
-}
-
 const updateGlobalTeamMembership = async (_, { input }, ctx) => {
   const { teams: inputTeams } = input
 
@@ -369,7 +348,51 @@ const teamMemberUser = async (teamMember, vars, ctx) => {
   return user
 }
 
-/* eslint-disable-next-line import/prefer-default-export */
+const revokeInvitation = async (_, args, ctx) => {
+  const { manuscriptVersionId, reviewerId } = args
+
+  try {
+    return useTransaction(async trx => {
+      const manuscriptVersion = await ManuscriptVersion.query(trx).findById(
+        manuscriptVersionId,
+      )
+
+      const reviewer = await TeamMember.query(trx)
+        .leftJoin('teams', 'team_members.team_id', 'teams.id')
+        .findOne({
+          objectId: manuscriptVersionId,
+          role: 'reviewer',
+          userId: reviewerId,
+        })
+
+      if (!reviewer)
+        throw new Error('User was never added to the reviewer pool')
+
+      if (reviewer.status === REVIEWER_STATUSES.revoked)
+        throw new Error('Invitation has been revoked already')
+
+      await reviewer.$query(trx).patchAndFetch({
+        status: REVIEWER_STATUSES.revoked,
+      })
+
+      if (manuscriptVersion.isReviewerAutomationOn) {
+        await manuscriptVersion.inviteMaxReviewers({ trx })
+      }
+
+      notify('revokeInvitation', {
+        reviewerId,
+        userId: ctx.user,
+        versionId: manuscriptVersionId,
+      })
+
+      return manuscriptVersion
+    })
+  } catch (e) {
+    logger.error(`Revoke invitation: ${e}`)
+    throw new Error(e)
+  }
+}
+
 module.exports = {
   addExternalReviewer,
   getGlobalTeams,
@@ -377,6 +400,7 @@ module.exports = {
   inviteReviewer,
   members,
   reviewerStatus,
+  revokeInvitation,
   teamMemberUser,
   teams,
   teamsForObject,
@@ -384,5 +408,4 @@ module.exports = {
   updateAssignedScienceOfficer,
   updateGlobalTeamMembership,
   updateManuscriptTeamMembership,
-  updateReviewerPool,
 }

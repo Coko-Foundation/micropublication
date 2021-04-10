@@ -1,15 +1,9 @@
-export { default as addExternalReviewer } from './addExternalReviewer'
 export { default as createManuscript } from './createManuscript'
 export { default as dashboardManuscripts } from './dashboardManuscripts'
 export { default as deleteArticle } from './deleteArticle'
-// export { default as getArticleForEditor } from './getArticleForEditor'
-export { default as getArticleReviewers } from './getArticleReviewers'
 export { default as getGlobalTeams } from './getGlobalTeams'
-export { default as getUsers } from './getUsers'
 export { default as handleInvitation } from './handleInvitation'
-export { default as inviteReviewer } from './inviteReviewer'
 export { default as updateAssignedEditor } from './updateAssignedEditor'
 export {
   default as updateAssignedScienceOfficer,
 } from './updateAssignedScienceOfficer'
-export { default as updateReviewerPool } from './updateReviewerPool'
