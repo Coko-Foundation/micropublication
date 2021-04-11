@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react'
 import styled, { css } from 'styled-components'
-import { Mutation } from '@apollo/react-components'
-import gql from 'graphql-tag'
+import { Mutation, gql } from '@apollo/client'
 
 import { Icon } from '@pubsweet/ui'
 import { fadeIn, th } from '@pubsweet/ui-toolkit'
@@ -151,13 +150,16 @@ const Verification = props => {
 
         const showLoader = loading || loaderDelay
         const showExpiredError = !loaderDelay && error && isExpired(error)
+
         const showConfirmed =
           !loaderDelay &&
           error &&
           !showExpiredError &&
           isAlreadyConfirmed(error)
+
         const showError =
           !loaderDelay && error && !showExpiredError && !showConfirmed
+
         const showSuccess = !loaderDelay && !error && data
 
         if (showSuccess || showConfirmed)

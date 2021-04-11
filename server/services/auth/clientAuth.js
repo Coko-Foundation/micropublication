@@ -5,7 +5,7 @@ const {
   TEAMS: ROLES,
   GLOBAL_TEAMS: TEAMS,
   REVIEWER_STATUSES,
-} = require('../../api/constants')
+} = require('../../api/graphql/constants')
 
 const createClientAuth = async userId => {
   const user = await User.query().findById(userId)
@@ -20,12 +20,15 @@ const createClientAuth = async userId => {
 
   const isGlobal = globalMembership.length > 0 || user.admin
   const isGlobalEditor = !!globalMembership.find(t => t.role === TEAMS.EDITORS)
+
   const isGlobalScienceOfficer = !!globalMembership.find(
     t => t.role === TEAMS.SCIENCE_OFFICERS,
   )
+
   const isGlobalCurator = !!globalMembership.find(
     t => t.role === TEAMS.GLOBAL_CURATOR,
   )
+
   const isGlobalSectionEditor = !!globalMembership.find(
     t => t.role === TEAMS.GLOBAL_SECTION_EDITOR,
   )

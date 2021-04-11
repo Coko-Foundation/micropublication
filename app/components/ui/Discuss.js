@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -48,7 +49,7 @@ const NewEntry = props => (
       }
 
       return (
-        <React.Fragment>
+        <>
           <Editor
             key={key}
             name="content"
@@ -65,7 +66,7 @@ const NewEntry = props => (
           >
             Send
           </Button>
-        </React.Fragment>
+        </>
       )
     }}
   </DiscussForm>

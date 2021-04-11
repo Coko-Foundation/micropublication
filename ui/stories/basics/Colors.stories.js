@@ -49,6 +49,8 @@ const Wrapper = styled.div`
 `
 
 const Colors = props => {
+  const { theme } = props
+
   const {
     colorAddition,
     colorBackground,
@@ -64,7 +66,7 @@ const Colors = props => {
     colorText,
     colorTextPlaceholder,
     colorTextReverse,
-  } = props.theme
+  } = theme
 
   return (
     <Wrapper>

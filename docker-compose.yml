@@ -5,14 +5,13 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile-development
-    depends_on:
-      - server
-    command:
-      [
-        'node_modules/.bin/webpack-dev-server',
-        '--config',
-        './webpack/webpack.development.config.js',
-      ]
+    # command:
+    #   [
+    #     'node_modules/.bin/webpack-dev-server',
+    #     '--config',
+    #     './webpack/webpack.development.config.js',
+    #   ]
+    command: ['node_modules/@coko/client/src/scripts/coko-client.sh']
     ports:
       - ${CLIENT_PORT:-4000}:4000
     environment:

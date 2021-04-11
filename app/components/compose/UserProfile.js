@@ -1,10 +1,10 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-// import { useQuery } from '@apollo/react-hooks'
-import { Query, Mutation } from '@apollo/react-components'
+import { Query, Mutation } from '@apollo/client/react/components'
+import { gql } from '@apollo/client'
 import { Adopt } from 'react-adopt'
-import gql from 'graphql-tag'
 import { get } from 'lodash'
 
 import { CURRENT_USER } from '../Private'

@@ -1,7 +1,7 @@
 const { transaction } = require('objection')
 
 const { Identity, User } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 const baseMessage = 'Migrate external users:'
 
@@ -21,10 +21,7 @@ exports.up = async knex => {
     externalUsers.map(async user => {
       const userData = {
         id: user.id,
-        givenNames: user.name
-          .split(' ')
-          .slice(0, -1)
-          .join(' '),
+        givenNames: user.name.split(' ').slice(0, -1).join(' '),
         surname: user.name.split(' ').pop(),
       }
 

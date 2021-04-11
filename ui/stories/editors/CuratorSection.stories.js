@@ -8,6 +8,7 @@ export const Base = () => (
     content={lorem.sentences(10)}
     curatorId={random.uuid()}
     curatorName={`${name.findName()}`}
+    /* eslint-disable-next-line no-console */
     onClickChat={() => console.log('open curator chat')}
     openAcknowledgement
     pending={false}
@@ -20,6 +21,7 @@ export const Pending = () => (
   <CuratorSection
     curatorId={random.uuid()}
     curatorName={name.findName()}
+    /* eslint-disable-next-line no-console */
     onClickChat={() => console.log('open curator chat')}
     pending
     showChat

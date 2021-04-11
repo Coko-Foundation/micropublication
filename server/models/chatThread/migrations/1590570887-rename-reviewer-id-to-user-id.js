@@ -1,4 +1,4 @@
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 /**
  * Make the reviewer id column more generic by renaming it to user id.

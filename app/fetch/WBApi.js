@@ -1,7 +1,6 @@
-import config from 'config'
+import { serverUrl } from '@coko/client'
 
-const { baseUrl } = config['pubsweet-client']
-const apiUrl = `${baseUrl}/api/wb`
+const apiUrl = `${serverUrl}/api/wb`
 
 const get = async (endpoint, value) => {
   const url = `${apiUrl}/${endpoint}?search=${value}`

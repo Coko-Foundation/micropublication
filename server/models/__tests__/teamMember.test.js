@@ -8,7 +8,11 @@ const {
   User,
 } = require('@pubsweet/models')
 
-const { TEAMS: ROLES, REVIEWER_STATUSES } = require('../../api/constants')
+const {
+  TEAMS: ROLES,
+  REVIEWER_STATUSES,
+} = require('../../api/graphql/constants')
+
 const clearDb = require('./helpers/clearDb')
 
 const expectManuscriptsToBeTiedToRole = async role => {
@@ -24,11 +28,13 @@ const insertNewUserWithRole = async role => {
   await ManuscriptVersion.query().insert({
     manuscriptId: manuscript.id,
   })
+
   const manuscriptTeam = await Team.query().insert({
     role,
     objectId: manuscript.id,
     objectType: 'article',
   })
+
   await Team.addMember(manuscriptTeam.id, user.id)
   return { user, manuscript }
 }
@@ -46,14 +52,17 @@ describe('Team Member Model', () => {
     const role = ROLES.AUTHOR
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const manuscriptVersion = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const manuscriptTeam = await Team.query().insert({
       role,
       objectId: manuscriptVersion.id,
       objectType: 'manuscriptVersion',
     })
+
     await Team.addMember(manuscriptTeam.id, user.id)
     const manuscriptIds = await TeamMember.manuscriptIdsWithRole(role, user.id)
 
@@ -64,22 +73,27 @@ describe('Team Member Model', () => {
     const role = ROLES.REVIEWER
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const manuscriptVersion = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const manuscriptTeam = await Team.query().insert({
       role,
       objectId: manuscriptVersion.id,
       objectType: 'manuscriptVersion',
     })
+
     await Team.addMember(manuscriptTeam.id, user.id, {
       status: REVIEWER_STATUSES.accepted,
     })
+
     const manuscriptVersionIds = await TeamMember.manuscriptVersionIdsWithRole(
       role,
       user.id,
       REVIEWER_STATUSES.accepted,
     )
+
     const manuscriptIds = await TeamMember.manuscriptIdsWithRole(role, user.id)
 
     expect(manuscriptIds).toContain(manuscript.id)
@@ -117,9 +131,11 @@ describe('Team Member Model', () => {
   test('adds a curator review when a curator is added', async () => {
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const version = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const curatorTeam = await Team.query().insert({
       role: 'curator',
       objectId: manuscript.id,
@@ -182,6 +198,7 @@ describe('Team Member Model', () => {
     await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const team = await Team.query().insert({
       objectId: manuscript.id,
       objectType: 'article',

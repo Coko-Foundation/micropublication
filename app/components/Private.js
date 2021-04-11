@@ -1,8 +1,8 @@
 import React, { useContext } from 'react'
 import PropTypes from 'prop-types'
-import { Query } from '@apollo/react-components'
+import { Query } from '@apollo/client/react/components'
+import { gql } from '@apollo/client'
 import { Redirect, withRouter } from 'react-router-dom'
-import gql from 'graphql-tag'
 
 import CurrentUserContext from '../userContext'
 import { clearLocalStorage } from '../auth'

@@ -7,6 +7,7 @@ export const Base = () => (
   <ReinviteReviewer
     displayName={name.findName()}
     id={random.uuid()}
+    /* eslint-disable-next-line no-console */
     onClickInvite={id => console.log('invite', id)}
     recommendation={random.arrayElement(['accept', 'reject', 'revise'])}
   />

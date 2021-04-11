@@ -2,7 +2,7 @@ const { transaction } = require('objection')
 const { cloneDeep } = require('lodash')
 
 const { ManuscriptVersion } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = async knex => {
   try {
@@ -12,6 +12,7 @@ exports.up = async knex => {
       await Promise.all(
         manuscriptVersions.map(async version => {
           const { authors } = version
+
           if (authors) {
             const modAuthors = authors.map(a => {
               const modAuthor = cloneDeep(a)

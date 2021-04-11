@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -67,6 +68,7 @@ const userToValue = user => {
       value: u.id,
     }))
   }
+
   return {
     label: user.displayName,
     isDisabled: user.isDisabled,
@@ -86,6 +88,7 @@ const Role = props => {
       const selectedOptions = selected.map(user =>
         options.find(item => item.id === user.value),
       )
+
       setFieldValue(name, selectedOptions)
     } else {
       const option = options.find(item => item.id === selected.value)

@@ -39,10 +39,7 @@ const UserProfileSection = props => {
                   err &&
                   err.graphQLErrors &&
                   err.graphQLErrors[0] &&
-                  err.graphQLErrors[0].message
-                    .split(':')
-                    .pop()
-                    .trim()
+                  err.graphQLErrors[0].message.split(':').pop().trim()
 
                 const messages = [
                   'Current password is incorrect',

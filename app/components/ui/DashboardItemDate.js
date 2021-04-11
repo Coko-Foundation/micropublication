@@ -33,6 +33,7 @@ const DateStatus = props => {
   const { label, value } = props
 
   let dateValue
+
   if (value && typeof value === 'string') {
     // dateValue = new Date(Number(value))
     dateValue = Number(value)

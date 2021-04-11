@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
-import { useMutation } from '@apollo/react-hooks'
+import { useMutation } from '@apollo/client'
 
 import { SEND_PASSWORD_RESET_EMAIL } from '../graphql'
 import { RequestPasswordReset as Page } from '../../ui'
@@ -21,6 +21,7 @@ const RequestPasswordResetPage = props => {
     setSending(true)
 
     const { email } = data
+
     const mutationData = {
       variables: {
         email,

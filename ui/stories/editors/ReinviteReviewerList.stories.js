@@ -13,6 +13,7 @@ const makeReviewers = amount =>
 
 export const Base = () => (
   <ReinviteReviewerList
+    /* eslint-disable-next-line no-console */
     onClickInvite={id => console.log('invite', id)}
     reviewers={makeReviewers(3)}
   />

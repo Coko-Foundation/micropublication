@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useQuery, useMutation } from '@apollo/react-hooks'
+import { useQuery, useMutation } from '@apollo/client'
 import {
   cloneDeep,
   isEmpty,
@@ -48,9 +48,11 @@ const dataToFormValues = data => {
     const modAuthors = authors.map(item => {
       const modAuthor = cloneDeep(item)
       modAuthor.id = uuid()
+
       if (isEmpty(modAuthor.affiliations)) {
         modAuthor.affiliations = ['']
       }
+
       if (!modAuthor.email) modAuthor.email = ''
       return omit(modAuthor, '__typename')
     })
@@ -139,6 +141,7 @@ const formValuesToData = values => {
         ) {
           return false
         }
+
         return true
       })
   }
@@ -254,6 +257,7 @@ const SubmissionFormPage = props => {
   })
 
   let formData, feedbackData
+
   if (data && data.manuscript) {
     formData = dataToFormValues(last(data.manuscript.versions))
 

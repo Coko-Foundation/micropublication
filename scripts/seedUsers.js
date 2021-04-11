@@ -6,7 +6,7 @@ const range = require('lodash/range')
 const uniqueId = require('lodash/uniqueId')
 const { internet, name } = require('faker')
 
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 const { Identity, Team, TeamMember, User } = require('@pubsweet/models')
 
 const userData = [
@@ -87,6 +87,7 @@ const assignGlobalUser = async (type, users) => {
     teamId: team.id,
     userId: user.id,
   }
+
   const member = await TeamMember.query().findOne(where)
 
   if (member) {

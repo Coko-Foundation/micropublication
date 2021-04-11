@@ -52,7 +52,7 @@ const ReviewerSectionItem = props => {
         </Action>
         <Toggle intial={false}>
           {({ on, toggle }) => (
-            <React.Fragment>
+            <>
               <Action onClick={toggle} primary>
                 Accept Invitation
               </Action>
@@ -62,7 +62,7 @@ const ReviewerSectionItem = props => {
                 onConfirm={acceptInvitation}
                 onRequestClose={toggle}
               />
-            </React.Fragment>
+            </>
           )}
         </Toggle>
         <Action onClick={() => onInvitationClick('reject')}>

@@ -307,6 +307,7 @@ const transformObserveExpressionData = data => {
   if (!data) return null
 
   const rows = []
+
   const keysOfInterest = [
     'certainly',
     'partially',

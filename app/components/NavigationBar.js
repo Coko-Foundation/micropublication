@@ -2,11 +2,11 @@
 
 import React, { useContext } from 'react'
 // import PropTypes from 'prop-types'
-import { Query } from '@apollo/react-components'
-import { withApollo } from '@apollo/react-hoc'
+import { gql } from '@apollo/client'
+import { Query } from '@apollo/client/react/components'
+import { withApollo } from '@apollo/client/react/hoc'
 import { matchPath } from 'react-router-dom'
 import styled from 'styled-components'
-import gql from 'graphql-tag'
 
 import { Action, AppBar, Icon } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
@@ -78,6 +78,7 @@ const navLinks = (location, currentUser) => {
   if (match) ({ id } = match.params)
 
   const isAdmin = currentUser && currentUser.admin
+
   const isEditor =
     currentUser &&
     (currentUser.auth.isGlobalEditor ||
@@ -101,6 +102,7 @@ const navLinks = (location, currentUser) => {
         {({ data, loading }) => {
           if (loading) return null
           const manuscript = data && data.manuscript
+
           const showAssignReviewersLink = shouldShowAssignReviewersLink(
             manuscript,
           )
@@ -169,6 +171,7 @@ const NavigationBar = props => {
   const { currentUser, setCurrentUser } = useContext(CurrentUserContext)
 
   let links = null
+
   let onLogoutClick = () => {}
 
   if (currentUser) {

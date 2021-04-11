@@ -17,6 +17,7 @@ describe('Has role helper', () => {
   test('finds whether a user has a role on an object', async () => {
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const team = await Team.query().insert({
       role: 'editor',
       objectId: manuscript.id,
@@ -31,6 +32,7 @@ describe('Has role helper', () => {
 
   test('finds whether a user has a global role', async () => {
     const user = await User.query().insert({})
+
     const team = await Team.query().insert({
       role: 'editors',
       global: true,

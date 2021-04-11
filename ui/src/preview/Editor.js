@@ -77,6 +77,7 @@ const StyledEditor = styled(AbstractEditor)`
   /* stylelint-disable-next-line order/order, order/properties-alphabetical-order */
   ${props => {
     const { variant } = props
+
     if (variant) {
       if (variant === 'title') return titleStyles
       if (variant === 'caption') return captionStyles
@@ -165,6 +166,7 @@ const Editor = props => {
         showRemoved,
       })
     }
+
     output = `<b>${figureTitleOutput}:</b>  ${output}`
   }
 

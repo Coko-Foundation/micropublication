@@ -2,7 +2,8 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, withTheme } from 'styled-components'
 
-import { Icon } from '../common'
+import Icon from '@pubsweet/ui'
+
 import { grid, fadeIn } from '../_helpers'
 
 const Wrapper = styled.div`

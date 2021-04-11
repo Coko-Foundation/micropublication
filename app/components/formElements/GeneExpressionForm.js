@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -52,10 +53,10 @@ const options = {
 }
 
 const GeneExpressionForm = props => {
-  const { errors, handleChange, setFieldValue, values } = props
+  const { errors, handleChange, readOnly, setFieldValue, values } = props
 
   return (
-    <React.Fragment>
+    <>
       <AutoComplete
         data-test-id="textfield-species"
         error={get(errors, 'geneExpression.species.name')}
@@ -100,7 +101,7 @@ const GeneExpressionForm = props => {
 
       <Radio
         data-test-id="radio-button-detection-method"
-        error={get(props.errors, 'geneExpression.detectionMethod')}
+        error={get(errors, 'geneExpression.detectionMethod')}
         label="Choose a detection method"
         name="geneExpression.detectionMethod"
         options={options.detectionMethod}
@@ -161,7 +162,7 @@ const GeneExpressionForm = props => {
         <TextFieldGroup
           data={getTransgene}
           data-test-id="existing-transgene"
-          handleChange={props.handleChange}
+          handleChange={handleChange}
           label="Transgene Used"
           maxItems={10}
           name="geneExpression.transgeneUsed"
@@ -172,7 +173,7 @@ const GeneExpressionForm = props => {
       )}
 
       {values.geneExpression.detectionMethod === 'newTransgene' && (
-        <React.Fragment>
+        <>
           <TextField
             data-test-id="genotype"
             error={get(errors, 'geneExpression.genotype')}
@@ -197,7 +198,7 @@ const GeneExpressionForm = props => {
 
           <TextFieldGroup
             data-test-id="dna-sequence"
-            handleChange={props.handleChange}
+            handleChange={handleChange}
             label="DNA Sequence"
             maxItems={10}
             name="geneExpression.dnaSequence"
@@ -358,19 +359,19 @@ const GeneExpressionForm = props => {
             value={get(values, 'geneExpression.integratedBy.name')}
             {...props}
           />
-        </React.Fragment>
+        </>
       )}
 
       <ObserveExpression
         data-test-id="observe-expression"
-        error={get(props.errors, 'geneExpression.observeExpression')}
+        error={get(errors, 'geneExpression.observeExpression')}
         name="geneExpression.observeExpression"
-        readOnly={props.readOnly}
+        readOnly={readOnly}
         // touched={get(props.touched, 'geneExpression.observeExpression')}
         value={get(values, 'geneExpression.observeExpression')}
         {...props}
       />
-    </React.Fragment>
+    </>
   )
 }
 

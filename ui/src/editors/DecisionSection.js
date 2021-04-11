@@ -95,6 +95,7 @@ const DecisionSection = props => {
       decision: values.decision,
       decisionLetter: values.decisionLetter,
     })
+
     if (values.decision === 'publish') {
       finalizeDoi()
     }
@@ -259,6 +260,7 @@ const DecisionSection = props => {
 
           const defaultLetter = value => {
             setFieldValue('key', value)
+
             if (value === 'accept') {
               setFieldValue('decisionLetter', proofsLetter)
             } else if (value === 'publish') {

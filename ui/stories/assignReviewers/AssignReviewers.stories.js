@@ -132,6 +132,7 @@ export const Base = () => {
 
   const handleRejectInvitation = () => {
     const poolClone = [...pool]
+
     const reviewer = poolClone.find(
       r =>
         r.invited &&
@@ -139,6 +140,7 @@ export const Base = () => {
         !r.rejectedInvitation &&
         !r.invitationRevoked,
     )
+
     if (!reviewer) return
 
     reviewer.rejectedInvitation = true
@@ -149,6 +151,7 @@ export const Base = () => {
 
   const handleAcceptInvitation = () => {
     const poolClone = [...pool]
+
     const reviewer = poolClone.find(
       r =>
         r.invited &&
@@ -156,6 +159,7 @@ export const Base = () => {
         !r.rejectedInvitation &&
         !r.invitationRevoked,
     )
+
     if (!reviewer) return
 
     reviewer.acceptedInvitation = true
@@ -166,9 +170,11 @@ export const Base = () => {
 
   const handleSubmitReview = () => {
     const poolClone = [...pool]
+
     const reviewer = poolClone.find(
       r => r.acceptedInvitation && !r.reviewSubmitted,
     )
+
     if (!reviewer) return
 
     reviewer.reviewSubmitted = true
@@ -206,6 +212,7 @@ export const Base = () => {
     new Promise(resolve =>
       setTimeout(() => {
         const typed = input && input.toLowerCase()
+
         const found = reviewers.filter(person => {
           const fullName = person.displayName.toLowerCase()
           return fullName.includes(typed)

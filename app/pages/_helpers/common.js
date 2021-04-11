@@ -2,6 +2,7 @@ import { get } from 'lodash'
 
 const getInvitedReviewersTeam = versionTeams => {
   const reviewerTeam = versionTeams.find(t => t.role === 'reviewer')
+
   const invitedReviewers = reviewerTeam.members.filter(member =>
     ['invited', 'acceptedInvitation', 'rejectedInvitation'].includes(
       member.status,
@@ -19,6 +20,7 @@ const getManuscriptTeam = manuscriptTeams => {
     manuscriptTeams,
     'sectionEditor',
   )
+
   const manuscriptSectionEditor =
     manuscriptSectionEditors && manuscriptSectionEditors[0]
 
@@ -39,9 +41,11 @@ const getManuscriptTeam = manuscriptTeams => {
 const getReviewerCounts = versionTeams => {
   const reviewerTeam = getReviewerTeam(versionTeams)
   const invitedReviewers = getInvitedReviewersTeam(versionTeams)
+
   const acceptedReviewers = reviewerTeam.members.filter(
     member => member.status === 'acceptedInvitation',
   )
+
   const rejectedReviewers = reviewerTeam.members.filter(
     member => member.status === 'rejectedInvitation',
   )

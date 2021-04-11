@@ -2,10 +2,11 @@ const pick = require('lodash/pick')
 const { transaction } = require('objection')
 
 const { Identity, User } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = async knex => {
   let userEntities = []
+
   try {
     userEntities = await knex('entities').where(
       knex.raw(`data ->> 'type' = 'user'`),

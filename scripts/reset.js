@@ -3,7 +3,7 @@
  */
 
 const { transaction } = require('objection')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 const {
   ChatMessage,

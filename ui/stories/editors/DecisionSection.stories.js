@@ -7,6 +7,7 @@ export const Base = () => (
   <DecisionSection
     articleTitle={lorem.sentence()}
     authorName={name.findName()}
+    /* eslint-disable-next-line no-console */
     submitDecision={values => console.log(values)}
   />
 )

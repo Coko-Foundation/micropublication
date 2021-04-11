@@ -31,6 +31,7 @@ const TextBlockList = props => {
     values,
     variant,
   } = props
+
   if (!values || values.length === 0) return null
 
   return (

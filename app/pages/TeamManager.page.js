@@ -1,5 +1,5 @@
 import React from 'react'
-import { useQuery, useMutation } from '@apollo/react-hooks'
+import { useQuery, useMutation } from '@apollo/client'
 import { clone } from 'lodash'
 
 // TO DO -- clean this up once compose/pieces is deprecated
@@ -11,6 +11,7 @@ import { TeamManager } from '../../ui'
 
 const TeamManagerPage = () => {
   const { data, loading } = useQuery(TEAM_MANAGER_DATA)
+
   const [updateGlobalTeams] = useMutation(UPDATE_GLOBAL_TEAMS, {
     refetchQueries: [
       {

@@ -27,11 +27,10 @@ module.exports = (on, config) => {
       const globalTeamMembers = await TeamMember.query()
         .eager('team')
         .modifyEager('team', builder => builder.where({ global: true }))
+
       const globalTeamMemberIds = globalTeamMembers.map(i => i.id)
 
-      await TeamMember.query()
-        .delete()
-        .whereNotIn('id', globalTeamMemberIds)
+      await TeamMember.query().delete().whereNotIn('id', globalTeamMemberIds)
 
       await Manuscript.query().delete()
 

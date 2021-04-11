@@ -1,8 +1,9 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { Mutation } from '@apollo/react-components'
-import gql from 'graphql-tag'
+import { Mutation } from '@apollo/client/react/components'
+import { gql } from '@apollo/client'
+
 import { DASHBOARD_MANUSCRIPTS } from './dashboardManuscripts'
 import { withCurrentUser } from '../../../userContext'
 

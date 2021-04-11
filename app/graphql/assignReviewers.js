@@ -1,4 +1,4 @@
-import gql from 'graphql-tag'
+import { gql } from '@apollo/client'
 
 const MANUSCRIPT_FOR_ASSIGN_REVIEWERS = gql`
   query ManuscriptForAssignReviewers($id: ID!) {

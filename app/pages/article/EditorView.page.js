@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-import { useQuery, useMutation } from '@apollo/react-hooks'
-import config from 'config'
+import { useQuery, useMutation } from '@apollo/client'
 import { first } from 'lodash'
+
+import { serverUrl } from '@coko/client'
 
 import {
   EDITOR_PANEL,
@@ -28,12 +29,15 @@ import { ArticlePreview } from '../../components/ui'
 
 import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
+
 import {
   getFromStorage,
   transformChatMessages,
   saveToStorage,
 } from '../_helpers/common'
 import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
+
+const pdfUrl = process.env.PDF_URL
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
@@ -68,6 +72,7 @@ const EditorView = props => {
   }
 
   let chatData, assignedCurator // will be populated further down
+
   const onClickReviewerChat = reviewerId => {
     const selectedChat = chatData.find(item => item.reviewerId === reviewerId)
     setChatModalThreadId(selectedChat.id)
@@ -78,6 +83,7 @@ const EditorView = props => {
     const selectedChat = chatData.find(
       item => item.chatType === 'curator' && item.reviewerId === curatorId,
     )
+
     setChatModalThreadId(selectedChat.id)
     setChatModalHeader('Chat with Curator')
     setShowChatModal(true)
@@ -111,6 +117,7 @@ const EditorView = props => {
     REINVITE_REVIEWER,
     queryRefetch,
   )
+
   const [sendChatMutation] = useMutation(SEND_CHAT, {
     refetchQueries: [
       {
@@ -123,7 +130,9 @@ const EditorView = props => {
       },
     ],
   })
+
   const [setDataTypeMutation] = useMutation(SET_DATA_TYPE, queryRefetch)
+
   const [submitDecisionMutation] = useMutation(SUBMIT_DECISION, {
     refetchQueries: [
       {
@@ -136,10 +145,12 @@ const EditorView = props => {
       },
     ],
   })
+
   const [updateManuscriptTeamsMutation] = useMutation(
     UPDATE_MANUSCRIPT_TEAMS,
     queryRefetch,
   )
+
   const [updateMetadataMutation] = useMutation(
     UPDATE_MANUSCRIPT_METADATA,
     queryRefetch,
@@ -173,6 +184,7 @@ const EditorView = props => {
 
     const saveAuthorChat = message =>
       saveToStorage(message, `chat_${authorChat.id}`)
+
     const getSavedAuthorChat = () => getFromStorage(`chat_${authorChat.id}`)
 
     const filteredVersions = previewData.manuscript.versions.filter(
@@ -214,8 +226,10 @@ const EditorView = props => {
   let sendModalChatMessage, setDataType, updateManuscriptTeams, updateMetadata
 
   const getSavedChat = () => getFromStorage(`chat_${chatModalThreadId}`)
+
   const saveChat = content =>
     saveToStorage(content, `chat_${chatModalThreadId}`)
+
   const finalizeDoi = () => publishDoi(manuscriptId)
 
   if (!editorLoading && editorData) {
@@ -265,12 +279,14 @@ const EditorView = props => {
     const scienceOfficerChat = chatData.find(
       thread => thread.chatType === 'scienceOfficer',
     )
+
     const scienceOfficerChatMessages = scienceOfficerChat.messages
 
     const sendScienceOfficerChatMessage = content =>
       sendChatMessage(content, scienceOfficerChat.id)
 
     const getSavedSOChat = () => getFromStorage(`chat_${scienceOfficerChat.id}`)
+
     const saveSOChat = message =>
       saveToStorage(message, `chat_${scienceOfficerChat.id}`)
 
@@ -300,26 +316,35 @@ const EditorView = props => {
 
       const getSavedDecision = () =>
         JSON.parse(getFromStorage(`decision_${id}`))
+
       const saveDecision = message =>
         saveToStorage(JSON.stringify(message), `decision_${id}`)
 
       const editorName = assignedEditor && assignedEditor.displayName
       const curatorId = assignedCurator && assignedCurator.id
+
       const curatorNames =
         assignedCurator && assignedCurator.map(c => c.displayName)
+
       const sectionEditorName =
         assignedSectionEditor && assignedSectionEditor.displayName
+
       const scienceOfficerName =
         assignedScienceOfficer && assignedScienceOfficer.displayName
 
       const reinviteReviewer = reviewerId =>
         reinviteReviewerFn(version.id, reviewerId)
+
       const submitDecision = input => submitDecisionFn(version.id, input)
 
-      const { pdfUrl, baseUrl } = config['pubsweet-client']
-      const printLink = `${baseUrl}/api/export/${version.id}/print`
+      // const { pdfUrl, baseUrl } = config['pubsweet-client']
+      // const printLink = `${baseUrl}/api/export/${version.id}/print`
+      // const proofLink = pdfUrl ? `${pdfUrl}${printLink}` : printLink
+      // const articleUrl = `${baseUrl}/article/${manuscriptId}`
+
+      const printLink = `${serverUrl}/api/export/${version.id}/print`
       const proofLink = pdfUrl ? `${pdfUrl}${printLink}` : printLink
-      const articleUrl = `${baseUrl}/article/${manuscriptId}`
+      const articleUrl = `${serverUrl}/article/${manuscriptId}`
 
       const reviewExists = reviews.some(review => !review.pending)
 

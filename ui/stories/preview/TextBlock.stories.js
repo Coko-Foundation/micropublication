@@ -11,6 +11,7 @@ export const WithLabel = () => (
 
 const label = lorem.words(3)
 const previousValue = lorem.sentences(8)
+
 const newValue = `${previousValue
   .split('. ')
   .slice(0, 2)

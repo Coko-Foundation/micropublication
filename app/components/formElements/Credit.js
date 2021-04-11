@@ -66,6 +66,7 @@ const options = [
 
 const StyledSelect = styled(Select)`
   max-width: 675px;
+  /* stylelint-disable-next-line declaration-no-important */
   min-width: 350px !important; /* it was overriden by select */
 `
 

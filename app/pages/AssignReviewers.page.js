@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import { useApolloClient, useQuery, useMutation } from '@apollo/react-hooks'
+import { useApolloClient, useQuery, useMutation } from '@apollo/client'
 import { useParams } from 'react-router-dom'
 import {
   // debounce,
@@ -43,15 +43,18 @@ const AssignReviewersPage = props => {
     manuscriptData &&
     manuscriptData.manuscript &&
     manuscriptData.manuscript.versions
+
   const latestVersion = versions && maxBy(versions, 'created')
   const latestVersionId = latestVersion && latestVersion.id
   const reviewerPool = latestVersion && latestVersion.reviewerPool
   const reviews = latestVersion && latestVersion.reviews
   const isAutomationOn = latestVersion && latestVersion.isReviewerAutomationOn
+
   const suggestedReviewerName =
     latestVersion &&
     latestVersion.suggestedReviewer &&
     latestVersion.suggestedReviewer.name
+
   const amountOfReviewers = latestVersion && latestVersion.amountOfReviewers
 
   /* SEARCH */
@@ -137,6 +140,7 @@ const AssignReviewersPage = props => {
         status === 'invitationRevoked' ||
         status === 'acceptedInvitation' ||
         status === 'rejectedInvitation'
+
       const invitationRevoked = status === 'invitationRevoked'
       const acceptedInvitation = status === 'acceptedInvitation'
       const rejectedInvitation = status === 'rejectedInvitation'
@@ -216,6 +220,7 @@ const AssignReviewersPage = props => {
               const memberOfPool = reviewerPool.find(
                 r => r.user.id === option.id,
               )
+
               return memberOfPool
             }))(),
         },

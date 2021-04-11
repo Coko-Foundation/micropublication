@@ -326,6 +326,7 @@ Cypress.Commands.add('createInitialSubmission', () => {
       const fns = ids.map(id => {
         const d = clone(data)
         d.id = id
+
         const fn = () =>
           makeRequest({
             query: submitManuscriptMutation,

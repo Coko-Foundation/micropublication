@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 import Select from 'react-select'
 import React from 'react'
@@ -6,6 +7,7 @@ import { withTheme } from 'styled-components'
 
 const StyledSelect = props => {
   const { theme, ...rest } = props
+
   const {
     borderStyle,
     borderWidth,
@@ -39,12 +41,14 @@ const StyledSelect = props => {
         fontSize: fontSizeBase,
         lineHeight: lineHeightBase,
       }
+
       if (state.isFocused) {
         return {
           ...myBase,
           borderBottom: `${borderWidth} ${borderStyle} ${colorPrimary}`,
         }
       }
+
       return myBase
     },
     dropdownIndicator: base => ({
@@ -79,6 +83,7 @@ const StyledSelect = props => {
         fontSize: fontSizeBase,
         lineHeight: lineHeightBase,
       }
+
       if (state.isSelected) {
         return {
           ...myBase,
@@ -86,6 +91,7 @@ const StyledSelect = props => {
           color: colorTextReverse,
         }
       }
+
       if (state.isFocused) {
         return {
           ...myBase,
@@ -93,6 +99,7 @@ const StyledSelect = props => {
           color: colorText,
         }
       }
+
       if (state.isDisabled) {
         return {
           ...myBase,
@@ -105,6 +112,7 @@ const StyledSelect = props => {
           cursor: 'not-allowed',
         }
       }
+
       return {
         ...myBase,
       }

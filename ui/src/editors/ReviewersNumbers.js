@@ -52,13 +52,13 @@ const ReviewersNumbers = props => {
       <SideWrapper>
         <Side>
           {items.map(item => (
-            <Label>{item.amount}</Label>
+            <Label key={item.id}>{item.amount}</Label>
           ))}
         </Side>
 
         <Side>
           {items.map(item => (
-            <div>{item.label}</div>
+            <div key={item.id}>{item.label}</div>
           ))}
         </Side>
       </SideWrapper>

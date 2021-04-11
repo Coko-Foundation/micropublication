@@ -1,3 +1,5 @@
+/* eslint-disable react/jsx-props-no-spreading */
+
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
@@ -61,6 +63,7 @@ const DiffArray = props => {
   if (!currentArray || currentArray.length === 0) return null
 
   let sections
+
   if (previousArray) {
     sections = diffArrays(previousArray, currentArray, { comparator: isEqual })
   } else {

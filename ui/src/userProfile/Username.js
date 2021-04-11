@@ -36,6 +36,7 @@ const Username = props => {
           } = formProps
 
           const isValid = isEmpty(errors)
+
           const disabled =
             values.username === initialValues.username || !isValid
 

@@ -44,14 +44,18 @@ export default features => {
   })
 
   const enabledMenuItems = pick(menuItems, featureNames)
+
   const menu = map(enabledMenuItems, (itemCreator, featureName) => {
     const menuItem = itemCreator(schema)
     const feature = features[featureName]
+
     if (typeof feature === 'object' && feature.icon) {
       menuItem.content = feature.icon
     }
+
     return menuItem
   })
+
   const plugins = makePlugins(schema, featureNames)
 
   return {

@@ -28,6 +28,7 @@ const ReinviteReviewerList = props => {
         <ReinviteReviewer
           displayName={reviewer.displayName}
           id={reviewer.id}
+          key={reviewer.id}
           onClickInvite={() => onClickInvite(reviewer.id)}
           recommendation={reviewer.recommendation}
         />

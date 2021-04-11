@@ -1,7 +1,7 @@
 const { logger } = require('@coko/server')
 
 const { deferJobByDays } = require('./_helpers')
-const { REVIEWER_STATUSES } = require('../../../api/constants')
+const { REVIEWER_STATUSES } = require('../../../api/graphql/constants')
 const useTransaction = require('../../../models/_helpers/useTransaction')
 const TeamMember = require('../../../models/teamMember/teamMember.model')
 const ManuscriptVersion = require('../../../models/manuscriptVersion/manuscriptVersion.model')

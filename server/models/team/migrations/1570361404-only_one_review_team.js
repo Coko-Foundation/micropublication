@@ -1,7 +1,7 @@
 const { transaction } = require('objection')
 
 const { Team, TeamMember } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 const baseMessage = 'Only one reviewer team migration:'
 
@@ -24,10 +24,7 @@ exports.up = async knex => {
       // For each member of a reviewers team, set member status as 'notInvited'
       await TeamMember.query(trx)
         .whereIn('teamId', builder => {
-          builder
-            .select('id')
-            .from('teams')
-            .where({ role: 'reviewers' })
+          builder.select('id').from('teams').where({ role: 'reviewers' })
         })
         .patch({
           status: 'notInvited',
@@ -49,6 +46,7 @@ exports.up = async knex => {
             })
 
             let status
+
             switch (member.role) {
               case 'reviewersInvited':
                 status = 'invited'
@@ -74,9 +72,11 @@ exports.up = async knex => {
       const invitedMembers = await baseQuery().where({
         role: 'reviewersInvited',
       })
+
       const acceptedMembers = await baseQuery().where({
         role: 'reviewersAccepted',
       })
+
       const rejectedMembers = await baseQuery().where({
         role: 'reviewersRejected',
       })

@@ -75,10 +75,15 @@ export const Base = () => {
       doi="5734057289703"
       editorName={editorName}
       invitedReviewersCount={2}
+      /* eslint-disable-next-line no-console */
       onClickCuratorChat={id => console.log('curator chat', id)}
+      /* eslint-disable-next-line no-console */
       onClickReviewerChat={id => console.log('chat', id)}
+      /* eslint-disable-next-line no-console */
       onClickReviewerReinvite={id => console.log('reinvite', id)}
+      /* eslint-disable-next-line no-console */
       onClickSetDataType={value => console.log('set datatype', value)}
+      /* eslint-disable-next-line no-console */
       onClickTeamManager={() => console.log('clicked team manager')}
       rejectedReviewersCount={0}
       reviewersFromPreviousVersions={makeReviewers(3)}
@@ -107,6 +112,7 @@ export const Base = () => {
       // startDecisionExpanded
       // startMetadataExpanded
       // startReviewsExpanded
+      /* eslint-disable-next-line no-console */
       submitDecision={values => console.log(values)}
     />
   )
@@ -140,8 +146,11 @@ export const ScenarioPreviousVersion = () => {
       doi="5734057289703"
       editorName={editorName}
       invitedReviewersCount={2}
+      /* eslint-disable-next-line no-console */
       onClickReviewerChat={id => console.log('chat', id)}
+      /* eslint-disable-next-line no-console */
       onClickReviewerReinvite={id => console.log('reinvite', id)}
+      /* eslint-disable-next-line no-console */
       onClickTeamManager={() => console.log('clicked team manager')}
       rejectedReviewersCount={0}
       reviewersFromPreviousVersions={makeReviewers(3)}

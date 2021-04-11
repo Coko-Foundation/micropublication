@@ -1,7 +1,6 @@
-import config from 'config'
+import { serverUrl } from '@coko/client'
 
-const { baseUrl } = config['pubsweet-client']
-const apiUrl = `${baseUrl}/api/export`
+const apiUrl = `${serverUrl}/api/export`
 
 const exportManuscriptToHTML = articleId => {
   window.location.assign(`${apiUrl}/${articleId}/html`)

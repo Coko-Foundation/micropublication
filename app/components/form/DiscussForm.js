@@ -1,9 +1,10 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
 import * as yup from 'yup'
 
-import { Form } from './index'
+import Form from './Form'
 
 const stripHTML = html => {
   if (html.length === 0) return ''

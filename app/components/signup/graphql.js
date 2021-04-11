@@ -1,4 +1,4 @@
-import gql from 'graphql-tag'
+import { gql } from '@apollo/client'
 
 const SIGNUP_USER = gql`
   mutation Signup($input: UserInput) {

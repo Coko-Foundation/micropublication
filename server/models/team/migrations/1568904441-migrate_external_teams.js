@@ -1,5 +1,5 @@
 const { Team, TeamMember, User } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 // Removes the word "external" and fixes camelCase
 // eg. externalReviewersInvited -> reviewersInvited
@@ -15,6 +15,7 @@ const getCorrespondingType = type =>
     .join('')
 
 const baseMessage = 'Migrate external teams:'
+
 const tableDoesNotExistMessage =
   'Most likely table "external_team" does not exist'
 

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -271,6 +272,7 @@ const Dashboard = props => {
             const filteredArticles = state.filteredArticles.filter(
               article => article.id !== articleId,
             )
+
             setState({ filteredArticles })
           })
         }
@@ -288,11 +290,13 @@ const Dashboard = props => {
               type => article[type] && article[type].id === teamMember.value,
             ),
           )
+
           setState({ filteredArticles })
         }
 
         const handleSelectedTeamMember = teamMember => {
           setState({ teamMemberFilter: teamMember })
+
           if (teamMember) {
             filterByTeamMember(teamMember, state.filteredArticles)
           } else {
@@ -304,6 +308,7 @@ const Dashboard = props => {
           <Select
             closeMenuOnSelect={false}
             isMulti
+            key="action-filter-by-status"
             onChange={handleSelectedStatuses}
             options={options}
             placeholder="Filter By Status"
@@ -312,6 +317,7 @@ const Dashboard = props => {
           <Select
             isClearable
             isSearchable
+            key="action-filter-by-team-member"
             onChange={handleSelectedTeamMember}
             options={teamMemberOptions}
             placeholder="Filter By Team Member"

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -36,6 +37,7 @@ const Logo = styled.div`
   /* stylelint-disable-next-line order/properties-alphabetical-order */
   ${override('Login.Logo')};
 `
+
 Logo.displayName = 'Logo'
 
 const SuccessWrapper = styled.div`
@@ -52,6 +54,7 @@ const StyledIcon = styled(Icon)`
 const UsernameInput = props => (
   <TextField
     label="Username"
+    /* eslint-disable-next-line react/destructuring-assignment */
     {...props.field}
     placeholder="Username"
     required
@@ -61,6 +64,7 @@ const UsernameInput = props => (
 const GivenNamesInput = props => (
   <TextField
     label="Given Names"
+    /* eslint-disable-next-line react/destructuring-assignment */
     {...props.field}
     placeholder="Given names"
     required
@@ -68,12 +72,14 @@ const GivenNamesInput = props => (
 )
 
 const SurnameInput = props => (
+  /* eslint-disable-next-line react/destructuring-assignment */
   <TextField label="Surname" {...props.field} placeholder="Surname" required />
 )
 
 const EmailInput = props => (
   <TextField
     label="Email"
+    /* eslint-disable-next-line react/destructuring-assignment */
     {...props.field}
     placeholder="Email"
     required
@@ -82,12 +88,14 @@ const EmailInput = props => (
 )
 
 const OrcidInput = props => (
+  /* eslint-disable-next-line react/destructuring-assignment */
   <TextField label="ORCID iD" {...props.field} placeholder="Optional" />
 )
 
 const PasswordInput = props => (
   <TextField
     label="Password"
+    /* eslint-disable-next-line react/destructuring-assignment */
     {...props.field}
     placeholder="Password"
     required

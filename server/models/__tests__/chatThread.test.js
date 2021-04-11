@@ -68,6 +68,7 @@ describe('ChatThread Model', () => {
     const userOne = await User.query().insert({})
     const userTwo = await User.query().insert({})
     const userThree = await User.query().insert({})
+
     const thread = await ChatThread.query().insert({
       chatType: 'author',
       manuscriptId: manuscript.id,

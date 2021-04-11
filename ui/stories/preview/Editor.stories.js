@@ -26,7 +26,7 @@ export const CaptionVariantWithTitle = () => (
 
 export const EqualContributionVariant = () => (
   <Editor
-    value={`<sup>*</sup>These authors contributed equally`}
+    value="<sup>*</sup>These authors contributed equally"
     variant="equalContribution"
   />
 )

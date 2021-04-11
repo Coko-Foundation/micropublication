@@ -142,9 +142,7 @@ describe('ChatMessage model', () => {
       content: '<p>this is a test</p>',
     })
 
-    const result = await ChatMessage.query()
-      .findById(message.id)
-      .eager('user')
+    const result = await ChatMessage.query().findById(message.id).eager('user')
 
     expect(result.user.id).toEqual(user.id)
   })

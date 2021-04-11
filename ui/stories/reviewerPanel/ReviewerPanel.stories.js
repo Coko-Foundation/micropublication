@@ -51,10 +51,12 @@ export const Base = () => {
   const [submitted, setSubmitted] = useState(false)
 
   const save = values => {
+    /* eslint-disable-next-line no-console */
     console.log('autosave running', values)
   }
 
   const submit = values => {
+    /* eslint-disable-next-line no-console */
     console.log('submitting!', values)
     setReview(values)
     setSubmitted(true)
@@ -69,13 +71,14 @@ export const Base = () => {
     <>
       <Demo>
         For demo purposes only:
-        <button disabled={!submitted} onClick={reset}>
+        <button disabled={!submitted} onClick={reset} type="button">
           Unsubmit form
         </button>
       </Demo>
 
       <ReviewerPanel
         makeOptions={makeReviewerOptions}
+        /* eslint-disable-next-line no-console */
         onClickChat={() => console.log('open chat')}
         review={review}
         save={save}
@@ -91,12 +94,15 @@ export const CuratorPanel = () => (
     dbReferenceId="DBReferenceID"
     doi="10.12345/publisher.123456"
     makeOptions={makeCuratorOptions}
+    /* eslint-disable-next-line no-console */
     onClickChat={() => console.log('open chat')}
     review={review}
     reviewTextAreaLabel="Curator review text"
     reviewTextAreaPlaceholder="Enter your curator feedback here"
+    /* eslint-disable-next-line no-console */
     save={vals => console.log('save!', vals)}
     showRequestToSeeRevision={false}
+    /* eslint-disable-next-line no-console */
     submit={vals => console.log('submit!', vals)}
   />
 )

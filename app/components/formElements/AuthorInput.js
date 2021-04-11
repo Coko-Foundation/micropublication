@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -9,7 +10,7 @@ import { th } from '@pubsweet/ui-toolkit'
 
 import { getWBPerson } from '../../fetch/WBApi'
 import { onAutocompleteChange, onSuggestionSelected } from './helpers'
-import { Credit } from './index'
+import Credit from './Credit'
 import AutoComplete from './AutoComplete'
 import TextField from './TextField'
 import Checkbox from './Checkbox'
@@ -132,26 +133,27 @@ const AuthorInput = props => {
     const affiliationsRemoved = get(values, affiliationsName).filter(
       (_, index) => index !== i,
     )
+
     setFieldValue(affiliationsName, affiliationsRemoved)
     handleChange(affiliationsName)
   }
 
   const submittingAuthorText = (
-    <React.Fragment>
+    <>
       Submitting author
       <Icon title="The submitting author is responsible for all correspondences during the submission, review, and revision stages of the article.">
         help_circle
       </Icon>
-    </React.Fragment>
+    </>
   )
 
   const correspondingAuthorText = (
-    <React.Fragment>
+    <>
       Corresponding author
       <Icon title="The corresponding author is responsible for all correspondences concerning the article after publication.">
         help_circle
       </Icon>
-    </React.Fragment>
+    </>
   )
 
   return (

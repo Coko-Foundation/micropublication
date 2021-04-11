@@ -18,9 +18,11 @@ describe('ReviewModel', () => {
 
   test('only one review per user per manuscript version', async () => {
     const manuscript = await Manuscript.query().insert({})
+
     const version = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const reviewer = await User.query().insert({})
 
     // first review should be fine

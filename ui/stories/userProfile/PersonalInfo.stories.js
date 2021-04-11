@@ -8,6 +8,7 @@ export const Base = () => (
     givenNames={name.firstName()}
     orcid={random.uuid()}
     surname={name.lastName()}
+    /* eslint-disable-next-line no-console */
     update={vals => console.log('update!', vals)}
   />
 )

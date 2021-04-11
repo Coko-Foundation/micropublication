@@ -1,10 +1,15 @@
 // order of models matters
 
 module.exports = [
+  // dependencies
   '@pubsweet/model-team',
   '@pubsweet/model-user',
   '@pubsweet/component-send-email',
-  './server/api',
+
+  // graphql api
+  './server/api/graphql',
+
+  // models
   './server/models/chatMessage',
   './server/models/chatThread',
   './server/models/curatorReview',
@@ -15,8 +20,10 @@ module.exports = [
   './server/models/teamMember',
   './server/models/team',
   './server/models/user',
-  './app/wbApi',
-  './server/export',
-  './app/pubMedApi',
-  './app/dataCiteApi',
+
+  // rest apis
+  './server/api/rest/wbApi',
+  './server/api/rest/pubMedApi',
+  './server/api/rest/dataCiteApi',
+  './server/api/rest/export',
 ]

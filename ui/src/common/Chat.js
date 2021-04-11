@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -6,9 +7,13 @@ import { isArray, clone } from 'lodash'
 import * as yup from 'yup'
 import { v4 as uuid } from 'uuid'
 
-import { stripHTML } from '../_helpers'
-import { Button, Form, List } from '../common'
+import List from '@pubsweet/ui'
+
+import Button from './Button'
+import Form from './Form'
 import PanelTextEditor from './PanelTextEditor'
+
+import { stripHTML } from '../_helpers'
 
 const Wrapper = styled.div``
 

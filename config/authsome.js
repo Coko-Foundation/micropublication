@@ -5,8 +5,6 @@ const isEqual = require('lodash/isEqual')
 const difference = require('lodash/difference')
 const xor = require('lodash/xor')
 
-// const logger = require('@pubsweet/logger')
-
 const isFromServer = operation =>
   ['create', 'read', 'update', 'delete'].includes(operation)
 
@@ -78,8 +76,10 @@ const updatedProperties = (current, update) => {
     if (typeof current[k] === 'string') {
       return current[k] !== update[k]
     }
+
     return !isEqual(current[k], update[k])
   })
+
   return diff
 }
 
@@ -93,6 +93,7 @@ const getId = objectOrString => {
   if (typeof objectOrString === 'string') {
     return objectOrString
   }
+
   return objectOrString.id
 }
 
@@ -127,13 +128,16 @@ const permissions = {
           !object.status.submission.initial
         ) {
           return isTeamMember(user, 'author', object, context, operation)
-        } else if (object.status.submission.initial) {
+        }
+
+        if (object.status.submission.initial) {
           const isAuthorMember = await isAuthor(
             user,
             object,
             context,
             operation,
           )
+
           const isGlobalMember = await isGlobal(user, context)
           return isAuthorMember || isGlobalMember
         }
@@ -284,6 +288,7 @@ const permissions = {
       // Only invited reviewers can alter accepted or rejected teams
       // They can only apply changes that affect themselves and no one else
       if (!isEqual(affectedIds, [userId])) return false
+
       const reviewerInvited = await isInvitedReviewer(
         user,
         { id: current.object.objectId }, // pass article as object, not team
@@ -291,6 +296,7 @@ const permissions = {
         context,
         operation,
       )
+
       const reviewerAllow = ['reviewersAccepted', 'reviewersRejected']
       if (reviewerAllow.includes(role)) return reviewerInvited
 
@@ -316,6 +322,7 @@ const permissions = {
         'status',
         'askedToSeeRevision',
       ]
+
       const changedFields = Object.keys(update)
       const updateAllowedByWhitelist = arrayContains(whiteList, changedFields)
       return updateAllowedByWhitelist

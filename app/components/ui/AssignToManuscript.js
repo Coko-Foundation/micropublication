@@ -5,7 +5,7 @@ import styled from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
 
-import Select from '../ui/Select'
+import Select from './Select'
 
 const Label = styled.div`
   align-self: center;
@@ -46,7 +46,7 @@ const AssignEditor = props => {
   }
 
   return (
-    <Fragment>
+    <>
       <Label>{label}</Label>
 
       <Select
@@ -55,7 +55,7 @@ const AssignEditor = props => {
         options={options}
         value={value}
       />
-    </Fragment>
+    </>
   )
 }
 

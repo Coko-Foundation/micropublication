@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useQuery, useMutation } from '@apollo/react-hooks'
+import { useQuery, useMutation } from '@apollo/client'
 import { last } from 'lodash'
 
 import { FULL_PREVIEW, SEND_CHAT } from '../../graphql'

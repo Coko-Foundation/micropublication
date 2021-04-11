@@ -1,9 +1,8 @@
 /* eslint-disable react/prop-types */
 
 import React from 'react'
-import { Query } from '@apollo/react-components'
-
-import gql from 'graphql-tag'
+import { Query } from '@apollo/client/react/components'
+import { gql } from '@apollo/client'
 
 const GET_GLOBAL_TEAMS = gql`
   query GetGlobalTeams {

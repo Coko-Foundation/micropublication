@@ -1,7 +1,7 @@
 const { transaction } = require('objection')
 
 const { Manuscript, Team } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = async knex => {
   try {

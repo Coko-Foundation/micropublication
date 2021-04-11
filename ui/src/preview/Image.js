@@ -4,7 +4,7 @@ import styled, { css } from 'styled-components'
 
 import { th } from '@pubsweet/ui-toolkit'
 
-import { ImageModal } from '../../'
+import { ImageModal } from '../..'
 
 const added = css`
   box-shadow: -5px 0 ${th('colorAddition')};

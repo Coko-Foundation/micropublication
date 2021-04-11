@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 import Select, { Async } from 'react-select'
 import React from 'react'
@@ -6,6 +7,7 @@ import { withTheme } from 'styled-components'
 
 const StyledSelect = props => {
   const { async, theme, ...rest } = props
+
   const {
     borderStyle,
     borderWidth,
@@ -39,12 +41,14 @@ const StyledSelect = props => {
         fontSize: fontSizeBase,
         lineHeight: lineHeightBase,
       }
+
       if (state.isFocused) {
         return {
           ...myBase,
           borderBottom: `${borderWidth} ${borderStyle} ${colorPrimary}`,
         }
       }
+
       return myBase
     },
     dropdownIndicator: base => ({

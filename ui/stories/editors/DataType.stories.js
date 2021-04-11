@@ -22,7 +22,9 @@ export const Base = () => {
     <Wrapper>
       <Demo>
         For demo purposes only:{' '}
-        <button onClick={() => setDataType(null)}>Reset</button>
+        <button onClick={() => setDataType(null)} type="button">
+          Reset
+        </button>
       </Demo>
 
       <Datatype

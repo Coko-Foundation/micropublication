@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -48,7 +49,7 @@ const Actions = ({ articleId, deleteArticle, isAdmin, title }) => {
         {isAdmin && (
           <Toggle intial={false}>
             {({ on, toggle }) => (
-              <React.Fragment>
+              <>
                 <Action onClick={toggle} primary>
                   Delete
                 </Action>
@@ -59,7 +60,7 @@ const Actions = ({ articleId, deleteArticle, isAdmin, title }) => {
                   onRequestClose={toggle}
                   title={title}
                 />
-              </React.Fragment>
+              </>
             )}
           </Toggle>
         )}
@@ -86,6 +87,7 @@ const EditorSectionItem = props => {
     // updateAssignedScienceOfficer,
     // variant,
   } = props
+
   const ActionsComponent = (
     <Actions
       articleId={articleId}

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { css } from 'styled-components'
@@ -92,8 +93,10 @@ const ReviewerRow = props => {
   const submitted = invited && acceptedInvitation && reviewSubmitted
   const rejected = invited && rejectedInvitation
   const revoked = invited && invitationRevoked
+
   const responsePending =
     invited && !invitationRevoked && !acceptedInvitation && !rejectedInvitation
+
   const notInvited = !invited && !invitationRevoked
 
   const makeStatusText = () => {

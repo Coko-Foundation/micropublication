@@ -122,12 +122,15 @@ const updateSubmissionStatus = (status, newDatatype) => {
   const underRevision = isUnderRevision(newStatus)
 
   if (!initial) return setInitialSubmissionReady(newStatus)
+
   if (initial && !datatype) {
     if (newDatatype === 'noDatatype') {
       return setDatatypeSelectedAndFullSubmissionReady(status)
     }
+
     return setDatatypeSelected(newStatus)
   }
+
   if (datatype && !full) return setFullSubmissionReady(newStatus)
 
   if (full && underRevision) {

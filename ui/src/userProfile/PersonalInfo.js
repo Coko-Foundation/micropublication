@@ -40,6 +40,7 @@ const PersonalInfo = props => {
           } = formProps
 
           const isValid = isEmpty(errors)
+
           const disabled =
             (values.givenNames === initialValues.givenNames &&
               values.surname === initialValues.surname &&

@@ -8,6 +8,7 @@ export const Base = () => (
     authorEmail={internet.exampleEmail()}
     authorName={name.findName()}
     editorName={name.findName()}
+    /* eslint-disable-next-line no-console */
     onClickTeamManager={() => console.log('clicked team manager')}
     scienceOfficerName={name.findName()}
     sectionEditorName={name.findName()}
@@ -20,6 +21,7 @@ export const WithMissingValues = () => (
     authorEmail={internet.exampleEmail()}
     authorName={name.findName()}
     editorName={name.findName()}
+    /* eslint-disable-next-line no-console */
     onClickTeamManager={() => console.log('clicked team manager')}
     showTeamManager
   />

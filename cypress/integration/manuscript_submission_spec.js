@@ -49,9 +49,7 @@ const submitGeneExpressionFromWithDetectionMethod = method => {
           .contains('Antibody')
           .click()
 
-        cy.getById('textfield-antibody')
-          .should('exist')
-          .type('an antibody')
+        cy.getById('textfield-antibody').should('exist').type('an antibody')
 
         break
 

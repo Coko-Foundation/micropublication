@@ -60,6 +60,7 @@ class CuratorReview extends BaseModel {
   static async submit(curatorReviewId, data, options = {}) {
     try {
       const { content, recommendation, openAcknowledgement } = data
+
       const review = await CuratorReview.query(options.trx)
         .findById(curatorReviewId)
         .throwIfNotFound()

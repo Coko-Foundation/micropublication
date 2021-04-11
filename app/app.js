@@ -4,9 +4,8 @@ import 'regenerator-runtime/runtime'
 
 import React, { useState } from 'react'
 import ReactDOM from 'react-dom'
-import { hot } from 'react-hot-loader'
 
-import { Root } from 'pubsweet-client'
+import { Root } from '@pubsweet/client'
 
 import routes from './routes'
 import theme from './theme'
@@ -31,4 +30,4 @@ ReactDOM.render(
   rootEl,
 )
 
-export default hot(module)(Root)
+export default Root

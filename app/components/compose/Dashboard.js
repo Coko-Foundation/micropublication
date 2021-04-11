@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { Adopt } from 'react-adopt'
-import { withApollo } from '@apollo/react-hoc'
+import { withApollo } from '@apollo/client/react/hoc'
 import { withRouter } from 'react-router-dom'
 import { last, maxBy } from 'lodash'
 
@@ -48,24 +48,30 @@ const getCurrentStatus = manuscript => {
     const hasSubmittedReview = !!lastVersion.reviews.find(
       r => r.status.submitted,
     )
+
     if (hasSubmittedReview) return 'review submitted'
   }
 
   if (versionCount > 1) {
     const beforeLastVersion = versions[versions.length - 2]
+
     if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
       const hasSubmittedReview = !!beforeLastVersion.reviews.find(
         r => r.status.submitted,
       )
+
       if (!hasSubmittedReview) return 'editorial re-submission'
       return 'under revision'
     }
+
     if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
       return 'revision submitted'
     }
+
     if (!lastVersion.submitted && beforeLastVersion.decision === 'accept') {
       return 'accepted to proofs'
     }
+
     if (lastVersion.submitted && beforeLastVersion.decision === 'accept') {
       return 'proofs submitted'
     }
@@ -77,11 +83,13 @@ const getCurrentStatus = manuscript => {
     const hasAcceptedReviewers = !!reviewerTeam.members.find(
       m => m.status === 'acceptedInvitation',
     )
+
     if (hasAcceptedReviewers) return 'reviewer accepted'
 
     const hasInvitedReviewers = !!reviewerTeam.members.find(
       m => m.status === 'invited',
     )
+
     if (hasInvitedReviewers) return 'reviewer invited'
   }
 
@@ -109,6 +117,7 @@ const mapProps = args => {
     data[type] &&
     data[type].map(manuscript => {
       let version
+
       if (type === 'author') {
         version = last(manuscript.versions)
       } else if (
@@ -153,6 +162,7 @@ const mapProps = args => {
         formattedData.author = submittingAuthor
 
         const curatorTeam = manuscript.teams.find(t => t.role === 'curator')
+
         const curators =
           curatorTeam.members.length > 0 &&
           curatorTeam.members.map(member => member.user)
@@ -166,15 +176,19 @@ const mapProps = args => {
         const scienceOfficerTeam = manuscript.teams.find(
           t => t.role === 'scienceOfficer',
         )
+
         const scienceOfficer =
           scienceOfficerTeam.members[0] && scienceOfficerTeam.members[0].user
+
         formattedData.scienceOfficer = scienceOfficer
 
         const sectionEditorTeam = manuscript.teams.find(
           t => t.role === 'sectionEditor',
         )
+
         const sectionEditor =
           sectionEditorTeam.members[0] && sectionEditorTeam.members[0].user
+
         formattedData.sectionEditor = sectionEditor
       }
 
@@ -187,6 +201,7 @@ const mapProps = args => {
 
         if (manuscript.reviewerStatus === 'invited') {
           formattedData.dataType = manuscript.dataType
+
           const {
             acknowledgements,
             authors,
@@ -237,6 +252,7 @@ const mapProps = args => {
   const handleInvitationFn = (action, manuscriptId) => {
     const manuscript =
       data && data.reviewer && data.reviewer.find(m => manuscriptId === m.id)
+
     if (!manuscript) throw new Error('Handle Invitation: Invalid manuscript id')
     const latestVersion = maxBy(manuscript.versions, 'created')
 
@@ -262,6 +278,7 @@ const mapProps = args => {
   const allCurators =
     globalTeams &&
     getTeamByType(globalTeams, 'globalCurator').members.map(m => m.user)
+
   const allSectionEditors =
     globalTeams &&
     getTeamByType(globalTeams, 'globalSectionEditor').members.map(m => m.user)

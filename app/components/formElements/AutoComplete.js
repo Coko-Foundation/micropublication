@@ -1,3 +1,5 @@
+/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable react/jsx-handler-names */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -56,6 +58,7 @@ const Wrapper = styled.div`
 
 const defaultGetSuggestionValue = suggestion => suggestion.value
 const defaultRenderSuggestion = suggestion => <span>{suggestion.label}</span>
+
 const defaultRenderInputComponent = inputProps => (
   <TextField {...inputProps} innerRefProp={inputProps.ref} ref={null} />
 )
@@ -71,14 +74,16 @@ class AutoComplete extends React.Component {
     }
   }
 
-  componentWillReceiveProps(nextProps) {
+  /* eslint-disable-next-line camelcase */
+  UNSAFE_componentWillReceiveProps(nextProps) {
     this.setState({
       value: nextProps.value,
     })
   }
 
   onChange = (event, { newValue, method }) => {
-    if (this.props.onChange) this.props.onChange(event)
+    const { onChange } = this.props
+    if (onChange) onChange(event)
     this.setState({ value: newValue })
   }
 
@@ -147,6 +152,7 @@ class AutoComplete extends React.Component {
       label,
       ...rest
     } = this.props
+
     const { value, suggestions } = this.state
 
     // find a better way?
@@ -161,6 +167,7 @@ class AutoComplete extends React.Component {
 
     const inputProps = {
       // onBlur: this.onBlur,
+      /* eslint-disable-next-line react/destructuring-assignment */
       onBlur: this.props.handleBlur,
       onChange: this.onChange,
       value,

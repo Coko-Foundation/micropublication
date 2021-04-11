@@ -11,7 +11,7 @@ const {
 
 const { clearDb, createManuscript, createUsers } = require('./helpers')
 
-const { REVIEWER_STATUSES } = require('../../api/constants')
+const { REVIEWER_STATUSES } = require('../../api/graphql/constants')
 
 describe('Manuscript Version Model', () => {
   beforeAll(() => clearDb())
@@ -24,6 +24,7 @@ describe('Manuscript Version Model', () => {
 
   test('Creates new version', async () => {
     const manuscript = await Manuscript.query().insert({})
+
     const firstVersion = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
@@ -56,6 +57,7 @@ describe('Manuscript Version Model', () => {
       objectId: manuscript.id,
       objectType: 'article',
     })
+
     const curator = await User.query().insert({})
     await TeamMember.query().insert({
       teamId: curatorTeam.id,
@@ -66,6 +68,7 @@ describe('Manuscript Version Model', () => {
     const firstCuratorReview = await CuratorReview.query().findOne({
       manuscriptVersionId: firstVersion.id,
     })
+
     expect(firstCuratorReview).toBeDefined()
 
     await firstVersion.makeNewVersion()
@@ -84,6 +87,7 @@ describe('Manuscript Version Model', () => {
     })
 
     const secondAuthorTeam = secondVersionTeams.find(v => v.role === 'author')
+
     const secondReviewerTeam = secondVersionTeams.find(
       v => v.role === 'reviewer',
     )
@@ -105,15 +109,18 @@ describe('Manuscript Version Model', () => {
     const secondCuratorReview = await CuratorReview.query().findOne({
       manuscriptVersionId: secondVersion.id,
     })
+
     expect(secondCuratorReview).toBeDefined()
   })
 
   test('finds if a user has a role on a manuscript version', async () => {
     const user = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const manuscriptVersion = await ManuscriptVersion.query().insert({
       manuscriptId: manuscript.id,
     })
+
     const team = await Team.query().insert({
       role: 'author',
       objectId: manuscriptVersion.id,
@@ -130,6 +137,7 @@ describe('Manuscript Version Model', () => {
       manuscriptVersion.id,
       'author',
     )
+
     expect(valueStatic).toBe(true)
   })
 

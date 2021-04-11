@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PropTypes from 'prop-types'
-import { useQuery, useMutation } from '@apollo/react-hooks'
+import { useQuery, useMutation } from '@apollo/client'
 import { clone } from 'lodash'
 
 import {
@@ -90,6 +90,7 @@ const CuratorView = props => {
 
   const [saveMutation] = useMutation(SAVE_CURATOR_REVIEW)
   const [submitMutation] = useMutation(SUBMIT_CURATOR_REVIEW)
+
   const [sendChatMutation] = useMutation(SEND_CHAT, {
     refetchQueries: [
       {

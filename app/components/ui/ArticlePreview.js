@@ -9,7 +9,7 @@ import { grid } from '../../../ui/src/_helpers'
 
 import Ribbon from './Ribbon'
 import Manuscript from '../../../ui/src/preview/Manuscript'
-import { ChatModal } from '../../../ui/'
+import { ChatModal } from '../../../ui'
 
 import DiscreetButton from './DiscreetButton'
 // import ChatModal from './ChatModal'
@@ -87,6 +87,7 @@ const ArticlePreview = props => {
 
   // const showAdditionalData = isEditor || isAuthor
   const showChat = isEditor || isAuthor
+
   const chatMessage =
     showChat && `chat with the ${isEditor ? 'author' : 'editors'}`
   // const showExport = isEditor && accepted

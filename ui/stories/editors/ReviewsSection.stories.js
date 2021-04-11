@@ -58,6 +58,7 @@ export const Base = () => {
       <ReviewsSection
         acceptedReviewersCount={2}
         invitedReviewersCount={invited}
+        /* eslint-disable-next-line no-console */
         onClickChat={id => console.log('chat', id)}
         onClickInvite={reinviteReviewer}
         rejectedReviewersCount={0}

@@ -96,26 +96,19 @@ class AutoSave extends React.Component {
   //   saveError: null,
   // }
 
-  componentWillReceiveProps(nextProps, nextContext) {
-    if (!isEqual(nextProps.values, this.props.values)) {
-      // Make sure updates are not sent when the datatype is changed by the editor
-      if (isEqual(nextProps.values.dataType, this.props.values.dataType)) {
-        this.save()
-      }
-    }
-  }
-
   save = debounce(() => {
-    const { values } = this.props
+    const { onSave, values } = this.props
 
     const toOmit = ['dataType', 'decisionLetter', 'status']
+
     if (!(values.image && values.image.name && values.image.url)) {
       toOmit.push('image')
     }
+
     // const vals = omit(formValuesToData(values), toOmit)
     const vals = omit(values, toOmit)
 
-    Promise.resolve(this.props.onSave(vals))
+    Promise.resolve(onSave(vals))
       .then(a => {
         // this.setState({
         //   isSaving: false,
@@ -129,6 +122,18 @@ class AutoSave extends React.Component {
         // })
       })
   }, 500)
+
+  /* eslint-disable-next-line camelcase */
+  UNSAFE_componentWillReceiveProps(nextProps, nextContext) {
+    const { values } = this.props
+
+    if (!isEqual(nextProps.values, values)) {
+      // Make sure updates are not sent when the datatype is changed by the editor
+      if (isEqual(nextProps.values.dataType, values.dataType)) {
+        this.save()
+      }
+    }
+  }
 
   render() {
     // return this.props.render(this.state)
@@ -322,6 +327,7 @@ const buildInitialValues = data => {
     if (Array.isArray(defaultValue)) {
       return incomingValue === null ? defaultValue : lodashValues(incomingValue)
     }
+
     return incomingValue === null ? defaultValue : incomingValue
   })
 }
@@ -338,7 +344,7 @@ const stripHTML = html => {
 }
 
 // eslint-disable-next-line func-names, prefer-arrow-callback, object-shorthand
-const validateWBExists = function(val) {
+const validateWBExists = function (val) {
   if (!val) return true
 
   const { WBId } = this.parent
@@ -384,7 +390,7 @@ const initialValidations = {
             'author affiliations pass if all fields are empty',
             'Affiliations are required for all authors',
             // eslint-disable-next-line func-names, prefer-arrow-callback
-            function(val) {
+            function (val) {
               const { credit, lastName, email } = this.parent
               if (
                 isArrayEmpty(credit) &&
@@ -403,7 +409,7 @@ const initialValidations = {
             'author has credit',
             'Credit is required for all authors',
             // eslint-disable-next-line func-names, prefer-arrow-callback
-            function(val) {
+            function (val) {
               const { affiliations, lastName, email } = this.parent
 
               if (
@@ -428,10 +434,11 @@ const initialValidations = {
             'email pass if all fields empty',
             'Email is required for all authors',
             // eslint-disable-next-line func-names, prefer-arrow-callback
-            function(val) {
+            function (val) {
               if (val && val.length > 0) return true
 
               const { affiliations, credit, lastName } = this.parent
+
               if (
                 isArrayEmpty(affiliations) &&
                 isArrayEmpty(credit) &&
@@ -447,10 +454,11 @@ const initialValidations = {
           'author pass if all fields empty',
           'First name is required for all authors',
           // eslint-disable-next-line func-names, prefer-arrow-callback
-          function(val) {
+          function (val) {
             if (val && val.length > 0) return true
 
             const { affiliations, credit, email } = this.parent
+
             if (
               isArrayEmpty(affiliations) &&
               isArrayEmpty(credit) &&
@@ -466,10 +474,11 @@ const initialValidations = {
           'author pass if all fields empty',
           'Last name is required for all authors',
           // eslint-disable-next-line func-names, prefer-arrow-callback
-          function(val) {
+          function (val) {
             if (val && val.length > 0) return true
 
             const { affiliations, credit, email } = this.parent
+
             if (
               isArrayEmpty(affiliations) &&
               isArrayEmpty(credit) &&
@@ -568,6 +577,7 @@ const initialValidations = {
         'Reference text required',
         val => {
           const { doi, pubmedId, reference } = val
+
           if (
             isStringFieldEmpty(stripHTML(reference)) &&
             isStringFieldEmpty(doi) &&
@@ -575,9 +585,11 @@ const initialValidations = {
           ) {
             return true
           }
+
           if (isStringFieldEmpty(stripHTML(reference))) {
             return false
           }
+
           return true
         },
       )

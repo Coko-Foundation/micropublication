@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -23,6 +24,7 @@ const Field = props => {
     setFieldValue,
     value,
   } = props
+
   const passProps = omit(props, ['data-test-id', 'label'])
 
   if (authors) {
@@ -38,6 +40,7 @@ const Field = props => {
 
   return (
     <AutoComplete
+      /* eslint-disable react/destructuring-assignment */
       data-test-id={`${props['data-test-id']}-item-${index}`}
       fetchData={data}
       name={name}
@@ -126,8 +129,10 @@ const TextFieldGroup = props => {
   } = props
 
   let data = get(values, name)
+
   if (!data || data.length === 0) {
     data = [{ email: '', firstName: '', lastName: '' }]
+
     if (authors) {
       data[0].credit = ['']
       data[0].affiliations = ['']
@@ -142,6 +147,7 @@ const TextFieldGroup = props => {
   const touched = get(props.touched, name)
 
   let err
+
   if (Array.isArray(error)) {
     const firstItemWithErr = error.find(e => !isEmpty(e))
 

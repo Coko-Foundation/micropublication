@@ -5,7 +5,7 @@
  */
 
 const { transaction } = require('objection')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 const {
   Manuscript,
@@ -26,16 +26,11 @@ const clearDemo = async () => {
       await TeamMember.query(trx)
         .leftJoin('teams', 'team_id', 'teams.id')
         .whereIn('team_id', builder => {
-          builder
-            .select('id')
-            .from('teams')
-            .where({ global: false })
+          builder.select('id').from('teams').where({ global: false })
         })
         .delete()
 
-      await Team.query(trx)
-        .where({ global: false })
-        .delete()
+      await Team.query(trx).where({ global: false }).delete()
 
       // // Delete all manuscripts and reviews
       await ManuscriptVersion.query(trx).delete()

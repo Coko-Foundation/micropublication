@@ -25,7 +25,7 @@ const Info = styled.div`
 `
 
 const disclaimerDescription = (
-  <React.Fragment>
+  <>
     <p>
       I/we declare to the best of my/our knowledge that the experiment is
       reproducible; that the submission has been approved by all authors; that
@@ -33,7 +33,7 @@ const disclaimerDescription = (
       Investigator, and that the results have not been published elsewhere. The
       author(s) declare no conflict of interest.
     </p>
-  </React.Fragment>
+  </>
 )
 
 const InitialSubmission = props => {
@@ -41,6 +41,7 @@ const InitialSubmission = props => {
     errors,
     handleBlur,
     handleChange,
+    readOnly,
     setFieldTouched,
     setFieldValue,
     setErrors,
@@ -83,7 +84,7 @@ const InitialSubmission = props => {
         data-test-id="title"
         error={get(errors, 'title')}
         italic
-        key={`title-${props.readOnly}`}
+        key={`title-${readOnly}`}
         label="Title"
         name="title"
         placeholder="Please enter the title of your manuscript"
@@ -100,7 +101,7 @@ const InitialSubmission = props => {
         data-test-id="abstract"
         error={get(errors, 'abstract')}
         italic
-        key={`abstract-${props.readOnly}`}
+        key={`abstract-${readOnly}`}
         label="Abstract"
         name="abstract"
         placeholder="Please enter an abstract with a suggested length of 100 words"
@@ -132,7 +133,7 @@ const InitialSubmission = props => {
         data-test-id="image-title"
         error={get(errors, 'imageTitle')}
         italic
-        key={`image-title-${props.readOnly}`}
+        key={`image-title-${readOnly}`}
         label="Image title"
         name="imageTitle"
         placeholder="The 'Figure 1' label will be added automatically"
@@ -147,9 +148,9 @@ const InitialSubmission = props => {
       <TextEditor
         bold
         data-test-id="image-caption"
-        error={get(props.errors, 'imageCaption')}
+        error={get(errors, 'imageCaption')}
         italic
-        key={`image-caption-${props.readOnly}`}
+        key={`image-caption-${readOnly}`}
         label="Image caption"
         name="imageCaption"
         placeholder="Image caption"
@@ -167,9 +168,9 @@ const InitialSubmission = props => {
         bold
         createtable
         data-test-id="pattern-description"
-        error={get(props.errors, 'patternDescription')}
+        error={get(errors, 'patternDescription')}
         italic
-        key={`pattern-description-${props.readOnly}`}
+        key={`pattern-description-${readOnly}`}
         label="Main article text"
         link
         name="patternDescription"
@@ -189,9 +190,9 @@ const InitialSubmission = props => {
         bold
         createtable
         data-test-id="methods"
-        error={get(props.errors, 'methods')}
+        error={get(errors, 'methods')}
         italic
-        key={`methods-${props.readOnly}`}
+        key={`methods-${readOnly}`}
         label="Methods"
         link
         name="methods"
@@ -210,9 +211,9 @@ const InitialSubmission = props => {
         bold
         createtable
         data-test-id="reagents"
-        error={get(props.errors, 'reagents')}
+        error={get(errors, 'reagents')}
         italic
-        key={`reagents-${props.readOnly}`}
+        key={`reagents-${readOnly}`}
         label="Reagents"
         link
         name="reagents"
@@ -323,8 +324,8 @@ const InitialSubmission = props => {
 
       <TextEditor
         data-test-id="comments"
-        error={get(props.errors, 'comments')}
-        key={`comments-${props.readOnly}`}
+        error={get(errors, 'comments')}
+        key={`comments-${readOnly}`}
         label="Comments to the editor"
         name="comments"
         placeholder="Enter comments (optional)"

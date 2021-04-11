@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { useQuery } from '@apollo/react-hooks'
+import { useQuery } from '@apollo/client'
 import { useParams } from 'react-router-dom'
 
 import { MANUSCRIPT_STATUS } from '../graphql'
@@ -31,12 +31,15 @@ const Article = props => {
 
   const isEditor =
     isAdmin || isGlobalEditor || isAssignedSectionEditor.includes(manuscriptId)
+
   const isReviewer = currentUser.auth.isAcceptedReviewerForManuscript.includes(
     manuscriptId,
   )
+
   const isScienceOfficer = currentUser.auth.isAssignedScienceOfficer.includes(
     manuscriptId,
   )
+
   const isCurator = currentUser.auth.isAssignedCurator.includes(manuscriptId)
 
   // const showSplitScreen = isEditor

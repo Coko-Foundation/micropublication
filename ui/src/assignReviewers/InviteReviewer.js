@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { css } from 'styled-components'
@@ -40,14 +41,8 @@ const validations = yup.object().shape({
     .trim()
     .required('Email is required')
     .email('Invalid email address'),
-  givenNames: yup
-    .string()
-    .trim()
-    .required('Given names are required'),
-  surname: yup
-    .string()
-    .trim()
-    .required('Surname is required'),
+  givenNames: yup.string().trim().required('Given names are required'),
+  surname: yup.string().trim().required('Surname is required'),
 })
 
 const InviteReviewer = props => {

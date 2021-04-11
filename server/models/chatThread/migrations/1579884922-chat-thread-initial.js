@@ -1,4 +1,4 @@
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = knex => {
   try {
@@ -10,10 +10,7 @@ exports.up = knex => {
         .defaultTo(knex.fn.now())
       table.timestamp('updated', { useTz: true })
 
-      table
-        .uuid('manuscript_id')
-        .references('manuscripts.id')
-        .notNullable()
+      table.uuid('manuscript_id').references('manuscripts.id').notNullable()
 
       table.uuid('reviewer_id').references('users.id')
 

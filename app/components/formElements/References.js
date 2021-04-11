@@ -37,6 +37,7 @@ const FieldWrapper = styled.div`
 
 const IconButton = styled(Button)`
   min-width: calc(${th('gridUnit')} * 6);
+
   svg {
     stroke: ${th('colorFurniture')};
   }
@@ -179,6 +180,7 @@ const References = props => {
         if (!response.ok) {
           throw await response.text()
         }
+
         return response.json()
       })
       .then(json => {
@@ -190,6 +192,7 @@ const References = props => {
       })
       .catch(e => {
         const referenceIndex = name.replace(/[^\d]/g, '')
+
         // eslint-disable-next-line no-console
         if (!errors.references) {
           errors.references = []

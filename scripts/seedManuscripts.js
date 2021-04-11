@@ -2,7 +2,8 @@ const range = require('lodash/range')
 const { transaction } = require('objection')
 const { internet, lorem, name } = require('faker')
 
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
+
 const {
   ChatThread,
   Manuscript,

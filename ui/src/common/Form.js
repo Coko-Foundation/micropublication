@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react'
 import { Form, Formik } from 'formik'
 import { isFunction } from 'lodash'

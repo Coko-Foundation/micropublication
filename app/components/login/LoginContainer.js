@@ -1,14 +1,13 @@
 import { compose, withState, withHandlers } from 'recompose'
 import { withFormik } from 'formik'
-import { graphql } from '@apollo/react-hoc'
-import config from 'config'
+import { graphql } from '@apollo/client/react/hoc'
 
 import LOGIN_USER from './graphql'
 import Login from './Login'
 
 const getNextUrl = () => {
   const url = new URL(window.location.href)
-  const redirectLink = config['pubsweet-client']['login-redirect']
+  const redirectLink = '/'
   return `${url.searchParams.get('next') || redirectLink}`
 }
 

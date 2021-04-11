@@ -286,17 +286,20 @@ describe('Team Model', () => {
     const globalCuratorMembers = await TeamMember.query().where({
       teamId: globalCurators.id,
     })
+
     expect(globalCuratorMembers.length).toEqual(1)
     expect(globalCuratorMembers[0].userId).toEqual(users[1].id)
 
     const membersOfManuscriptOne = await TeamMember.query().where({
       teamId: manuscriptTeams[0].id,
     })
+
     expect(membersOfManuscriptOne.length).toEqual(0)
 
     const membersOfManuscriptTwo = await TeamMember.query().where({
       teamId: manuscriptTeams[1].id,
     })
+
     expect(membersOfManuscriptTwo.length).toEqual(1)
     expect(membersOfManuscriptTwo[0].userId).toEqual(users[1].id)
   })
@@ -339,6 +342,7 @@ describe('Team Model', () => {
     const curators = await TeamMember.query().where({
       teamId: curatorTeam.id,
     })
+
     const curatorIds = curators.map(member => member.userId)
     expect(curatorIds.length).toEqual(2)
     expect(curatorIds.includes(userOne.id)).toBeTruthy()
@@ -347,6 +351,7 @@ describe('Team Model', () => {
     const sectionEditors = await TeamMember.query().where({
       teamId: sectionEditorTeam.id,
     })
+
     expect(sectionEditors.length).toEqual(0)
   })
 })

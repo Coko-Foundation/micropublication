@@ -1,7 +1,7 @@
 const { transaction } = require('objection')
 
 const { Team, TeamMember } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = async knex => {
   let teamEntities = []
@@ -41,6 +41,7 @@ exports.up = async knex => {
       try {
         await transaction(Team.knex(), async trx => {
           const query = { role: teamData.role }
+
           if (teamData.global) {
             query.global = true
           } else {
@@ -50,6 +51,7 @@ exports.up = async knex => {
           const teamExists = await Team.query(trx).findOne(query)
 
           let dbTeam
+
           if (!teamExists) {
             dbTeam = await Team.query(trx).insert(teamData)
           } else {
@@ -68,6 +70,7 @@ exports.up = async knex => {
               const memberExists = await TeamMember.query(trx).findOne(
                 memberData,
               )
+
               if (!memberExists) await TeamMember.query(trx).insert(memberData)
             }),
           )

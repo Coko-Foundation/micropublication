@@ -21,6 +21,7 @@ export const Base = () => {
     new Promise(resolve =>
       setTimeout(() => {
         const typed = input && input.toLowerCase()
+
         const results = people.filter(person => {
           const fullName = person.label.toLowerCase()
           return fullName.includes(typed)
@@ -33,6 +34,7 @@ export const Base = () => {
   return (
     <Wrapper>
       <SearchBox
+        /* eslint-disable-next-line no-console */
         onClickOption={val => console.log(val)}
         placeholder="Search for someone"
         search={search}

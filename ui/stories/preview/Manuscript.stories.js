@@ -172,10 +172,7 @@ const antibodyVersion = cloneDeep(geneExpressionVersion)
 antibodyVersion.geneExpression.detectionMethod = 'antibody'
 
 const newVersion = cloneDeep(antibodyVersion)
-newVersion.title = version.title
-  .split(' ')
-  .slice(0, -1)
-  .join(' ')
+newVersion.title = version.title.split(' ').slice(0, -1).join(' ')
 const newAuthor = makeAuthors(1)[0]
 newAuthor.affiliations = ['UC Berkley']
 // newAuthor.correspondingAuthor = false

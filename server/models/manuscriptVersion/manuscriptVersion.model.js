@@ -8,7 +8,7 @@ const Team = require('../team/team.model')
 const TeamMember = require('../teamMember/teamMember.model')
 const hasRoleHelper = require('../_helpers/hasRole')
 const useTransaction = require('../_helpers/useTransaction')
-const { REVIEWER_STATUSES } = require('../../api/constants')
+const { REVIEWER_STATUSES } = require('../../api/graphql/constants')
 
 const baseMessage = 'Manuscript Version Model:'
 
@@ -171,6 +171,7 @@ class ManuscriptVersion extends BaseModel {
           ManuscriptVersion.knex(),
           async trxNew => makeChanges(trxNew),
         )
+
         return changes
       } catch (e) {
         logger.error(

@@ -2,14 +2,14 @@ const moment = require('moment')
 
 const { cron } = require('@coko/server')
 
-const notify = require('../notify')
-
 const {
   TeamMember,
   Team,
   ManuscriptVersion,
   Review,
 } = require('@pubsweet/models')
+
+const notify = require('../notify')
 
 /**
  * Automates reminders to reviewers and editors when reviewers fail to take action.
@@ -27,11 +27,13 @@ const checkReviewers = async () => {
 
     if (objectType !== 'manuscriptVersion') return
     const version = await ManuscriptVersion.query().where({ id: versionId })
+
     if (version.decision) {
       return
     }
 
     const reviews = await Review.query().where({ articleVersionId: versionId })
+
     if (reviews.some(review => review.status.submitted)) {
       return
     }
@@ -45,11 +47,7 @@ const checkReviewers = async () => {
       const { updated, userId } = reviewer
       const isAccepted = false
 
-      if (
-        moment()
-          .subtract(8, 'days')
-          .isAfter(moment(updated))
-      ) {
+      if (moment().subtract(8, 'days').isAfter(moment(updated))) {
         return
       }
 
@@ -65,6 +63,7 @@ const checkReviewers = async () => {
         })
         notify('remindReviewer', { userId, isAccepted, versionId })
       }
+
       if (
         moment(updated).isBetween(
           moment().subtract(8, 'days'),
@@ -85,11 +84,7 @@ const checkReviewers = async () => {
       const { updated, userId } = reviewer
       const isAccepted = true
 
-      if (
-        moment()
-          .subtract(8, 'days')
-          .isAfter(moment(updated))
-      ) {
+      if (moment().subtract(8, 'days').isAfter(moment(updated))) {
         return
       }
 
@@ -101,6 +96,7 @@ const checkReviewers = async () => {
       ) {
         notify('remindReviewer', { userId, isAccepted, versionId })
       }
+
       if (
         moment(updated).isBetween(
           moment().subtract(8, 'days'),

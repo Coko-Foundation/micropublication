@@ -1,7 +1,6 @@
-import config from 'config'
+import { serverUrl } from '@coko/client'
 
-const { baseUrl } = config['pubsweet-client']
-const apiUrl = `${baseUrl}/api/datacite`
+const apiUrl = `${serverUrl}/api/datacite`
 
 const getDoi = doi => {
   const url = `${apiUrl}/fetch?doi=${doi}`
@@ -15,13 +14,16 @@ const createDoi = async values => {
   let errorMessage = ''
 
   const result = await lastSubmission.json()
+
   if (result.data.length > 0) {
     const doi = result.data[0].id
     const newDoi = incrementDoi(doi)
     const createResult = await fetch(`${apiUrl}/new?doi=${newDoi}`)
+
     if (createResult.status === 200) {
       return newDoi
     }
+
     const error = await createResult.text()
     errorMessage = error
   } else {
@@ -34,9 +36,11 @@ const createDoi = async values => {
 const publishDoi = async manuscriptId => {
   const url = `${apiUrl}/publish?id=${manuscriptId}`
   const result = await fetch(url)
+
   if (result.status === 200) {
     return result
   }
+
   const error = await result.text()
   throw Error(error)
 }

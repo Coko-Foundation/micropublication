@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import { useQuery, useMutation } from '@apollo/react-hooks'
+import { useQuery, useMutation } from '@apollo/client'
 
 import {
   SCIENCE_OFFICER_PANEL,
@@ -130,6 +130,7 @@ const ScienceOfficerView = props => {
 
     const saveChat = message =>
       saveToStorage(message, `chat_${scienceOfficerChat.id}`)
+
     const getSavedChat = () => getFromStorage(`chat_${scienceOfficerChat.id}`)
 
     const filteredVersions = versions.filter(
@@ -166,9 +167,12 @@ const ScienceOfficerView = props => {
 
       const curatorNames =
         assignedCurator && assignedCurator.map(c => c.displayName)
+
       const editorName = assignedEditor && assignedEditor.displayName
+
       const sectionEditorName =
         assignedSectionEditor && assignedSectionEditor.displayName
+
       const scienceOfficerName =
         assignedScienceOfficer && assignedScienceOfficer.displayName
 

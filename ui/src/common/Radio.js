@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -77,10 +78,12 @@ const Radio = props => {
   } = props
 
   const value = get(values, name)
+
   const onChange = newValue => {
     if (handleChange) {
       handleChange(newValue)
     }
+
     setFieldValue(name, newValue)
   }
 

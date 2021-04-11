@@ -12,6 +12,7 @@ const clearDb = require('./helpers/clearDb')
 const createReview = async () => {
   const user = await User.query().insert({})
   const manuscript = await Manuscript.query().insert({})
+
   const version = await ManuscriptVersion.query().insert({
     manuscriptId: manuscript.id,
   })
@@ -78,6 +79,7 @@ describe('Curator Review Model', () => {
   test('creates reviews for all versions of a manuscript', async () => {
     const curator = await User.query().insert({})
     const manuscript = await Manuscript.query().insert({})
+
     const versions = await ManuscriptVersion.query().insert([
       { manuscriptId: manuscript.id },
       { manuscriptId: manuscript.id },

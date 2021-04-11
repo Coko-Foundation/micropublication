@@ -41,12 +41,14 @@ const createTable = () => (state, dispatch) => {
   let colCount = window && window.prompt('How many columns?', 2)
 
   const cells = []
+
   while (colCount) {
     colCount -= 1
     cells.push(state.config.schema.nodes.table_cell.createAndFill())
   }
 
   const rows = []
+
   while (rowCount) {
     rowCount -= 1
     rows.push(state.config.schema.nodes.table_row.createAndFill(null, cells))

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -6,8 +7,7 @@ import { Redirect } from 'react-router-dom'
 import { Field } from 'formik'
 import { first, isEmpty, last } from 'lodash'
 import styled from 'styled-components'
-import { Mutation } from '@apollo/react-components'
-import gql from 'graphql-tag'
+import { Mutation, gql } from '@apollo/client'
 
 import { fadeIn, override, th } from '@pubsweet/ui-toolkit'
 import {
@@ -28,6 +28,7 @@ const H3 = styled(UIH3)`
 const Logo = styled.div`
   ${override('Login.Logo')};
 `
+
 Logo.displayName = 'Logo'
 
 const FormContainer = styled.div`
@@ -46,6 +47,7 @@ const StyledIcon = styled(Icon)`
 `
 
 const UsernameInput = props => (
+  /* eslint-disable-next-line react/destructuring-assignment */
   <TextField label="Username" placeholder="Username" {...props.field} />
 )
 
@@ -53,6 +55,7 @@ const PasswordInput = props => (
   <TextField
     label="Password"
     placeholder="Password"
+    /* eslint-disable-next-line react/destructuring-assignment */
     {...props.field}
     type="password"
   />
@@ -67,9 +70,11 @@ const makeErrorMessage = error => {
 
 const unconfirmed = error => {
   if (isEmpty(error)) return false
+
   if (last(error.split(':')).trim() === 'Identity not confirmed') {
     return true
   }
+
   return false
 }
 

@@ -14,6 +14,7 @@ const Wrapper = styled.div`
 
   ${override('xpub-edit.MenuBar.Wrapper')};
 `
+
 const ToolBar = styled.div`
   ${override('xpub-edit.MenuBar.ToolBar')};
   width: 100%;

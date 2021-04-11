@@ -2,7 +2,7 @@ const { transaction } = require('objection')
 const clone = require('lodash/clone')
 
 const { Manuscript, ManuscriptVersion } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 
 exports.up = async knex => {
   try {
@@ -37,6 +37,7 @@ exports.up = async knex => {
 
               if (versions.length > 1 && versions.indexOf(version) !== 0) {
                 const previousVersion = versions[versions.indexOf(version) - 1]
+
                 if (previousVersion.decision === 'revise') {
                   submittedValue = false
                 }

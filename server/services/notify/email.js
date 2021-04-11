@@ -19,6 +19,7 @@ const Team = require('../../models/team/team.model')
 
 const baseUrl = config.get('pubsweet-server.baseUrl')
 const dashboardUrl = `${baseUrl}/dashboard`
+
 const dashboardLink = `
   <p>
     <a href="${dashboardUrl}">
@@ -35,6 +36,7 @@ const formatManuscriptTitle = str => {
 }
 
 const getArticleUrl = articleId => `${baseUrl}/article/${articleId}`
+
 const getArticleLink = articleId => `
   <p>
     <a href="${getArticleUrl(articleId)}">
@@ -182,9 +184,7 @@ const getLastVersion = async manuscriptId =>
     .first()
 
 const getReviewById = async reviewId =>
-  Review.query()
-    .findById(reviewId)
-    .throwIfNotFound()
+  Review.query().findById(reviewId).throwIfNotFound()
 
 // const getManuscriptById = async id =>
 //   Manuscript.query()
@@ -200,9 +200,7 @@ const getReviewById = async reviewId =>
 // }
 
 const getVersionById = async id =>
-  ManuscriptVersion.query()
-    .findById(id)
-    .throwIfNotFound()
+  ManuscriptVersion.query().findById(id).throwIfNotFound()
 
 const getUserById = async userId => User.findById(userId)
 
@@ -355,6 +353,7 @@ const articleProof = async context => {
 const articlePublish = async context => {
   const { version } = context
   const authorIds = await getAuthorIds(version.id)
+
   const authors = await Promise.all(
     authorIds.map(async authorId => User.findById(authorId)),
   )
@@ -491,6 +490,7 @@ const chat = async context => {
   */
   let editorIds
   const assignedEditorIds = await getAssignedEditorIds(manuscriptId)
+
   if (isEmpty(assignedEditorIds)) {
     editorIds = await getEditorIds()
   } else {
@@ -505,20 +505,25 @@ const chat = async context => {
   */
   let version
   const lastSubmittedVersion = await getLastSubmittedVersion(manuscriptId)
+
   if (!lastSubmittedVersion) {
     version = await getFirstVersion(manuscriptId)
   } else {
     version = lastSubmittedVersion
   }
+
   if (!version) throw new Error('Email: Chat: No version found!')
 
   let otherIds
+
   if (type === 'scienceOfficer') {
     otherIds = await getAssignedScienceOfficerIds(manuscriptId)
   }
+
   if (type === 'author') {
     otherIds = await getAuthorIds(version.id)
   }
+
   if ((type === 'reviewer' || type === 'curator') && reviewerId) {
     otherIds = [reviewerId]
   }
@@ -539,6 +544,7 @@ const chat = async context => {
       }),
     ),
   )
+
   const sendTo = identities.map(u => u.email).join(',')
 
   const content = `
@@ -629,6 +635,7 @@ const currentlyWith = async context => {
     isDefault: true,
     userId: currentlyWithId,
   })
+
   const sendTo = identity.email
   const currentUser = await getCurrentUser(context)
 
@@ -792,6 +799,7 @@ const initialSubmission = async context => {
    */
   const authorName = await currentUser.displayName
   const authorEmail = await getEmailsByUserIds([currentUser.id])
+
   const authorContent = `
     <p>Dear ${authorName},</p>
     <p>
@@ -884,6 +892,7 @@ const reinviteReviewer = async context => {
   const version = await getLastSubmittedVersion(manuscriptId)
 
   const userToNotify = await getUserById(reviewerId)
+
   const userToNotifyIdentity = await Identity.query().findOne({
     isDefault: true,
     userId: userToNotify.id,
@@ -1011,10 +1020,12 @@ const reviewerInvited = async context => {
   const { reviewerId, versionId } = context
   const version = await getVersionById(versionId)
   const reviewer = await getUserById(reviewerId)
+
   const identity = await Identity.query().findOne({
     isDefault: true,
     userId: reviewerId,
   })
+
   const sendTo = identity.email
   const name = await reviewer.displayName
 
@@ -1171,10 +1182,12 @@ const revisionSubmitted = async context => {
 const revokeInvitation = async context => {
   const { reviewerId, versionId } = context
   const version = await getVersionById(versionId)
+
   const identity = await Identity.query().findOne({
     isDefault: true,
     userId: reviewerId,
   })
+
   const sendTo = identity.email
 
   const content = `

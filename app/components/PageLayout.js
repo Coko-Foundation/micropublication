@@ -32,10 +32,10 @@ const PageLayout = styled.div`
 `
 
 const Layout = ({ children }) => (
-  <Fragment>
+  <>
     <GlobalStyle />
     <PageLayout>{children}</PageLayout>
-  </Fragment>
+  </>
 )
 
 export default Layout

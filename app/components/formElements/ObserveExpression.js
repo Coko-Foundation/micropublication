@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -278,6 +279,7 @@ const RowArray = props => {
       id: uuid(),
       subcellularLocalization: { name: '', WBId: '' },
     }
+
     toAdd[name] = { name: '', WBId: '' }
 
     vals[name].push(toAdd)
@@ -291,7 +293,7 @@ const RowArray = props => {
   }
 
   return (
-    <React.Fragment>
+    <>
       {data &&
         data[name] &&
         data[name].map((row, i) => (
@@ -314,7 +316,7 @@ const RowArray = props => {
             values={data[name][i]}
           />
         ))}
-    </React.Fragment>
+    </>
   )
 }
 
@@ -389,6 +391,7 @@ const ObserveExpression = props => {
           }
         }
       }
+
       return false
     })
 

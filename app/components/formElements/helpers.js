@@ -398,9 +398,11 @@ const dataToFormValues = data => {
       //   delete modAuthor.wormBaseId
       // }
       modAuthor.id = uuid()
+
       if (isEmpty(modAuthor.affiliations)) {
         modAuthor.affiliations = ['']
       }
+
       return omit(modAuthor, '__typename')
     })
 
@@ -431,6 +433,7 @@ const dataToFormValues = data => {
     if (Array.isArray(defaultValue)) {
       return incomingValue === null ? defaultValue : _.values(incomingValue)
     }
+
     return incomingValue === null ? defaultValue : incomingValue
   })
 }
@@ -498,6 +501,7 @@ const formValuesToData = values => {
         ) {
           return false
         }
+
         return true
       })
   }
@@ -595,11 +599,7 @@ const formValuesToData = values => {
 }
 /* eslint-enable no-underscore-dangle, no-param-reassign */
 
-const getParentField = field =>
-  field
-    .split('.')
-    .slice(0, -1)
-    .join('.')
+const getParentField = field => field.split('.').slice(0, -1).join('.')
 
 // When a suggestion is selected, set the WB id
 const onSuggestionSelected = (event, options, setFieldValue, name) => {

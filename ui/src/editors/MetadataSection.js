@@ -316,7 +316,9 @@ const MetadataSection = props => {
 
         const handleCategories = newValues =>
           handleSelect('categories', newValues)
+
         const handleSpecies = newValues => handleSelect('species', newValues)
+
         const handleSubmissionTypes = newValues =>
           handleSelect('submissionTypes', newValues)
 

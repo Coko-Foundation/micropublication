@@ -5,21 +5,27 @@ import ValueList from './ValueList'
 
 const HistorySection = props => {
   const { history } = props
+
   const received = history.received
     ? new Date(history.received).toLocaleDateString()
     : null
+
   const sentForReview = history.sentForReview
     ? new Date(history.sentForReview).toLocaleDateString()
     : null
+
   const reviewReceived = history.reviewReceived
     ? new Date(history.reviewReceived).toLocaleDateString()
     : null
+
   const revisionReceived = history.revisionReceived
     ? new Date(history.revisionReceived).toLocaleDateString()
     : null
+
   const accepted = history.accepted
     ? new Date(history.accepted).toLocaleDateString()
     : null
+
   const published = history.published
     ? new Date(history.published).toLocaleDateString()
     : null

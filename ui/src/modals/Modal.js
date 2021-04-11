@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -115,6 +116,7 @@ const Modal = props => {
     ...rest
   } = props
 
+  /* eslint-disable-next-line react/destructuring-assignment */
   if (!props.isOpen) return null
 
   return (

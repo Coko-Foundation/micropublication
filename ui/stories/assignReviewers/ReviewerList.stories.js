@@ -34,6 +34,7 @@ export const Base = () => {
 
 export const Emtpy = () => {
   const onReorder = () => {}
+
   return <ReviewerList onReorder={onReorder} />
 }
 

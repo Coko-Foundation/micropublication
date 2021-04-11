@@ -89,6 +89,7 @@ const TeamManager = props => {
                   <TeamSection
                     displayName={team.name}
                     handleChange={handleChange}
+                    key={team.id}
                     name={name}
                     users={users}
                     value={value}

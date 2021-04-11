@@ -19,6 +19,7 @@ const TeamRow = styled.div`
 
 const TeamLabel = styled.div`
   margin-right: 8px;
+
   &:after {
     border: 1px solid ${th('colorBorder')};
     color: ${th('colorBorder')};
@@ -85,6 +86,7 @@ const StatusRow = props => {
   const editorValue = editor ? editor.displayName : ''
   const sectionEditorValue = sectionEditor ? sectionEditor.displayName : ''
   const scienceOfficerValue = scienceOfficer ? scienceOfficer.displayName : ''
+
   const curatorValue =
     curator && curator.length > 0
       ? curator.map(user => user.displayName).join(', ')

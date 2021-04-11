@@ -7,30 +7,30 @@ import { Button, Form, TextField } from '../common'
 
 const Wrapper = styled.div``
 
+const initialValues = {
+  currentPassword: '',
+  newPassword: '',
+  newPassword2: '',
+}
+
+const validations = yup.object().shape({
+  currentPassword: yup.string().required('Current password is required'),
+  newPassword: yup.string().required('New password is required'),
+  newPassword2: yup
+    .string()
+    .required('Please re-enter your new password')
+    .test(
+      'new-password-match',
+      'Passwords do not match',
+      /* eslint-disable func-names */
+      function (val) {
+        return val === this.parent.newPassword
+      },
+    ),
+})
+
 const Password = props => {
   const { className, update } = props
-
-  const initialValues = {
-    currentPassword: '',
-    newPassword: '',
-    newPassword2: '',
-  }
-
-  const validations = yup.object().shape({
-    currentPassword: yup.string().required('Current password is required'),
-    newPassword: yup.string().required('New password is required'),
-    newPassword2: yup
-      .string()
-      .required('Please re-enter your new password')
-      .test(
-        'new-password-match',
-        'Passwords do not match',
-        /* eslint-disable func-names */
-        function(val) {
-          return val === this.parent.newPassword
-        },
-      ),
-  })
 
   return (
     <Wrapper className={className}>

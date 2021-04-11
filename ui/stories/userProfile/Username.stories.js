@@ -5,6 +5,7 @@ import Username from '../../src/userProfile/Username'
 
 export const Base = () => (
   <Username
+    /* eslint-disable-next-line no-console */
     update={vals => console.log('update!', vals)}
     username={internet.userName()}
   />

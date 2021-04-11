@@ -1,4 +1,4 @@
-import gql from 'graphql-tag'
+import { gql } from '@apollo/client'
 
 const SEND_PASSWORD_RESET_EMAIL = gql`
   mutation($email: String!) {

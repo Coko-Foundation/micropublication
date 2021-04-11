@@ -2,6 +2,8 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
 
+import { uuid } from '@coko/client'
+
 import { grid } from '../_helpers'
 import { Accordion as AccordionBase, PageHeader } from '../common'
 import FeedbackItem from './FeedbackItem'
@@ -39,7 +41,7 @@ const Feedback = props => {
         const isLast = index === data.length - 1
 
         return (
-          <Accordion label={label} startExpanded={isLast}>
+          <Accordion key={uuid()} label={label} startExpanded={isLast}>
             <FeedbackItem decisionLetter={decisionLetter} />
           </Accordion>
         )

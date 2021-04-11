@@ -85,6 +85,7 @@ const Manuscript = props => {
   const equalContributionValue = hasEqualContributionAuthor
     ? '<sup>*</sup>These authors contributed equally'
     : ''
+
   const previousEqualContributionValue = previousHasEqualContributionAuthor
     ? '<sup>*</sup>These authors contributed equally'
     : ''

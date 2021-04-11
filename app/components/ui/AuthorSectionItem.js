@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable react/prop-types */
 
 import React from 'react'
@@ -25,6 +26,7 @@ const ActionsWrapper = styled.div`
 const Actions = props => {
   const { articleId, deleteArticle, status, title } = props
   const isEditable = isEditableByAuthor(status)
+
   const confirmDelete = () => {
     deleteArticle({ variables: { id: articleId } })
   }
@@ -42,7 +44,7 @@ const Actions = props => {
         {isEditable && (
           <Toggle intial={false}>
             {({ on, toggle }) => (
-              <React.Fragment>
+              <>
                 <Action onClick={toggle} primary>
                   Delete
                 </Action>
@@ -53,7 +55,7 @@ const Actions = props => {
                   onRequestClose={toggle}
                   title={title}
                 />
-              </React.Fragment>
+              </>
             )}
           </Toggle>
         )}

@@ -1,5 +1,5 @@
 const { Manuscript, Team } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+const { logger } = require('@coko/server')
 const { transaction } = require('objection')
 
 const baseMessage = 'Migrations: Add Curator Teams:'

@@ -39,6 +39,7 @@ const disableAuthors = (userList, authorIds) =>
 
 export default (data, mutations) => {
   const { manuscript, getGlobalTeams: globalTeams } = data
+
   const {
     categories,
     chatThreads,
@@ -88,9 +89,11 @@ export default (data, mutations) => {
 
   const manuscriptCuratorTeam = manuscript.teams.find(t => t.role === 'curator')
   const manuscriptEditorTeam = manuscript.teams.find(t => t.role === 'editor')
+
   const manuscriptSectionEditorTeam = manuscript.teams.find(
     t => t.role === 'sectionEditor',
   )
+
   const manuscriptSOTeam = manuscript.teams.find(
     t => t.role === 'scienceOfficer',
   )
@@ -146,6 +149,7 @@ export default (data, mutations) => {
     const curatorReview = transformCuratorReviews(curatorReviews)
 
     const previousReviewers = []
+
     if (latest && filteredVersions.length > 1) {
       // loop backwards in the array so that you get latest reviews
       // of the same reviewer first
@@ -240,6 +244,7 @@ export default (data, mutations) => {
 
   const updateManuscriptTeams = values => {
     const curatorMembers = []
+
     if (values.curator) {
       values.curator.forEach(curator => {
         if (curator.id) {
@@ -249,16 +254,19 @@ export default (data, mutations) => {
     }
 
     const editorMembers = []
+
     if (values.editor && values.editor.id) {
       editorMembers.push(values.editor.id)
     }
 
     const sectionEditorMembers = []
+
     if (values.sectionEditor && values.sectionEditor.id) {
       sectionEditorMembers.push(values.sectionEditor.id)
     }
 
     const scienceOfficerMembers = []
+
     if (values.scienceOfficer && values.scienceOfficer.id) {
       scienceOfficerMembers.push(values.scienceOfficer.id)
     }

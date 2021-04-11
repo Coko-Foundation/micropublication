@@ -6,7 +6,8 @@ const {
   Review,
   Team,
 } = require('@pubsweet/models')
-const logger = require('@pubsweet/logger')
+
+const { logger } = require('@coko/server')
 
 /* 
   For each manuscript

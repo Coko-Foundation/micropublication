@@ -39,7 +39,7 @@
     "prefix": "apollo",
     "body": [
       "import React from 'react'",
-      "import { useQuery } from '@apollo/react-hooks'",
+      "import { useQuery } from '@apollo/client'",
       "",
       "import {  } from '../graphql'",
       "import {  } from '../../ui'",
@@ -53,7 +53,7 @@
   "graphql-client": {
     "prefix": "graphql-client",
     "body": [
-      "import gql from 'graphql-tag'",
+      "import { gql } from '@apollo/client'",
       "",
       "const SOMETHING = gql``",
       "",

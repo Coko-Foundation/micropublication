@@ -46,16 +46,19 @@ const validations = yup.object().shape({
 
 /* eslint-disable react/prop-types */
 class AutoSave extends React.Component {
-  componentWillReceiveProps(nextProps, nextContext) {
-    if (!isEqual(nextProps.values, this.props.values)) {
+  save = debounce(() => {
+    const { onSave, values } = this.props
+    Promise.resolve(onSave(values))
+  }, 500)
+
+  /* eslint-disable-next-line camelcase */
+  UNSAFE_componentWillReceiveProps(nextProps, nextContext) {
+    const { values } = this.props
+
+    if (!isEqual(nextProps.values, values)) {
       this.save()
     }
   }
-
-  save = debounce(() => {
-    const { values } = this.props
-    Promise.resolve(this.props.onSave(values))
-  }, 500)
 
   render() {
     return null
@@ -83,6 +86,7 @@ const ReviewerPanel = props => {
     submitted,
     theme,
   } = props
+
   const decisionExists = !!decision
 
   if (!canStillReview && !review.content)

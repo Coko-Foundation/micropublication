@@ -8,8 +8,6 @@
 const cheerio = require('cheerio')
 const { difference } = require('lodash')
 
-// const logger = require('@pubsweet/logger')
-
 const formatManuscriptTitle = str => {
   const $ = cheerio.load(str)
   /* eslint-disable-next-line no-param-reassign */
@@ -105,9 +103,7 @@ const updateManuscriptTeamMembership = async (
   // const manuscript = await Manuscript.query().findById()
 
   const teamQuery = () =>
-    Team.query()
-      .whereIn('teams.id', teamIds)
-      .eager('users')
+    Team.query().whereIn('teams.id', teamIds).eager('users')
 
   // Get original team membership
   const originalTeams = await teamQuery()
@@ -124,6 +120,7 @@ const updateManuscriptTeamMembership = async (
   await Promise.all(
     newTeams.map(async newTeam => {
       const newUserIds = newTeam.users.map(user => user.id)
+
       const oldUserIds = originalTeams
         .find(t => t.id === newTeam.id)
         .users.map(user => user.id)
