@@ -5,9 +5,9 @@ import React from 'react'
 import styled from 'styled-components'
 import { isArray, clone } from 'lodash'
 import * as yup from 'yup'
-import { v4 as uuid } from 'uuid'
 
-import List from '@pubsweet/ui'
+import { uuid } from '@coko/client'
+import { List } from '@pubsweet/ui'
 
 import Button from './Button'
 import Form from './Form'

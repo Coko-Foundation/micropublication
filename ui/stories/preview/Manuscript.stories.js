@@ -1,7 +1,8 @@
 import React from 'react'
 import { lorem, internet, name, random } from 'faker'
 import { cloneDeep, range } from 'lodash'
-import { v4 as uuid } from 'uuid'
+
+import { uuid } from '@coko/client'
 
 import Manuscript from '../../src/preview/Manuscript'
 import Image from './_sampleFiles/sample.png'

@@ -26,8 +26,9 @@
 
 /* eslint-disable sort-keys */
 
-import { v4 as uuid } from 'uuid'
 import { clone } from 'lodash'
+
+import { uuid } from '@coko/client'
 
 const credentials = require('./credentials')
 

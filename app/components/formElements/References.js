@@ -3,8 +3,8 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 import { get } from 'lodash'
-import { v4 as uuid } from 'uuid'
 
+import { uuid } from '@coko/client'
 import { th } from '@pubsweet/ui-toolkit'
 import { Icon } from '@pubsweet/ui'
 

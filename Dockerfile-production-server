@@ -1,0 +1,39 @@
+#################################################
+# BUILD
+#################################################
+
+FROM node:12.22.1-alpine as build_server
+
+# set up
+
+RUN apk add --no-cache git python make g++ bash
+WORKDIR /home/node/app
+
+# install dependencies
+
+COPY package.json .
+COPY yarn.lock .
+
+# install devDependecies so that we get wait for it & faker (for seeds)
+RUN yarn install --frozen-lockfile --production=false
+
+#################################################
+# SERVER
+#################################################
+
+FROM node:12.22.1-alpine as server
+
+WORKDIR /home/node/app
+
+RUN chown -R node:node .
+RUN apk add bash
+# coreutils
+USER node
+
+COPY --chown=node:node ./config ./config
+COPY --chown=node:node ./scripts ./scripts
+COPY --chown=node:node ./server ./server
+COPY --chown=node:node ./static ./static
+COPY --chown=node:node ./startServer.js .
+
+COPY --from=build_server /home/node/app/node_modules ./node_modules

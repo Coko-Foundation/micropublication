@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import styled, { css, withTheme } from 'styled-components'
 
-import Icon from '@pubsweet/ui'
+import { Icon } from '@pubsweet/ui'
 
 import { grid, fadeIn } from '../_helpers'
 

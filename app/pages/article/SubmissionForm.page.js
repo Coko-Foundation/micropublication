@@ -12,7 +12,8 @@ import {
   union,
 } from 'lodash'
 import styled from 'styled-components'
-import { v4 as uuid } from 'uuid'
+
+import { uuid } from '@coko/client'
 
 import {
   MANUSCRIPT_STATUS,

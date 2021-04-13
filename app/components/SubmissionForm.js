@@ -16,8 +16,8 @@ import {
   values as lodashValues,
 } from 'lodash'
 import * as yup from 'yup'
-import { v4 as uuid } from 'uuid'
 
+import { uuid } from '@coko/client'
 import { th } from '@pubsweet/ui-toolkit'
 import { Button } from '@pubsweet/ui'
 

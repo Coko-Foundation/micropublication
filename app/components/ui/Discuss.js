@@ -4,8 +4,8 @@
 import React from 'react'
 import styled from 'styled-components'
 import { isArray, clone } from 'lodash'
-import { v4 as uuid } from 'uuid'
 
+import { uuid } from '@coko/client'
 import { Button, List } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 

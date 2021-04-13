@@ -4,12 +4,12 @@
   "description": "microPublication article submission and review system",
   "keywords": [
     "pubsweet",
-    "micropublication",
-    "wormbase"
+    "coko",
+    "micropublication"
   ],
   "repository": {
     "type": "git",
-    "url": "https://gitlab.coko.foundation/micropubs/wormbase"
+    "url": "https://gitlab.coko.foundation/micropublication/micropublication"
   },
   "license": "MIT",
   "author": "Yannis Barlas",
@@ -46,11 +46,16 @@
     "@pubsweet/base-model": "4.0.8",
     "@pubsweet/model-user/bcrypt": "3.0.6",
     "bcrypt": "3.0.6",
-    "objection": "2.2.15"
+    "html-webpack-plugin": "5.3.1",
+    "objection": "2.2.15",
+    "prosemirror-state": "1.3.4",
+    "react-router-dom": "5.2.0",
+    "webpack": "5.31.2",
+    "webpack-dev-server": "3.11.2"
   },
   "dependencies": {
     "@apollo/client": "^3.3.14",
-    "@coko/client": "^0.0.7",
+    "@coko/client": "^0.0.8",
     "@coko/server": "1.11.0",
     "@pubsweet/client": "^11.0.11",
     "@pubsweet/component-send-email": "^0.2.27",
@@ -58,8 +63,8 @@
     "@pubsweet/model-team": "2.1.4",
     "@pubsweet/model-user": "5.1.4",
     "@pubsweet/models": "0.2.21",
-    "@pubsweet/ui": "^12.3.2",
-    "@pubsweet/ui-toolkit": "^2.2.19",
+    "@pubsweet/ui": "^12.6.12",
+    "@pubsweet/ui-toolkit": "^2.3.14",
     "ajv": "^6.10.0",
     "app-module-path": "^2.2.0",
     "axios": "^0.19.2",
@@ -85,7 +90,7 @@
     "nodemailer-mailgun-transport": "^1.4.0",
     "objection": "^2.2.3",
     "path-to-regexp": "^2.4.0",
-    "prop-types": "^15.6.1",
+    "prop-types": "^15.7.2",
     "prosemirror-commands": "1.0.8",
     "prosemirror-dropcursor": "1.1.2",
     "prosemirror-gapcursor": "1.0.4",
@@ -106,13 +111,12 @@
     "react-dropzone": "^4.2.12",
     "react-modal": "^3.7.1",
     "react-powerplug": "^1.0.0-rc.1",
-    "react-router-dom": "^5.1.2",
+    "react-router-dom": "^5.2.0",
     "react-select": "^2.0.0",
     "recompose": "^0.30.0",
     "regenerator-runtime": "^0.11.1",
     "request": "^2.87.0",
     "styled-components": "^5.2.3",
-    "styled-normalize": "^8.0.7",
     "uuid": "^3.3.2",
     "winston": "2",
     "winston-daily-rotate-file": "^3.2.1",
@@ -120,8 +124,6 @@
   },
   "devDependencies": {
     "@coko/lint": "^1.4.0",
-    "@storybook/addon-docs": "^5.3.14",
-    "@storybook/react": "^5.3.14",
     "babel-jest": "^23.4.2",
     "cypress": "3.4.0",
     "dotenv": "^8.2.0",

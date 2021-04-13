@@ -1,8 +1,9 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import styled from 'styled-components'
-import { v4 as uuid } from 'uuid'
 import { capitalize } from 'lodash'
+
+import { uuid } from '@coko/client'
 
 import { grid, th } from '../_helpers'
 

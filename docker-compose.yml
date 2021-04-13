@@ -5,24 +5,20 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile-development
-    # command:
-    #   [
-    #     'node_modules/.bin/webpack-dev-server',
-    #     '--config',
-    #     './webpack/webpack.development.config.js',
-    #   ]
-    command: ['node_modules/@coko/client/src/scripts/coko-client.sh']
+    command: ['node_modules/.bin/coko-client-dev']
     ports:
-      - ${CLIENT_PORT:-4000}:4000
+      - ${CLIENT_PORT:-4000}:${CLIENT_PORT:-4000}
     environment:
       - NODE_ENV=development
-      - CLIENT_HOST=0.0.0.0
+      - CLIENT_PROTOCOL=http
+      - CLIENT_HOST=localhost
+      - CLIENT_PORT=${CLIENT_PORT:-4000}
+      - CLIENT_ENTRY_FILE_PATH=./app.js
       - SERVER_PROTOCOL=http
-      - SERVER_HOST=server
+      - SERVER_HOST=localhost
       - SERVER_PORT=${SERVER_PORT:-3OOO}
     volumes:
       - ./app:/home/node/app/app
-      - ./config:/home/node/app/config
       - ./ui:/home/node/app/ui
 
   server:
