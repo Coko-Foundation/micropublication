@@ -1,0 +1,48 @@
+version: '3'
+
+services:
+  client:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-production-client
+      target: client
+      args:
+        - client_protocol=${CLIENT_PROTOCOL}
+        - client_host=${CLIENT_HOST}
+        - client_port=${CLIENT_PORT}
+        - client_entry_file_path=./app.js
+        - server_protocol=${SERVER_PROTOCOL}
+        - server_host=${SERVER_HOST}
+        - server_port=${SERVER_PORT}
+    ports:
+      - ${CLIENT_PORT}:80
+
+  server:
+    build:
+      context: .
+      dockerfile: ./Dockerfile-staging-server
+      target: server
+    depends_on:
+      - db
+    entrypoint: ['sh', 'scripts/docker/setupProdServer.sh']
+    command: ['node', './startServer.js']
+    ports:
+      - ${SERVER_PORT}:${SERVER_PORT}
+    environment:
+      - NODE_ENV=production
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - PUBSWEET_SECRET=${PUBSWEET_SECRET}
+      - SERVER_PORT=${SERVER_PORT}
+      - CLIENT_PROTOCOL=${CLIENT_PROTOCOL}
+      - CLIENT_HOST=${CLIENT_HOST}
+      - CLIENT_PORT=${CLIENT_PORT}
+      - DATACITE_URL=${DATACITE_URL}
+      - DATACITE_USERNAME=${DATACITE_USERNAME}
+      - DATACITE_PASSWORD=${DATACITE_PASSWORD}
+    volumes:
+      - ./config/local.js:/home/node/app/config/local.js
+      - ./uploads:/home/node/app/uploads

@@ -69,6 +69,7 @@ services:
       - DATACITE_PASSWORD=${DATACITE_PASSWORD}
     volumes:
       - ./config:/home/node/app/config
+      - ./uploads:/home/node/app/uploads
       - ./server:/home/node/app/server
 
   db:

@@ -14,8 +14,7 @@ WORKDIR /home/node/app
 COPY package.json .
 COPY yarn.lock .
 
-# install devDependecies so that we get wait for it & faker (for seeds)
-RUN yarn install --frozen-lockfile --production=false
+RUN yarn install --frozen-lockfile --production=true
 
 #################################################
 # SERVER
@@ -26,8 +25,6 @@ FROM node:12.22.1-alpine as server
 WORKDIR /home/node/app
 
 RUN chown -R node:node .
-RUN apk add bash
-# coreutils
 USER node
 
 COPY --chown=node:node ./config ./config

@@ -21,7 +21,7 @@ services:
   server:
     build:
       context: .
-      dockerfile: ./Dockerfile-production-server
+      dockerfile: ./Dockerfile-staging-server
       target: server
     depends_on:
       - db
@@ -58,6 +58,7 @@ services:
       - DATACITE_PASSWORD=${DATACITE_PASSWORD}
     volumes:
       - ./config/local.js:/home/node/app/config/local.js
+      - ./uploads:/home/node/app/uploads
 
   db:
     image: postgres:10-alpine
