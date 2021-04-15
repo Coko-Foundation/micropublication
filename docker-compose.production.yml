@@ -20,10 +20,8 @@ services:
   server:
     build:
       context: .
-      dockerfile: ./Dockerfile-staging-server
+      dockerfile: ./Dockerfile-production-server
       target: server
-    depends_on:
-      - db
     entrypoint: ['sh', 'scripts/docker/setupProdServer.sh']
     command: ['node', './startServer.js']
     ports:
