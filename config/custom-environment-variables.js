@@ -21,5 +21,6 @@ module.exports = {
     host: 'SERVER_HOST',
     port: 'SERVER_PORT',
     secret: 'PUBSWEET_SECRET',
+    serveClient: 'SERVER_SERVE_CLIENT',
   },
 }
