@@ -97,7 +97,6 @@
     "nodemailer": "^6.3.0",
     "nodemailer-mailgun-transport": "^1.4.0",
     "objection": "^2.2.3",
-    "path-to-regexp": "^2.4.0",
     "prop-types": "^15.7.2",
     "prosemirror-commands": "1.0.8",
     "prosemirror-dropcursor": "1.1.2",
