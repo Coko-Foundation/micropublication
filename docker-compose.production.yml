@@ -7,9 +7,7 @@ services:
       dockerfile: ./Dockerfile-production-client
       target: client
       args:
-        - client_protocol=${CLIENT_PROTOCOL}
-        - client_host=${CLIENT_HOST}
-        - client_port=${CLIENT_PORT}
+        - client_pdf_url=${CLIENT_PDF_URL}
         - client_entry_file_path=./app.js
         - server_protocol=${SERVER_PROTOCOL}
         - server_host=${SERVER_HOST}

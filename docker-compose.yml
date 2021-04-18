@@ -10,10 +10,9 @@ services:
       - ${CLIENT_PORT:-4000}:${CLIENT_PORT:-4000}
     environment:
       - NODE_ENV=development
-      - CLIENT_PROTOCOL=http
-      - CLIENT_HOST=localhost
-      - CLIENT_PORT=${CLIENT_PORT:-4000}
       - CLIENT_ENTRY_FILE_PATH=./app.js
+      - CLIENT_PDF_URL=${CLIENT_PDF_URL}
+      - CLIENT_PORT=${CLIENT_PORT:-4000}
       - SERVER_PROTOCOL=http
       - SERVER_HOST=localhost
       - SERVER_PORT=${SERVER_PORT:-3OOO}

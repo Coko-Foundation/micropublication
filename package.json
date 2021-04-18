@@ -44,6 +44,7 @@
   },
   "resolutions": {
     "@babel/core": "7.13.14",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.0-beta.3",
     "@pubsweet/base-model": "4.0.8",
     "@pubsweet/model-user/bcrypt": "3.0.6",
     "bcrypt": "3.0.6",
@@ -56,14 +57,14 @@
     "react-router-dom": "5.2.0",
     "style-loader": "^2.0.0",
     "terser-webpack-plugin": "^5.0.0",
-    "webpack": "5.31.2",
+    "webpack": "5.33.2",
     "webpack-dev-middleware": "^4.1.0",
     "webpack-dev-server": "4.0.0-beta.2",
     "webpack-virtual-modules": "^0.4.2"
   },
   "dependencies": {
     "@apollo/client": "^3.3.14",
-    "@coko/client": "^0.0.9",
+    "@coko/client": "^0.0.10",
     "@coko/server": "1.11.0",
     "@pubsweet/client": "^11.0.11",
     "@pubsweet/component-send-email": "^0.2.27",
@@ -113,7 +114,7 @@
     "react": "^17.0.2",
     "react-adopt": "^0.6.0",
     "react-autosuggest": "^9.3.4",
-    "react-beautiful-dnd": "^13.0.0",
+    "react-beautiful-dnd": "^13.1.0",
     "react-dom": "^17.0.2",
     "react-dropzone": "^4.2.12",
     "react-modal": "^3.7.1",

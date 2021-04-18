@@ -18,10 +18,7 @@ RUN yarn install --frozen-lockfile --production=true
 
 # grab arg values
 
-ARG client_protocol
-ARG client_host
-ARG client_port
-
+ARG client_pdf_url
 ARG client_entry_file_path
 
 ARG server_protocol
@@ -32,10 +29,7 @@ ARG server_port
 
 ENV NODE_ENV "production"
 
-ENV CLIENT_PROTOCOL $client_protocol
-ENV CLIENT_HOST $client_host
-ENV CLIENT_PORT $client_port
-
+ENV CLIENT_PDF_URL $client_pdf_url
 ENV CLIENT_ENTRY_FILE_PATH $client_entry_file_path
 
 ENV SERVER_PROTOCOL $server_protocol

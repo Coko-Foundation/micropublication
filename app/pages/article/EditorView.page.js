@@ -37,7 +37,7 @@ import {
 } from '../_helpers/common'
 import { createDoi, publishDoi } from '../../fetch/DataCiteApi'
 
-const pdfUrl = process.env.PDF_URL
+const pdfUrl = process.env.CLIENT_PDF_URL
 
 /* eslint-disable-next-line react/prop-types */
 const Label = ({ created, index }) => (
