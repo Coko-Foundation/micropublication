@@ -1503,16 +1503,16 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@coko/client@^0.0.10":
-  version "0.0.10"
-  resolved "https://registry.yarnpkg.com/@coko/client/-/client-0.0.10.tgz#c79a099adcabf13a54d7aaacb9f96ebcc93d792a"
-  integrity sha512-Ma9RLryn7c6lP5GJlVyX5TBvlMshPgrDR/R9BjK3gszXQME2vAsOfvjaNafcjPOMMkwJ9pWt5hDfW5h7XXbzVg==
+"@coko/client@^0.0.11":
+  version "0.0.11"
+  resolved "https://registry.yarnpkg.com/@coko/client/-/client-0.0.11.tgz#5bde9c06cdc5b1a9483cdc825ab2ac647554b90b"
+  integrity sha512-PMF5dj2p1+sJoiTeCRURptdNn60yKdZPjktt/z+ArjL0XLLK8MyEUkKeZ6RrrhetMLNYRey0laEkjAjVlcCGQQ==
   dependencies:
     "@babel/cli" "^7.13.14"
     "@babel/core" "^7.13.14"
     "@babel/preset-env" "^7.13.12"
     "@babel/preset-react" "^7.13.13"
-    "@pmmmwh/react-refresh-webpack-plugin" "^0.5.0-beta.3"
+    "@pmmmwh/react-refresh-webpack-plugin" "^0.5.0-beta.6"
     "@pubsweet/client" "^11.0.10"
     "@pubsweet/ui-toolkit" "^2.3.13"
     app-root-path "^3.0.0"
@@ -2309,10 +2309,10 @@
     "@nodelib/fs.scandir" "2.1.4"
     fastq "^1.6.0"
 
-"@pmmmwh/react-refresh-webpack-plugin@0.5.0-beta.3", "@pmmmwh/react-refresh-webpack-plugin@^0.4.3", "@pmmmwh/react-refresh-webpack-plugin@^0.5.0-beta.3":
-  version "0.5.0-beta.3"
-  resolved "https://registry.yarnpkg.com/@pmmmwh/react-refresh-webpack-plugin/-/react-refresh-webpack-plugin-0.5.0-beta.3.tgz#58dd62a81b6a0ca8864392ffda97bd6b5b439433"
-  integrity sha512-21vRTjPQC/Z9S6ecmRLlo/VvnLNkWdUIU6AUaouZjYVOH/vMcjDUx6LWdCqBdibL7fRygYIaUEMevO4rjcvO5w==
+"@pmmmwh/react-refresh-webpack-plugin@0.5.0-beta.6", "@pmmmwh/react-refresh-webpack-plugin@^0.4.3", "@pmmmwh/react-refresh-webpack-plugin@^0.5.0-beta.6":
+  version "0.5.0-beta.6"
+  resolved "https://registry.yarnpkg.com/@pmmmwh/react-refresh-webpack-plugin/-/react-refresh-webpack-plugin-0.5.0-beta.6.tgz#0451cf4888c120496a3d3acf9ce925e3ea62cf10"
+  integrity sha512-VLuUjTd2udukyhsEMLO3rAGWQe8yXsudFsp3UTEQQIgNlH3LfeTaoUP2KFWZ4cVRm3/IGcbJP28Z62Ja7yYDzw==
   dependencies:
     ansi-html "^0.0.7"
     core-js-pure "^3.8.1"

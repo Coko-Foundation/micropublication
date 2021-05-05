@@ -44,7 +44,7 @@
   },
   "resolutions": {
     "@babel/core": "7.13.14",
-    "@pmmmwh/react-refresh-webpack-plugin": "0.5.0-beta.3",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.0-beta.6",
     "@pubsweet/base-model": "4.0.8",
     "@pubsweet/model-user/bcrypt": "3.0.6",
     "bcrypt": "3.0.6",
@@ -64,7 +64,7 @@
   },
   "dependencies": {
     "@apollo/client": "^3.3.14",
-    "@coko/client": "^0.0.10",
+    "@coko/client": "^0.0.11",
     "@coko/server": "1.11.0",
     "@pubsweet/client": "^11.0.11",
     "@pubsweet/component-send-email": "^0.2.27",
