@@ -32,7 +32,8 @@ module.exports = {
     baseUrl: deferConfig(
       cfg => `http://localhost:${cfg['pubsweet-server'].port}`,
     ),
-    host: 'http://localhost',
+    protocol: 'http',
+    host: 'localhost',
     port: 4000,
   },
   'pubsweet-server': {
