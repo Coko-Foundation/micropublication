@@ -4,6 +4,7 @@ const without = require('lodash/without')
 const isEmpty = require('lodash/isEmpty')
 
 const mailer = require('@pubsweet/component-send-email')
+const { logger } = require('@coko/server')
 
 const CuratorReview = require('../../models/curatorReview/curatorReview.model')
 const Review = require('../../models/review/review.model')
@@ -182,9 +183,7 @@ const getLastVersion = async manuscriptId =>
     .first()
 
 const getReviewById = async reviewId =>
-  Review.query()
-    .findById(reviewId)
-    .throwIfNotFound()
+  Review.query().findById(reviewId).throwIfNotFound()
 
 // const getManuscriptById = async id =>
 //   Manuscript.query()
@@ -200,9 +199,7 @@ const getReviewById = async reviewId =>
 // }
 
 const getVersionById = async id =>
-  ManuscriptVersion.query()
-    .findById(id)
-    .throwIfNotFound()
+  ManuscriptVersion.query().findById(id).throwIfNotFound()
 
 const getUserById = async userId => User.findById(userId)
 
@@ -218,6 +215,7 @@ const sendEmail = data => {
   }
 
   mailer.send(emailData)
+  logger.info(`Email sent to ${to} with subject ${subject}`)
 }
 
 const toRegularText = text =>
