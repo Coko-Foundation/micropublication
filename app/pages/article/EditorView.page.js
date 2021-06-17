@@ -28,7 +28,10 @@ import {
 
 import { ArticlePreview } from '../../components/ui'
 
-import { exportManuscriptToPrint } from '../../fetch/exportManuscript'
+import {
+  exportManuscriptToPrint,
+  exportManuscriptEntities,
+} from '../../fetch/exportManuscript'
 import transform from '../_helpers/transformEditorPanelData'
 import {
   getFromStorage,
@@ -449,6 +452,8 @@ const EditorView = props => {
     linkHTML(last(previewData.manuscript.versions), savedEntities)
 
   const countedEntities = countLinks(latestVersion, savedEntities)
+  const exportEntities = () =>
+    exportManuscriptEntities(previewData.manuscript.id)
 
   return (
     <>
@@ -512,6 +517,7 @@ const EditorView = props => {
       <LinkingModal
         countLinks={countLinks}
         deleteLinks={deleteLinks}
+        exportEntities={exportEntities}
         getEntities={getEntities}
         getKeywordSets={getKeywordSets}
         isOpen={showLinkingModal}

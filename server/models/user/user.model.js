@@ -84,8 +84,12 @@ class User extends PubsweetUser {
 
   static async findById(userId) {
     const user = await User.query().findById(userId)
+    const name = this.getDisplayName(user).catch(e => {
+      console.log(userId)
+      throw Error(e)
+    })
 
-    const res = merge(user, { displayName: this.getDisplayName(user) })
+    const res = merge(user, { displayName: name })
 
     return res
   }

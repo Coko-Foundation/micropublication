@@ -84,15 +84,10 @@ const FULL_PREVIEW = gql`
         source
         sourceId
         type
+        deleted
+        method
       }
       id
-      entities {
-        type
-        source
-        sourceId
-        url
-        match
-      }
       doi
       isDataTypeSelected
       isInitiallySubmitted
@@ -364,6 +359,8 @@ const EDITOR_PANEL = gql`
         sourceId
         source
         type
+        deleted
+        method
       }
       history {
         received

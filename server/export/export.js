@@ -7,7 +7,7 @@ const JSZip = require('jszip')
 const config = require('config')
 
 const logger = require('@pubsweet/logger')
-const { ManuscriptVersion } = require('@pubsweet/models')
+const { ManuscriptVersion, Manuscript } = require('@pubsweet/models')
 
 const HTMLExport = require('./HTML')
 const PrintExport = require('./print')
@@ -125,6 +125,30 @@ const exportEndpoints = app => {
       `${serverUrl}/uploads${version.image.url}`,
     )
     res.send(html)
+  })
+
+  app.get(`/api/export/:manuscriptId/entities`, async (req, res) => {
+    const { manuscriptId } = req.params
+    let manuscript
+    try {
+      manuscript = await Manuscript.query().findOne({ id: manuscriptId })
+    } catch (e) {
+      logger.error(e)
+      throw new Error(e)
+    }
+
+    const articleId = manuscript.doi.split('/')[1]
+    res.set('Content-type', 'text/csv')
+    res.attachment(`${articleId}.csv`)
+    res.send(
+      `"Symbol","Source Id","Type","Source","URL","Method","Deleted?"\n${manuscript.entities
+        .map(entity => {
+          const { url, match, source, sourceId, type, method, deleted } = entity
+          const isDeleted = deleted ? 'Yes' : 'No'
+          return `"${match}","${sourceId}","${type}","${source}","${url}","${method}","${isDeleted}"`
+        })
+        .join('\n')}`,
+    )
   })
 }
 

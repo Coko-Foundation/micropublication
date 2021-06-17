@@ -62,34 +62,40 @@ const EntityTable = props => {
   }
 
   const rows = uniqBy(
-    entities.map((entity, index) => {
-      const deleteCell = () => {
-        const deleteEntity = () => {
-          deleteRow(index)
+    entities
+      .map((entity, index) => {
+        const { match, source, type, sourceId, url } = entity
+        let row
+        if (!entity.deleted) {
+          const deleteCell = () => {
+            const deleteEntity = () => {
+              deleteRow(index)
+            }
+            return <DeleteButton icon="x_square" onClick={deleteEntity} />
+          }
+
+          let { count } = entity
+
+          for (let i = index + 1; i < entities.length; i += 1) {
+            if (!entities.deleted && entities[i].sourceId === sourceId) {
+              count += entities[i].count
+            }
+          }
+
+          row = {
+            symbol: match,
+            count,
+            source: source && source.replace('_', ' '),
+            type,
+            sourceId,
+            sourceUrl: url,
+            delete: deleteCell(),
+          }
         }
-        return <DeleteButton icon="x_square" onClick={deleteEntity} />
-      }
 
-      let { count } = entity
-
-      for (let i = index + 1; i < entities.length; i += 1) {
-        if (entities[i].sourceId === entity.sourceId) {
-          count += entities[i].count
-        }
-      }
-
-      const row = {
-        symbol: entity.match,
-        count,
-        source: entity.source.replace('_', ' '),
-        type: entity.type,
-        sourceId: entity.sourceId,
-        sourceUrl: entity.url,
-        delete: deleteCell(),
-      }
-
-      return row
-    }),
+        return row
+      })
+      .filter(r => r),
     row => row.sourceId,
   )
 
@@ -271,6 +277,7 @@ const NewEntityTable = props => {
 const LinkPanel = props => {
   const {
     deleteLinks,
+    exportEntities,
     savedEntities,
     getEntities,
     getKeywordSets,
@@ -280,19 +287,24 @@ const LinkPanel = props => {
     updateEntities,
   } = props
 
-  const [entities, setEntities] = useState(savedEntities || [])
+  const matchedEntities = savedEntities.filter(e => e.method === 'matched')
+  const predictedEntities = savedEntities.filter(e => e.method === 'predicted')
+
+  const [entities, setEntities] = useState(matchedEntities || [])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [predictions, setPredictions] = useState([])
+  const [predictions, setPredictions] = useState(predictedEntities || [])
   const [kws, setKWS] = useState(null)
   const [newEntities, setNewEntities] = useState([])
   const [entityType, setEntityType] = useState(null)
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
-    const clonedEntities = clone(entities)
-    clonedEntities.splice(index, 1)
-    setEntities(clonedEntities)
+    // const clonedEntities = clone(entities)
+    entities[index].deleted = true
+    // clonedEntities.splice(index, 1)
+
+    setEntities(entities)
   }
 
   const deletePrediction = index => {
@@ -334,7 +346,7 @@ const LinkPanel = props => {
       if (entity.type === 'GENEONTOLOGY') {
         const goEntity = clone(entity)
         if (goEntity.source === 'GO_bp') {
-          newEntity.type = 'GOBP'
+          goEntity.type = 'GOBP'
         } else if (goEntity.source === 'GO_cc') {
           goEntity.type = 'GOCC'
         } else if (goEntity.source === 'GO_mf') {
@@ -368,10 +380,19 @@ const LinkPanel = props => {
     setSaving(true)
     const entitiesToSave = entities.map(entity => {
       const clonedEntity = clone(entity)
+      clonedEntity.method = 'matched'
       delete clonedEntity.count
       return clonedEntity
     })
-    updateEntities(entitiesToSave).then(() => {
+
+    const predictedToSave = predictions.map(prediction => {
+      const clonedPrediction = clone(prediction)
+      clonedPrediction.method = 'predicted'
+      delete clonedPrediction.count
+      return clonedPrediction
+    })
+
+    updateEntities([...entitiesToSave, ...predictedToSave]).then(() => {
       setSaving(false)
     })
   }
@@ -420,6 +441,7 @@ const LinkPanel = props => {
   return (
     <div>
       <Button onClick={revertEntities}>Revert</Button>
+      <Button onClick={exportEntities}>Download</Button>
 
       <Accordion label="Linking" startExpanded>
         <Wrapper>

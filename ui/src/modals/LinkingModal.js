@@ -19,6 +19,7 @@ const LinkingModal = props => {
   const {
     countLinks,
     deleteLinks,
+    exportEntities,
     savedEntities,
     getEntities,
     getKeywordSets,
@@ -75,6 +76,7 @@ const LinkingModal = props => {
   const linkPanel = (
     <LinkPanel
       deleteLinks={deleteLinksForVersion}
+      exportEntities={exportEntities}
       getEntities={getEntitiesForVersion}
       getKeywordSets={getKeywordSets}
       linkHTML={linkHTMLForVersion}

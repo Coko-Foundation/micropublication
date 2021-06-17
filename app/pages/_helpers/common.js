@@ -197,7 +197,10 @@ const transformEntities = entities => {
   }
 
   entities.forEach(entity => {
-    if (!savedEntities[entity.type].some(e => e.modId === entity.sourceId)) {
+    if (
+      !entity.deleted &&
+      !savedEntities[entity.type].some(e => e.modId === entity.sourceId)
+    ) {
       savedEntities[entity.type].push({
         value: entity.match,
         modId: entity.sourceId,

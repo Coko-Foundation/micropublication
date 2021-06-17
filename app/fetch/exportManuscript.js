@@ -11,4 +11,12 @@ const exportManuscriptToPrint = versionId => {
   window.open(`${apiUrl}/${versionId}/print`)
 }
 
-export { exportManuscriptToHTML, exportManuscriptToPrint }
+const exportManuscriptEntities = articleId => {
+  window.open(`${apiUrl}/${articleId}/entities`)
+}
+
+export {
+  exportManuscriptToHTML,
+  exportManuscriptToPrint,
+  exportManuscriptEntities,
+}

@@ -77,6 +77,8 @@ type Entity {
   sourceId: String
   source: String
   type: String
+  deleted: Boolean
+  method: String
 }
 
 input MetadataInput {
@@ -86,7 +88,7 @@ input MetadataInput {
   pmId: String!
   pmcId: String!
   species: [String!]
-  submissionTypes: [String!]  
+  submissionTypes: [String!]
 }
 
 input SetDataTypeInput {
@@ -99,4 +101,6 @@ input EntityInput {
   sourceId: String
   source: String
   type: String
+  deleted: Boolean
+  method: String
 }
