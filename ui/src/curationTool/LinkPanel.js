@@ -7,7 +7,7 @@ import ReactTable from 'react-table'
 import { clone, uniqBy } from 'lodash'
 
 import { th } from '@pubsweet/ui-toolkit'
-import { Link, IconButton } from '@pubsweet/ui'
+import { Link, IconButton, Icon } from '@pubsweet/ui'
 
 import { Accordion, Button, Select, TextField } from '../common/index'
 
@@ -296,7 +296,6 @@ const LinkPanel = props => {
   const matchedEntities = savedEntities.filter(e => e.method === 'matched')
   const predictedEntities = savedEntities.filter(e => e.method === 'predicted')
   const addedEntities = savedEntities.filter(e => e.method === 'added')
-  console.log(savedEntities)
 
   const [entities, setEntities] = useState(matchedEntities || [])
   const [loading, setLoading] = useState(false)
@@ -464,15 +463,24 @@ const LinkPanel = props => {
 
   return (
     <div>
-      <IconButton icon="save" loading={saving} onClick={saveEntities} ghost>
+      <Button size="small" loading={saving} onClick={saveEntities} ghost>
+        <Icon size={2} primary>
+          save
+        </Icon>
         Save
-      </IconButton>
-      <IconButton icon="refresh-ccw" onClick={revertEntities} ghost>
+      </Button>
+      <Button size="small" icon="refresh-ccw" onClick={revertEntities} ghost>
+        <Icon size={2} primary>
+          refresh-ccw
+        </Icon>
         Revert
-      </IconButton>
-      <IconButton icon="download" onClick={exportEntities} ghost>
+      </Button>
+      <Button size="small" icon="download" onClick={exportEntities} ghost>
+        <Icon size={2} primary>
+          download
+        </Icon>
         Download
-      </IconButton>
+      </Button>
 
       <Accordion label="Linking" startExpanded>
         <Wrapper>
@@ -486,9 +494,12 @@ const LinkPanel = props => {
             onChange={setKWS}
             placeholder="Select Keyword Set..."
           />
-          <IconButton icon="link" loading={loading} onClick={changeKWS} ghost>
+          <Button size="small" loading={loading} onClick={changeKWS} ghost>
+            <Icon size={2} primary>
+              link
+            </Icon>
             Link
-          </IconButton>
+          </Button>
         </Wrapper>
 
         <EntityTable
@@ -499,7 +510,14 @@ const LinkPanel = props => {
       </Accordion>
 
       <Accordion label="Prediction" startExpanded>
-        <Button onClick={updatePredictionTable}>Predict</Button>
+        <Wrapper>
+          <Button size="small" onClick={updatePredictionTable} ghost>
+            <Icon size={2} primary>
+              search
+            </Icon>
+            Predict
+          </Button>
+        </Wrapper>
 
         <PredictionTable
           deleteRow={deletePrediction}
@@ -519,14 +537,18 @@ const LinkPanel = props => {
             onChange={setNewEntityType}
             options={entityTypes}
           />
-          <IconButton
+          <Button
+            size="small"
             icon="plus"
             disabled={!newEntity || !entityType}
             onClick={saveNewEntity}
             ghost
           >
+            <Icon size={2} primary>
+              plus
+            </Icon>
             Add
-          </IconButton>
+          </Button>
         </Wrapper>
         <NewEntityTable deleteRow={deleteNewEntity} newEntities={newEntities} />
       </Accordion>

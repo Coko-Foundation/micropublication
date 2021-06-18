@@ -148,17 +148,23 @@ const countEntity = (html, entity) => {
 
 const countLinks = (version, entities) => {
   if (!entities) return []
+
   const newEntities = entities
     .map(entity => {
       const newEntity = clone(entity)
       newEntity.count = 0
-      newEntity.count += countEntity(version.patternDescription, entity)
-      newEntity.count += countEntity(version.methods, entity)
-      newEntity.count += countEntity(version.reagents, entity)
-      newEntity.count += countEntity(version.imageCaption, entity)
+      if (entity.method === 'matched') {
+        newEntity.count += countEntity(version.patternDescription, entity)
+        newEntity.count += countEntity(version.methods, entity)
+        newEntity.count += countEntity(version.reagents, entity)
+        newEntity.count += countEntity(version.imageCaption, entity)
+      } else {
+        newEntity.count = 1
+      }
       return newEntity
     })
     .filter(entity => entity.count > 0)
+
   return newEntities
 }
 
