@@ -38,7 +38,7 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-around;
+  justify-content: center;
 `
 
 const DeleteButton = styled(IconButton)`
@@ -48,6 +48,10 @@ const DeleteButton = styled(IconButton)`
 const StyledTextField = styled(TextField)`
   margin-bottom: 0;
   width: calc(${th('gridUnit')} * 28);
+`
+
+const StyledSelect = styled(Select)`
+  width: 50%;
 `
 
 const EntityTable = props => {
@@ -292,6 +296,7 @@ const LinkPanel = props => {
   const matchedEntities = savedEntities.filter(e => e.method === 'matched')
   const predictedEntities = savedEntities.filter(e => e.method === 'predicted')
   const addedEntities = savedEntities.filter(e => e.method === 'added')
+  console.log(savedEntities)
 
   const [entities, setEntities] = useState(matchedEntities || [])
   const [loading, setLoading] = useState(false)
@@ -459,12 +464,19 @@ const LinkPanel = props => {
 
   return (
     <div>
-      <Button onClick={revertEntities}>Revert</Button>
-      <Button onClick={exportEntities}>Download</Button>
+      <IconButton icon="save" loading={saving} onClick={saveEntities} ghost>
+        Save
+      </IconButton>
+      <IconButton icon="refresh-ccw" onClick={revertEntities} ghost>
+        Revert
+      </IconButton>
+      <IconButton icon="download" onClick={exportEntities} ghost>
+        Download
+      </IconButton>
 
       <Accordion label="Linking" startExpanded>
         <Wrapper>
-          <Select
+          <StyledSelect
             async
             defaultOptions
             getOptionLabel={getOptionLabel}
@@ -472,13 +484,11 @@ const LinkPanel = props => {
             loadOptions={loadOptions}
             name="kws"
             onChange={setKWS}
+            placeholder="Select Keyword Set..."
           />
-          <Button loading={loading} onClick={changeKWS} primary>
+          <IconButton icon="link" loading={loading} onClick={changeKWS} ghost>
             Link
-          </Button>
-          <Button loading={saving} onClick={saveEntities} primary>
-            Save
-          </Button>
+          </IconButton>
         </Wrapper>
 
         <EntityTable
@@ -509,13 +519,14 @@ const LinkPanel = props => {
             onChange={setNewEntityType}
             options={entityTypes}
           />
-          <Button
+          <IconButton
+            icon="plus"
             disabled={!newEntity || !entityType}
             onClick={saveNewEntity}
-            primary
+            ghost
           >
             Add
-          </Button>
+          </IconButton>
         </Wrapper>
         <NewEntityTable deleteRow={deleteNewEntity} newEntities={newEntities} />
       </Accordion>
