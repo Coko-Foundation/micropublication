@@ -51,9 +51,10 @@ const linkEntity = (doc, entity) => {
           parent.insertBefore(startNode, textNode)
 
           const linkText = doc.createTextNode(entity.match)
-          const link = entity.predicted
-            ? doc.createElement('ins')
-            : doc.createElement('a')
+          const link =
+            entity.method !== 'matched'
+              ? doc.createElement('ins')
+              : doc.createElement('a')
           link.setAttribute('href', entity.url)
           link.appendChild(linkText)
           parent.insertBefore(link, textNode)
@@ -89,18 +90,14 @@ const linkDoc = (html, entities) => {
   return mainOutput
 }
 
-const linkHTML = (version, entities, predicted) => {
+const linkHTML = (version, entities) => {
   if (!version) return entities
   const newData = clone(version)
 
-  newData.patternDescription = linkDoc(
-    version.patternDescription,
-    entities,
-    predicted,
-  )
-  newData.methods = linkDoc(version.methods, entities, predicted)
-  newData.reagents = linkDoc(version.reagents, entities, predicted)
-  newData.imageCaption = linkDoc(version.imageCaption, entities, predicted)
+  newData.patternDescription = linkDoc(version.patternDescription, entities)
+  newData.methods = linkDoc(version.methods, entities)
+  newData.reagents = linkDoc(version.reagents, entities)
+  newData.imageCaption = linkDoc(version.imageCaption, entities)
   return newData
 }
 
@@ -108,9 +105,10 @@ const deleteEntity = (html, entity) => {
   const domParser = new DOMParser()
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
-  const elements = entity.predicted
-    ? mainDoc.getElementsByTagName('INS')
-    : mainDoc.getElementsByTagName('A')
+  const elements =
+    entity.method !== 'matched'
+      ? mainDoc.getElementsByTagName('INS')
+      : mainDoc.getElementsByTagName('A')
   Array.from(elements).forEach(element => {
     if (element.text === entity.match || element.textContent === entity.match) {
       const textNode = mainDoc.createTextNode(entity.match)

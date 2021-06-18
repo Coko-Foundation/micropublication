@@ -164,21 +164,23 @@ const PredictionTable = props => {
     return <EmptyMessage>No entities</EmptyMessage>
   }
 
-  const rows = predictions.map((prediction, index) => {
-    const deleteCell = () => {
-      const deleteEntity = () => {
-        deleteRow(index)
+  const rows = predictions
+    .filter(p => !p.deleted)
+    .map((prediction, index) => {
+      const deleteCell = () => {
+        const deleteEntity = () => {
+          deleteRow(index)
+        }
+        return <IconButton icon="x_square" onClick={deleteEntity} />
       }
-      return <IconButton icon="x_square" onClick={deleteEntity} />
-    }
-    const row = {
-      symbol: prediction.match,
-      type: prediction.type,
-      delete: deleteCell(),
-    }
+      const row = {
+        symbol: prediction.match,
+        type: prediction.type,
+        delete: deleteCell(),
+      }
 
-    return row
-  })
+      return row
+    })
 
   const columns = [
     {
@@ -289,13 +291,14 @@ const LinkPanel = props => {
 
   const matchedEntities = savedEntities.filter(e => e.method === 'matched')
   const predictedEntities = savedEntities.filter(e => e.method === 'predicted')
+  const addedEntities = savedEntities.filter(e => e.method === 'added')
 
   const [entities, setEntities] = useState(matchedEntities || [])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [predictions, setPredictions] = useState(predictedEntities || [])
   const [kws, setKWS] = useState(null)
-  const [newEntities, setNewEntities] = useState([])
+  const [newEntities, setNewEntities] = useState(addedEntities || [])
   const [entityType, setEntityType] = useState(null)
 
   const deleteRow = index => {
@@ -309,9 +312,10 @@ const LinkPanel = props => {
 
   const deletePrediction = index => {
     deleteLinks([predictions[index]])
-    const newPredictions = clone(predictions)
-    newPredictions.splice(index, 1)
-    setPredictions(newPredictions)
+    predictions[index].deleted = true
+    // const newPredictions = clone(predictions)
+    // newPredictions.splice(index, 1)
+    // setPredictions(newPredictions)
   }
 
   const deleteNewEntity = index => {
@@ -388,13 +392,28 @@ const LinkPanel = props => {
     const predictedToSave = predictions.map(prediction => {
       const clonedPrediction = clone(prediction)
       clonedPrediction.method = 'predicted'
+      clonedPrediction.source = ''
+      clonedPrediction.url = ''
+      clonedPrediction.sourceId = ''
       delete clonedPrediction.count
       return clonedPrediction
     })
 
-    updateEntities([...entitiesToSave, ...predictedToSave]).then(() => {
-      setSaving(false)
+    const newToSave = newEntities.map(added => {
+      const clonedAdded = clone(added)
+      clonedAdded.method = 'added'
+      clonedAdded.source = ''
+      clonedAdded.url = ''
+      clonedAdded.sourceId = ''
+      delete clonedAdded.count
+      return clonedAdded
     })
+
+    updateEntities([...entitiesToSave, ...predictedToSave, ...newToSave]).then(
+      () => {
+        setSaving(false)
+      },
+    )
   }
 
   const updatePredictionTable = () => {
@@ -406,7 +425,7 @@ const LinkPanel = props => {
   }
 
   const saveNewEntity = () => {
-    const entity = { match: newEntity, type: entityType, predicted: true }
+    const entity = { match: newEntity, type: entityType, method: 'added' }
     linkHTML([entity])
     setNewEntities([entity, ...newEntities])
   }
