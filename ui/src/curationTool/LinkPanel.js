@@ -463,20 +463,20 @@ const LinkPanel = props => {
 
   return (
     <div>
-      <Button size="small" loading={saving} onClick={saveEntities} ghost>
-        <Icon size={2} primary>
+      <Button ghost loading={saving} onClick={saveEntities} size="small">
+        <Icon primary size={2}>
           save
         </Icon>
         Save
       </Button>
-      <Button size="small" icon="refresh-ccw" onClick={revertEntities} ghost>
-        <Icon size={2} primary>
+      <Button ghost icon="refresh-ccw" onClick={revertEntities} size="small">
+        <Icon primary size={2}>
           refresh-ccw
         </Icon>
         Revert
       </Button>
-      <Button size="small" icon="download" onClick={exportEntities} ghost>
-        <Icon size={2} primary>
+      <Button ghost icon="download" onClick={exportEntities} size="small">
+        <Icon primary size={2}>
           download
         </Icon>
         Download
@@ -494,8 +494,8 @@ const LinkPanel = props => {
             onChange={setKWS}
             placeholder="Select Keyword Set..."
           />
-          <Button size="small" loading={loading} onClick={changeKWS} ghost>
-            <Icon size={2} primary>
+          <Button ghost loading={loading} onClick={changeKWS} size="small">
+            <Icon primary size={2}>
               link
             </Icon>
             Link
@@ -511,8 +511,8 @@ const LinkPanel = props => {
 
       <Accordion label="Prediction" startExpanded>
         <Wrapper>
-          <Button size="small" onClick={updatePredictionTable} ghost>
-            <Icon size={2} primary>
+          <Button ghost onClick={updatePredictionTable} size="small">
+            <Icon primary size={2}>
               search
             </Icon>
             Predict
@@ -538,13 +538,13 @@ const LinkPanel = props => {
             options={entityTypes}
           />
           <Button
-            size="small"
-            icon="plus"
             disabled={!newEntity || !entityType}
-            onClick={saveNewEntity}
             ghost
+            icon="plus"
+            onClick={saveNewEntity}
+            size="small"
           >
-            <Icon size={2} primary>
+            <Icon primary size={2}>
               plus
             </Icon>
             Add
