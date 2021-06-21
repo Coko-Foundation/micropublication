@@ -14,24 +14,8 @@ import {
 import { transformAnnotations, transformEntities } from './_helpers/common'
 import { linkHTML } from './_helpers/linking'
 
-/*
-const getEntities = async doi => {
-  if (!doi || doi === 'Undefined') return null
-  return fetch(`https://bioentity.link/dmc/publication/lexica/${doi}`)
-    .then(res => res.json())
-    .then(result => result)
-    .catch(error => {
-      throw Error(error)
-    })
-}
-*/
-
 const CurationToolPage = props => {
   const { id: manuscriptId } = useParams()
-
-  // const [entities, setEntities] = useState(null)
-  // const [version, setVersion] = useState({})
-  // const [isLoading, setLoading] = useState(false)
 
   const { data: manuscript, loading: manuscriptLoading } = useQuery(
     FULL_PREVIEW,
@@ -45,10 +29,6 @@ const CurationToolPage = props => {
     manuscript.manuscript &&
     transformEntities(get(manuscript.manuscript, 'entities'))
 
-  if (!entities) {
-    return <>No entities saved for this article</>
-  }
-  console.log(entities)
   const { data, loading } = useQuery(CURATION_ANNOTATIONS, {
     variables: { manuscriptId },
   })
@@ -122,48 +102,6 @@ const CurationToolPage = props => {
       }
     })
   }
-
-  /*
-  useEffect(() => {
-    if (manuscriptLoading) return
-    // if (entities) return
-    setVersion(last(manuscript.manuscript.versions))
-    setLoading(false)
-    
-       
-    try {
-      getEntities(manuscript.manuscript.doi).then(result => {
-        const fetchedEntities = get(result, 'entities')
-        if (!fetchedEntities.ANATOMY_FUNCTION_ASSAY) {
-          fetchedEntities.ANATOMY_FUNCTION_ASSAYS = [
-            { value: 'Expression_mosaic' },
-            { value: 'Genetic_mosaic' },
-            { value: 'Laser_ablation' },
-            { value: 'Optogenetic' },
-            { value: 'Blastomere_isolation' },
-            { value: 'Genetic_ablation' },
-          ]
-        }
-        if (!fetchedEntities.ASSAYS) {
-          fetchedEntities.ASSAYS = [
-            { value: 'In situ Hybridization' },
-            { value: 'Immunohistochemistry' },
-            { value: 'Reporter gene' },
-            { value: 'Western Blot' },
-            { value: 'Northern blot' },
-            { value: 'RT-PCR' },
-          ]
-        }
-        setEntities(fetchedEntities)
-        setLoading(false)
-      })
-    } catch (e) {
-      setEntities(null)
-      setLoading(false)
-    }
-    
-  })
- */
 
   const version =
     manuscript &&
