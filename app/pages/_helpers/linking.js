@@ -153,13 +153,13 @@ const countLinks = (version, entities) => {
     .map(entity => {
       const newEntity = clone(entity)
       newEntity.count = 0
-      if (entity.method === 'matched') {
+      if (entity.method === 'predicted' || entity.method === 'added') {
+        newEntity.count = 1
+      } else {
         newEntity.count += countEntity(version.patternDescription, entity)
         newEntity.count += countEntity(version.methods, entity)
         newEntity.count += countEntity(version.reagents, entity)
         newEntity.count += countEntity(version.imageCaption, entity)
-      } else {
-        newEntity.count = 1
       }
       return newEntity
     })
