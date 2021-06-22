@@ -51,8 +51,9 @@ const linkEntity = (doc, entity) => {
           parent.insertBefore(startNode, textNode)
 
           const linkText = doc.createTextNode(entity.match)
+          console.log(entity)
           const link =
-            entity.method !== 'matched'
+            entity.method === 'prediction' || entity.method === 'added'
               ? doc.createElement('ins')
               : doc.createElement('a')
           link.setAttribute('href', entity.url)
@@ -106,7 +107,7 @@ const deleteEntity = (html, entity) => {
   const mainDoc = domParser.parseFromString(html, 'text/html')
 
   const elements =
-    entity.method !== 'matched'
+    entity.method === 'prediction' || entity.method === 'added'
       ? mainDoc.getElementsByTagName('INS')
       : mainDoc.getElementsByTagName('A')
   Array.from(elements).forEach(element => {
@@ -153,7 +154,7 @@ const countLinks = (version, entities) => {
     .map(entity => {
       const newEntity = clone(entity)
       newEntity.count = 0
-      if (entity.method === 'predicted' || entity.method === 'added') {
+      if (entity.method === 'prediction' || entity.method === 'added') {
         newEntity.count = 1
       } else {
         newEntity.count += countEntity(version.patternDescription, entity)
