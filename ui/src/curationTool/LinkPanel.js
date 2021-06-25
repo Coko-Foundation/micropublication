@@ -242,6 +242,7 @@ const NewEntityTable = props => {
     const row = {
       symbol: entity.match,
       type: entity.type,
+      sourceId: entity.sourceId,
       delete: deleteCell(),
     }
 
@@ -256,6 +257,10 @@ const NewEntityTable = props => {
     {
       accessor: 'type',
       Header: 'Type',
+    },
+    {
+      accessor: 'sourceId',
+      Header: 'Source ID',
     },
     {
       accessor: 'delete',
@@ -307,6 +312,7 @@ const LinkPanel = props => {
   const [kws, setKWS] = useState(null)
   const [newEntities, setNewEntities] = useState(addedEntities || [])
   const [entityType, setEntityType] = useState(null)
+  const [newSourceId, setNewSourceId] = useState(null)
 
   const deleteRow = index => {
     deleteLinks([entities[index]])
@@ -320,7 +326,6 @@ const LinkPanel = props => {
   const deletePrediction = index => {
     deleteLinks([predictions[index]])
     predictions[index].deleted = true
-    console.log(predictions[index])
     // const newPredictions = clone(predictions)
     // newPredictions.splice(index, 1)
     setPredictions(predictions)
@@ -412,7 +417,6 @@ const LinkPanel = props => {
       clonedAdded.method = 'added'
       clonedAdded.source = ''
       clonedAdded.url = ''
-      clonedAdded.sourceId = ''
       delete clonedAdded.count
       return clonedAdded
     })
@@ -433,7 +437,12 @@ const LinkPanel = props => {
   }
 
   const saveNewEntity = () => {
-    const entity = { match: newEntity, type: entityType, method: 'added' }
+    const entity = {
+      match: newEntity,
+      type: entityType,
+      method: 'added',
+      sourceId: newSourceId,
+    }
     linkHTML([entity])
     setNewEntities([entity, ...newEntities])
   }
@@ -471,6 +480,10 @@ const LinkPanel = props => {
 
   const setNewEntityType = selectedType => {
     setEntityType(selectedType.value)
+  }
+
+  const setNewEntitySourceId = event => {
+    setNewSourceId(event.target.value)
   }
 
   return (
@@ -548,6 +561,11 @@ const LinkPanel = props => {
             menuPlacement="top"
             onChange={setNewEntityType}
             options={entityTypes}
+          />
+          <StyledTextField
+            onChange={setNewEntitySourceId}
+            placeholder="Source ID"
+            value={newSourceId}
           />
           <Button
             disabled={!newEntity || !entityType}
