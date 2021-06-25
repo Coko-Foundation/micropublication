@@ -51,7 +51,6 @@ const linkEntity = (doc, entity) => {
           parent.insertBefore(startNode, textNode)
 
           const linkText = doc.createTextNode(entity.match)
-          console.log(entity)
           const link =
             entity.method === 'prediction' || entity.method === 'added'
               ? doc.createElement('ins')

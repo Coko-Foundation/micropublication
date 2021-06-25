@@ -169,22 +169,25 @@ const PredictionTable = props => {
   }
 
   const rows = predictions
-    .filter(p => !p.deleted)
-    .map((prediction, index) => {
-      const deleteCell = () => {
-        const deleteEntity = () => {
-          deleteRow(index)
-        }
-        return <IconButton icon="x_square" onClick={deleteEntity} />
-      }
-      const row = {
-        symbol: prediction.match,
-        type: prediction.type,
-        delete: deleteCell(),
-      }
 
+    .map((prediction, index) => {
+      let row
+      if (!prediction.deleted) {
+        const deleteCell = () => {
+          const deleteEntity = () => {
+            deleteRow(index)
+          }
+          return <IconButton icon="x_square" onClick={deleteEntity} />
+        }
+        row = {
+          symbol: prediction.match,
+          type: prediction.type,
+          delete: deleteCell(),
+        }
+      }
       return row
     })
+    .filter(p => p)
 
   const columns = [
     {
@@ -317,9 +320,10 @@ const LinkPanel = props => {
   const deletePrediction = index => {
     deleteLinks([predictions[index]])
     predictions[index].deleted = true
+    console.log(predictions[index])
     // const newPredictions = clone(predictions)
     // newPredictions.splice(index, 1)
-    // setPredictions(newPredictions)
+    setPredictions(predictions)
   }
 
   const deleteNewEntity = index => {
@@ -454,6 +458,14 @@ const LinkPanel = props => {
     {
       label: 'STRAIN',
       value: 'STRAIN',
+    },
+    {
+      label: 'ANATOMY',
+      value: 'ANATOMY',
+    },
+    {
+      label: 'LIFESTAGE',
+      value: 'LIFESTAGE',
     },
   ]
 

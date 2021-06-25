@@ -14,10 +14,14 @@ const createIndex = field => {
   // Strip html and remove punctuation
   const text = field
     .replace(/(<([^>]+)>)/gi, '')
-    .replace(/[;(),.]/g, ' ')
+    // .replace(/[;(),.]/g, ' ')
     .split(' ')
 
-  return Array.from(new Set(text))
+  const textNoPunctuation = text
+    .map(word => word.replace(/[);.,]$/, ''))
+    .replace(/\^(/, '')
+
+  return Array.from(new Set(textNoPunctuation))
 }
 
 const makeKeywordSetsRequest = async (req, res) => {
@@ -42,7 +46,7 @@ const makeFetchEntitiesRequest = async (req, res) => {
   const index = createIndex(
     `${imageCaption} ${methods} ${patternDescription} ${reagents}`,
   )
-
+  console.log(index)
   const data = {
     kws,
     index,
