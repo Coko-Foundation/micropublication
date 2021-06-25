@@ -222,15 +222,15 @@ const predictEntities = version => {
 
   const predictions = []
   geneMatches.forEach(gene => {
-    predictions.push({ match: gene, type: 'Gene', method: 'prediction' })
+    predictions.push({ match: gene, type: 'GENE', method: 'prediction' })
   })
   proteinMatches.forEach(protein =>
-    predictions.push({ match: protein, type: 'Protein', method: 'prediction' }),
+    predictions.push({ match: protein, type: 'PROTEIN', method: 'prediction' }),
   )
   variationMatches.forEach(variation =>
     predictions.push({
       match: variation,
-      type: 'Variation',
+      type: 'VARIANT',
       method: 'prediction',
     }),
   )
@@ -244,12 +244,12 @@ const predictEntities = version => {
   transgeneMatches.forEach(transgene =>
     predictions.push({
       match: transgene,
-      type: 'Transgene',
+      type: 'TRANSGENE',
       method: 'prediction',
     }),
   )
   strainMatches.forEach(strain =>
-    predictions.push({ match: strain, type: 'Strain', method: 'prediction' }),
+    predictions.push({ match: strain, type: 'STRAIN', method: 'prediction' }),
   )
 
   return predictions

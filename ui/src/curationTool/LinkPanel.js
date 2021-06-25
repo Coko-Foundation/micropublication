@@ -162,7 +162,7 @@ const EntityTable = props => {
 }
 
 const PredictionTable = props => {
-  const { deleteRow, predictions } = props
+  const { deleteRow, predictions, setPredictions } = props
 
   if (!predictions) {
     return <EmptyMessage>No entities</EmptyMessage>
@@ -179,9 +179,24 @@ const PredictionTable = props => {
           }
           return <IconButton icon="x_square" onClick={deleteEntity} />
         }
+        const sourceIdCell = () => {
+          const setPredictionSourceId = event => {
+            const clonedPredictions = clone(predictions)
+            clonedPredictions[index].sourceId = event.target.value
+            setPredictions(clonedPredictions)
+          }
+          return (
+            <StyledTextField
+              onChange={setPredictionSourceId}
+              placeholder="Enter Source ID"
+              value={prediction.sourceId}
+            />
+          )
+        }
         row = {
           symbol: prediction.match,
           type: prediction.type,
+          sourceId: sourceIdCell(),
           delete: deleteCell(),
         }
       }
@@ -197,6 +212,10 @@ const PredictionTable = props => {
     {
       accessor: 'type',
       Header: 'Type',
+    },
+    {
+      accessor: 'sourceId',
+      Header: 'Source ID',
     },
     {
       accessor: 'delete',
@@ -407,7 +426,7 @@ const LinkPanel = props => {
       clonedPrediction.method = 'predicted'
       clonedPrediction.source = ''
       clonedPrediction.url = ''
-      clonedPrediction.sourceId = ''
+      clonedPrediction.sourceId = clonedPrediction.sourceId || ''
       delete clonedPrediction.count
       return clonedPrediction
     })
@@ -547,6 +566,7 @@ const LinkPanel = props => {
         <PredictionTable
           deleteRow={deletePrediction}
           predictions={predictions}
+          setPredictions={setPredictions}
         />
       </Accordion>
 
@@ -561,6 +581,7 @@ const LinkPanel = props => {
             menuPlacement="top"
             onChange={setNewEntityType}
             options={entityTypes}
+            placeholder="Select Type..."
           />
           <StyledTextField
             onChange={setNewEntitySourceId}

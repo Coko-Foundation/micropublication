@@ -183,6 +183,7 @@ const transformEntities = entities => {
     PHENOTERMS: [],
     ANATOMY_FUNCTION_ASSAYS: [],
     TRANSGENE: [],
+    SEQUENCE: [],
     STRAIN: [],
     ASSAY: [
       { value: 'In situ Hybridization' },
