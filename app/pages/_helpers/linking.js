@@ -237,7 +237,7 @@ const predictEntities = version => {
   complexVariationMatches.forEach(complexVariation =>
     predictions.push({
       match: complexVariation,
-      type: 'Complex Variation',
+      type: 'VARIANT',
       method: 'prediction',
     }),
   )
