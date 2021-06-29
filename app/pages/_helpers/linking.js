@@ -224,6 +224,7 @@ const predictEntities = version => {
   geneMatches.forEach(gene => {
     predictions.push({ match: gene, type: 'GENE', method: 'prediction' })
   })
+
   proteinMatches.forEach(protein =>
     predictions.push({ match: protein, type: 'PROTEIN', method: 'prediction' }),
   )

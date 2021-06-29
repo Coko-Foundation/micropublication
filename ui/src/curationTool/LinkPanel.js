@@ -10,6 +10,7 @@ import { th } from '@pubsweet/ui-toolkit'
 import { Link, IconButton, Icon } from '@pubsweet/ui'
 
 import { Accordion, Button, Select, TextField } from '../common/index'
+import searchAlliance from '../../../app/fetch/AllianceApi'
 
 const EmptyMessage = styled.div`
   color: ${th('colorTextPlaceholder')};
@@ -169,7 +170,6 @@ const PredictionTable = props => {
   }
 
   const rows = predictions
-
     .map((prediction, index) => {
       let row
       if (!prediction.deleted) {
@@ -447,12 +447,27 @@ const LinkPanel = props => {
     )
   }
 
-  const updatePredictionTable = () => {
-    const temp = predictEntities().filter(
-      prediction => !entities.some(entity => entity.match === prediction.match),
-    )
-
-    setPredictions(temp)
+  const updatePredictionTable = async () => {
+    Promise.all(
+      predictEntities()
+        .filter(
+          prediction =>
+            !entities.some(entity => entity.match === prediction.match),
+        )
+        .map(async entity => {
+          const clonedEntity = clone(entity)
+          if (entity.type === 'GENE') {
+            await searchAlliance(entity.match, 'gene')
+              .then(res => res.json())
+              .then(results => {
+                if (results.results.length > 0) {
+                  clonedEntity.sourceId = results.results[0].primaryKey
+                }
+              })
+          }
+          return clonedEntity
+        }),
+    ).then(values => setPredictions(values))
   }
 
   const saveNewEntity = () => {

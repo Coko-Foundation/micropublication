@@ -21,4 +21,5 @@ module.exports = [
   './app/pubMedApi',
   './app/dataCiteApi',
   './app/bioentityApi',
+  './app/allianceApi',
 ]
