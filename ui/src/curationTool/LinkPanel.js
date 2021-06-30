@@ -464,6 +464,14 @@ const LinkPanel = props => {
                   clonedEntity.sourceId = results.results[0].primaryKey
                 }
               })
+          } else if (entity.type === 'VARIANT') {
+            await searchAlliance(entity.match, 'allele')
+              .then(res => res.json())
+              .then(results => {
+                if (results.results.length > 0) {
+                  clonedEntity.sourceId = results.results[0].primaryKey
+                }
+              })
           }
           return clonedEntity
         }),
