@@ -193,6 +193,22 @@ const descriptionEl = description =>
     name: 'description',
   })
 
+const extendedDataEl = (uploadUrl, extendedData) => {
+  const extendedDataString = extendedData
+    .map((file, index) => {
+      const { description, name, resourceType, url } = file
+
+      return `<div data-id="extended-data-${index}" class="extended-data">${description}. ${resourceType}. <a href="${uploadUrl}${url}">${name}</a>.</div>`
+    })
+    .join('</p><p>')
+
+  return textSectionWithHeader({
+    data: `<p>${extendedDataString}</p>`,
+    label: 'Extended Data',
+    name: 'extended-data',
+  })
+}
+
 const fundingEl = funding => /* html */ `
  <p><strong>Funding:</strong> ${funding}</p>`
 
@@ -305,16 +321,21 @@ const titleEl = title => /* html */ `
   received / accepted / published online -- don't have dates!
   citation -- don't have author first/last names
 */
-const createHTML = (manuscript, imageSrc) => `
+const createHTML = (manuscript, uploadUrl) => `
   ${header}
   ${titleEl(manuscript.title)}
   ${authorsEl(manuscript.authors)}
   ${abstractEl(manuscript.abstract)}
-  ${imageEl(imageSrc, manuscript.imageTitle, manuscript.imageCaption)}
+  ${imageEl(
+    `${uploadUrl}${manuscript.image.url}`,
+    manuscript.imageTitle,
+    manuscript.imageCaption,
+  )}
   ${descriptionEl(manuscript.patternDescription)}
   ${methodsEl(manuscript.methods)}
   ${reagentsEl(manuscript.reagents)}
   ${acknowledgmentsEl(manuscript.acknowledgements)}
+  ${extendedDataEl(uploadUrl, manuscript.extendedData)}
   ${referencesEl(manuscript.references)}
   ${fundingEl(manuscript.funding)}
   ${authorContributionsEl(manuscript.authors)}

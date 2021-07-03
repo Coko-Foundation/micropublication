@@ -100,6 +100,23 @@ const manuscriptVersionImage = async (manuscriptVersion, args, ctx) => {
   return manuscriptVersion.image
 }
 
+const manuscriptVersionExtendedData = async (manuscriptVersion, args, ctx) => {
+  const { extendedData } = manuscriptVersion
+
+  if (extendedData) {
+    const serverUrl =
+      config.has('pubsweet-server.baseUrl') &&
+      config.get('pubsweet-server.baseUrl')
+
+    return extendedData.map(file => {
+      const newFile = clone(file)
+      newFile.url = `${serverUrl}/uploads${file.url}`
+      return newFile
+    })
+  }
+  return extendedData
+}
+
 const manuscriptVersionCuratorReviews = async (
   parent,
   { currentUserOnly },
@@ -127,6 +144,9 @@ const saveSubmissionForm = async (_, { input }, ctx) => {
     }
     delete data.geneExpression
   }
+
+  //  if (data.image && data.image.url)
+  //   data.image.url = `/${data.image.url.split('/').pop()}`
 
   return ManuscriptVersion.query()
     .findById(versionId)
@@ -242,6 +262,9 @@ const submitManuscript = async (_, { input }, ctx) => {
       } else {
         data.submitted = true
       }
+
+      // if (data.image && data.image.url)
+      //  data.image.url = `/${data.image.url.split('/').pop()}`
 
       updatedVersion = await version.$query(trx).patchAndFetch(data)
 
@@ -392,6 +415,7 @@ module.exports = {
   changeReviewerAutomationStatus,
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
+  manuscriptVersionExtendedData,
   manuscriptVersionImage,
   reviewerPool,
   saveSubmissionForm,

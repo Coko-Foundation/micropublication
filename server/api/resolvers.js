@@ -27,6 +27,7 @@ const {
   changeReviewerAutomationStatus,
   manuscriptVersions,
   manuscriptVersionCuratorReviews,
+  manuscriptVersionExtendedData,
   manuscriptVersionImage,
   reviewerPool,
   saveSubmissionForm,
@@ -150,6 +151,7 @@ const resolvers = {
   },
   ManuscriptVersion: {
     curatorReviews: manuscriptVersionCuratorReviews,
+    extendedData: manuscriptVersionExtendedData,
     image: manuscriptVersionImage,
     reviewerPool,
     reviews: manuscriptVersionReviews,

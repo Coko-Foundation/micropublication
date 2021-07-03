@@ -42,6 +42,12 @@ const previewBaseFragment = gql`
       doi
     }
     title
+    extendedData {
+      name
+      url
+      description
+      resourceType
+    }
 
     # TO DO - SHOULD GENE EXPRESSION FORM DATA BE AVAILABLE TO REVIEWERS?
   }
@@ -191,6 +197,12 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
           WBId
         }
         title
+        extendedData {
+          name
+          url
+          description
+          resourceType
+        }
         geneExpression {
           antibodyUsed
           backboneVector {
