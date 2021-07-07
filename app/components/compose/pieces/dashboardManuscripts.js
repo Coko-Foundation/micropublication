@@ -8,6 +8,7 @@ const DASHBOARD_MANUSCRIPTS = gql`
   fragment ManuscriptFields on Manuscript {
     id
     dataType
+    dbReferenceId
     isInitiallySubmitted
     isDataTypeSelected
   }
@@ -220,6 +221,9 @@ const DASHBOARD_MANUSCRIPTS = gql`
       }
       versions {
         ...VersionFields
+        curatorReviews {
+          submitted
+        }
         reviews {
           status {
             submitted
@@ -237,6 +241,9 @@ const DASHBOARD_MANUSCRIPTS = gql`
       }
       versions {
         ...VersionFields
+        curatorReviews {
+          submitted
+        }
         reviews {
           status {
             submitted
@@ -271,6 +278,12 @@ const DASHBOARD_MANUSCRIPTS = gql`
       }
       versions {
         ...VersionFields
+        curatorReviews {
+          curator {
+            id
+          }
+          submitted
+        }
         reviews {
           status {
             submitted

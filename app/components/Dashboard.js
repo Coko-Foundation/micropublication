@@ -9,6 +9,7 @@ import { Action as UIAction } from '@pubsweet/ui'
 import {
   ArticlePreviewModal,
   AuthorSectionItem,
+  CuratorSectionItem,
   EditorSectionItem,
   ReviewerSectionItem,
   Section,
@@ -378,7 +379,7 @@ const Dashboard = props => {
 
               {isCurator && (
                 <Section
-                  itemComponent={EditorSectionItem}
+                  itemComponent={CuratorSectionItem}
                   items={curatorArticles}
                   label="Curator Section"
                 />

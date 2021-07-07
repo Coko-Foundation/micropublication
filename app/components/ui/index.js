@@ -1,6 +1,7 @@
 export { default as ArticlePreview } from './ArticlePreview'
 export { default as ArticlePreviewModal } from './ArticlePreviewModal'
 export { default as AuthorSectionItem } from './AuthorSectionItem'
+export { default as CuratorSectionItem } from './CuratorSectionItem'
 export { default as DiscreetButton } from './DiscreetButton'
 export { default as EditorSectionItem } from './EditorSectionItem'
 export { default as PageHeader } from './PageHeader'

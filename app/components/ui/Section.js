@@ -53,7 +53,6 @@ const Section = props => {
         <Title>{label}</Title>
         <HeaderActions>{actions}</HeaderActions>
       </Header>
-
       {hasItems && <List component={itemComponent} items={items} {...rest} />}
 
       {!hasItems && <NoItems>{emptyMessage}</NoItems>}

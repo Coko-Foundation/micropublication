@@ -74,6 +74,7 @@ const StatusRow = props => {
   const {
     author,
     curator,
+    curatorStatus,
     displayStatus,
     editor,
     scienceOfficer,
@@ -94,6 +95,7 @@ const StatusRow = props => {
     <>
       <StatusRowWrapper>
         <StatusItem label={displayStatus} />
+        <StatusItem label={curatorStatus} />
         {updated && <DashboardItemDate label="Last updated" value={updated} />}
         {author && (
           <DashboardName label="submitting author" last name={authorValue} />
@@ -148,6 +150,7 @@ const SectionItemWithStatus = props => {
     actionsComponent,
     author,
     curator,
+    curatorStatus,
     displayStatus,
     editor,
     scienceOfficer,
@@ -161,6 +164,7 @@ const SectionItemWithStatus = props => {
       <StatusRow
         author={author}
         curator={curator}
+        curatorStatus={curatorStatus}
         displayStatus={displayStatus}
         editor={editor}
         scienceOfficer={scienceOfficer}

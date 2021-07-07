@@ -97,6 +97,34 @@ const getCurrentStatus = manuscript => {
   return 'not submitted'
 }
 
+const getCuratorStatus = manuscript => {
+  const { versions } = manuscript
+  let curatorStatus = 'initial assessment needed'
+
+  const hasCuration = versions.some(
+    v => v.curatorReviews && v.curatorReviews.some(r => r.submitted),
+  )
+
+  if (hasCuration) {
+    curatorStatus = 'initial assessment sent'
+
+    if (manuscript.dbReferenceId) {
+      const acceptedVersion = versions.filter(v => v.decision === 'accept')
+      if (acceptedVersion.length > 0) {
+        curatorStatus = 'ready for curation'
+        const isCurated = acceptedVersion.some(v =>
+          v.curatorReviews.some(r => r.submitted),
+        )
+        if (isCurated) {
+          curatorStatus = 'curated'
+        }
+      }
+    }
+  }
+
+  return curatorStatus
+}
+
 /* eslint-disable-next-line arrow-body-style */
 const mapProps = args => {
   const { data } = args.dashboardManuscriptsQuery
@@ -123,6 +151,7 @@ const mapProps = args => {
       }
 
       let formattedData = {
+        curatorStatus: getCuratorStatus(manuscript),
         displayStatus: getCurrentStatus(manuscript),
         id: manuscript.id,
         status: {},
@@ -222,6 +251,24 @@ const mapProps = args => {
             suggestedReviewer,
           }
         }
+      }
+
+      if (type === 'curator') {
+        const curatorReviews = []
+        let isAccepted = false
+        manuscript.versions.forEach(v => {
+          if (manuscript.dbReferenceId && v.decision === 'accept') {
+            isAccepted = true
+          }
+          v.curatorReviews &&
+            v.curatorReviews.forEach(r => {
+              if (r.submitted) {
+                curatorReviews.push(r)
+              }
+            })
+        })
+        formattedData.isAccepted = isAccepted
+        formattedData.curatedReviews = curatorReviews
       }
 
       return formattedData
