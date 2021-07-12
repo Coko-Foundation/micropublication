@@ -20,15 +20,15 @@ const CuratorSectionItem = props => {
   const { id: articleId, curatedReviews, isAccepted, title } = props
   const { currentUser } = useContext(CurrentUserContext)
 
-  let curatorStatus = 'Initial Assessment Needed'
+  let curatorStatus = 'Assessment Requested'
   const userAssessments = curatedReviews.filter(
     r => r.curator.id === currentUser.id,
   )
 
   if (userAssessments.length > 0) {
-    curatorStatus = 'Initial Assessment Sent'
+    curatorStatus = 'Assessment Sent'
     if (isAccepted) {
-      curatorStatus = 'Ready for Curation'
+      curatorStatus = 'Waiting Curation in DB'
       if (userAssessments.length > 1) {
         curatorStatus = 'Curated'
       }
