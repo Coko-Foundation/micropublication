@@ -1,4 +1,5 @@
 import { clone, uniq } from 'lodash'
+import pluralize from 'pluralize'
 
 const linkEntity = (doc, entity) => {
   const paragraphs = doc.getElementsByTagName('p')
@@ -21,6 +22,7 @@ const linkEntity = (doc, entity) => {
       const pattern = RegExp(
         entity.match.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
       )
+
       if (parent.nodeName !== 'A' && parent.nodeName !== 'INS') {
         const result = pattern.exec(textValue)
         if (result) {
@@ -82,6 +84,9 @@ const linkDoc = (html, entities) => {
 
   entities.forEach(entity => {
     linkEntity(mainDoc, entity)
+    const clonedEntity = clone(entity)
+    clonedEntity.match = pluralize(entity.match)
+    linkEntity(mainDoc, clonedEntity)
   })
 
   const serializer = new XMLSerializer()
@@ -129,6 +134,17 @@ const deleteLinks = (version, entity) => {
   newData.methods = deleteEntity(version.methods, entity)
   newData.reagents = deleteEntity(version.reagents, entity)
   newData.imageCaption = deleteEntity(version.imageCaption, entity)
+
+  const clonedEntity = clone(entity)
+  clonedEntity.match = pluralize(entity.match)
+  newData.patternDescription = deleteEntity(
+    newData.patternDescription,
+    clonedEntity,
+  )
+  newData.methods = deleteEntity(newData.methods, clonedEntity)
+  newData.reagents = deleteEntity(newData.reagents, clonedEntity)
+  newData.imageCaption = deleteEntity(newData.imageCaption, clonedEntity)
+
   return newData
 }
 
@@ -139,7 +155,8 @@ const countEntity = (html, entity) => {
 
   const anchors = mainDoc.getElementsByTagName('A')
   Array.from(anchors).forEach(anchor => {
-    if (anchor.text === entity.match) {
+    const plural = pluralize(entity.match)
+    if (anchor.text === entity.match || anchor.text === plural) {
       linkCount += 1
     }
   })

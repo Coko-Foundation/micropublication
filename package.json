@@ -68,6 +68,7 @@
     "parse5": "^6.0.1",
     "parse5-htmlparser2-tree-adapter": "^6.0.1",
     "path-to-regexp": "^2.4.0",
+    "pluralize": "^8.0.0",
     "prop-types": "^15.6.1",
     "prosemirror-commands": "1.0.8",
     "prosemirror-dropcursor": "1.1.2",
