@@ -84,9 +84,11 @@ const linkDoc = (html, entities) => {
 
   entities.forEach(entity => {
     linkEntity(mainDoc, entity)
-    const clonedEntity = clone(entity)
-    clonedEntity.match = pluralize(entity.match)
-    linkEntity(mainDoc, clonedEntity)
+    if (entity.type === 'LIFESTAGE' || entity.type === 'ANATOMY') {
+      const clonedEntity = clone(entity)
+      clonedEntity.match = pluralize(entity.match)
+      linkEntity(mainDoc, clonedEntity)
+    }
   })
 
   const serializer = new XMLSerializer()
