@@ -456,19 +456,25 @@ const LinkPanel = props => {
         )
         .map(async entity => {
           const clonedEntity = clone(entity)
-          if (entity.type === 'GENE') {
-            await searchAlliance(entity.match, 'gene')
+          const { type, match } = entity
+
+          const query = type === 'PROTEIN' ? match.toLowerCase() : match
+
+          const category = {
+            GENE: 'gene',
+            VARIANT: 'allele',
+            PROTEIN: 'gene',
+            STRAIN: 'model',
+          }
+
+          if (entity.type !== 'TRANSGENE') {
+            await searchAlliance(query, category[type])
               .then(res => res.json())
               .then(results => {
-                if (results.results.length > 0) {
-                  clonedEntity.sourceId = results.results[0].primaryKey
-                }
-              })
-          } else if (entity.type === 'VARIANT') {
-            await searchAlliance(entity.match, 'allele')
-              .then(res => res.json())
-              .then(results => {
-                if (results.results.length > 0) {
+                if (
+                  results.results.length > 0 &&
+                  results.results[0].name === query
+                ) {
                   clonedEntity.sourceId = results.results[0].primaryKey
                 }
               })
