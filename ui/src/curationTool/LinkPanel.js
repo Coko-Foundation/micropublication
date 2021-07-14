@@ -527,7 +527,31 @@ const LinkPanel = props => {
   ]
 
   const setNewEntityType = selectedType => {
-    setEntityType(selectedType.value)
+    const { value } = selectedType
+    setEntityType(value)
+    if (newEntity) {
+      const query = value === 'PROTEIN' ? newEntity.toLowerCase() : newEntity
+
+      const category = {
+        GENE: 'gene',
+        VARIANT: 'allele',
+        PROTEIN: 'gene',
+        STRAIN: 'model',
+      }
+
+      if (category[value]) {
+        searchAlliance(query, category[value])
+          .then(res => res.json())
+          .then(results => {
+            if (
+              results.results.length > 0 &&
+              results.results[0].name === newEntity.trim()
+            ) {
+              setNewSourceId(results.results[0].primaryKey)
+            }
+          })
+      }
+    }
   }
 
   const setNewEntitySourceId = event => {
