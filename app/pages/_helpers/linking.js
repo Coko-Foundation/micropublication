@@ -84,7 +84,11 @@ const linkDoc = (html, entities) => {
 
   entities.forEach(entity => {
     linkEntity(mainDoc, entity)
-    if (entity.type === 'LIFESTAGE' || entity.type === 'ANATOMY') {
+    if (
+      entity.type === 'LIFESTAGE' ||
+      entity.type === 'ANATOMY' ||
+      entity.type === 'GOCC'
+    ) {
       const clonedEntity = clone(entity)
       clonedEntity.match = pluralize(entity.match)
       linkEntity(mainDoc, clonedEntity)

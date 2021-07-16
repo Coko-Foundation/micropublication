@@ -465,20 +465,20 @@ const LinkPanel = props => {
             VARIANT: 'allele',
             PROTEIN: 'gene',
             STRAIN: 'model',
+            TRANSGENE: 'allele',
           }
 
-          if (entity.type !== 'TRANSGENE') {
-            await searchAlliance(query, category[type])
-              .then(res => res.json())
-              .then(results => {
-                if (
-                  results.results.length > 0 &&
-                  results.results[0].name === query
-                ) {
-                  clonedEntity.sourceId = results.results[0].primaryKey
-                }
-              })
-          }
+          await searchAlliance(query, category[type])
+            .then(res => res.json())
+            .then(results => {
+              if (
+                results.results.length > 0 &&
+                results.results[0].name === query
+              ) {
+                clonedEntity.sourceId = results.results[0].primaryKey
+              }
+            })
+
           return clonedEntity
         }),
     ).then(values => setPredictions(values))
@@ -537,6 +537,7 @@ const LinkPanel = props => {
         VARIANT: 'allele',
         PROTEIN: 'gene',
         STRAIN: 'model',
+        TRANSGENE: 'allele',
       }
 
       if (category[value]) {
