@@ -14,7 +14,7 @@ const createIndex = field => {
   // Strip html and remove punctuation
   const text = field
     .replace(/(<([^>]+)>)/gi, '')
-    .replace(/[;(),]/g, ' ')
+    .replace(/[;(),[\]]/g, ' ')
     .split(' ')
   const textNoPeriod = text.map(word => word.replace(/\.$/, ''))
 
