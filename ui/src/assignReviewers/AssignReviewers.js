@@ -135,10 +135,7 @@ const AssignReviewers = props => {
 
       <Separator />
 
-      <InviteReviewer
-        disabled={!canInviteMore}
-        sendInvitation={addExternalReviewer}
-      />
+      <InviteReviewer sendInvitation={addExternalReviewer} />
     </Wrapper>
   )
 }

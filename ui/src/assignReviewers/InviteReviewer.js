@@ -109,7 +109,7 @@ const InviteReviewer = props => {
               />
 
               <Button primary type="submit">
-                Send Invitation
+                Add to List
               </Button>
             </>
           )
