@@ -64,7 +64,7 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
         const version = await ManuscriptVersion.query(trx)
           .findById(manuscriptVersionId)
           .throwIfNotFound()
-
+        /*
         const currentMembers = await TeamMember.query(trx).where({
           teamId: reviewersTeam.id,
         })
@@ -75,9 +75,9 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
         ) {
           throw new Error('Add external reviewer: No available reviewer slots')
         }
-
+*/
         teamMember = await TeamMember.query(trx).insert({
-          status: REVIEWER_STATUSES.invited,
+          //  status: REVIEWER_STATUSES.invited,
           teamId: reviewersTeam.id,
           userId: user.id,
         })
@@ -86,6 +86,8 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
         await version.$query(trx).patch({
           reviewerPool: uniq([...version.reviewerPool, user.id]),
         })
+
+        await version.inviteMaxReviewers({ trx })
       }
     })
 
