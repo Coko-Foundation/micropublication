@@ -201,7 +201,7 @@ class ManuscriptVersion extends BaseModel {
   async inviteMaxReviewers(options = {}) {
     // avoid circular dependency
     /* eslint-disable-next-line global-require */
-    const { notify } = require('../../services')
+    const { notify, schedule } = require('../../services')
 
     const MAX_REVIEWERS = this.amountOfReviewers
 
@@ -249,6 +249,12 @@ class ManuscriptVersion extends BaseModel {
         membersToInvite.forEach(member => {
           notify('reviewerInvited', {
             reviewerId: member.userId,
+            versionId: this.id,
+          })
+
+          schedule('reviewerInvited', {
+            teamMemberId: member.id,
+            userId: member.userId,
             versionId: this.id,
           })
         })

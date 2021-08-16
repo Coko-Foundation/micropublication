@@ -28,10 +28,10 @@ const daysInSeconds = n => 60 * 60 * 24 * n
 
 const deferJobByDays = async (daysToDefer, queueName, callback) => {
   await boss.publish(queueName, null, {
-    startAfter: daysInSeconds(daysToDefer),
+    // startAfter: daysInSeconds(daysToDefer),
 
     // defer by tens of seconds (for testing)
-    // startAfter: 10 * daysToDefer,
+    startAfter: 10 * daysToDefer,
   })
 
   await boss.subscribe(queueName, {}, job => callback(job))
