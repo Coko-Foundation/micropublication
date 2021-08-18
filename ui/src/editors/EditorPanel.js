@@ -39,6 +39,7 @@ const EditorPanel = props => {
     articleTitle,
     invitedReviewersCount,
     rejectedReviewersCount,
+    revokedReviewersCount,
     articleUrl,
     authorEmail,
     authorName,
@@ -168,6 +169,7 @@ const EditorPanel = props => {
             reviewersFromPreviousVersions={reviewersFromPreviousVersions}
             reviewersPageUrl={reviewersPageUrl}
             reviews={reviews}
+            revokedReviewersCount={revokedReviewersCount}
             showChat={showReviewersChat}
             showManageReviewers={showManageReviewers}
             showPreviousReviewers={showPreviousReviewers}
@@ -233,6 +235,8 @@ EditorPanel.propTypes = {
   acceptedReviewersCount: PropTypes.number.isRequired,
   /** How many reviewers have rejected their invitation so far */
   rejectedReviewersCount: PropTypes.number.isRequired,
+  /** How many reviewers had their invitation revoked so far */
+  revokedReviewersCount: PropTypes.number.isRequired,
 
   /** Title of article */
   articleTitle: PropTypes.string,

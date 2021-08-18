@@ -1,11 +1,11 @@
-const { remindReviewerJob, revokeInvitationJob } = require('./_jobs')
+const { reinviteReviewerJob, revokeInvitationJob } = require('./_jobs')
 
 // This will run on reviewer invitation
 const runReviewerInvitedJobs = async context => {
   const { teamMemberId, userId, versionId } = context
 
   /**
-   * If the reviewer hasn't accepted the invite after 5 days, send reminder email.
+   * If the reviewer hasn't accepted the invite after 5 days, resend invite email.
    * If the reviewer hasn't accepted the invite after 7 days, revoke invitation.
    * If the reviewer responds to the invitation, these jobs need to be removed.
    */
@@ -14,7 +14,7 @@ const runReviewerInvitedJobs = async context => {
 
   const remindName = `reviewer-invitation-reminder-${teamMemberId}`
 
-  await remindReviewerJob({
+  await reinviteReviewerJob({
     name: remindName,
     isAccepted: false,
     teamMemberId,

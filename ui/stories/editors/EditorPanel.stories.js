@@ -84,6 +84,7 @@ export const Base = () => {
       reviewersFromPreviousVersions={makeReviewers(3)}
       reviewersPageUrl={null}
       reviews={makeReviews(2)}
+      revokedReviewersCount={0}
       scienceOfficerChatMessages={soMessages}
       scienceOfficerName={scienceOfficerName}
       sectionEditorName={sectionEditorName}

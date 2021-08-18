@@ -292,6 +292,7 @@ const EditorView = props => {
         invitedReviewersCount,
         acceptedReviewersCount,
         rejectedReviewersCount,
+        revokedReviewersCount,
 
         curatorReview,
         reviews,
@@ -371,6 +372,7 @@ const EditorView = props => {
             reviewExists={reviewExists}
             reviews={reviews}
             reviseQualifier={reviseQualifier}
+            revokedReviewersCount={revokedReviewersCount}
             saveDecision={saveDecision}
             saveSOChat={saveSOChat}
             scienceOfficerChatMessages={scienceOfficerChatMessages}

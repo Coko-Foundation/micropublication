@@ -7,7 +7,7 @@ const TeamMember = require('../../../models/teamMember/teamMember.model')
 const ManuscriptVersion = require('../../../models/manuscriptVersion/manuscriptVersion.model')
 const notify = require('../../notify')
 
-const remindReviewerJob = async ({
+const reinviteReviewerJob = async ({
   name,
   isAccepted,
   teamMemberId,
@@ -16,8 +16,29 @@ const remindReviewerJob = async ({
 }) => {
   try {
     deferJobByDays(5, name, job => {
+      notify('reviewerInvited', {
+        reviewerId: userId,
+        versionId,
+      })
+
+      job.done()
+    })
+  } catch (e) {
+    logger.error('Remind reviewer job error:', e)
+  }
+}
+
+const remindReviewerJob = async ({
+  name,
+  isAccepted,
+  teamMemberId,
+  userId,
+  versionId,
+}) => {
+  try {
+    deferJobByDays(3, name, job => {
       notify('remindReviewer', {
-        isAccepted: true,
+        isAccepted,
         userId,
         versionId,
       })
@@ -29,7 +50,12 @@ const remindReviewerJob = async ({
   }
 }
 
-const revokeInvitationJob = async ({ name, teamMemberId, versionId }) => {
+const revokeInvitationJob = async ({
+  name,
+  teamMemberId,
+  userId,
+  versionId,
+}) => {
   await deferJobByDays(7, name, async job => {
     try {
       await useTransaction(async trx => {
@@ -42,8 +68,8 @@ const revokeInvitationJob = async ({ name, teamMemberId, versionId }) => {
           .throwIfNotFound()
 
         // send email to reviewer
-        // send email to editors
-        // notify('invitationRevoked', {})
+        // TODO: send email to editors
+        notify('revokeInvitation', { reviewerId: userId, versionId })
 
         // run automation
         const version = await ManuscriptVersion.query().findById(versionId)
@@ -60,4 +86,4 @@ const revokeInvitationJob = async ({ name, teamMemberId, versionId }) => {
   })
 }
 
-module.exports = { remindReviewerJob, revokeInvitationJob }
+module.exports = { reinviteReviewerJob, remindReviewerJob, revokeInvitationJob }

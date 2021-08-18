@@ -64,6 +64,7 @@ export const Base = () => {
         reviewersFromPreviousVersions={reviewers}
         reviewersPageUrl={null}
         reviews={makeReviews(2)}
+        revokedReviewersCount={0}
         showChat
         showManageReviewers
         showPreviousReviewers
@@ -79,6 +80,7 @@ export const RestrictedForPreviousVersions = () => (
     rejectedReviewersCount={0}
     reviewersPageUrl={null}
     reviews={makeReviews(2)}
+    revokedReviewersCount={0}
     showChat
   />
 )
@@ -99,6 +101,7 @@ export const RestrictedForScienceOfficer = () => (
     rejectedReviewersCount={0}
     reviewersPageUrl={null}
     reviews={makeReviews(2)}
+    revokedReviewersCount={0}
   />
 )
 

@@ -204,15 +204,6 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
         })
         .returning('*')
 
-      await Review.query(trx).insert({
-        articleVersionId: manuscriptVersionId,
-        reviewerId: userId,
-        status: {
-          pending: true,
-          submitted: false,
-        },
-      })
-
       const manuscriptVersion = await ManuscriptVersion.query(trx).findById(
         manuscriptVersionId,
       )
@@ -223,6 +214,15 @@ const handleInvitation = async (_, { action, articleVersionId }, ctx) => {
 
       if (action === 'accept') {
         const { manuscriptId } = manuscriptVersion
+
+        await Review.query(trx).insert({
+          articleVersionId: manuscriptVersionId,
+          reviewerId: userId,
+          status: {
+            pending: true,
+            submitted: false,
+          },
+        })
 
         // create reviewer chat
         const queryData = {

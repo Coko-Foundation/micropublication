@@ -1256,6 +1256,7 @@ const remindReviewer = async context => {
       )}'. This is a friendly reminder that your review is due. We look forward to receiving your review soon.</p>
       <p>Best wishes,<br />
       The microPublication Editorial Team</p>
+      ${getArticleLink(version.manuscriptId)}
     `
   }
 

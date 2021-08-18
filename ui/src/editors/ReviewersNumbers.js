@@ -25,7 +25,7 @@ const Label = styled.div`
 `
 
 const ReviewersNumbers = props => {
-  const { invited, accepted, rejected } = props
+  const { invited, accepted, rejected, revoked } = props
 
   const items = [
     {
@@ -42,6 +42,11 @@ const ReviewersNumbers = props => {
       amount: rejected,
       id: 'rejected',
       label: 'rejected invitation',
+    },
+    {
+      amount: revoked,
+      id: 'revoked',
+      label: 'invitation revoked',
     },
   ]
 
@@ -70,6 +75,7 @@ ReviewersNumbers.propTypes = {
   accepted: PropTypes.number.isRequired,
   invited: PropTypes.number.isRequired,
   rejected: PropTypes.number.isRequired,
+  revoked: PropTypes.number.isRequired,
 }
 
 export default ReviewersNumbers

@@ -5,7 +5,7 @@ const runReviewerAcceptedJobs = async context => {
   const { teamMemberId, userId, versionId } = context
 
   /**
-   * If the reviewer hasn't left a review after 5 days, send reminder email.
+   * If the reviewer hasn't left a review after 3 days, send reminder email.
    * If the reviewer hasn't left a review after 7 days, revoke invitation.
    * If the reviewer submits a review, these jobs need to be removed.
    */
@@ -29,6 +29,7 @@ const runReviewerAcceptedJobs = async context => {
   await revokeInvitationJob({
     name: revokeName,
     teamMemberId,
+    userId,
     versionId,
   })
 }

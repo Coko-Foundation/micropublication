@@ -190,6 +190,7 @@ export default (data, mutations) => {
       invitedReviewersCount: reviewerCounts.invited,
       acceptedReviewersCount: reviewerCounts.accepted,
       rejectedReviewersCount: reviewerCounts.rejected,
+      revokedReviewersCount: reviewerCounts.revoked,
 
       curatorReview,
       reviews: versionReviews,

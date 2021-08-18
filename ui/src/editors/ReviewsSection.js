@@ -39,6 +39,7 @@ const ReviewsSection = props => {
     reviews,
     reviewersFromPreviousVersions,
     reviewersPageUrl,
+    revokedReviewersCount,
     showChat,
     showManageReviewers,
     showPreviousReviewers,
@@ -61,6 +62,7 @@ const ReviewsSection = props => {
                   accepted={acceptedReviewersCount}
                   invited={invitedReviewersCount}
                   rejected={rejectedReviewersCount}
+                  revoked={revokedReviewersCount}
                 />
 
                 {showManageReviewers && (
@@ -94,6 +96,7 @@ ReviewsSection.propTypes = {
   acceptedReviewersCount: PropTypes.number.isRequired,
   invitedReviewersCount: PropTypes.number.isRequired,
   rejectedReviewersCount: PropTypes.number.isRequired,
+  revokedReviewersCount: PropTypes.number.isRequired,
   onClickChat: PropTypes.func.isRequired,
   onClickInvite: PropTypes.func.isRequired,
   reviewersFromPreviousVersions: PropTypes.arrayOf(
