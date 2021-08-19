@@ -87,7 +87,9 @@ const addExternalReviewer = async (_, { manuscriptVersionId, input }, ctx) => {
           reviewerPool: uniq([...version.reviewerPool, user.id]),
         })
 
-        await version.inviteMaxReviewers({ trx })
+        if (version.isReviewerAutomationOn) {
+          await version.inviteMaxReviewers({ trx })
+        }
       }
     })
 
