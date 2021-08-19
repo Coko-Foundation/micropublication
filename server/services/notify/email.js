@@ -1170,6 +1170,7 @@ const revisionSubmitted = async context => {
 
 const revokeInvitation = async context => {
   const { reviewerId, versionId } = context
+
   const version = await getVersionById(versionId)
   const identity = await Identity.query().findOne({
     isDefault: true,

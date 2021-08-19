@@ -29,6 +29,7 @@ const runReviewerInvitedJobs = async context => {
   await revokeInvitationJob({
     name: revokeName,
     teamMemberId,
+    userId,
     versionId,
   })
 }
