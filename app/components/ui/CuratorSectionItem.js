@@ -29,9 +29,6 @@ const CuratorSectionItem = props => {
     curatorStatus = 'Assessment Sent'
     if (isAccepted) {
       curatorStatus = 'Waiting Curation in DB'
-      if (userAssessments.length > 1) {
-        curatorStatus = 'Curated'
-      }
     }
   }
 

@@ -12,10 +12,10 @@ const StatusLabel = styled.span`
     if (label === 'declined') return th('colorError')
     if (label === 'under revision') return th('colorWarning')
     if (label === 'editorial re-submission') return th('colorWarning')
-    if (label === 'initial assessment needed') return th('colorError')
-    if (label === 'assessment sent') return th('colorSuccess')
-    if (label === 'ready for curation') return th('colorWarning')
-    if (label === 'curated') return th('colorSuccess')
+    if (label === 'curator needed') return th('colorError')
+    if (label === 'curator invited') return th('colorWarning')
+    if (label === 'curator comemnts ready') return th('colorSuccess')
+    if (label === 'waiting for curation in db') return th('colorWarning')
 
     return th('colorPrimary')
   }};

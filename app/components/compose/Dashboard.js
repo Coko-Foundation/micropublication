@@ -99,25 +99,23 @@ const getCurrentStatus = manuscript => {
 
 const getCuratorStatus = manuscript => {
   const { versions } = manuscript
-  let curatorStatus = 'initial assessment needed'
+  let curatorStatus = 'curator needed'
 
-  const hasCuration = versions.some(
-    v => v.curatorReviews && v.curatorReviews.some(r => r.submitted),
-  )
+  const curatorTeam =
+    manuscript.teams && manuscript.teams.find(t => t.role === 'curator')
+  if (curatorTeam && curatorTeam.members.length > 0) {
+    curatorStatus = 'curator invited'
 
-  if (hasCuration) {
-    curatorStatus = 'initial assessment sent'
+    const hasCuration = versions.some(
+      v => v.curatorReviews && v.curatorReviews.some(r => r.submitted),
+    )
 
-    if (manuscript.dbReferenceId) {
+    if (hasCuration) {
+      curatorStatus = 'curator comments ready'
+
       const acceptedVersion = versions.filter(v => v.decision === 'accept')
       if (acceptedVersion.length > 0) {
-        curatorStatus = 'ready for curation'
-        const isCurated = acceptedVersion.some(v =>
-          v.curatorReviews.some(r => r.submitted),
-        )
-        if (isCurated) {
-          curatorStatus = 'curated'
-        }
+        curatorStatus = 'waiting for curation in db'
       }
     }
   }
