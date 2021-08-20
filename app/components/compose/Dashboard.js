@@ -149,7 +149,6 @@ const mapProps = args => {
       }
 
       let formattedData = {
-        curatorStatus: getCuratorStatus(manuscript),
         displayStatus: getCurrentStatus(manuscript),
         id: manuscript.id,
         status: {},
@@ -172,6 +171,8 @@ const mapProps = args => {
         formattedData.reviewerStatus = manuscript.reviewerStatus
 
       if (type === 'editor' || type === 'sectionEditor') {
+        formattedData.curatorStatus = getCuratorStatus(manuscript)
+
         const authorTeam = version.teams.find(t => t.role === 'author')
         const authorIds = authorTeam.members.map(m => m.user.id)
         formattedData.authorIds = authorIds
