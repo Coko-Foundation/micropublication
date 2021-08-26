@@ -1,13 +1,12 @@
 /* eslint-disable react/prop-types */
 
-import React, { useContext } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
 import { Action, ActionGroup } from '@pubsweet/ui'
 import { th } from '@pubsweet/ui-toolkit'
 
-import CurrentUserContext from '../../userContext'
-import SectionItem from './SectionItem'
+import SectionItemWithStatus from './SectionItemWithStatus'
 
 const Wrapper = styled.div`
   border-bottom: ${th('borderWidth')} ${th('borderStyle')}
@@ -17,21 +16,7 @@ const Wrapper = styled.div`
 `
 
 const CuratorSectionItem = props => {
-  const { id: articleId, curatedReviews, isAccepted, title } = props
-  const { currentUser } = useContext(CurrentUserContext)
-
-  let curatorStatus = 'Assessment Requested'
-  const userAssessments = curatedReviews.filter(
-    r => r.curator.id === currentUser.id,
-  )
-
-  if (userAssessments.length > 0) {
-    curatorStatus = 'Assessment Sent'
-    if (isAccepted) {
-      curatorStatus = 'Waiting Curation in DB'
-    }
-  }
-
+  const { id: articleId, curatorStatus, title } = props
   const CuratorLink = (
     <ActionGroup>
       <Action to={`/article/${articleId}`}>{curatorStatus}</Action>
@@ -40,7 +25,11 @@ const CuratorSectionItem = props => {
 
   return (
     <Wrapper>
-      <SectionItem rightComponent={CuratorLink} title={title} />
+      <SectionItemWithStatus
+        actionsComponent={CuratorLink}
+        title={title}
+        {...props}
+      />
     </Wrapper>
   )
 }

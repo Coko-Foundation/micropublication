@@ -266,8 +266,24 @@ const mapProps = args => {
               }
             })
         })
+
         formattedData.isAccepted = isAccepted
-        formattedData.curatedReviews = curatorReviews
+        formattedData.curatorReviews = curatorReviews
+
+        /*
+
+        let curatorStatus = 'Assessment Requested'
+        const userAssessments = curatorReviews.filter(
+          r => r.curator.id === currentUser.id,
+        )
+
+        if (userAssessments.length > 0) {
+          curatorStatus = 'Assessment Sent'
+          if (isAccepted) {
+            curatorStatus = 'Waiting Curation in DB'
+          }
+        }
+        */
       }
 
       return formattedData

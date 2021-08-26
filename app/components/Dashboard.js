@@ -3,6 +3,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { State } from 'react-powerplug'
+import { clone } from 'lodash'
 
 import { Action as UIAction } from '@pubsweet/ui'
 
@@ -201,6 +202,30 @@ const Dashboard = props => {
     )
   }
 
+  const curatorArticlesWithStatus = curatorArticles
+    .map(article => {
+      let curatorStatus = 'Assessment Requested'
+      const userAssessments = article.curatorReviews.filter(
+        r => r.curator.id === currentUser.id,
+      )
+
+      if (userAssessments.length > 0) {
+        curatorStatus = 'Assessment Sent'
+        if (article.isAccepted) {
+          curatorStatus = 'Waiting Curation in DB'
+        }
+      }
+
+      const articleWithStatus = clone(article)
+      articleWithStatus.curatorStatus = curatorStatus
+      return articleWithStatus
+    })
+    .sort((a, b) => {
+      if (a.curatorStatus === 'Assessment Requested') return 1
+      if (a.curatorStatus === 'Assessment Sent') return 0
+      return -1
+    })
+
   return (
     <State
       initial={{
@@ -380,7 +405,7 @@ const Dashboard = props => {
               {isCurator && (
                 <Section
                   itemComponent={CuratorSectionItem}
-                  items={curatorArticles}
+                  items={curatorArticlesWithStatus}
                   label="Curator Section"
                 />
               )}
