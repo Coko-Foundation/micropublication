@@ -47,10 +47,12 @@ const DataFile = props => {
 const ExtendedData = props => {
   const { previousValues, showDiff, showRemoved, values } = props
 
-  if (!values) return null
+  if (!values || values.length === 0) return null
 
   const transformedValues = values.map(value => ({ value }))
-  const transformedPreviousValues = previousValues.map(value => ({ value }))
+  const transformedPreviousValues = previousValues
+    ? previousValues.map(value => ({ value }))
+    : []
 
   return (
     <>

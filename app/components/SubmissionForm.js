@@ -23,6 +23,7 @@ import { Button } from '@pubsweet/ui'
 
 import { ArticlePreviewModal, PageHeader as Header } from './ui'
 import SubmissionConfirmationModal from '../../ui/src/modals/SubmissionConfirmationModal'
+import CategoryDescriptions from '../../ui/src/modals/CategoryDescriptions'
 // import SubmissionSuccessModal from '../../ui/src/modals/SubmissionSuccessModal'
 import InitialSubmission from './formElements/InitialSubmission'
 // import GeneExpressionForm from './formElements/GeneExpressionForm'
@@ -313,6 +314,9 @@ const defaultValues = {
     WBId: '',
   },
   title: '',
+  categories: [],
+  species: [],
+  submissionTypes: [],
 }
 
 const buildInitialValues = data => {
@@ -349,7 +353,7 @@ const validateWBExists = function(val) {
 }
 
 const initialValidations = {
-  abstract: yup.string(), // .required('Abstract is required'),
+  abstract: yup.string().required('Abstract is required'),
   acknowledgements: yup.string(),
   // author: yup.object().shape({
   //   affiliations: yup
@@ -547,7 +551,14 @@ const initialValidations = {
     .test('image-caption-not-empty', 'Image caption is required', val => {
       if (!val) return false
       return stripHTML(val).length > 0
-    }),
+    })
+    .test(
+      'caption-data-not-shown',
+      "Figure caption cannot contain 'data not shown' or 'unpublished observations'",
+      val =>
+        !val.toLowerCase().includes('data not shown') &&
+        !val.toLowerCase().includes('unpublished observation'),
+    ),
   imageTitle: yup
     .string()
     .test('image-title-figure1', 'Image title cannot contain Figure 1', val => {
@@ -563,7 +574,15 @@ const initialValidations = {
     // )
     WBId: yup.string(),
   }),
-  methods: yup.string(),
+  methods: yup
+    .string()
+    .test(
+      'methods-data-not-shown',
+      "Methods cannot contain 'data not shown' or 'unpublished observations'",
+      val =>
+        !val.toLowerCase().includes('data not shown') &&
+        !val.toLowerCase().includes('unpublished observation'),
+    ),
   // .test(
   // 'methods-not-empty',
   //  'Methods & Reagents is required',
@@ -574,8 +593,23 @@ const initialValidations = {
     .test('pattern-description-not-empty', 'Text is required', val => {
       if (!val) return false
       return stripHTML(val).length > 0
-    }),
-  reagents: yup.string(),
+    })
+    .test(
+      'description-data-not-shown',
+      "Description cannot contain 'data not shown' or 'unpublished observations'",
+      val =>
+        !val.toLowerCase().includes('data not shown') &&
+        !val.toLowerCase().includes('unpublished observation'),
+    ),
+  reagents: yup
+    .string()
+    .test(
+      'reagents-data-not-shown',
+      "Reagents cannot contain 'data not shown' or 'unpublished observations'",
+      val =>
+        !val.toLowerCase().includes('data not shown') &&
+        !val.toLowerCase().includes('unpublished observation'),
+    ),
   references: yup.array(
     yup
       .object()
@@ -624,6 +658,24 @@ const initialValidations = {
     if (!val) return false
     return stripHTML(val).length > 0
   }),
+  categories: yup.array().of(yup.string()),
+  // .test(
+  //  'categories set',
+  //  'Please select at least one category',
+  //  val => !isArrayEmpty(val),
+  // ),
+  species: yup.array().of(yup.string()),
+  //  .test(
+  //    'species set',
+  //    'Please select at least one species',
+  //    val => !isArrayEmpty(val),
+  //  ),
+  submissionTypes: yup.array().of(yup.string()),
+  //    .test(
+  //    'submission types set',
+  //  'Please select at least one submission type',
+  //  val => !isArrayEmpty(val),
+  // ),
 }
 
 const geneExpression = {
@@ -1031,6 +1083,9 @@ const SubmissionForm = props => {
 
   const [showPreviewModal, setShowPreviewModal] = useState(false)
   const [showConfirmationModal, setShowConfirmationModal] = useState(false)
+  const [showCategoryDescriptions, setShowCategoryDescriptions] = useState(
+    false,
+  )
   // const [showSuccessModal, setShowSuccessModal] = useState(false)
 
   //   const initialSubmissionState = !initial
@@ -1087,9 +1142,13 @@ const SubmissionForm = props => {
                 errors={errors}
                 handleBlur={handleBlur}
                 handleChange={handleChange}
+                isInitialSubmission={submissionType === 'initial'}
                 setErrors={setErrors}
                 setFieldTouched={setFieldTouched}
                 setFieldValue={setFieldValue}
+                showCategoryDescriptions={() =>
+                  setShowCategoryDescriptions(true)
+                }
                 touched={touched}
                 upload={upload}
                 values={values}
@@ -1120,6 +1179,11 @@ const SubmissionForm = props => {
                 isRevisionSubmission={submissionType === 'revision'}
                 onConfirm={submitForm}
                 onRequestClose={() => setShowConfirmationModal(false)}
+              />
+
+              <CategoryDescriptions
+                isOpen={showCategoryDescriptions}
+                onRequestClose={() => setShowCategoryDescriptions(false)}
               />
 
               {/* <SubmissionSuccessModal

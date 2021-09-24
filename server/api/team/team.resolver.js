@@ -100,6 +100,12 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
   const alreadyInvitedStatuses = [invited, accepted, rejected]
   if (alreadyInvitedStatuses.includes(reviewer.status)) alreadyInvited = true
 
+  notify('reviewerInvited', {
+    reviewerId,
+    userId: context.user,
+    versionId: manuscriptVersionId,
+  })
+
   if (!alreadyInvited) {
     try {
       result = await reviewer.$query().patchAndFetch({
@@ -110,28 +116,31 @@ const inviteReviewer = async (_, { manuscriptVersionId, input }, context) => {
     }
 
     // If this is the first invitation to review, set `sentForReview`
-    const manuscriptHistory = await ManuscriptVersion.query()
-      .select('manuscripts.history')
-      .leftJoin(
-        'manuscripts',
-        'manuscript_versions.manuscript_id',
-        'manuscripts.id',
-      )
-      .findOne({ 'manuscript_versions.id': manuscriptVersionId })
+    try {
+      const manuscriptHistory = await ManuscriptVersion.query()
+        .select('manuscripts.history')
+        .leftJoin(
+          'manuscripts',
+          'manuscripts.id',
+          'manuscript_versions.manuscript_id',
+        )
+        .findOne({ 'manuscript_versions.id': manuscriptVersionId })
 
-    if (!manuscriptHistory.history.sentForReview) {
-      manuscriptHistory.history.sentForReview = new Date().toISOString()
-      await Manuscript.query().patch({ history: manuscriptHistory.history })
+      if (!manuscriptHistory.history.sentForReview) {
+        manuscriptHistory.history.sentForReview = new Date().toISOString()
+        await manuscriptHistory
+          .$query()
+          .patch({ history: manuscriptHistory.history })
+      }
+    } catch (e) {
+      logger.error(
+        `Failed to set sent for review in manuscipt history for manuscript version ID ${manuscriptVersionId}`,
+      )
+      logger.error(e)
     }
   } else {
     result = reviewer
   }
-
-  notify('reviewerInvited', {
-    reviewerId,
-    userId: context.user,
-    versionId: manuscriptVersionId,
-  })
 
   return result
 }

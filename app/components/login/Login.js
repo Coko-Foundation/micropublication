@@ -14,6 +14,7 @@ import {
   CenteredColumn,
   ErrorText,
   H3 as UIH3,
+  H4,
   Icon,
   Link,
   Button,
@@ -46,7 +47,11 @@ const StyledIcon = styled(Icon)`
 `
 
 const UsernameInput = props => (
-  <TextField label="Username" placeholder="Username" {...props.field} />
+  <TextField
+    label="Username"
+    placeholder="Username or email"
+    {...props.field}
+  />
 )
 
 const PasswordInput = props => (
@@ -88,6 +93,7 @@ const RESEND_VERIFICATION_EMAIL = gql`
 const Login = props => {
   const {
     errors,
+    contact = true,
     handleSubmit,
     logo = null,
     passwordReset = true,
@@ -143,12 +149,14 @@ const Login = props => {
     )
 
   return (
-    <CenteredColumn small>
+    <CenteredColumn>
       {logo && (
         <Logo>
           <img alt="pubsweet-logo" src={`${logo}`} />
         </Logo>
       )}
+      <H4>microPublication Manuscript Submission Portal</H4>
+
       <FormContainer>
         <H3>Login</H3>
 
@@ -175,6 +183,16 @@ const Login = props => {
           <>
             <span>Forgot your password? </span>
             <Link to="/request-password-reset">Reset password</Link>
+            <br />
+          </>
+        )}
+
+        {contact && (
+          <>
+            <span>Any questions? </span>
+            <Link to="mailto: editors@micropublication.org">
+              Contact us at editors@micropublication.org
+            </Link>
           </>
         )}
       </FormContainer>

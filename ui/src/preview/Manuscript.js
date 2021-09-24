@@ -83,7 +83,7 @@ const Manuscript = props => {
     hasEqualContributionAuthor: previousHasEqualContributionAuthor,
   } = transformAuthorData(get(previousVersion, 'authors'))
 
-  const imageSource = image && image.url
+  const imageSource = image && (image.preview || image.url)
   const previousImageSource = previousImage && previousImage.url
 
   const equalContributionValue = hasEqualContributionAuthor
@@ -410,6 +410,7 @@ Manuscript.propTypes = {
     }),
     image: PropTypes.shape({
       name: PropTypes.string,
+      preview: PropTypes.string,
       url: PropTypes.string,
     }),
     imageTitle: PropTypes.string,

@@ -9,6 +9,7 @@ import { th } from '@pubsweet/ui-toolkit'
 
 import SectionItem from './SectionItem'
 import ReviewerCoiModal from '../../../ui/src/modals/ReviewerCoiModal'
+import ReviewerRejectModal from '../../../ui/src/modals/ReviewerRejectModal'
 
 const RejectNotification = styled.div`
   color: ${th('colorError')};
@@ -41,8 +42,8 @@ const ReviewerSectionItem = props => {
 
   let actions
 
-  const onInvitationClick = action => handleInvitation(action, articleId)
   const acceptInvitation = () => handleInvitation('accept', articleId)
+  const rejectInvitation = () => handleInvitation('reject', articleId)
 
   const InvitationActions = (
     <ActionsWrapper>
@@ -65,9 +66,19 @@ const ReviewerSectionItem = props => {
             </React.Fragment>
           )}
         </Toggle>
-        <Action onClick={() => onInvitationClick('reject')}>
-          Reject Invitation
-        </Action>
+        <Toggle intial={false}>
+          {({ on, toggle }) => (
+            <React.Fragment>
+              <Action onClick={toggle}>Reject Invitation</Action>
+
+              <ReviewerRejectModal
+                isOpen={on}
+                onConfirm={rejectInvitation}
+                onRequestClose={toggle}
+              />
+            </React.Fragment>
+          )}
+        </Toggle>
       </ActionGroup>
     </ActionsWrapper>
   )

@@ -71,6 +71,7 @@ class DropArea extends React.Component {
         setFieldValue(name, {
           name: file.name,
           url: res.data.upload.url,
+          preview: file.preview,
         })
       })
       .catch(e => {

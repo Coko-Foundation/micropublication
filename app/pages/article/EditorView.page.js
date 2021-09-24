@@ -326,7 +326,7 @@ const EditorView = props => {
       const submitDecision = input => submitDecisionFn(version.id, input)
 
       const { pdfUrl, baseUrl } = config['pubsweet-client']
-      const printLink = `{baseUrl}/api/export/${version.id}/print`
+      const printLink = `${baseUrl}/api/export/${version.id}/print`
       const proofLink = pdfUrl ? `${pdfUrl}${printLink}` : printLink
       const articleUrl = `${baseUrl}/article/${manuscriptId}`
 

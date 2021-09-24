@@ -4,6 +4,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { get } from 'lodash'
 import { th } from '@pubsweet/ui-toolkit'
+import { Icon } from '@pubsweet/ui'
 
 import { getWBLaboratory, getWBPerson } from '../../fetch/WBApi'
 
@@ -17,12 +18,43 @@ import TextEditor from './TextEditor'
 import TextField from './TextField'
 import TextFieldGroup from './TextFieldGroup'
 import ExtendedData from '../../../ui/src/submissionForm/ExtendedData'
+import {
+  categoryOptions,
+  speciesOptions,
+  submissionTypeOptions,
+} from '../../../ui/src/editors/MetadataOptions'
+import { Select } from '../../../ui/src/common'
+
+const Error = styled.span`
+  color: ${th('colorError')};
+  padding-left: ${th('gridUnit')};
+`
 
 const Info = styled.div`
   font-size: ${th('fontSizeBaseSmall')};
   line-height: ${th('lineHeightBaseSmall')};
   margin-bottom: ${th('gridUnit')};
   width: 600px;
+`
+
+const MetaDataWrapper = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  margin-bottom: calc(${th('gridUnit')} * 2);
+`
+
+const HelpButton = styled.div`
+  cursor: pointer;
+  svg {
+    height: calc(${th('gridUnit')} * 2);
+    stroke: ${th('colorFurniture')};
+  }
+`
+
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: row;
 `
 
 const disclaimerDescription = (
@@ -42,16 +74,87 @@ const InitialSubmission = props => {
     errors,
     handleBlur,
     handleChange,
+    isInitialSubmission,
     setFieldTouched,
     setFieldValue,
     setErrors,
+    showCategoryDescriptions,
     touched,
     values,
     upload,
   } = props
 
+  const handleSelect = (type, newValues) => {
+    const selectValues = newValues.map(item => item.value)
+    setFieldValue(type, selectValues)
+  }
+
+  const handleCategories = newValues => handleSelect('categories', newValues)
+  const handleSpecies = newValues => handleSelect('species', newValues)
+  const handleSubmissionTypes = newValues =>
+    handleSelect('submissionTypes', newValues)
+
+  const currentValues = (items, options) =>
+    items
+      ? items.map(value => options.find(option => option.value === value))
+      : []
+
+  const currentCategoriesValues = currentValues(
+    values.categories,
+    categoryOptions,
+  )
+
+  const currentSpeciesValues = currentValues(values.species, speciesOptions)
+
+  const currentSubmissionTypesValues = currentValues(
+    values.submissionTypes,
+    submissionTypeOptions,
+  )
+
   return (
     <>
+      <Info>
+        Metadata *
+        <Error>
+          {errors.species || errors.categories || errors.submissionTypes}
+        </Error>
+      </Info>
+
+      <MetaDataWrapper>
+        <Select
+          closeMenuOnSelect={false}
+          isDisabled={!isInitialSubmission}
+          isMulti
+          onChange={handleSpecies}
+          options={speciesOptions}
+          placeholder="Select Species"
+          value={currentSpeciesValues}
+        />
+        <Wrapper>
+          <Select
+            closeMenuOnSelect={false}
+            isDisabled={!isInitialSubmission}
+            isMulti
+            onChange={handleCategories}
+            options={categoryOptions}
+            placeholder="Select Categories"
+            value={currentCategoriesValues}
+          />
+          <HelpButton onClick={showCategoryDescriptions}>
+            <Icon title="Click for category descriptions...">help_circle</Icon>
+          </HelpButton>
+        </Wrapper>
+        <Select
+          closeMenuOnSelect={false}
+          isDisabled={!isInitialSubmission}
+          isMulti
+          onChange={handleSubmissionTypes}
+          options={submissionTypeOptions}
+          placeholder="Select Submission Types"
+          value={currentSubmissionTypesValues}
+        />
+      </MetaDataWrapper>
+
       <Info>
         Enter author names in the order they will appear in the article. If you
         have a middle initial, enter it after your fist name.

@@ -9,7 +9,7 @@ import { th } from '@pubsweet/ui-toolkit'
 
 import { AbstractEditor } from '../../../app/xpubEdit'
 import { diff, smallFontReading } from './_cssFragments'
-import { isHTMLEmpty, stripHTML } from '../_helpers'
+import { isHTMLEmpty } from '../_helpers'
 import Label from './Label'
 
 const noop = () => {}
@@ -163,7 +163,7 @@ const Editor = props => {
     output = diffIt(previousValue, value, { isAdded, isRemoved, showRemoved })
   }
 
-  let figureTitleOutput = stripHTML(figureTitle)
+  let figureTitleOutput = figureTitle
 
   if (figureTitle) {
     if (showDiff) {

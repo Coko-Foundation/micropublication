@@ -152,7 +152,10 @@ const MANUSCRIPT_SUBMISSION_FORM = gql`
   query manuscript($id: ID!) {
     manuscript(id: $id) {
       id
+      categories
       dataType
+      species
+      submissionTypes
       versions {
         id
         decisionLetter

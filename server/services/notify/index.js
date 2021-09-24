@@ -11,7 +11,7 @@ const mapper = {
   articleRejected: ['email', 'slack'],
   articleRevision: ['email', 'slack'],
   articleProof: ['email', 'slack'],
-  articlePublish: ['slack'],
+  articlePublish: ['email', 'slack'],
   chat: ['email', 'slack'],
   curationSubmitted: ['email', 'slack'],
   currentlyWith: ['email', 'slack'],

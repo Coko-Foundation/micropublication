@@ -237,6 +237,21 @@ const formValuesToData = values => {
     delete data.image
   }
 
+  if (data.image && data.image.preview) {
+    delete data.image.preview
+  }
+
+  if (data.extendedData && data.extendedData.length > 0) {
+    const newExtendedData = data.extendedData.map(file => {
+      if (isUrl(file.url)) {
+        file.url = `/${file.url.split('/').pop()}`
+      }
+      return file
+    })
+
+    data.extendedData = newExtendedData
+  }
+
   return data
 }
 /* eslint-enable no-underscore-dangle, no-param-reassign */
@@ -256,6 +271,9 @@ const SubmissionFormPage = props => {
   let formData, feedbackData
   if (data && data.manuscript) {
     formData = dataToFormValues(last(data.manuscript.versions))
+    formData.categories = data.manuscript.categories
+    formData.species = data.manuscript.species
+    formData.submissionTypes = data.manuscript.submissionTypes
 
     feedbackData = data.manuscript.versions
       .filter(v => v.submitted)

@@ -35,6 +35,9 @@ const getFieldValues = (list, field) => {
 }
 
 const textSectionWithHeader = ({ data, label, name }) => {
+  const regex = /(\w{80})(?=\w)/g
+  const splitData = data.replace(regex, '$1<br />')
+
   const textSection =
     data !== '<p></p>' && data !== ''
       ? `
@@ -44,7 +47,7 @@ const textSectionWithHeader = ({ data, label, name }) => {
     </h3>
 
     <div data-id="${name}-content">
-      ${data}
+      ${splitData}
     </div>
   </div>
 `
@@ -194,6 +197,7 @@ const descriptionEl = description =>
   })
 
 const extendedDataEl = (uploadUrl, extendedData) => {
+  if (!extendedData) return null
   const extendedDataString = extendedData
     .map((file, index) => {
       const { description, name, resourceType, url } = file

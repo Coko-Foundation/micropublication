@@ -78,15 +78,23 @@ const stripHTML = html => html.replace(/<[^>]+>/g, '')
 
 // Channel name contains the submitting author's last name and the first word of the title
 const getChannelName = async versionId => {
-  const authors = await getAuthors(versionId)
-  const authorNames = authors.map(a => a.surname).join('_')
+  // const authors = await getAuthors(versionId)
+  // const authorNames = authors.map(a => a.surname).join('_')
 
   const version = await getVersionById(versionId)
   const title = stripHTML(version.title)
-  const titleBeginning = title.split(' ')[0]
-  const { manuscriptId } = version
-  const uuid = manuscriptId.substring(0, 8)
+  const titleBeginning = title
+    .split(' ')[0]
+    .replace('.', '')
+    .replace(':', '')
+    .replace('/', '_')
 
+  const { manuscriptId, authors } = version
+  const uuid = manuscriptId.substring(0, 8)
+  const authorNames = authors
+    .filter(a => a.submittingAuthor)
+    .map(a => a.lastName.replace(' ', '_').trim())
+    .join('_')
   const channelName = `upub_${authorNames}_${titleBeginning}_${uuid}`
   return channelName.toLowerCase()
 }
@@ -509,8 +517,9 @@ const reviewerInvited = async context => {
     ${secondPart}
 
     <p>
-      We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
-      timely fashion.
+      <strong>We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
+      timely fashion.</strong> If we do not hear from you in a week, you will receive a follow up email. Your invitation will be 
+      rescinded shortly afterwards if there is still no response.
     </p>
 
     <p>

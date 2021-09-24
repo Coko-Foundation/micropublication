@@ -265,8 +265,15 @@ const articleAccepted = async context => {
 */
 const articleDeclined = async context => {
   const { version } = context
-  const authorEmails = await getAuthorEmails(version.id)
+  const accountEmail = await getAuthorEmails(version.id)
 
+  const authorEmails = version.authors
+    .filter(
+      a =>
+        accountEmail !== a.email &&
+        (a.submittingAuthor || a.correspondingAuthor),
+    )
+    .map(a => a.email)
   /*
   const content = `
     <p>
@@ -286,7 +293,7 @@ const articleDeclined = async context => {
   const data = {
     content: version.decisionLetter,
     subject: 'Article declined',
-    to: authorEmails,
+    to: [...authorEmails, accountEmail],
   }
 
   sendEmail(data)
@@ -295,7 +302,15 @@ const articleDeclined = async context => {
 const articleProof = async context => {
   const { version } = context
 
-  const authorEmails = await getAuthorEmails(version.id)
+  const accountEmail = await getAuthorEmails(version.id)
+
+  const authorEmails = version.authors
+    .filter(
+      a =>
+        accountEmail !== a.email &&
+        (a.submittingAuthor || a.correspondingAuthor),
+    )
+    .map(a => a.email)
 
   /*
   const authorIds = await getAuthorIds(version.id)
@@ -347,7 +362,7 @@ const articleProof = async context => {
   const data = {
     content: version.decisionLetter,
     subject: 'Article Proofs',
-    to: authorEmails,
+    to: [...authorEmails, accountEmail],
   }
 
   sendEmail(data)
@@ -432,11 +447,17 @@ const articlePublish = async context => {
   const dbReferenceIdText = dbReferenceId || 'None'
   const doiText = doi || '<span style="color: red;">DOI needs to be set</span>'
   const submitted =
-    history.received || '<span style="color: red;">Not set</span>'
+    new Date(history.received).toLocaleString('en-US', {
+      timeZone: 'America/Los_Angeles',
+    }) || '<span style="color: red;">Not set</span>'
   const revisionReceived =
-    history.revisionReceived || '<span style="color: red;">Not set</span>'
+    new Date(history.revisionReceived).toLocaleString('en-US', {
+      timeZone: 'America/Los_Angeles',
+    }) || '<span style="color: red;">Not set</span>'
   const accepted =
-    history.accepted || '<span style="color: red;">Not set</span>'
+    new Date(history.accepted).toLocaleString('en-US', {
+      timeZone: 'America/Los_Angeles',
+    }) || '<span style="color: red;">Not set</span>'
 
   const manuscriptVersions = await ManuscriptVersion.query().where({
     manuscriptId: version.manuscriptId,
@@ -491,7 +512,7 @@ const articlePublish = async context => {
     </p>
 
     <p>
-    Submitted: ${submitted}<br />
+    Received: ${submitted}<br />
     Revision Received: ${revisionReceived}<br />
     Accepted: ${accepted}
     </p>
@@ -524,7 +545,15 @@ const articlePublish = async context => {
 */
 const articleRejected = async context => {
   const { version } = context
-  const authorEmails = await getAuthorEmails(version.id)
+  const accountEmail = await getAuthorEmails(version.id)
+
+  const authorEmails = version.authors
+    .filter(
+      a =>
+        accountEmail !== a.email &&
+        (a.submittingAuthor || a.correspondingAuthor),
+    )
+    .map(a => a.email)
 
   /*
   const content = `
@@ -545,7 +574,7 @@ const articleRejected = async context => {
   const data = {
     content: version.decisionLetter,
     subject: 'Article rejected',
-    to: authorEmails,
+    to: [...authorEmails, accountEmail],
   }
 
   sendEmail(data)
@@ -587,7 +616,15 @@ const articleRejected = async context => {
 */
 const articleRevision = async context => {
   const { version } = context
-  const authorEmails = await getAuthorEmails(version.id)
+  const accountEmail = await getAuthorEmails(version.id)
+
+  const authorEmails = version.authors
+    .filter(
+      a =>
+        accountEmail !== a.email &&
+        (a.submittingAuthor || a.correspondingAuthor),
+    )
+    .map(a => a.email)
 
   /*
   const authorTeam = await Team.query()
@@ -627,7 +664,7 @@ const articleRevision = async context => {
   const data = {
     content: version.decisionLetter,
     subject: 'Article revision requested',
-    to: authorEmails,
+    to: [...authorEmails, accountEmail],
   }
 
   sendEmail(data)
@@ -994,8 +1031,8 @@ const initialSubmission = async context => {
     <p>
       If you have any further concerns you are welcome to contact us 
       directly at 
-      <a href="mailto:contact@micropublication.org">
-        contact@micropublication.org
+      <a href="mailto:editors@micropublication.org">
+        editors@micropublication.org
       </a>.
     </p>
   `
@@ -1225,9 +1262,14 @@ const reviewerInvited = async context => {
     ${secondPart}
 
     <p>
-      We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
-      timely fashion. Should you have any questions, please do not hesitate to contact us at 
-      <a href="mailto:contact@micropublication.org">contact@micropublication.org</a>.
+      <strong>We will be most appreciative if you could reply within a week, our aim is to get these data to the community in a 
+      timely fashion.</strong> If we do not hear from you in a week, you will receive a follow up email. Your invitation will be 
+      rescinded shortly afterwards if there is still no response.
+    </p>
+
+    <p>
+      Should you have any questions, please do not hesitate to contact us at 
+      <a href="mailto:editors@micropublication.org">editors@micropublication.org</a>.
     </p>
     
     <p>
@@ -1307,12 +1349,16 @@ const reviewSubmitted = async context => {
 
   sendEmail(data)
 
+  const reviewDate = new Date(review.updated)
+
   const reviewerContent = `
     <p>
       Dear ${reviewerName},
     </p>
     <p>
-      Thank you for reviewing. We appreciate your time and effort.
+      Thank you for your ${reviewDate.toDateString()} review of “${formatManuscriptTitle(
+    version.title,
+  )}”. We appreciate your time and effort.
     </p>
     <p>
       microPublication Editorial Team
@@ -1412,6 +1458,7 @@ const remindReviewer = async context => {
       )}'. This is a friendly reminder that your review is due. We look forward to receiving your review soon.</p>
       <p>Best wishes,<br />
       The microPublication Editorial Team</p>
+      ${getArticleLink(version.manuscriptId)}
     `
   }
 
@@ -1431,7 +1478,7 @@ const uninviteReviewer = async context => {
   const name = await user.displayName
   const version = await getVersionById(versionId)
   const editorIds = await getAssignedOrAllEditorIds(version.manuscriptId)
-  const emails = getEmailsByUserIds(editorIds)
+  const emails = await getEmailsByUserIds(editorIds)
 
   const acceptedMessage = isAccepted
     ? 'accepted the invitation to review but did not submit a review for 7 days'
@@ -1441,6 +1488,7 @@ const uninviteReviewer = async context => {
     <p>Reviewer ${name} ${acceptedMessage}. They should be un-invited from '${formatManuscriptTitle(
     version.title,
   )}'.</p>
+    ${getArticleLink(version.manuscriptId)}
   `
 
   const data = {

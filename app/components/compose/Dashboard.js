@@ -51,26 +51,6 @@ const getCurrentStatus = manuscript => {
     if (hasSubmittedReview) return 'review submitted'
   }
 
-  if (versionCount > 1) {
-    const beforeLastVersion = versions[versions.length - 2]
-    if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
-      const hasSubmittedReview = !!beforeLastVersion.reviews.find(
-        r => r.status.submitted,
-      )
-      if (!hasSubmittedReview) return 'editorial re-submission'
-      return 'under revision'
-    }
-    if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
-      return 'revision submitted'
-    }
-    if (!lastVersion.submitted && beforeLastVersion.decision === 'accept') {
-      return 'accepted to proofs'
-    }
-    if (lastVersion.submitted && beforeLastVersion.decision === 'accept') {
-      return 'proofs submitted'
-    }
-  }
-
   if (lastVersion.teams) {
     const reviewerTeam = lastVersion.teams.find(t => t.role === 'reviewer')
 
@@ -83,6 +63,34 @@ const getCurrentStatus = manuscript => {
       m => m.status === 'invited',
     )
     if (hasInvitedReviewers) return 'reviewer invited'
+  }
+
+  if (versionCount > 1) {
+    const beforeLastVersion = versions[versions.length - 2]
+    if (!lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      const hasSubmittedReview = !!beforeLastVersion.reviews.find(
+        r => r.status.submitted,
+      )
+      if (!hasSubmittedReview) return 'editorial re-submission'
+      return 'under revision'
+    }
+    if (lastVersion.submitted && beforeLastVersion.decision === 'revise') {
+      if (lastVersion.teams) {
+        const reviewerTeam = lastVersion.teams.find(t => t.role === 'reviewer')
+
+        const hasInvitedReviewers = !!reviewerTeam.members.find(
+          m => m.status === 'invited',
+        )
+        if (hasInvitedReviewers) return 'reviewer invited'
+      }
+      return 'revision submitted'
+    }
+    if (!lastVersion.submitted && beforeLastVersion.decision === 'accept') {
+      return 'accepted to proofs'
+    }
+    if (lastVersion.submitted && beforeLastVersion.decision === 'accept') {
+      return 'proofs submitted'
+    }
   }
 
   if (lastVersion.isApprovedByScienceOfficer)
@@ -120,6 +128,10 @@ const mapProps = args => {
         version = manuscript.versions[0]
       } else {
         version = last(manuscript.versions.filter(v => v.submitted))
+      }
+
+      if (!version) {
+        console.log(manuscript)
       }
 
       let formattedData = {

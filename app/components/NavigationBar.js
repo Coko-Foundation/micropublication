@@ -173,6 +173,36 @@ const NavigationBar = props => {
     }
   }
 
+  const forAuthorsLink = (
+    <Action
+      target="_blank"
+      to="https://www.micropublication.org/about/for-authors/"
+    >
+      For Authors
+    </Action>
+  )
+
+  const forReviewersLink = (
+    <Action
+      target="_blank"
+      to="https://www.micropublication.org/about/for-reviewers/"
+    >
+      For Reviewers
+    </Action>
+  )
+
+  const contactLink = (
+    <Action target="_blank" to="https://www.micropublication.org/contact-us/">
+      Contact
+    </Action>
+  )
+
+  links = links || []
+
+  links.push(forAuthorsLink)
+  links.push(forReviewersLink)
+  links.push(contactLink)
+
   return (
     <StyledBar
       brand="microPublication"

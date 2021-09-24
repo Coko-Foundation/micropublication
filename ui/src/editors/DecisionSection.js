@@ -171,8 +171,7 @@ const DecisionSection = props => {
     data or doing more experiments is not possible, please include a caveat 
     that the relevant conclusion is preliminary.
   `,
-
-    'accept, with the addition of missing essential data; in the absence of this data, then reject': `
+    'accept, with the addition of missing essential data; in the absence of these data, then reject': `
     Your article "${stripHTML(articleTitle)}" has been conditionally accepted 
     as it requires the addition of missing essential data.  If gathering more 
     data or doing more experiments is not possible, we will, unfortunately, 
@@ -192,10 +191,10 @@ const DecisionSection = props => {
     ** list revision requests here **
     </p>
     <p>
-    We kindly ask you to address each point and summarize your changes in the 
-    'Comments to Editor' section on the platform. In order to expedite the 
-    processing of your revised manuscript, please be as specific as possible 
-    in your responses.
+    We kindly ask you to address each point and summarize your changes in line with 
+    the reviewer's response in the 'Comments to Editor' section on the platform. In 
+    order to expedite the processing of your revised manuscript, please be as 
+    specific as possible in your responses.
     </p>
     <p>
     The microPublication Editorial Team
